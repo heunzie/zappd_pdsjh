@@ -557,6 +557,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .zbtns{display:flex;gap:6px;align-items:flex-start}
 .expm-busy{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 30%,transparent);color:#fff;font-weight:700}
 @media (max-width:760px){.expm{display:none!important}}
+#epg .blk:not(.own),#epg .ep{cursor:default}
 </style>
 
 <!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><a href="./">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
@@ -1058,10 +1059,9 @@ $('#expMenu').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => { const m = $('#expMenu'); if (m.open && !m.contains(e.target)) m.open = false; });
 $('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; try { localStorage.setItem('zap.epgOrder', epgOrder); } catch (er) {} renderEpg(state.tvItems, true); });
 $('#epg').addEventListener('click', e => {
-  const b = e.target.closest('.blk');
-  if (b) { const pool = b.dataset.pool === 'tc' ? state.tcAll : state.tvItems; zoomItem(pool.find(i => i.idx === +b.dataset.idx), pool, 'zap'); return; }
-  const ep = e.target.closest('.ep[data-tt]');
-  if (ep && matchMedia('(hover: hover)').matches) openZoom(+ep.dataset.sm, +ep.dataset.em, {ch: esc(ep.dataset.tc), n: ep.dataset.tn}, null, 'zap', {ch: ep.dataset.tc, t: ep.dataset.tn, a: +ep.dataset.sm, b: +ep.dataset.em, g: ep.dataset.g || '', day: ep.dataset.day});
+  // only NS홈쇼핑 broadcasts open the detailed zapping view; other channels just show the hover card
+  const b = e.target.closest('.blk.own');
+  if (b) { const pool = b.dataset.pool === 'tc' ? state.tcAll : state.tvItems; zoomItem(pool.find(i => i.idx === +b.dataset.idx), pool, 'zap'); }
 });
 // programme changes on the TV channels between two minutes (the moments viewers zap)
 // channels switched off in the popup's 재핑 tab (kept per browser); they drop out of the ⇄ counts there too
