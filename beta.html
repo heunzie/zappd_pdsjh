@@ -558,6 +558,32 @@ tbody tr:hover td{background:var(--surface-2)}
 .expm-busy{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 30%,transparent);color:#fff;font-weight:700}
 @media (max-width:760px){.expm{display:none!important}}
 #epg .blk:not(.own),#epg .ep{cursor:default}
+/* loading skeleton */
+.sk{display:block;background:var(--surface-2);border-radius:6px;position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 75%,transparent),transparent);animation:skm 1.3s ease-in-out infinite}
+@keyframes skm{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.sk::after{animation:none}}
+.skel-wrap{margin-top:8px}
+.skel-pc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.sk-heads{display:grid;grid-template-columns:52px 1.6fr repeat(6,1fr);gap:8px}
+.sk-heads .sk{height:30px}
+.sk-grid{display:grid;grid-template-columns:52px 1.6fr repeat(6,1fr);gap:8px;height:min(70vh,820px)}
+.sk-rail{display:flex;flex-direction:column;justify-content:space-between;padding:4px 8px}
+.sk-rail .sk{height:10px}
+.sk-col{display:flex;flex-direction:column;gap:2%}
+.skel-ph{display:none;flex-direction:column;gap:6px;padding:4px 2px}
+.sk-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+.sk-tabs .sk{height:28px;border-radius:999px}
+.sk-row{display:flex;align-items:center;gap:8px;height:34px}
+.sk-row .sk{height:24px}
+.sk-row .sk-lab{width:54px;flex:none;height:14px}
+@media (max-width:760px){.skel-pc{display:none}.skel-ph{display:flex}}
+/* switching dates: what is on screen dims and shimmers until the new day arrives */
+body.loading #app [data-view-panel]:not([hidden]),body.loading.pv-on #zpanel .zscroll{opacity:.4;pointer-events:none;transition:opacity .15s}
+body.loading #app,body.loading.pv-on #zpanel{position:relative}
+body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 55%,transparent),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:skb 1.2s linear infinite}
+@keyframes skb{from{background-position:-50% 0}to{background-position:150% 0}}
+@media (prefers-reduced-motion:reduce){body.loading #app::after,body.loading.pv-on #zpanel::after{animation:none}}
 </style>
 
 <!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><a href="./">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
@@ -590,9 +616,10 @@ tbody tr:hover td{background:var(--surface-2)}
     </div>
   </header>
 
-  <div id="emptyState" class="empty">
-    <h2>편성 데이터를 불러오는 중</h2>
-    <p>자동 수집된 TV홈쇼핑·데이터홈쇼핑 편성과 상품·가격을 불러옵니다.</p>
+  <!-- 처음 열 때: 글자 대신 화면 모양을 흐리게 미리 보여주는 스켈레톤 (불러오기 실패하면 showEmpty가 안내 문구로 바꿈) -->
+  <div id="emptyState" class="skel-wrap" aria-busy="true" aria-label="편성 데이터를 불러오는 중">
+    <div class="skel skel-pc"><div class="sk-heads"><i></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="sk-grid"><div class="sk-rail"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="sk-col"><i class="sk" style="height:18%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:22%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:16%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:18%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i></div><div class="sk-col"><i class="sk" style="height:14%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:22%"></i><i class="sk" style="height:22%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:22%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:26%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:22%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:16%"></i></div></div></div>
+    <div class="skel skel-ph"><i class="sk" style="width:55%;height:14px"></i><i class="sk" style="width:90%;height:20px;margin-top:8px"></i><div class="sk-tabs"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:13%;width:44%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:17%;width:42%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:18%;width:54%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:17%;width:46%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:3%;width:47%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:11%;width:41%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:17%;width:39%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:18%;width:38%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:19%;width:48%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:15%;width:69%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:13%;width:55%"></i></div></div>
   </div>
 
   <div id="app" hidden>
@@ -610,7 +637,7 @@ tbody tr:hover td{background:var(--surface-2)}
       <div class="tl-legend" id="epgLegend"></div>
       <div class="tl-scroll" id="epgScroll"><div class="tl" id="epg"></div></div>
     </section>
-    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · 방송 칸을 누르면 겹치는 방송과 상세를 크게 볼 수 있어요</p>
+    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · NS 방송 칸을 누르면 그 시간 재핑과 경쟁 방송을 크게 볼 수 있어요</p>
   </div>
 </div>
 
@@ -1342,7 +1369,8 @@ $('#dPick').addEventListener('change', e => { const v = e.target.value; if (stat
 
 // ---------- data from db ----------
 function showEmpty(title, body) {
-  $('#app').hidden = true; const el = $('#emptyState'); el.hidden = false;
+  document.body.classList.remove('loading');
+  $('#app').hidden = true; const el = $('#emptyState'); el.hidden = false; el.className = 'empty'; el.removeAttribute('aria-busy');
   el.innerHTML = `<h2>${esc(title)}</h2><p>${esc(body)}</p>`;
 }
 // date strip: two days back through the furthest collected day; older dates via the arrows or the calendar
@@ -1369,12 +1397,15 @@ async function bootStatic() {
   const applyIndex = i => { idx = i; tset = new Set(i.tdates || []); state.dates = [...new Set([...(i.dates || []), ...tset])].sort().reverse(); state.lastAt = i.updatedAt || null; };
   applyIndex(idx);
   if (!state.dates.length) { showEmpty('아직 수집된 편성이 없습니다', '자동 수집이 끝나면 이곳에 표시됩니다.'); return true; }
+  let slow = 0;
   const load = async d => {
     state.date = d; fillDates();
+    clearTimeout(slow); slow = setTimeout(() => document.body.classList.add('loading'), 120);
     const nd = addDays(d, 1), has = new Set(idx.dates || []);
     const [tv, tc, tvNext, tcNext] = await Promise.all([get('data/' + d + '.json').catch(() => null), tset.has(d) ? get('data/t-' + d + '.json').catch(() => null) : null,
       has.has(nd) ? get('data/' + nd + '.json').catch(() => null) : null, tset.has(nd) ? get('data/t-' + nd + '.json').catch(() => null) : null]);
     if (state.date !== d) return;
+    clearTimeout(slow); document.body.classList.remove('loading');
     state.docs = {tv, tc, tvNext, tcNext};
     if (!tv && !tc) { showEmpty(d + ' 편성을 불러오지 못했습니다', '잠시 후 새로 고쳐 주세요.'); return; }
     render();
