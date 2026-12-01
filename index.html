@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 이 파일은 beta.html에서 자동으로 만들어져요 (.github/promote.mjs). 직접 고치지 마세요. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -487,6 +488,17 @@ tbody tr:hover td{background:var(--surface-2)}
 .pv-on .zg-h{padding:3px 8px;font-size:10.5px}
 .pv-on .zb[data-hs]{cursor:pointer}
 .pv-on .zb[data-hs][aria-current="true"]{box-shadow:0 0 0 2px var(--ink);z-index:3}
+.pv-on .zaxis .zl{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
+.zctl{display:flex;gap:2px}
+.zctl button{width:24px;height:20px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-size:14px;line-height:1;padding:0;color:var(--ink)}
+.zctl button:disabled{opacity:.35}
+.zlv{font-size:9.5px;color:var(--muted);line-height:1}
+.pvz .zb .zt{display:block;font-size:10px}
+/* channel names stay above the bars when the grid slides sideways */
+.zl{z-index:4}.zr.zref{z-index:5}.zaxis{z-index:6}
+.znow{position:absolute;top:0;bottom:0;border-left:2px solid var(--now);z-index:3}
+.pvz .zr,.pvz .ztrack{min-height:46px}
+.pv-on .zscroll{overscroll-behavior-x:contain}
 .pager{display:flex;align-items:center;gap:6px;margin-top:6px}
 .pager button{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11.5px;color:var(--ink);background:var(--surface);white-space:nowrap;max-width:38%;overflow:hidden;text-overflow:ellipsis}
 .pager button:disabled{color:var(--muted);opacity:.5}
@@ -500,6 +512,13 @@ tbody tr:hover td{background:var(--surface-2)}
 .pv-on .zprog::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}
 @keyframes rise{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
 .hsc-p{font-size:15px}.hsc-p .off{color:var(--warn);font-weight:700}
+/* PC: the date comes first on the second row (it applies to every view), then this view's option */
+@media (min-width:761px){
+  .subrow .datepick{order:1}
+  .subrow .gonow{order:2}
+  .subrow #epgOrder,.subrow #setSeg{order:3;margin-left:20px}
+  .subrow .spacer{order:4}
+}
 .zfilt{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px;flex-shrink:0}
 .zfilt::-webkit-scrollbar{display:none}
 .zfilt > span{font-size:12px;margin-right:2px;white-space:nowrap}
@@ -530,6 +549,33 @@ tbody tr:hover td{background:var(--surface-2)}
 .zbtns{display:flex;gap:6px;align-items:flex-start}
 .expm-busy{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 30%,transparent);color:#fff;font-weight:700}
 @media (max-width:760px){.expm{display:none!important}}
+#epg .blk:not(.own),#epg .ep{cursor:default}
+/* loading skeleton */
+.sk{display:block;background:var(--surface-2);border-radius:6px;position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 75%,transparent),transparent);animation:skm 1.3s ease-in-out infinite}
+@keyframes skm{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.sk::after{animation:none}}
+.skel-wrap{margin-top:8px}
+.skel-pc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.sk-heads{display:grid;grid-template-columns:52px 1.6fr repeat(6,1fr);gap:8px}
+.sk-heads .sk{height:30px}
+.sk-grid{display:grid;grid-template-columns:52px 1.6fr repeat(6,1fr);gap:8px;height:min(70vh,820px)}
+.sk-rail{display:flex;flex-direction:column;justify-content:space-between;padding:4px 8px}
+.sk-rail .sk{height:10px}
+.sk-col{display:flex;flex-direction:column;gap:2%}
+.skel-ph{display:none;flex-direction:column;gap:6px;padding:4px 2px}
+.sk-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+.sk-tabs .sk{height:28px;border-radius:999px}
+.sk-row{display:flex;align-items:center;gap:8px;height:34px}
+.sk-row .sk{height:24px}
+.sk-row .sk-lab{width:54px;flex:none;height:14px}
+@media (max-width:760px){.skel-pc{display:none}.skel-ph{display:flex}}
+/* switching dates: what is on screen dims and shimmers until the new day arrives */
+body.loading #app [data-view-panel]:not([hidden]),body.loading.pv-on #zpanel .zscroll{opacity:.4;pointer-events:none;transition:opacity .15s}
+body.loading #app,body.loading.pv-on #zpanel{position:relative}
+body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 55%,transparent),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:skb 1.2s linear infinite}
+@keyframes skb{from{background-position:-50% 0}to{background-position:150% 0}}
+@media (prefers-reduced-motion:reduce){body.loading #app::after,body.loading.pv-on #zpanel::after{animation:none}}
 </style>
 
 <div class="wrap">
@@ -560,9 +606,10 @@ tbody tr:hover td{background:var(--surface-2)}
     </div>
   </header>
 
-  <div id="emptyState" class="empty">
-    <h2>편성 데이터를 불러오는 중</h2>
-    <p>자동 수집된 TV홈쇼핑·데이터홈쇼핑 편성과 상품·가격을 불러옵니다.</p>
+  <!-- 처음 열 때: 글자 대신 화면 모양을 흐리게 미리 보여주는 스켈레톤 (불러오기 실패하면 showEmpty가 안내 문구로 바꿈) -->
+  <div id="emptyState" class="skel-wrap" aria-busy="true" aria-label="편성 데이터를 불러오는 중">
+    <div class="skel skel-pc"><div class="sk-heads"><i></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="sk-grid"><div class="sk-rail"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="sk-col"><i class="sk" style="height:18%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:22%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:16%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:18%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i></div><div class="sk-col"><i class="sk" style="height:14%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:22%"></i><i class="sk" style="height:22%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:22%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:26%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:22%"></i></div><div class="sk-col"><i class="sk" style="height:10%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:10%"></i><i class="sk" style="height:26%"></i><i class="sk" style="height:14%"></i><i class="sk" style="height:16%"></i></div></div></div>
+    <div class="skel skel-ph"><i class="sk" style="width:55%;height:14px"></i><i class="sk" style="width:90%;height:20px;margin-top:8px"></i><div class="sk-tabs"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:13%;width:44%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:17%;width:42%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:18%;width:54%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:17%;width:46%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:3%;width:47%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:11%;width:41%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:17%;width:39%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:18%;width:38%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:19%;width:48%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:15%;width:69%"></i></div><div class="sk-row"><i class="sk sk-lab"></i><i class="sk" style="margin-left:13%;width:55%"></i></div></div>
   </div>
 
   <div id="app" hidden>
@@ -580,7 +627,7 @@ tbody tr:hover td{background:var(--surface-2)}
       <div class="tl-legend" id="epgLegend"></div>
       <div class="tl-scroll" id="epgScroll"><div class="tl" id="epg"></div></div>
     </section>
-    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · 방송 칸을 누르면 겹치는 방송과 상세를 크게 볼 수 있어요</p>
+    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · NS 방송 칸을 누르면 그 시간 재핑과 경쟁 방송을 크게 볼 수 있어요</p>
   </div>
 </div>
 
@@ -1029,10 +1076,9 @@ $('#expMenu').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => { const m = $('#expMenu'); if (m.open && !m.contains(e.target)) m.open = false; });
 $('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; try { localStorage.setItem('zap.epgOrder', epgOrder); } catch (er) {} renderEpg(state.tvItems, true); });
 $('#epg').addEventListener('click', e => {
-  const b = e.target.closest('.blk');
-  if (b) { const pool = b.dataset.pool === 'tc' ? state.tcAll : state.tvItems; zoomItem(pool.find(i => i.idx === +b.dataset.idx), pool, 'zap'); return; }
-  const ep = e.target.closest('.ep[data-tt]');
-  if (ep && matchMedia('(hover: hover)').matches) openZoom(+ep.dataset.sm, +ep.dataset.em, {ch: esc(ep.dataset.tc), n: ep.dataset.tn}, null, 'zap', {ch: ep.dataset.tc, t: ep.dataset.tn, a: +ep.dataset.sm, b: +ep.dataset.em, g: ep.dataset.g || '', day: ep.dataset.day});
+  // only NS홈쇼핑 broadcasts open the detailed zapping view; other channels just show the hover card
+  const b = e.target.closest('.blk.own');
+  if (b) { const pool = b.dataset.pool === 'tc' ? state.tcAll : state.tvItems; zoomItem(pool.find(i => i.idx === +b.dataset.idx), pool, 'zap'); }
 });
 // programme changes on the TV channels between two minutes (the moments viewers zap)
 // channels switched off in the popup's 재핑 tab (kept per browser); they drop out of the ⇄ counts there too
@@ -1095,12 +1141,44 @@ const PHONE = () => phoneMQ.matches;
 const SHORT = {'NS홈쇼핑': 'NS', '현대홈쇼핑': '현대', '롯데홈쇼핑': '롯데', '홈앤쇼핑': '홈앤', '공영쇼핑': '공영', 'CJ온스타일': 'CJ', 'CJ온스타일+': 'CJ+', '현대홈쇼핑+샵': '현대+샵', '롯데OneTV': '롯데One', 'KT알파쇼핑': 'KT알파', 'KT알파쇼핑+': 'KT알파+', '신세계쇼핑': '신세계', 'NS Shop+': 'NS+', '연합뉴스TV': '연합뉴스'};
 const sn = name => PHONE() && SHORT[name] || name;
 let pv = {date: null, i: -1, list: []};
+let pvZoom = 1; try { const z = localStorage.getItem('zap.pvZoom'); if (z !== null) pvZoom = Math.max(0, Math.min(2, +z)); } catch (e) {}
+const PV_SPAN = [0, 30, 15], PV_LABEL = ['전체', '30분', '15분'];
+let zoomView = null;   // {w0, W, ppm} of the last drawn phone grid
+// keep the same minute in the middle of the screen across a redraw (tab change, zoom)
+function pvKeepX(fn) {
+  const sc = $('#zpanel .zscroll:not(.zdetail)'); const zv = zoomView;
+  const mid = sc && zv && zv.ppm ? zv.w0 + (sc.scrollLeft + (sc.clientWidth - 62) / 2) / zv.ppm : null;
+  fn();
+  if (mid !== null) pvScrollTo(mid, true);
+}
+function pvScrollTo(min, center) {
+  const sc = $('#zpanel .zscroll:not(.zdetail)'); const zv = zoomView; if (!sc || !zv || !zv.ppm) return;
+  const vis = sc.clientWidth - 62;
+  sc.scrollLeft = Math.max(0, (min - zv.w0) * zv.ppm - (center ? vis / 2 : 0));
+  pvPin(sc);
+}
+// a programme that started off-screen keeps its name in view: its text slides to the visible edge
+function pvPin(sc) {
+  const x = sc.scrollLeft;
+  sc.querySelectorAll('.ztrack .zb').forEach(b => {
+    const l = b.offsetLeft, w = b.offsetWidth;
+    b.style.paddingLeft = l < x && x < l + w - 56 ? (x - l + 6) + 'px' : '';
+  });
+}
+(() => { let raf = 0;
+  $('#zpanel').addEventListener('scroll', e => { const sc = e.target; if (!(sc.classList && sc.classList.contains('zscroll')) || !document.body.classList.contains('pvz')) return;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => pvPin(sc)); }, true);
+})();
 function pvList() { return state.tvItems.filter(i => i.ch === SETS.tv.own && !i.nx).sort((a, b) => a.sm - b.sm); }
 function pvGo(i, keepTab) {
   const L = pv.list; if (!L.length) return;
   pv.i = Math.max(0, Math.min(L.length - 1, i));
   const tab = keepTab && zoomTab !== 'detail' ? zoomTab : keepTab ? 'detail' : 'zap';
   zoomItem(L[pv.i], state.tvItems, tab);
+  // zoomed in: open at the current minute when this broadcast is on air, otherwise at its start
+  const it = L[pv.i], nm = nowMin();
+  const live = state.date === boardToday() && nm !== null && it.sm <= nm && nm < it.em;
+  requestAnimationFrame(() => pvScrollTo(live ? nm - 5 : it.sm - 2, false));
 }
 function pvShow() {
   document.body.classList.toggle('pv-on', PHONE());
@@ -1144,6 +1222,12 @@ function zoomItem(it, pool, tab) { if (it) openZoom(it.sm, it.em, {ch: chDot(it.
 function renderZoom() {
   const [sm, em, head] = zoomArgs; const src = zoomSrc;
   const w0 = Math.max(DAY_START, Math.floor((sm - 10) / 5) * 5), w1 = Math.min(DAY_END, Math.ceil((em + 10) / 5) * 5), W = w1 - w0;
+  // phone page zoom: a fixed number of minutes per screen, scrolled sideways
+  const span = PHONE() && PV_SPAN[pvZoom] && PV_SPAN[pvZoom] < W ? PV_SPAN[pvZoom] : W;
+  const ppm = PHONE() ? (innerWidth - 62) / span : 0;
+  const gw = PHONE() && span < W ? Math.round(62 + ppm * W) : 0;
+  zoomView = PHONE() ? {w0, W, ppm} : null;
+  document.body.classList.toggle('pvz', !!gw);
   // every channel as a lane of programmes, home shopping first
   const selIdx = src ? src.idx : -1, selPool = src ? src.pool : null;
   const hsMap = (pool, ch) => (pool || []).filter(i => i.ch === ch).map(i => ({a: i.sm, b: i.em, n: i.n, cls: 'hs' + (pool === selPool && i.idx === selIdx ? ' sel' : ''), sub: i.p ? won(best(i)) : '', ch: i.ch, hs: (pool === state.tcAll ? 'tc' : 'tv') + ':' + i.idx}));
@@ -1164,7 +1248,7 @@ function renderZoom() {
   const zfNames = epgCols().filter(c => !c.hs).map(c => c.name);
   const offN = zfNames.filter(n => zapOff.has(n)).length;
   const zfilt = tab === 'zap' ? `<div class="zfilt"><span class="zf-fix"><span class="quiet">채널</span><button data-zf="+" class="zf-all" ${offN ? '' : 'disabled'}>모두 켜기</button><button data-zf="-" class="zf-all" ${offN === zfNames.length ? 'disabled' : ''}>모두 끄기</button></span>${zfNames.map(n => `<button data-zf="${esc(n)}" aria-pressed="${!zapOff.has(n)}">${esc(sn(n))}</button>`).join('')}</div>` : '';
-  const step = PHONE() ? (W > 150 ? 60 : W > 70 ? 15 : 10) : W > 150 ? 30 : W > 70 ? 10 : 5;
+  const step = PHONE() ? (span <= 15 ? 5 : span <= 30 ? 10 : W > 150 ? 60 : W > 70 ? 15 : 10) : W > 150 ? 30 : W > 70 ? 10 : 5;
   const ticks = []; for (let m = Math.ceil(w0 / step) * step; m <= w1; m += step) ticks.push(m);
   const cls = x => {
     const cut = (x.a < w0 ? ' cutl' : '') + (x.b > w1 ? ' cutr' : '');
@@ -1185,9 +1269,10 @@ function renderZoom() {
     let rows = nsLane ? `<div class="zr own zref"><div class="zl">${nsLane.label}<span class="zbadge">기준</span></div><div class="ztrack">${nsLane.items.map(bar).join('')}</div></div>` : '', g = '';
     for (const l of lanes) {
       if (l.own && !(byNum && tab === 'zap')) continue; if (l.grp !== g) { g = l.grp; if (g) rows += `<div class="zg-h">${esc(g)}</div>`; } rows += `<div class="zr ${l.own ? 'own' : ''}"><div class="zl">${l.label}</div><div class="ztrack">${l.items.map(bar).join('')}</div></div>`; }
-    const lines = `<div class="zslot" style="left:${pct(sm)};width:calc(${pct(em)} - ${pct(sm)})"></div>` + sw.map(s => `<div class="zsw ${s.list.length >= 3 ? 'big' : ''}" style="left:${pct(s.min)}"></div>`).join('');
-    body = tab === 'detail' ? `<div class="zscroll zdetail"><div class="zdin">${openDetail(src.idx, src.pool, true) || ''}</div></div>` : `<div class="zscroll"><div class="zgrid">
-      <div class="zr zaxis"><div class="zl"></div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}">⇄${s.list.length}</span>`).join('')}</div></div>
+    const nmz = state.date === boardToday() ? nowMin() : null;
+    const lines = (nmz !== null && nmz > w0 && nmz < w1 ? `<div class="znow" style="left:${pct(nmz)}"></div>` : '') + `<div class="zslot" style="left:${pct(sm)};width:calc(${pct(em)} - ${pct(sm)})"></div>` + sw.map(s => `<div class="zsw ${s.list.length >= 3 ? 'big' : ''}" style="left:${pct(s.min)}"></div>`).join('');
+    body = tab === 'detail' ? `<div class="zscroll zdetail"><div class="zdin">${openDetail(src.idx, src.pool, true) || ''}</div></div>` : `<div class="zscroll"><div class="zgrid"${gw ? ` style="min-width:${gw}px"` : ''}>
+      <div class="zr zaxis"><div class="zl">${PHONE() ? `<span class="zctl"><button data-zl="-1" ${pvZoom ? '' : 'disabled'} aria-label="축소">−</button><button data-zl="1" ${pvZoom < 2 ? '' : 'disabled'} aria-label="확대">+</button></span><small class="zlv">${PV_LABEL[pvZoom]}</small>` : ''}</div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}">⇄${s.list.length}</span>`).join('')}</div></div>
       <div class="zbody"><div class="zlines">${lines}</div>${rows}</div></div></div>`;
   }
   $('#zpanel').innerHTML = `<div class="zhead"><div><div class="chname">${head.ch} · <span class="mono">${m2hm(sm)}–${m2hm(em)}</span> <span class="quiet">${em - sm}분</span></div><h3>${esc(head.n)}</h3></div>
@@ -1227,7 +1312,9 @@ $('#zoom').addEventListener('click', e => {
     hideProg(); const sc = $('#zpanel .zscroll'); const x = sc ? sc.scrollLeft : 0, y = sc ? sc.scrollTop : 0;
     renderZoom(); const n2 = $('#zpanel .zscroll'); if (n2) { n2.scrollLeft = x; n2.scrollTop = y; } return;
   }
-  const t = e.target.closest('[data-zt]'); if (t) { hideProg(); zoomTab = t.dataset.zt; renderZoom(); return; }
+  const t = e.target.closest('[data-zt]'); if (t) { hideProg(); zoomTab = t.dataset.zt; if (PHONE()) pvKeepX(renderZoom); else renderZoom(); return; }
+  const zl = e.target.closest('[data-zl]');
+  if (zl && !zl.disabled) { hideProg(); pvZoom = Math.max(0, Math.min(2, pvZoom + +zl.dataset.zl)); try { localStorage.setItem('zap.pvZoom', pvZoom); } catch (er) {} pvKeepX(renderZoom); return; }
   if (e.target.id === 'zpClose') { hideProg(); return; }
   if (e.target.closest('#zpop')) return;
   const zp = e.target.closest('[data-zp]');
@@ -1246,6 +1333,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (PHONE(
 (() => { let x0 = null, y0 = 0;
   $('#zoom').addEventListener('touchstart', e => { if (!PHONE() || e.target.closest('#zpop')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
   $('#zoom').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (document.body.classList.contains('pvz')) return;
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) { hideProg(); pvGo(pv.i + (dx < 0 ? 1 : -1), true); } }, {passive: true});
 })();
 phoneMQ.addEventListener('change', () => { if (state.tvItems.length) { if (PHONE()) pvShow(); else { document.body.classList.remove('pv-on'); closeZoom(); render(); } } });
@@ -1271,7 +1359,8 @@ $('#dPick').addEventListener('change', e => { const v = e.target.value; if (stat
 
 // ---------- data from db ----------
 function showEmpty(title, body) {
-  $('#app').hidden = true; const el = $('#emptyState'); el.hidden = false;
+  document.body.classList.remove('loading');
+  $('#app').hidden = true; const el = $('#emptyState'); el.hidden = false; el.className = 'empty'; el.removeAttribute('aria-busy');
   el.innerHTML = `<h2>${esc(title)}</h2><p>${esc(body)}</p>`;
 }
 // date strip: two days back through the furthest collected day; older dates via the arrows or the calendar
@@ -1298,12 +1387,15 @@ async function bootStatic() {
   const applyIndex = i => { idx = i; tset = new Set(i.tdates || []); state.dates = [...new Set([...(i.dates || []), ...tset])].sort().reverse(); state.lastAt = i.updatedAt || null; };
   applyIndex(idx);
   if (!state.dates.length) { showEmpty('아직 수집된 편성이 없습니다', '자동 수집이 끝나면 이곳에 표시됩니다.'); return true; }
+  let slow = 0;
   const load = async d => {
     state.date = d; fillDates();
+    clearTimeout(slow); slow = setTimeout(() => document.body.classList.add('loading'), 120);
     const nd = addDays(d, 1), has = new Set(idx.dates || []);
     const [tv, tc, tvNext, tcNext] = await Promise.all([get('data/' + d + '.json').catch(() => null), tset.has(d) ? get('data/t-' + d + '.json').catch(() => null) : null,
       has.has(nd) ? get('data/' + nd + '.json').catch(() => null) : null, tset.has(nd) ? get('data/t-' + nd + '.json').catch(() => null) : null]);
     if (state.date !== d) return;
+    clearTimeout(slow); document.body.classList.remove('loading');
     state.docs = {tv, tc, tvNext, tcNext};
     if (!tv && !tc) { showEmpty(d + ' 편성을 불러오지 못했습니다', '잠시 후 새로 고쳐 주세요.'); return; }
     render();
