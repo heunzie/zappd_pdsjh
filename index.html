@@ -576,6 +576,10 @@ body.loading #app,body.loading.pv-on #zpanel{position:relative}
 body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 55%,transparent),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:skb 1.2s linear infinite}
 @keyframes skb{from{background-position:-50% 0}to{background-position:150% 0}}
 @media (prefers-reduced-motion:reduce){body.loading #app::after,body.loading.pv-on #zpanel::after{animation:none}}
+/* link to the SCM page: looks like the view tabs but dashed, because it opens another page */
+.scmlink{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center}
+.scmlink:hover{border-style:solid;background:var(--surface)}
+.pv-on .scmlink{display:none}
 </style>
 
 <div class="wrap">
@@ -588,6 +592,7 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
       <button class="tab" role="tab" id="tab-timeline" aria-selected="false" data-view="timeline">경쟁사 홈쇼핑 편성표</button>
       <button class="tab" role="tab" id="tab-lineup" aria-selected="false" data-view="lineup">NS 기준 비교</button>
     </div>
+    <a class="scmlink" href="scm.html" target="_blank" rel="noopener" title="NS 방송 상품이 앞뒤 일주일 안에 경쟁 홈쇼핑에서 방송됐는지 + 상품 검색 (새 탭)">SCM 경쟁 이력 ↗</a>
     <span class="spacer"></span>
     <button class="minibtn hot" id="newData" hidden title="새 수집 결과를 불러와요">새 데이터 반영</button>
     <div class="subrow">
