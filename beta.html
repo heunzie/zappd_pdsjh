@@ -770,8 +770,8 @@ function setView(v) {
   document.querySelectorAll('[data-view-panel]').forEach(p => p.hidden = p.dataset.viewPanel !== v);
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
   const sc = v === 'timeline' ? $('#tlScroll') : v === 'epg' ? $('#epgScroll') : null;
-  if (sc && !sc.dataset.placed && state.date) { sc.dataset.placed = '1'; const n = kstNow(); const nm = nowMin(); sc.scrollTop = Y(viewMin() - 60) * 2; }
-  if (v === 'lineup') scrollLineup();
+  if (sc && state.date) placeGrid(sc);
+  if (v === 'lineup' && state.date) { state.luScrolled = false; scrollLineup(); }
   if (state.date && v === 'epg' && epgOrder === 'num') requestAnimationFrame(() => renderEpg(state.tvItems, true));
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
@@ -793,6 +793,24 @@ const epNoteText = n => !n ? '' : [n.rerun ? `재방 · 원 방영 ${n.air.repla
 const rrTag = n => n && n.rerun ? '<span class="rr">재</span>' : '';
 // where a board opens: now on today's board, the same clock time on any other date
 function viewMin() { const nm = nowMin(); if (nm !== null) return nm; const m = kstNow().min; return m < DAY_START ? m + 1440 : m; }
+// the time being looked at, shared by every view, the TV/데이터 switch and date changes; null = follow "now" (fresh load, 지금 button)
+state.focus = null;
+const focusMin = () => state.focus ?? viewMin();
+let quietUntil = 0; const quiet = () => { quietUntil = Date.now() + 500; }; // our own scrolling must not move the focus
+const placeGrid = sc => { quiet(); sc.scrollTop = Y(focusMin() - 60) * 2; };
+['#tlScroll', '#epgScroll'].forEach(id => $(id).addEventListener('scroll', e => {
+  const sc = e.currentTarget; if (Date.now() < quietUntil || sc.closest('[hidden]')) return;
+  state.focus = DAY_START + sc.scrollTop / 2 + 60;
+}, {passive: true}));
+// in NS 기준 비교 the focus is the first NS broadcast visible under the top bar
+let luRaf = 0; addEventListener('scroll', () => {
+  if (state.view !== 'lineup' || PHONE() || luRaf) return;
+  luRaf = requestAnimationFrame(() => { luRaf = 0; if (Date.now() < quietUntil) return;
+    const rows = [...document.querySelectorAll('.lu-row')]; if (!rows.length) return;
+    const top = parseFloat(getComputedStyle(rows[0]).scrollMarginTop) || 0;
+    const r = rows.find(x => x.getBoundingClientRect().bottom > top + 24); if (r) state.focus = +r.dataset.sm;
+  });
+}, {passive: true});
 // before 01:00 the running broadcast belongs to yesterday's board
 const boardToday = () => { const n = kstNow(); return n.min < DAY_START ? addDays(n.date, -1) : n.date; };
 function tick() {
@@ -844,7 +862,7 @@ function renderLineup(items) {
       const more = extra > 0 ? `<button class="lu-more" data-n="${extra}" title="이 시간에 걸친 앞뒤 방송 ${extra}개 더 보기">+${extra}</button>` : '';
       return `<div class="lu-ch"><div class="who"><span class="wn">${chDot(c.id)}${esc(c.name)}</span>${more}</div><div class="progs">${progs}</div></div>`;
     }).join('');
-    return `<article class="lu-row ${isNow ? 'now' : ''} ${past ? 'past' : ''}" data-em="${it.em}" ${isNow ? 'id="luNow"' : ''}>
+    return `<article class="lu-row ${isNow ? 'now' : ''} ${past ? 'past' : ''}" data-sm="${it.sm}" data-em="${it.em}" ${isNow ? 'id="luNow"' : ''}>
       <button class="lu-ns" data-idx="${it.idx}"><span class="t">${it.nx ? '<span class="nx">익일</span>' : ''}${esc(it.s)}–${esc(it.e)}${isNow ? '<span class="live">지금</span>' : ''}</span><span class="nm">${esc(it.n)}</span>${nsPrice}</button>
       <div class="lu-rv">${rows}</div></article>`;
   }).join('');
@@ -852,9 +870,9 @@ function renderLineup(items) {
 }
 function scrollLineup() {
   if (state.luScrolled) return;
-  const m = viewMin();
-  const target = $('#luNow') || [...document.querySelectorAll('.lu-row')].find(r => !r.classList.contains('past') && +r.dataset.em > m);
-  if (target) { state.luScrolled = true; window.__luTarget = target; requestAnimationFrame(() => target.scrollIntoView({block: 'start'})); }
+  const m = focusMin(); const rows = [...document.querySelectorAll('.lu-row')];
+  const target = rows.find(r => +r.dataset.em > m) || rows[rows.length - 1];
+  if (target) { state.luScrolled = true; window.__luTarget = target; requestAnimationFrame(() => { quiet(); target.scrollIntoView({block: 'start'}); }); }
 }
 $('#lineup').addEventListener('click', e => {
   const m = e.target.closest('.lu-more');
@@ -892,9 +910,8 @@ function renderTimeline(items) {
   }
   html += `<div class="nowline" id="nowline" hidden><span></span></div>`;
   $('#tl').innerHTML = html;
-  const sc = $('#tlScroll'); const nm = nowMin();
-  const target = Y(viewMin() - 60);
-  requestAnimationFrame(() => { sc.scrollTop = target * 2; });
+  const sc = $('#tlScroll');
+  requestAnimationFrame(() => placeGrid(sc));
 }
 // fixed column widths follow the window size
 (() => { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => {
@@ -975,9 +992,7 @@ function renderEpg(items, keepScroll) {
   const nsHead = byNum ? tl.querySelector('.tl-head.own') : null;
   const sideTo = () => { if (!nsHead) return 0; const prev = nsHead.previousElementSibling; return prev && !prev.classList.contains('corner') ? Math.max(0, prev.offsetLeft - w.rail) : 0; };
   if (keepScroll) { sc.scrollTop = keep; sc.scrollLeft = sideTo(); tick(); return; }
-  const nm = nowMin();
-  const target = Y(viewMin() - 60);
-  requestAnimationFrame(() => { sc.scrollTop = target * 2; sc.scrollLeft = sideTo(); });
+  requestAnimationFrame(() => { placeGrid(sc); sc.scrollLeft = sideTo(); });
 }
 // ---------- 재핑 타임라인 저장·인쇄 ----------
 // the grid is drawn to an image (html-to-image), then cut to the asked time range with the channel header on top
@@ -1361,9 +1376,9 @@ $('#dStrip').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#dPrev').addEventListener('click', () => { const a = [...state.dates].sort(); goDate(a[a.indexOf(state.date) - 1]); });
 $('#dNext').addEventListener('click', () => { const a = [...state.dates].sort(); goDate(a[a.indexOf(state.date) + 1]); });
 $('#goNow').addEventListener('click', () => {
-  const today = boardToday();
+  const today = boardToday(); state.focus = null;
   const toNow = () => {
-    state.luScrolled = false;
+    state.luScrolled = false; quiet();
     const sc = state.view === 'timeline' ? $('#tlScroll') : state.view === 'epg' ? $('#epgScroll') : null;
     if (sc) sc.scrollTo({top: Y(nowMin() - 60) * 2, behavior: 'smooth'}); else scrollLineup();
   };
