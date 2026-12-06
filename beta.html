@@ -74,6 +74,7 @@ button{cursor:pointer}
   .bar .setseg button{padding:4px 10px}
   #view-timeline > .tl-legend, #view-lineup > .tl-legend{display:none}
   .nowline span{font-size:9px;padding:0 3px;top:-8px}
+  .tl-head.corner .nowtag{font-size:9px;padding:0 2px}
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .onair{font-family:var(--f-mono);font-weight:600;font-size:11px;letter-spacing:.12em;padding:3px 7px;border-radius:3px;background:var(--now);color:#fff}
@@ -230,7 +231,9 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 .badge.near{background:var(--caution);color:var(--surface)}
 .badge.brand{background:var(--ink);color:var(--surface)}
 .nowline{position:absolute;left:var(--railw,52px);right:0;border-top:2px solid var(--now);z-index:4;pointer-events:none}
-.nowline span{position:absolute;left:0;top:-10px;background:var(--now);color:#fff;font-family:var(--f-mono);font-size:10px;font-weight:600;padding:1px 5px;border-radius:3px}
+.nowline span{display:none}
+/* the current time sits in the corner of the channel header (it used to cover the NS programme name) */
+.tl-head.corner .nowtag{background:var(--now);color:#fff;font-weight:600;font-size:10.5px;padding:1px 4px;border-radius:3px;line-height:1.4}
 
 /* price + composition atoms */
 .chips{display:flex;flex-wrap:wrap;gap:3px}
@@ -820,6 +823,7 @@ function tick() {
   const n = kstNow(); $('#clock').textContent = n.hm + ' KST';
   const nm = nowMin(); const live = nm !== null; const oa = $('#onair');
   oa.textContent = live ? 'ON AIR' : 'OFF AIR'; oa.classList.toggle('off', !live);
+  document.querySelectorAll('.tl-head.corner').forEach(c => { c.innerHTML = live ? `<span class="nowtag" title="지금 시각 (빨간 선)">${n.hm}</span>` : 'KST'; });
   document.querySelectorAll('.nowline').forEach(line => { const hd = line.parentElement && line.parentElement.querySelector('.tl-head'); line.hidden = !live; line.style.top = `calc(${(hd && hd.offsetHeight) || 37}px + ${Y(nm)} * var(--ppm))`; line.querySelector('span').textContent = n.hm; });
 }
 setInterval(tick, 30000); tick();
