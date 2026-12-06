@@ -683,9 +683,9 @@ const kstNow = () => { const d = new Date(Date.now() + 9 * 3600e3); return {date
 const best = it => it.sp || it.p || 0;
 // column widths: phones get a narrow NS column so neighbouring channels fit on screen
 const narrowMQ = matchMedia('(max-width:760px)');
-// the NS column has the same width in 재핑 타임라인 and 경쟁사 편성표 (sized from the TV set: NS + 6 channels fill the screen)
-const gridUnit = w => Math.max(0, (($('#app').clientWidth || innerWidth - 48) - 2) - w.rail) / (1.6 + SETS.tv.ch.length - 1);
-const nsColW = w => w.narrow ? w.ns : Math.max(w.ns, Math.floor(gridUnit(w) * 1.6));
+// the NS column has the same (narrow) width in 재핑 타임라인 and 경쟁사 편성표; the TV set's 6 channels share the rest of the screen
+const nsColW = w => w.narrow ? w.ns : w.nsEpg;
+const gridUnit = w => Math.max(0, (($('#app').clientWidth || innerWidth - 48) - 2) - w.rail - nsColW(w)) / (SETS.tv.ch.length - 1);
 const colW = () => narrowMQ.matches ? {narrow: true, rail: 38, ns: 116, nsEpg: 116, col: 118, ep: 104} : {narrow: false, rail: 52, ns: 240, nsEpg: 220, col: 150, ep: 128};
 narrowMQ.addEventListener('change', () => { if (state.docs && (state.docs.tv || state.docs.tc)) render(); });
 const chDot = id => `<i class="dot" style="--c:var(--ch-${id})"></i>`;
