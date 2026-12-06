@@ -524,8 +524,8 @@ tbody tr:hover td{background:var(--surface-2)}
 @media (min-width:761px){
   .subrow .datepick{order:1}
   .subrow .gonow{order:2}
-  .subrow #epgOrder,.subrow #setSeg{order:3;margin-left:20px}
-  .subrow .spacer{order:4}
+  .subrow .spacer{order:3}
+  .subrow #epgOrder,.subrow #setSeg{order:4}
 }
 .zfilt{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px;flex-shrink:0}
 .zfilt::-webkit-scrollbar{display:none}
@@ -608,13 +608,6 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
     <div class="subrow">
     <div class="seg" id="epgOrder" role="group" aria-label="채널 순서" hidden><button data-o="grp" aria-pressed="true">지상파<span class="lg">·종편·케이블</span> 순</button><button data-o="num" aria-pressed="false">지니<span class="lg">TV</span> 채널번호 순<span class="lg"> (0~24)</span></button></div>
     <div class="seg setseg" id="setSeg" role="group" aria-label="편성 구분"><button data-set="tv" aria-pressed="true">TV홈쇼핑</button><button data-set="tc" aria-pressed="false">데이터홈쇼핑</button></div>
-    <details class="expm" id="expMenu" hidden><summary class="minibtn">저장·인쇄</summary><div class="expm-pop">
-      <b>방송별 세부 재핑 (한 방송 = 한 장)</b>
-      <span class="expm-note">한 방송만 뽑으려면 NS 방송 칸을 눌러 크게 보기 → 오른쪽 위 [저장·인쇄]</span>
-      <button data-exp="sheets">오늘 NS 방송 전부 인쇄 · PDF 저장</button>
-      <span class="expm-tick">시간 눈금 <button data-tick="10">10분</button><button data-tick="5">5분</button></span>
-      <span class="expm-note">크게 보기에서 켜둔 채널만 나와요</span>
-    </div></details>
     <span class="spacer"></span>
     <div class="datepick"><button class="dnav" id="dPrev" aria-label="이전 날짜">‹</button><div class="dstrip" id="dStrip" role="group" aria-label="방송일"></div><button class="dnav" id="dNext" aria-label="다음 날짜">›</button><label class="dnav dcal" title="지난 날짜 찾기"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.4"/></svg><input type="date" id="dPick" aria-label="날짜 직접 고르기"></label><select id="dateSel" hidden></select></div>
     <button class="minibtn gonow" id="goNow" title="오늘 지금 시각으로 이동">지금</button>
@@ -690,6 +683,9 @@ const kstNow = () => { const d = new Date(Date.now() + 9 * 3600e3); return {date
 const best = it => it.sp || it.p || 0;
 // column widths: phones get a narrow NS column so neighbouring channels fit on screen
 const narrowMQ = matchMedia('(max-width:760px)');
+// the NS column has the same width in 재핑 타임라인 and 경쟁사 편성표 (sized from the TV set: NS + 6 channels fill the screen)
+const gridUnit = w => Math.max(0, (($('#app').clientWidth || innerWidth - 48) - 2) - w.rail) / (1.6 + SETS.tv.ch.length - 1);
+const nsColW = w => w.narrow ? w.ns : Math.max(w.ns, Math.floor(gridUnit(w) * 1.6));
 const colW = () => narrowMQ.matches ? {narrow: true, rail: 38, ns: 116, nsEpg: 116, col: 118, ep: 104} : {narrow: false, rail: 52, ns: 240, nsEpg: 220, col: 150, ep: 128};
 narrowMQ.addEventListener('change', () => { if (state.docs && (state.docs.tv || state.docs.tc)) render(); });
 const chDot = id => `<i class="dot" style="--c:var(--ch-${id})"></i>`;
@@ -761,7 +757,7 @@ function prep(items, OWN) {
 // options under the view tabs: channel order only matters to 재핑, TV/데이터 only to the shopping views
 function syncViewOpts() {
   const zap = state.view === 'epg';
-  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = zap; $('#expMenu').hidden = !zap;
+  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = zap;
   $('#setNote').hidden = zap || !state.setMissing;
 }
 function setView(v) {
@@ -885,10 +881,12 @@ function renderTimeline(items) {
   const H = DAY_END;
   const w = colW(); const tlEl = $('#tl'); tlEl.style.setProperty('--railw', w.rail + 'px');
   // column sizes come from the TV set (NS + 6 channels filling the screen), so 데이터홈쇼핑 keeps the same widths and scrolls sideways
-  const avail = ($('#app').clientWidth || innerWidth - 48) - 2, unit = Math.max(0, avail - w.rail) / (1.6 + SETS.tv.ch.length - 1);
-  const nsW = w.narrow ? w.ns : Math.max(w.ns, Math.floor(unit * 1.6)), cW = w.narrow ? w.col : Math.max(w.col, Math.floor(unit));
+  const nsW = nsColW(w), cW = w.narrow ? w.col : Math.max(w.col, Math.floor(gridUnit(w)));
   tlEl.style.gridTemplateColumns = `${w.rail}px ` + CH.map(c => c.own ? `${nsW}px` : `${cW}px`).join(' '); tlEl.style.minWidth = `${w.rail + nsW + (CH.length - 1) * cW}px`;
-  let html = `<div class="tl-head corner">KST</div>` + CH.map(c => `<div class="tl-head ${c.own ? 'own' : ''}">${chDot(c.id)}${esc(c.name)}</div>`).join('');
+  const ktNo = id => (KT_LINEUP.find(r => r[2] === id) || [])[0], ktTag = id => ktNo(id) === undefined ? '' : ` <span class="kt">${ktNo(id)}</span>`;
+  let html = `<div class="tl-head corner">KST</div>` + CH.map(c => c.own
+    ? `<div class="tl-head own">${chDot(c.id)}${esc(c.name)}${ktTag(c.id)}</div>`
+    : `<div class="tl-head"><span style="display:flex;flex-direction:column;min-width:0"><span class="grp">${state.set === 'tv' ? '홈쇼핑' : '데이터홈쇼핑'}</span><span>${chDot(c.id)}${esc(c.name)}${ktTag(c.id)}</span></span></div>`).join('');
   let rail = `<div class="rail" style="height:calc(${H - DAY_START} * var(--ppm))">`;
   for (let hr = DAY_START / 60; hr <= H / 60; hr++) rail += `<span class="h ${hr >= 24 ? 'nx' : ''} ${hr * 60 === DAY_START ? 'first' : ''}" style="top:calc(${Y(hr * 60)} * var(--ppm))">${hh(hr)}</span>`;
   html += rail + '</div>';
@@ -954,8 +952,8 @@ function renderEpg(items, keepScroll) {
   const cols = epgCols(chans);
   const tl = $('#epg');
   const w = colW(); tl.style.setProperty('--railw', w.rail + 'px');
-  const wOf = c => c.ns ? w.nsEpg : c.hs ? w.col : w.ep;
-  tl.style.gridTemplateColumns = `${w.rail}px ` + cols.map(c => `minmax(${wOf(c)}px,${c.ns ? (w.narrow ? 0 : 1.5) : 1}fr)`).join(' ');
+  const nsW = nsColW(w), wOf = c => c.ns ? nsW : c.hs ? w.col : w.ep;
+  tl.style.gridTemplateColumns = `${w.rail}px ` + cols.map(c => c.ns ? `${nsW}px` : `minmax(${wOf(c)}px,1fr)`).join(' ');
   tl.style.minWidth = `${w.rail + cols.reduce((a, c) => a + wOf(c), 0)}px`;
   const flow = byNum ? ' flow' : '';
   let html = `<div class="tl-head corner">KST</div>` + cols.map(c => c.ns
@@ -1100,10 +1098,6 @@ async function zapSheetExport(kind, list) {
   finally { busy.remove(); }
 }
 function alertBox(msg) { const d = document.createElement('div'); d.className = 'expm-busy'; d.textContent = msg; d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
-$('#expMenu').addEventListener('click', e => { const b = e.target.closest('[data-exp]'); if (!b) return; $('#expMenu').open = false;
-  if (b.dataset.exp === 'sheets') return zapSheetExport('print', state.tvItems.filter(i => i.ch === SETS.tv.own && !i.nx).sort((x, y) => x.sm - y.sm).map(i => ({sm: i.sm, em: i.em, n: i.n, src: {idx: i.idx, pool: state.tvItems}})));
-});
-document.addEventListener('click', e => { const m = $('#expMenu'); if (m.open && !m.contains(e.target)) m.open = false; });
 $('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; try { localStorage.setItem('zap.epgOrder', epgOrder); } catch (er) {} renderEpg(state.tvItems, true); });
 $('#epg').addEventListener('click', e => {
   // only NS홈쇼핑 broadcasts open the detailed zapping view; other channels just show the hover card
@@ -1308,7 +1302,8 @@ function renderZoom() {
   $('#zpanel').innerHTML = `<div class="zhead"><div><div class="chname">${head.ch} · <span class="mono">${m2hm(sm)}–${m2hm(em)}</span> <span class="quiet">${em - sm}분</span></div><h3>${esc(head.n)}</h3></div>
       <div class="zbtns">${tab === 'detail' ? '' : `<details class="expm zexp"><summary class="x">저장·인쇄</summary><div class="expm-pop right">
         <b>이 방송 세부 재핑</b><button data-zexp="png">이미지(PNG)로 저장</button><button data-zexp="print">인쇄 (A4 가로)</button>
-        <span class="expm-tick">시간 눈금 <button data-tick="10">10분</button><button data-tick="5">5분</button></span></div></details>`}<button class="x" id="closeZoom">닫기</button></div></div>${pvPager()}
+        <b>이 날 NS 방송 전부 (한 방송 = 한 장)</b><button data-zexp="all">전부 인쇄 · PDF 저장</button>
+        <span class="expm-tick">시간 눈금 <button data-tick="10">10분</button><button data-tick="5">5분</button></span><span class="expm-note">켜둔 채널만 나와요</span></div></details>`}<button class="x" id="closeZoom">닫기</button></div></div>${pvPager()}
     <nav class="ztabs" role="tablist">${ZTABS.filter(([k]) => k !== 'detail' || src).map(([k, l, sh]) => `<button role="tab" data-zt="${k}" aria-selected="${k === tab}"><span class="full">${l}</span><span class="short">${sh}</span></button>`).join('')}</nav>${zfilt}
     ${tab === 'detail' ? '' : `<p class="quiet zsub">${tab === 'zap' ? `재핑 타임라인과 같은 채널 순서(${byNum ? '지니TV 번호순' : '지상파·종편·케이블 순'})예요.` : tab === 'tv' ? '같은 시간 경쟁 TV홈쇼핑 방송이에요.' : '같은 시간 데이터홈쇼핑 방송이에요. 기준은 NS홈쇼핑 TV 방송이에요.'} 맨 위 NS 줄이 기준이고, 초록 구간이 이 방송 시간이에요. 주황 점선은 TV 채널이 프로그램을 바꾸는 시점(⇄ 채널 수)이에요.${tab === 'zap' ? ' TV 프로그램 막대를 누르면 회차 정보가 작게 떠요.' : ''}</p>`}
     ${body}`;
@@ -1331,7 +1326,8 @@ function hideProg() { $('#zpop').hidden = true; zoomProg = null; document.queryS
 function closeZoom() { $('#zoom').hidden = true; $('#zpop').hidden = true; }
 $('#zoom').addEventListener('click', e => {
   const pg = e.target.closest('[data-pv]'); if (pg && !pg.disabled) { hideProg(); pvGo(+pg.dataset.pv, true); return; }
-  const ze = e.target.closest('[data-zexp]'); if (ze) { ze.closest('details').open = false; zapSheetExport(ze.dataset.zexp, [{sm: zoomArgs[0], em: zoomArgs[1], n: zoomArgs[2].n, src: zoomSrc}]); return; }
+  const ze = e.target.closest('[data-zexp]'); if (ze && ze.dataset.zexp === 'all') { ze.closest('details').open = false; zapSheetExport('print', state.tvItems.filter(i => i.ch === SETS.tv.own && !i.nx).sort((x, y) => x.sm - y.sm).map(i => ({sm: i.sm, em: i.em, n: i.n, src: {idx: i.idx, pool: state.tvItems}}))); return; }
+  if (ze) { ze.closest('details').open = false; zapSheetExport(ze.dataset.zexp, [{sm: zoomArgs[0], em: zoomArgs[1], n: zoomArgs[2].n, src: zoomSrc}]); return; }
   if (e.target.closest('.zexp') && !e.target.closest('[data-tick]')) return;
   if (e.target.id === 'zoom' || e.target.id === 'closeZoom') return PHONE() ? undefined : closeZoom();
   const zf = e.target.closest('[data-zf]');
