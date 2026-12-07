@@ -1192,10 +1192,10 @@ const sn = name => PHONE() && SHORT[name] || name;
 let pv = {date: null, i: -1, list: []};
 // phone big view: minutes per screen width (− / + buttons or two-finger pinch); 0 = the whole broadcast
 const PV_SPAN = [0, 60, 30, 15, 10], PV_LABEL = ['전체', '1시간', '30분', '15분', '10분'], PV_MAX = PV_SPAN.length - 1;
-let pvZoom = 2; try { const z = localStorage.getItem('zap.pvZoom2'); if (z !== null) pvZoom = Math.max(0, Math.min(PV_MAX, +z)); } catch (e) {}
+let pvZoom = 0; // every time the big view opens it shows the whole broadcast on one screen (how many programmes change in that hour)
 function pvSetZoom(z) {
   z = Math.max(0, Math.min(PV_MAX, z)); if (z === pvZoom) return;
-  pvZoom = z; try { localStorage.setItem('zap.pvZoom2', pvZoom); } catch (e) {}
+  pvZoom = z;
   hideProg(); pvKeepX(renderZoom);
 }
 let zoomView = null;   // {w0, W, ppm} of the last drawn phone grid
@@ -1209,7 +1209,7 @@ function pvKeepX(fn) {
 function pvScrollTo(min, center) {
   const sc = $('#zpanel .zscroll:not(.zdetail)'); const zv = zoomView; if (!sc || !zv || !zv.ppm) return;
   const vis = sc.clientWidth - 62;
-  sc.scrollLeft = Math.max(0, (min - zv.w0) * zv.ppm - (center ? vis / 2 : 0));
+  sc.scrollLeft = pvZoom === 0 ? 0 : Math.max(0, (min - zv.w0) * zv.ppm - (center ? vis / 2 : 0)); // 전체 fits the screen: start at the left edge
   pvPin(sc);
 }
 // a programme that started off-screen keeps its name in view: its text slides to the visible edge
@@ -1271,7 +1271,7 @@ function showHs(key) {
 }
 function openZoom(sm, em, head, src, tab, prog) {
   if (PHONE()) { // the big view opens as a full-screen sheet; ‹ › move between NS broadcasts of this day
-    const first = !document.body.classList.contains('pv-on'); document.body.classList.add('pv-on');
+    const first = !document.body.classList.contains('pv-on'); document.body.classList.add('pv-on'); if (first) pvZoom = 0;
     pv.list = pvList(); pv.date = state.date; pv.i = src ? pv.list.findIndex(x => x.idx === src.idx) : -1;
     if (first) { const nm = nowMin(), live = state.date === boardToday() && nm !== null && sm <= nm && nm < em; requestAnimationFrame(() => requestAnimationFrame(() => pvScrollTo(live ? nm - 5 : sm - 2, false))); }
   }
