@@ -51,9 +51,19 @@ button{cursor:pointer}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
 /* on-air bar */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);padding-block:12px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);margin-inline:-16px;padding-inline:16px;padding-block:12px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-bottom:1px solid var(--line)}
 /* phone: the menu bar stays on top; grids fill the space below it */
-@media (max-width:760px){.tl-scroll{height:calc(100dvh - var(--barh,0px) - 64px)}}
+@media (max-width:760px){.tl-scroll{height:calc(100dvh - var(--barh,0px) - 64px - var(--tabbar,0px))}}
+/* phones: the three views sit in a bar at the bottom of the screen (thumb reach); the date row stays on top */
+@media (max-width:760px){
+  :root{--tabbar:calc(58px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:var(--tabbar)}
+  .bar .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;max-width:none;margin:0;overflow:visible;
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.12)}
+  .bar .tabs .tab{flex:1 1 0;justify-content:center;border:0;border-radius:10px;padding:11px 4px;font-size:13.5px;font-weight:600;background:transparent;color:var(--muted);white-space:nowrap}
+  .bar .tabs .tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+  .pv-on .bar .tabs{display:none}
+}
 .credit{position:absolute;top:3px;right:4px;font-size:11px;line-height:1;color:var(--muted);opacity:.6;pointer-events:none;white-space:nowrap;display:flex;gap:0}
 .credit > *:not([hidden]) ~ *:not([hidden])::before{content:"·";margin:0 6px}
 .credit a{pointer-events:auto;color:inherit;text-decoration:none}
@@ -472,6 +482,7 @@ tbody tr:hover td{background:var(--surface-2)}
 @media (max-width:760px){.betabar span{display:none}}
 .betabadge{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:#5a3a00;background:#ffd25e;border:1px solid #e0b240;border-radius:3px;padding:1px 5px}
 .betatag{position:fixed;left:8px;bottom:8px;z-index:90;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:#d63b2f;border-radius:4px;padding:2px 6px;opacity:.85;pointer-events:none}
+@media (max-width:760px){.betatag{bottom:calc(var(--tabbar,0px) + 8px)}}
 /* /BETA-ONLY */
 /* phone (pv-on = the big view is open): it covers the whole screen; the board underneath is the same layout as on a computer */
 .pv-on{overflow:hidden}
@@ -606,7 +617,7 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
     <span class="clock" id="clock">--:--</span>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-epg" aria-selected="true" data-view="epg">재핑 타임라인</button>
-      <button class="tab" role="tab" id="tab-timeline" aria-selected="false" data-view="timeline">경쟁사 홈쇼핑 편성표</button>
+      <button class="tab" role="tab" id="tab-timeline" aria-selected="false" data-view="timeline">경쟁사<span class="lg"> 홈쇼핑</span> 편성표</button>
       <button class="tab" role="tab" id="tab-lineup" aria-selected="false" data-view="lineup">NS 기준 비교</button>
     </div>
     <a class="scmlink" href="scm.html" target="_blank" rel="noopener" title="NS 방송 상품이 앞뒤 일주일 안에 경쟁 홈쇼핑에서 방송됐는지 + 상품 검색 (새 탭)">상품별 방송 이력 ↗</a>
