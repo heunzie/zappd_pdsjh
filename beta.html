@@ -771,14 +771,16 @@ function syncViewOpts() {
   $('#setNote').hidden = zap || !state.setMissing;
 }
 function setView(v) {
-  state.view = v; syncViewOpts();
+  const from = state.view; state.view = v; syncViewOpts();
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   document.querySelectorAll('[data-view-panel]').forEach(p => p.hidden = p.dataset.viewPanel !== v);
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
   const sc = v === 'timeline' ? $('#tlScroll') : v === 'epg' ? $('#epgScroll') : null;
   if (sc && state.date) placeGrid(sc);
   if (v === 'lineup' && state.date) { state.luScrolled = false; scrollLineup(); }
-  if (state.date && v === 'epg' && epgOrder === 'num') requestAnimationFrame(() => renderEpg(state.tvItems, true));
+  // 지니TV 번호 순 is a quick look: coming back to 재핑 타임라인 from another view starts again from 지상파·종편·케이블 순
+  const reset = !!state.date && v === 'epg' && from !== 'epg' && epgOrder === 'num'; if (reset) epgOrder = 'grp';
+  if (state.date && v === 'epg' && (reset || epgOrder === 'num')) requestAnimationFrame(() => renderEpg(state.tvItems, true));
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
 const h0 = (location.hash || '').slice(1); setView(['lineup', 'timeline', 'epg'].includes(h0) ? h0 : (matchMedia('(max-width:760px)').matches ? 'lineup' : 'epg'));
@@ -945,7 +947,7 @@ function epgRows() {
 }
 // KT 지니TV channel numbers 0-24 (channel table effective 2026-09-02)
 const KT_LINEUP = [[0, 'tc', 'gsmyshop'], [1, 'epg', 'ENA'], [2, 'tv', 'nsmall'], [3, 'epg', 'tvN'], [4, 'tv', 'lotteimall'], [5, 'epg', 'SBS'], [6, 'tv', 'cjmall'], [7, 'epg', 'KBS2'], [8, 'tv', 'gsshop'], [9, 'epg', 'KBS1'], [10, 'tv', 'hmall'], [11, 'epg', 'MBC'], [12, 'tc', 'kshop'], [13, 'epg', 'EBS'], [14, 'tv', 'hnsmall'], [15, 'epg', 'JTBC'], [16, 'epg', 'MBN'], [17, 'tc', 'bshop'], [18, 'epg', '채널A'], [19, 'tc', 'ssgshop'], [20, 'epg', 'TV조선'], [21, 'tv', 'immall'], [22, 'tc', 'shopnt'], [23, 'epg', '연합뉴스TV'], [24, 'epg', 'YTN']];
-let epgOrder = 'grp'; try { if (localStorage.getItem('zap.epgOrder') === 'num') epgOrder = 'num'; } catch (e) {}
+let epgOrder = 'grp'; // always opens in 지상파·종편·케이블 순 (not remembered)
 // columns of the zapping timeline: NS first (by group) or at channel 2 (by number)
 function epgCols(chans) {
   chans = chans || epgRows();
@@ -1118,7 +1120,7 @@ async function zapSheetExport(kind, list) {
   finally { busy.remove(); }
 }
 function alertBox(msg) { const d = document.createElement('div'); d.className = 'expm-busy'; d.textContent = msg; d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
-$('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; try { localStorage.setItem('zap.epgOrder', epgOrder); } catch (er) {} renderEpg(state.tvItems, true); });
+$('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; renderEpg(state.tvItems, true); });
 $('#epg').addEventListener('click', e => {
   // only NS홈쇼핑 broadcasts open the detailed zapping view; other channels just show the hover card
   const b = e.target.closest('.blk.own');
