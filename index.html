@@ -204,8 +204,9 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
   .blk.own .pline{font-size:11px}
   .blk.own .pline .big{font-size:12.5px}
   .ep{left:2px;right:2px;padding:3px 5px;font-size:11.5px}
-  /* product names only on phones: time and price come up when a broadcast is tapped */
-  .tl .blk .t, .tl .blk .pline, .tl .blk .chips, .tl .ep .t{display:none}
+  /* phones: start time small, NS price kept; other details come up when a broadcast is tapped */
+  .tl .blk .chips, .tl .blk:not(.own) .pline, .tl .blk.tiny .t, .tl .ep.tiny .t{display:none}
+  .tl .blk .t, .tl .ep .t{font-size:9.5px;line-height:1.2}
   .tl .blk .nm, .tl .blk.own .nm{-webkit-line-clamp:5;font-size:12px;line-height:1.3}
   .tl .blk.own .nm{font-weight:700}
   .tl .blk.short .nm, .tl .blk.own.short .nm{-webkit-line-clamp:2}
@@ -464,10 +465,11 @@ tbody tr:hover td{background:var(--surface-2)}
 .empty h2{margin:0;font-size:16px}
 .empty p{margin:0;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* phone page (pv-on): the popup becomes the page under the menu bar */
-.pv-on #app,.pv-on .tabs,.pv-on #epgOrder,.pv-on #setSeg,.pv-on .zsub,.pv-on .zbtns,.pv-on .footnote{display:none!important}
-.pv-on .zoom{position:static;padding:0;background:none;display:block;z-index:auto}
-.pv-on .zpanel{--zl:62px;height:calc(100dvh - var(--barh,0px));max-height:none;width:100%;border:0;border-radius:0;box-shadow:none;padding:6px 0 0;gap:0;background:var(--bg)}
+/* phone (pv-on = the big view is open): it covers the whole screen; the board underneath is the same layout as on a computer */
+.pv-on{overflow:hidden}
+.pv-on .zsub{display:none!important}
+.pv-on .zoom{position:fixed;inset:0;padding:0;background:var(--bg);display:block;z-index:60}
+.pv-on .zpanel{--zl:62px;height:100dvh;padding-top:env(safe-area-inset-top,0px)!important;max-height:none;width:100%;border:0;border-radius:0;box-shadow:none;padding:6px 0 0;gap:0;background:var(--bg)}
 .pv-on .zhead{flex-direction:column;align-items:stretch;padding:0 12px 6px;gap:0}
 .pv-on .zhead h3{font-size:15px;margin-top:2px}
 .pv-on .ztabs{padding:0 6px}
@@ -493,7 +495,8 @@ tbody tr:hover td{background:var(--surface-2)}
 .pv-on .zb[data-hs][aria-current="true"]{box-shadow:0 0 0 2px var(--ink);z-index:3}
 .pv-on .zaxis .zl{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
 .zctl{display:flex;gap:2px}
-.zctl button{width:24px;height:20px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-size:14px;line-height:1;padding:0;color:var(--ink)}
+.zctl button{width:28px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:17px;font-weight:600;line-height:1;padding:0;color:var(--ink)}
+.pv-on #zpanel .zscroll:not(.zdetail){touch-action:pan-x pan-y}
 .zctl button:disabled{opacity:.35}
 .zlv{font-size:9.5px;color:var(--muted);line-height:1}
 .pvz .zb .zt{display:block;font-size:10px}
@@ -573,7 +576,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .sk-row{display:flex;align-items:center;gap:8px;height:34px}
 .sk-row .sk{height:24px}
 .sk-row .sk-lab{width:54px;flex:none;height:14px}
-@media (max-width:760px){.skel-pc{display:none}.skel-ph{display:flex}}
+/* phones show the same board as computers, so the same skeleton */
 /* switching dates: what is on screen dims and shimmers until the new day arrives */
 body.loading #app [data-view-panel]:not([hidden]),body.loading.pv-on #zpanel .zscroll{opacity:.4;pointer-events:none;transition:opacity .15s}
 body.loading #app,body.loading.pv-on #zpanel{position:relative}
@@ -583,7 +586,7 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
 /* link to the SCM page: looks like the view tabs but dashed, because it opens another page */
 .scmlink{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center}
 .scmlink:hover{border-style:solid;background:var(--surface)}
-.pv-on .scmlink{display:none}
+@media (max-width:760px){.scmlink{display:none}}
 </style>
 
 <div class="wrap">
@@ -761,17 +764,19 @@ function syncViewOpts() {
   $('#setNote').hidden = zap || !state.setMissing;
 }
 function setView(v) {
-  state.view = v; syncViewOpts();
+  const from = state.view; state.view = v; syncViewOpts();
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   document.querySelectorAll('[data-view-panel]').forEach(p => p.hidden = p.dataset.viewPanel !== v);
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
   const sc = v === 'timeline' ? $('#tlScroll') : v === 'epg' ? $('#epgScroll') : null;
   if (sc && state.date) placeGrid(sc);
   if (v === 'lineup' && state.date) { state.luScrolled = false; scrollLineup(); }
-  if (state.date && v === 'epg' && epgOrder === 'num') requestAnimationFrame(() => renderEpg(state.tvItems, true));
+  // 지니TV 번호 순 is a quick look: coming back to 재핑 타임라인 from another view starts again from 지상파·종편·케이블 순
+  const reset = !!state.date && v === 'epg' && from !== 'epg' && epgOrder === 'num'; if (reset) epgOrder = 'grp';
+  if (state.date && v === 'epg' && (reset || epgOrder === 'num')) requestAnimationFrame(() => renderEpg(state.tvItems, true));
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
-const h0 = (location.hash || '').slice(1); setView(['lineup', 'timeline', 'epg'].includes(h0) ? h0 : (matchMedia('(max-width:760px)').matches ? 'lineup' : 'epg'));
+const h0 = (location.hash || '').slice(1); setView(['lineup', 'timeline', 'epg'].includes(h0) ? h0 : 'epg');
 
 // minute on the shown board day for "now" (after midnight it is still on yesterday's board until 02:00)
 function nowMin() {
@@ -800,7 +805,7 @@ const placeGrid = sc => { quiet(); sc.scrollTop = Y(focusMin() - 60) * 2; };
 }, {passive: true}));
 // in NS 기준 비교 the focus is the first NS broadcast visible under the top bar
 let luRaf = 0; addEventListener('scroll', () => {
-  if (state.view !== 'lineup' || PHONE() || luRaf) return;
+  if (state.view !== 'lineup' || document.body.classList.contains('pv-on') || luRaf) return;
   luRaf = requestAnimationFrame(() => { luRaf = 0; if (Date.now() < quietUntil) return;
     const rows = [...document.querySelectorAll('.lu-row')]; if (!rows.length) return;
     const top = parseFloat(getComputedStyle(rows[0]).scrollMarginTop) || 0;
@@ -935,7 +940,7 @@ function epgRows() {
 }
 // KT 지니TV channel numbers 0-24 (channel table effective 2026-09-02)
 const KT_LINEUP = [[0, 'tc', 'gsmyshop'], [1, 'epg', 'ENA'], [2, 'tv', 'nsmall'], [3, 'epg', 'tvN'], [4, 'tv', 'lotteimall'], [5, 'epg', 'SBS'], [6, 'tv', 'cjmall'], [7, 'epg', 'KBS2'], [8, 'tv', 'gsshop'], [9, 'epg', 'KBS1'], [10, 'tv', 'hmall'], [11, 'epg', 'MBC'], [12, 'tc', 'kshop'], [13, 'epg', 'EBS'], [14, 'tv', 'hnsmall'], [15, 'epg', 'JTBC'], [16, 'epg', 'MBN'], [17, 'tc', 'bshop'], [18, 'epg', '채널A'], [19, 'tc', 'ssgshop'], [20, 'epg', 'TV조선'], [21, 'tv', 'immall'], [22, 'tc', 'shopnt'], [23, 'epg', '연합뉴스TV'], [24, 'epg', 'YTN']];
-let epgOrder = 'grp'; try { if (localStorage.getItem('zap.epgOrder') === 'num') epgOrder = 'num'; } catch (e) {}
+let epgOrder = 'grp'; // always opens in 지상파·종편·케이블 순 (not remembered)
 // columns of the zapping timeline: NS first (by group) or at channel 2 (by number)
 function epgCols(chans) {
   chans = chans || epgRows();
@@ -998,7 +1003,7 @@ $('#expMenu').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => { const m = $('#expMenu'); if (m.open && !m.contains(e.target)) m.open = false; });
 // ---------- 재핑 타임라인 저장·인쇄 ----------
 // the grid is drawn to an image (html-to-image), then cut to the asked time range with the channel header on top
-function loadScript(src) { return new Promise((ok, no) => { if (window.htmlToImage) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+function loadScript(src, globalName = 'htmlToImage') { return new Promise((ok, no) => { if (window[globalName]) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 let zapTick = 10; try { if (localStorage.getItem('zap.tick') === '5') zapTick = 5; } catch (e) {}
 function syncTick() { document.querySelectorAll('[data-tick]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.tick === zapTick))); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-tick]'); if (!t) return; e.preventDefault(); zapTick = +t.dataset.tick; try { localStorage.setItem('zap.tick', zapTick); } catch (er) {} syncTick(); });
@@ -1081,14 +1086,20 @@ async function zapSheetExport(kind, list) {
   const busy = document.createElement('div'); busy.className = 'expm-busy'; busy.textContent = kind === 'png' ? '이미지 만드는 중…' : '인쇄 준비 중…'; document.body.appendChild(busy);
   try {
     const html = list.map(zapSheetHTML).join('');
-    if (kind === 'png') {
+    if (kind === 'png' || kind === 'ckpng') {
       await loadScript('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js');
       const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-20000px;top:0;z-index:-1';
-      box.innerHTML = `<style>${SHEET_CSS}</style>${html}`; document.body.appendChild(box);
+      const ck = kind === 'ckpng';
+      box.innerHTML = `<style>${SHEET_CSS}${ck ? '.zs .zs-h,.zs .zs-f{display:none}.zs{box-sizing:border-box;padding:10px 12px;background:#fff}' : ''}</style>${html}`; document.body.appendChild(box);
       const node = box.querySelector('.zs');
+      if (ck) { // the checklist's 재핑/타임라인 box (A9:AC29, rows 24·25 hidden) is 2:1
+        let w = 1200; node.style.width = w + 'px';
+        while (node.scrollHeight > w / 2 && w < 2400) { w += 80; node.style.width = w + 'px'; }
+        node.style.height = Math.round(w / 2) + 'px'; node.style.overflow = 'hidden';
+      }
       const url = await htmlToImage.toPng(node, {pixelRatio: 2, skipFonts: true, backgroundColor: '#ffffff'}); box.remove();
       const blob = await (await fetch(url)).blob(), a = document.createElement('a');
-      a.download = `세부재핑_${state.date}_${m2hm(list[0].sm).replace(':', '')}.png`; a.href = URL.createObjectURL(blob); document.body.appendChild(a); a.click();
+      a.download = `${ck ? '체크리스트재핑' : '세부재핑'}_${state.date}_${m2hm(list[0].sm).replace(':', '')}.png`; a.href = URL.createObjectURL(blob); document.body.appendChild(a); a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
     } else {
       const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
@@ -1102,7 +1113,7 @@ async function zapSheetExport(kind, list) {
   finally { busy.remove(); }
 }
 function alertBox(msg) { const d = document.createElement('div'); d.className = 'expm-busy'; d.textContent = msg; d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
-$('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; try { localStorage.setItem('zap.epgOrder', epgOrder); } catch (er) {} renderEpg(state.tvItems, true); });
+$('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; renderEpg(state.tvItems, true); });
 $('#epg').addEventListener('click', e => {
   // only NS홈쇼핑 broadcasts open the detailed zapping view; other channels just show the hover card
   const b = e.target.closest('.blk.own');
@@ -1169,8 +1180,14 @@ const PHONE = () => phoneMQ.matches;
 const SHORT = {'NS홈쇼핑': 'NS', '현대홈쇼핑': '현대', '롯데홈쇼핑': '롯데', '홈앤쇼핑': '홈앤', '공영쇼핑': '공영', 'CJ온스타일': 'CJ', 'CJ온스타일+': 'CJ+', '현대홈쇼핑+샵': '현대+샵', '롯데OneTV': '롯데One', 'KT알파쇼핑': 'KT알파', 'KT알파쇼핑+': 'KT알파+', '신세계쇼핑': '신세계', 'NS Shop+': 'NS+', '연합뉴스TV': '연합뉴스'};
 const sn = name => PHONE() && SHORT[name] || name;
 let pv = {date: null, i: -1, list: []};
-let pvZoom = 1; try { const z = localStorage.getItem('zap.pvZoom'); if (z !== null) pvZoom = Math.max(0, Math.min(2, +z)); } catch (e) {}
-const PV_SPAN = [0, 30, 15], PV_LABEL = ['전체', '30분', '15분'];
+// phone big view: minutes per screen width (− / + buttons or two-finger pinch); 0 = the whole broadcast
+const PV_SPAN = [0, 60, 30, 15, 10], PV_LABEL = ['전체', '1시간', '30분', '15분', '10분'], PV_MAX = PV_SPAN.length - 1;
+let pvZoom = 0; // every time the big view opens it shows the whole broadcast on one screen (how many programmes change in that hour)
+function pvSetZoom(z) {
+  z = Math.max(0, Math.min(PV_MAX, z)); if (z === pvZoom) return;
+  pvZoom = z;
+  hideProg(); pvKeepX(renderZoom);
+}
 let zoomView = null;   // {w0, W, ppm} of the last drawn phone grid
 // keep the same minute in the middle of the screen across a redraw (tab change, zoom)
 function pvKeepX(fn) {
@@ -1182,7 +1199,7 @@ function pvKeepX(fn) {
 function pvScrollTo(min, center) {
   const sc = $('#zpanel .zscroll:not(.zdetail)'); const zv = zoomView; if (!sc || !zv || !zv.ppm) return;
   const vis = sc.clientWidth - 62;
-  sc.scrollLeft = Math.max(0, (min - zv.w0) * zv.ppm - (center ? vis / 2 : 0));
+  sc.scrollLeft = pvZoom === 0 ? 0 : Math.max(0, (min - zv.w0) * zv.ppm - (center ? vis / 2 : 0)); // 전체 fits the screen: start at the left edge
   pvPin(sc);
 }
 // a programme that started off-screen keeps its name in view: its text slides to the visible edge
@@ -1208,11 +1225,11 @@ function pvGo(i, keepTab) {
   const live = state.date === boardToday() && nm !== null && it.sm <= nm && nm < it.em;
   requestAnimationFrame(() => pvScrollTo(live ? nm - 5 : it.sm - 2, false));
 }
+// phone: refresh the open big view after new data / another date (it no longer opens by itself)
 function pvShow() {
-  document.body.classList.toggle('pv-on', PHONE());
-  if (!PHONE()) return;
+  if (!PHONE() || !document.body.classList.contains('pv-on')) return;
   pv.list = pvList();
-  if (!pv.list.length) { $('#zoom').hidden = true; return; }
+  if (!pv.list.length) return closeZoom();
   if (pv.date !== state.date || pv.i < 0) {
     const m = viewMin();
     let i = pv.list.findIndex(x => x.sm <= m && m < x.em); if (i < 0) i = pv.list.findIndex(x => x.em > m); if (i < 0) i = pv.list.length - 1;
@@ -1222,7 +1239,7 @@ function pvShow() {
   pvGo(pv.i, true);
 }
 function pvPager() {
-  if (!PHONE() || !pv.list.length) return '';
+  if (!PHONE() || !pv.list.length || pv.i < 0 || !pv.list[pv.i] || !zoomSrc || pv.list[pv.i].idx !== zoomSrc.idx) return '';
   const L = pv.list, i = pv.i, nm = nowMin();
   const lab = x => `${esc(x.s)} ${esc(x.n.replace(/^\[[^\]]*\]\s*|^\([^)]*\)\s*/g, '').slice(0, 6))}`;
   const live = j => state.date === boardToday() && nm !== null && L[j].sm <= nm && nm < L[j].em;
@@ -1242,7 +1259,13 @@ function showHs(key) {
   const [pool, idx] = key.split(':'); const it = (pool === 'tc' ? state.tcAll : state.tvItems).find(i => i.idx === +idx); if (!it) return;
   const pop = $('#zpop'); pop.innerHTML = hsCard(it); pop.hidden = false;
 }
-function openZoom(sm, em, head, src, tab, prog) { zoomProg = prog || null; zoomSrc = src || null; zoomArgs = [sm, em, head]; zoomTab = tab || 'zap'; if (zoomTab === 'detail' && !src) zoomTab = 'zap'; $('#zpop').hidden = true; renderZoom(); $('#zoom').hidden = false; $('#zpanel').scrollTop = 0;
+function openZoom(sm, em, head, src, tab, prog) {
+  if (PHONE()) { // the big view opens as a full-screen sheet; ‹ › move between NS broadcasts of this day
+    const first = !document.body.classList.contains('pv-on'); document.body.classList.add('pv-on'); if (first) pvZoom = 0;
+    pv.list = pvList(); pv.date = state.date; pv.i = src ? pv.list.findIndex(x => x.idx === src.idx) : -1;
+    if (first) { const nm = nowMin(), live = state.date === boardToday() && nm !== null && sm <= nm && nm < em; requestAnimationFrame(() => requestAnimationFrame(() => pvScrollTo(live ? nm - 5 : sm - 2, false))); }
+  }
+  zoomProg = prog || null; zoomSrc = src || null; zoomArgs = [sm, em, head]; zoomTab = tab || 'zap'; if (zoomTab === 'detail' && !src) zoomTab = 'zap'; $('#zpop').hidden = true; renderZoom(); $('#zoom').hidden = false; $('#zpanel').scrollTop = 0;
   if (zoomProg) requestAnimationFrame(() => { const el = $('#zpanel [data-zp][aria-current]'); if (el) el.scrollIntoView({block: 'nearest', inline: 'nearest'}); showProg(zoomProg); });
 }
 // a home shopping broadcast: open the popup on the given tab
@@ -1276,7 +1299,7 @@ function renderZoom() {
   const zfNames = epgCols().filter(c => !c.hs).map(c => c.name);
   const offN = zfNames.filter(n => zapOff.has(n)).length;
   const zfilt = tab === 'zap' ? `<div class="zfilt"><span class="zf-fix"><span class="quiet">채널</span><button data-zf="+" class="zf-all" ${offN ? '' : 'disabled'}>모두 켜기</button><button data-zf="-" class="zf-all" ${offN === zfNames.length ? 'disabled' : ''}>모두 끄기</button></span>${zfNames.map(n => `<button data-zf="${esc(n)}" aria-pressed="${!zapOff.has(n)}">${esc(sn(n))}</button>`).join('')}</div>` : '';
-  const step = PHONE() ? (span <= 15 ? 5 : span <= 30 ? 10 : W > 150 ? 60 : W > 70 ? 15 : 10) : W > 150 ? 30 : W > 70 ? 10 : 5;
+  const step = PHONE() ? (span <= 10 ? 2 : span <= 30 ? 5 : span <= 60 ? 10 : W > 150 ? 60 : W > 70 ? 15 : 10) : W > 150 ? 30 : W > 70 ? 10 : 5;
   const ticks = []; for (let m = Math.ceil(w0 / step) * step; m <= w1; m += step) ticks.push(m);
   const cls = x => {
     const cut = (x.a < w0 ? ' cutl' : '') + (x.b > w1 ? ' cutr' : '');
@@ -1300,12 +1323,13 @@ function renderZoom() {
     const nmz = state.date === boardToday() ? nowMin() : null;
     const lines = (nmz !== null && nmz > w0 && nmz < w1 ? `<div class="znow" style="left:${pct(nmz)}"></div>` : '') + `<div class="zslot" style="left:${pct(sm)};width:calc(${pct(em)} - ${pct(sm)})"></div>` + sw.map(s => `<div class="zsw ${s.list.length >= 3 ? 'big' : ''}" style="left:${pct(s.min)}"></div>`).join('');
     body = tab === 'detail' ? `<div class="zscroll zdetail"><div class="zdin">${openDetail(src.idx, src.pool, true) || ''}</div></div>` : `<div class="zscroll"><div class="zgrid"${gw ? ` style="min-width:${gw}px"` : ''}>
-      <div class="zr zaxis"><div class="zl">${PHONE() ? `<span class="zctl"><button data-zl="-1" ${pvZoom ? '' : 'disabled'} aria-label="축소">−</button><button data-zl="1" ${pvZoom < 2 ? '' : 'disabled'} aria-label="확대">+</button></span><small class="zlv">${PV_LABEL[pvZoom]}</small>` : ''}</div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}">⇄${s.list.length}</span>`).join('')}</div></div>
+      <div class="zr zaxis"><div class="zl">${PHONE() ? `<span class="zctl"><button data-zl="-1" ${pvZoom ? '' : 'disabled'} aria-label="축소">−</button><button data-zl="1" ${pvZoom < PV_MAX ? '' : 'disabled'} aria-label="확대">+</button></span><small class="zlv">${PV_LABEL[pvZoom]}</small>` : ''}</div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}">⇄${s.list.length}</span>`).join('')}</div></div>
       <div class="zbody"><div class="zlines">${lines}</div>${rows}</div></div></div>`;
   }
   $('#zpanel').innerHTML = `<div class="zhead"><div><div class="chname">${head.ch} · <span class="mono">${m2hm(sm)}–${m2hm(em)}</span> <span class="quiet">${em - sm}분</span></div><h3>${esc(head.n)}</h3></div>
       <div class="zbtns">${tab === 'detail' ? '' : `<details class="expm zexp"><summary class="x">저장·인쇄</summary><div class="expm-pop right">
         <b>이 방송 세부 재핑</b><button data-zexp="png">이미지(PNG)로 저장</button><button data-zexp="print">인쇄 (A4 가로)</button>
+        <b>생방송 사전 체크리스트용</b><button data-zexp="ckpng">재핑 칸 크기 이미지(PNG)</button><span class="expm-note">체크리스트 '재핑/타임라인' 칸(가로 2 : 세로 1)에 딱 맞는 그림이에요. 엑셀에서 그림 넣기 → 칸 왼쪽 위에 놓고 칸 너비로 늘리면 돼요.</span>
         <b>이 날 NS 방송 전부 (한 방송 = 한 장)</b><button data-zexp="all">전부 인쇄 · PDF 저장</button>
         <span class="expm-tick">시간 눈금 <button data-tick="10">10분</button><button data-tick="5">5분</button></span><span class="expm-note">켜둔 채널만 나와요</span></div></details>`}<button class="x" id="closeZoom">닫기</button></div></div>${pvPager()}
     <nav class="ztabs" role="tablist">${ZTABS.filter(([k]) => k !== 'detail' || src).map(([k, l, sh]) => `<button role="tab" data-zt="${k}" aria-selected="${k === tab}"><span class="full">${l}</span><span class="short">${sh}</span></button>`).join('')}</nav>${zfilt}
@@ -1327,13 +1351,14 @@ function progCard(p) {
 // mini popup for the programme that was clicked, always in the same corner of the window
 function showProg(p) { const pop = $('#zpop'); pop.innerHTML = progCard(p); pop.hidden = false; }
 function hideProg() { $('#zpop').hidden = true; zoomProg = null; document.querySelectorAll('#zpanel [data-zp][aria-current],#zpanel [data-hs][aria-current]').forEach(x => x.removeAttribute('aria-current')); }
-function closeZoom() { $('#zoom').hidden = true; $('#zpop').hidden = true; }
+function closeZoom() { $('#zoom').hidden = true; $('#zpop').hidden = true; document.body.classList.remove('pv-on'); }
 $('#zoom').addEventListener('click', e => {
   const pg = e.target.closest('[data-pv]'); if (pg && !pg.disabled) { hideProg(); pvGo(+pg.dataset.pv, true); return; }
   const ze = e.target.closest('[data-zexp]'); if (ze && ze.dataset.zexp === 'all') { ze.closest('details').open = false; zapSheetExport('print', allNsSheets()); return; }
   if (ze) { ze.closest('details').open = false; zapSheetExport(ze.dataset.zexp, [{sm: zoomArgs[0], em: zoomArgs[1], n: zoomArgs[2].n, src: zoomSrc}]); return; }
   if (e.target.closest('.zexp') && !e.target.closest('[data-tick]')) return;
-  if (e.target.id === 'zoom' || e.target.id === 'closeZoom') return PHONE() ? undefined : closeZoom();
+  if (e.target.id === 'closeZoom') return closeZoom();
+  if (e.target.id === 'zoom') return PHONE() ? undefined : closeZoom();
   const zf = e.target.closest('[data-zf]');
   if (zf) {
     if (zf.disabled) return;
@@ -1344,7 +1369,7 @@ $('#zoom').addEventListener('click', e => {
   }
   const t = e.target.closest('[data-zt]'); if (t) { hideProg(); zoomTab = t.dataset.zt; if (PHONE()) pvKeepX(renderZoom); else renderZoom(); return; }
   const zl = e.target.closest('[data-zl]');
-  if (zl && !zl.disabled) { hideProg(); pvZoom = Math.max(0, Math.min(2, pvZoom + +zl.dataset.zl)); try { localStorage.setItem('zap.pvZoom', pvZoom); } catch (er) {} pvKeepX(renderZoom); return; }
+  if (zl && !zl.disabled) { pvSetZoom(pvZoom + +zl.dataset.zl); return; }
   if (e.target.id === 'zpClose') { hideProg(); return; }
   if (e.target.closest('#zpop')) return;
   const zp = e.target.closest('[data-zp]');
@@ -1359,14 +1384,24 @@ $('#zoom').addEventListener('click', e => {
   const b = e.target.closest('.zdetail [data-idx]'); if (b && zoomSrc) zoomItem(zoomSrc.pool.find(i => i.idx === +b.dataset.idx), zoomSrc.pool, 'detail');
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (PHONE()) hideProg(); else closeZoom(); } });
+// phone big view: two-finger pinch on the schedule zooms in / out one step (the page itself does not zoom there)
+(() => { let d0 = 0; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const grid = e => PHONE() && e.target.closest && e.target.closest('#zpanel .zscroll:not(.zdetail)');
+  $('#zoom').addEventListener('touchstart', e => { if (e.touches.length === 2 && grid(e)) d0 = dist(e.touches); }, {passive: true});
+  $('#zoom').addEventListener('touchmove', e => {
+    if (!d0 || e.touches.length !== 2) return; e.preventDefault();
+    const r = dist(e.touches) / d0; if (r > 1.35) { d0 = dist(e.touches); pvSetZoom(pvZoom + 1); } else if (r < 0.74) { d0 = dist(e.touches); pvSetZoom(pvZoom - 1); }
+  }, {passive: false});
+  $('#zoom').addEventListener('touchend', e => { if (e.touches.length < 2) d0 = 0; }, {passive: true});
+})();
 // phone page: swipe sideways for the previous / next NS broadcast
 (() => { let x0 = null, y0 = 0;
-  $('#zoom').addEventListener('touchstart', e => { if (!PHONE() || e.target.closest('#zpop')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  $('#zoom').addEventListener('touchstart', e => { if (!PHONE() || e.target.closest('#zpop')) return; if (e.touches.length > 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
   $('#zoom').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (document.body.classList.contains('pvz')) return;
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) { hideProg(); pvGo(pv.i + (dx < 0 ? 1 : -1), true); } }, {passive: true});
 })();
-phoneMQ.addEventListener('change', () => { if (state.tvItems.length) { if (PHONE()) pvShow(); else { document.body.classList.remove('pv-on'); closeZoom(); render(); } } });
+phoneMQ.addEventListener('change', () => { if (state.tvItems.length && !PHONE() && document.body.classList.contains('pv-on')) { closeZoom(); render(); } });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.id === 'closeSheet') return closeDetail();  const b = e.target.closest('[data-idx]'); if (b) openDetail(+b.dataset.idx, detailPool); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
@@ -1382,7 +1417,7 @@ $('#goNow').addEventListener('click', () => {
     const sc = state.view === 'timeline' ? $('#tlScroll') : state.view === 'epg' ? $('#epgScroll') : null;
     if (sc) sc.scrollTo({top: Y(nowMin() - 60) * 2, behavior: 'smooth'}); else scrollLineup();
   };
-  if (PHONE()) { if (state.date !== today && state.dates.includes(today)) { pv.i = -1; goDate(today); } else { pv.i = -1; pv.date = null; hideProg(); pvShow(); } return; }
+  if (PHONE() && document.body.classList.contains('pv-on')) closeZoom();
   if (state.date !== today && state.dates.includes(today)) goDate(today); else toNow();
 });
 $('#dPick').addEventListener('change', e => { const v = e.target.value; if (state.dates.includes(v)) goDate(v); else { e.target.value = state.date; } });
