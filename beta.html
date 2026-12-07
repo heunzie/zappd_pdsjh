@@ -1008,7 +1008,7 @@ $('#expMenu').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => { const m = $('#expMenu'); if (m.open && !m.contains(e.target)) m.open = false; });
 // ---------- 재핑 타임라인 저장·인쇄 ----------
 // the grid is drawn to an image (html-to-image), then cut to the asked time range with the channel header on top
-function loadScript(src) { return new Promise((ok, no) => { if (window.htmlToImage) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+function loadScript(src, globalName = 'htmlToImage') { return new Promise((ok, no) => { if (window[globalName]) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 let zapTick = 10; try { if (localStorage.getItem('zap.tick') === '5') zapTick = 5; } catch (e) {}
 function syncTick() { document.querySelectorAll('[data-tick]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.tick === zapTick))); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-tick]'); if (!t) return; e.preventDefault(); zapTick = +t.dataset.tick; try { localStorage.setItem('zap.tick', zapTick); } catch (er) {} syncTick(); });
@@ -1129,6 +1129,110 @@ function epgSwitches(from, to, skip) {
   const byMin = new Map();
   for (const e of ev.sort((a, b) => a.min - b.min || a.c.no - b.c.no)) { if (!byMin.has(e.min)) byMin.set(e.min, []); byMin.get(e.min).push(e); }
   return [...byMin.entries()].map(([min, list]) => ({min, s: list[0].s, list}));
+}
+
+// ---------- 생방송 사전 체크리스트(엑셀)에 재핑 채우기 ----------
+// The team's own checklist file is read and filled in the browser only (the form is internal, so it is never stored in this public repo).
+// Fills: 재핑/타임라인 block (editable cells, one row per channel turned on in 크게 보기, time-proportional across B:AC) + 재핑 포인트,
+// and, only when empty: 방송일시, 앞/뒷방송 상품명, 경쟁사 6칸.
+const CK_EARLY = {KBS1: 5, KBS2: 5, MBC: 10, SBS: 10, JTBC: 10, MBN: 15, TV조선: 15, 채널A: 10}; // the checklist's own "넘어오는 분" marks
+const CK_RIVALS = [['P', 0, 'hnsmall', '홈앤쇼핑'], ['T', 0, 'immall', '공영쇼핑'], ['Y', 0, 'lotteimall', '롯데홈쇼핑'], ['P', 1, 'cjmall', 'CJ온스타일'], ['T', 1, 'gsshop', 'GSSHOP'], ['Y', 1, 'hmall', '현대홈쇼핑']];
+const ckClean = n => String(n || '').replace(/[☆★◆◇♥♡※▶▷●○■□]/g, ' ').replace(/\[[^\]]*\]|【[^】]*】|<[^>]*>/g, ' ').replace(/^\s*\([^)]*\)\s*/, '').replace(/\s*\([^)]*$/, '').replace(/\s+/g, ' ').trim();
+const ckHHMM = m => m2hm(m).replace(':', '');
+// the form's cells are small: keep whole words up to about max characters
+const ckShort = (n, max) => { let out = ''; for (const w of ckClean(n).split(' ')) { if (out && (out + ' ' + w).length > max) break; out = out ? out + ' ' + w : w; } return out.slice(0, max + 4); };
+function pickChecklist(o) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx'; inp.style.display = 'none';
+  inp.onchange = () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) fillChecklist(f, o); };
+  document.body.appendChild(inp); inp.click();
+}
+async function fillChecklist(file, o) {
+  const busy = document.createElement('div'); busy.className = 'expm-busy'; busy.textContent = '체크리스트 채우는 중…'; document.body.appendChild(busy);
+  try {
+    await loadScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js', 'ExcelJS');
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await file.arrayBuffer());
+    const ws = wb.worksheets[0], txt = a => { const v = ws.getCell(a).value; return v == null ? '' : String(v.richText ? v.richText.map(t => t.text).join('') : v).replace(/\s/g, ''); };
+    if (!/^재핑\/?타임라인/.test(txt('A8')) || !/경쟁사/.test(txt('P1')) || !/앞방송/.test(txt('G3')) || !/방송일시/.test(txt('A2'))) {
+      alertBox('생방송 사전 체크리스트 양식이 아니라서 채우지 못했어요.'); return;
+    }
+    ckFillTop(ws, o); ckFillZap(ws, o);
+    const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    a.download = file.name.replace(/\.xlsx$/i, '') + '_재핑채움.xlsx'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  } catch (e) { alertBox('채우지 못했어요. 파일이 열려 있거나 양식이 다른지 확인해 주세요.'); console.error(e); }
+  finally { busy.remove(); }
+}
+function ckFillTop(ws, o) {
+  const empty = a => { const v = ws.getCell(a).value; return v == null || String(v).trim() === ''; };
+  const put = (a, v) => { if (v && empty(a)) ws.getCell(a).value = v; };
+  const d = state.date; put('B2', `${+d.slice(5, 7)}월 ${+d.slice(8)}일 ${m2hm(o.sm)} (${o.em - o.sm}")`);
+  const ns = state.tvItems.filter(i => i.ch === SETS.tv.own && !i.nx).sort((x, y) => x.sm - y.sm), k = ns.findIndex(i => i.sm === o.sm);
+  if (k > 0) put('I3', ckShort(ns[k - 1].n, 10)); if (k >= 0 && k < ns.length - 1) put('I4', ckShort(ns[k + 1].n, 10));
+  for (const [col, r, id, name] of CK_RIVALS) {
+    const its = state.tvItems.filter(i => i.ch === id && i.em > o.sm && i.sm < o.em).sort((x, y) => x.sm - y.sm);
+    if (its.length) put(`${col}${2 + r}`, name + '\n' + its.map(i => `${ckHHMM(i.sm)}-${ckHHMM(i.em)} ${ckShort(i.n, 18)}`).join('\n'));
+  }
+}
+function ckFillZap(ws, o) {
+  const sm = o.sm, em = o.em, w0 = Math.max(DAY_START, Math.floor((sm - 10) / 5) * 5), w1 = Math.min(DAY_END, Math.ceil((em + 10) / 5) * 5);
+  // the block under 재핑/타임라인: its merge (A9:AC29 in the form) is split into our own cells
+  const r0 = 9; let r1 = 29;
+  const mg = ws._merges && ws._merges.A9; if (mg && mg.model) r1 = mg.model.bottom;
+  try { ws.unMergeCells(`A${r0}:AC${r1}`); } catch (e) {}
+  const totalH = Array.from({length: r1 - r0 + 1}, (_, k) => { const row = ws.getRow(r0 + k); return row.hidden ? 0 : row.height || 15; }).reduce((x, y) => x + y, 0);
+  const C0 = 2, C1 = 29, wid = c => ws.getColumn(c).width || 9; // B..AC carry the time axis
+  const xs = []; let acc = 0; for (let c = C0; c <= C1; c++) { xs.push([acc, acc + wid(c)]); acc += wid(c); }
+  const col = m => { const x = (Math.min(Math.max(m, w0), w1) - w0) / (w1 - w0) * acc; let k = xs.findIndex(([a, b]) => x >= a && x < b); return C0 + (k < 0 ? xs.length - 1 : k); };
+  const colsFor = (a, b) => { const x0 = (Math.max(a, w0) - w0) / (w1 - w0) * acc, x1 = (Math.min(b, w1) - w0) / (w1 - w0) * acc; const in_ = []; xs.forEach(([p, q], k) => { const mid = (p + q) / 2; if (mid >= x0 && mid < x1) in_.push(C0 + k); }); return in_.length ? [in_[0], in_[in_.length - 1]] : [col(a), col(a)]; };
+  const F = (sz, b, color) => ({name: '맑은 고딕', size: sz, bold: !!b, color: {argb: color || 'FF000000'}});
+  const fill = argb => ({type: 'pattern', pattern: 'solid', fgColor: {argb}});
+  const thin = {style: 'thin', color: {argb: 'FFBFBFBF'}};
+  for (let r = r0; r <= r1; r++) for (let c = 1; c <= C1; c++) { const cell = ws.getCell(r, c); cell.value = null; cell.style = {font: F(30)}; }
+  const sw = epgSwitches(sm, em, zapOff);
+  const cols = epgCols().filter(c => !c.hs && !zapOff.has(c.name));
+  let r = r0;
+  const block = (row, a, b, text, f, strong, mark) => {
+    let [c0, c1] = colsFor(a, b); if (c0 <= block.last) c0 = block.last + 1; if (c1 < c0) c1 = c0; if (c0 > C1) return; block.last = c1;
+    if (c1 > c0) ws.mergeCells(row, c0, row, c1);
+    const cell = ws.getCell(row, c0); cell.value = text;
+    cell.font = F(strong ? 36 : 34, strong); cell.fill = fill(f); cell.alignment = {vertical: 'middle', horizontal: 'left', wrapText: true, indent: 1};
+    cell.border = {top: thin, bottom: thin, right: thin, left: mark ? {style: 'thick', color: {argb: 'FFE0301E'}} : thin};
+  };
+  const label = (row, t, f) => { const c = ws.getCell(row, 1); c.value = t; c.font = F(36, true); c.alignment = {vertical: 'middle', horizontal: 'center', wrapText: true}; if (f) c.fill = fill(f); c.border = {right: {style: 'medium'}, bottom: thin}; };
+  // time axis (every 10 minutes) + how many channels switch at each zapping point
+  label(r, '시각');
+  for (let m = Math.ceil(w0 / 10) * 10; m < w1; m += 10) { const c = ws.getCell(r, col(m)); c.value = m2hm(m); c.font = F(30, m % 30 === 0, 'FF595959'); c.alignment = {vertical: 'bottom', horizontal: 'left'}; c.border = {left: {style: 'thin', color: {argb: 'FF7F7F7F'}}}; }
+  r++;
+  // NS row: 앞방송 / 이 방송 / 뒷방송
+  label(r, 'NS', 'FFC6E0B4'); block.last = 1;
+  state.tvItems.filter(i => i.ch === SETS.tv.own && !i.nx && i.em > w0 && i.sm < w1).sort((x, y) => x.sm - y.sm)
+    .forEach(i => i.sm === sm ? block(r, i.sm, i.em, `${m2hm(i.sm)}–${m2hm(i.em)} 이 방송  ` + sw.map(g => `${g.s} ⇄${g.list.length}`).join('  '), 'FFC6E0B4', true) : block(r, i.sm, i.em, ckShort(i.n, 18), 'FFF2F2F2'));
+  r++;
+  const chanRows = Math.min(cols.length, (r1 - r0 + 1) - 6); // keep at least 3 rows for 재핑 포인트
+  for (const c of cols.slice(0, chanRows)) {
+    const nm = sn(c.name); label(r, CK_EARLY[nm] ? `${nm}(${CK_EARLY[nm]})` : nm); block.last = 1;
+    c.rows.filter(x => x.em > w0 && x.sm < w1).forEach(x => {
+      const inside = x.sm > sm && x.sm < em;
+      block(r, x.sm, x.em, isOff(x.t) ? '정파' : (x.sm >= w0 ? `${x.s} ${x.t}` : x.t), inside ? 'FFFCE4D6' : 'FFF2F2F2', false, inside);
+    });
+    r++;
+  }
+  // 재핑 포인트: two columns (A:O, P:AC), oldest first
+  ws.mergeCells(r, 1, r, C1); const h = ws.getCell(r, 1);
+  h.value = sw.length ? `재핑 포인트 — 방송 중 다른 채널이 프로그램을 바꾸는 시각 · ${sw.length}번 (빨간 선 = 바뀌는 칸)` : '재핑 포인트 — 이 방송 중에는 채널 전환이 없어요';
+  h.font = F(34, true); h.fill = fill('FFBDD7EE'); h.alignment = {vertical: 'middle', horizontal: 'center'}; r++;
+  const left = r1 - r + 1, per = Math.max(1, Math.ceil(sw.length / (left * 2)));
+  const cellsTxt = []; for (let k = 0; k < sw.length; k += per) cellsTxt.push(sw.slice(k, k + per).map(g => `${g.s} (+${g.min - sm}분) ⇄${g.list.length}   ` + g.list.map(e => `${sn(e.c.name)}: ${e.from ? e.from + ' → ' : ''}${e.to}`).join('  /  ')).join('\n'));
+  for (let k = 0; k < left; k++) {
+    for (const [ci, a, b] of [[k, 1, 15], [k + left, 16, C1]]) {
+      ws.mergeCells(r + k, a, r + k, b); const c = ws.getCell(r + k, a); c.value = cellsTxt[ci] || null;
+      c.font = F(34); c.alignment = {vertical: 'middle', horizontal: 'left', wrapText: true, indent: 1}; c.border = {bottom: thin, right: thin};
+    }
+  }
+  // row heights: same total as the form, so it still prints on one page
+  for (let k = r0; k <= r1; k++) { const row = ws.getRow(k); row.hidden = false; row.height = Math.round(totalH / (r1 - r0 + 1) * 10) / 10; }
+  ws.pageSetup.printArea = `A$1:AC$${r1}`; // ExcelJS adds the column $ itself
 }
 
 // ---------- detail ----------
@@ -1316,6 +1420,7 @@ function renderZoom() {
   $('#zpanel').innerHTML = `<div class="zhead"><div><div class="chname">${head.ch} · <span class="mono">${m2hm(sm)}–${m2hm(em)}</span> <span class="quiet">${em - sm}분</span></div><h3>${esc(head.n)}</h3></div>
       <div class="zbtns">${tab === 'detail' ? '' : `<details class="expm zexp"><summary class="x">저장·인쇄</summary><div class="expm-pop right">
         <b>이 방송 세부 재핑</b><button data-zexp="png">이미지(PNG)로 저장</button><button data-zexp="print">인쇄 (A4 가로)</button>
+        <b>생방송 사전 체크리스트 (엑셀)</b><button data-zexp="xlsx">쓰던 체크리스트에 재핑 채우기…</button><span class="expm-note">파일을 고르면 재핑/타임라인 칸, 경쟁사·방송일시·앞뒤 방송(비어 있을 때만)을 채워 새 파일로 내려받아요. 파일은 이 컴퓨터 안에서만 처리돼요.</span>
         <b>이 날 NS 방송 전부 (한 방송 = 한 장)</b><button data-zexp="all">전부 인쇄 · PDF 저장</button>
         <span class="expm-tick">시간 눈금 <button data-tick="10">10분</button><button data-tick="5">5분</button></span><span class="expm-note">켜둔 채널만 나와요</span></div></details>`}<button class="x" id="closeZoom">닫기</button></div></div>${pvPager()}
     <nav class="ztabs" role="tablist">${ZTABS.filter(([k]) => k !== 'detail' || src).map(([k, l, sh]) => `<button role="tab" data-zt="${k}" aria-selected="${k === tab}"><span class="full">${l}</span><span class="short">${sh}</span></button>`).join('')}</nav>${zfilt}
@@ -1341,6 +1446,7 @@ function closeZoom() { $('#zoom').hidden = true; $('#zpop').hidden = true; }
 $('#zoom').addEventListener('click', e => {
   const pg = e.target.closest('[data-pv]'); if (pg && !pg.disabled) { hideProg(); pvGo(+pg.dataset.pv, true); return; }
   const ze = e.target.closest('[data-zexp]'); if (ze && ze.dataset.zexp === 'all') { ze.closest('details').open = false; zapSheetExport('print', allNsSheets()); return; }
+  if (ze && ze.dataset.zexp === 'xlsx') { ze.closest('details').open = false; pickChecklist({sm: zoomArgs[0], em: zoomArgs[1], n: zoomArgs[2].n, src: zoomSrc}); return; }
   if (ze) { ze.closest('details').open = false; zapSheetExport(ze.dataset.zexp, [{sm: zoomArgs[0], em: zoomArgs[1], n: zoomArgs[2].n, src: zoomSrc}]); return; }
   if (e.target.closest('.zexp') && !e.target.closest('[data-tick]')) return;
   if (e.target.id === 'zoom' || e.target.id === 'closeZoom') return PHONE() ? undefined : closeZoom();
