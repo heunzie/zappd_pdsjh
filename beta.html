@@ -503,7 +503,8 @@ tbody tr:hover td{background:var(--surface-2)}
 .pv-on .zb[data-hs][aria-current="true"]{box-shadow:0 0 0 2px var(--ink);z-index:3}
 .pv-on .zaxis .zl{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
 .zctl{display:flex;gap:2px}
-.zctl button{width:24px;height:20px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-size:14px;line-height:1;padding:0;color:var(--ink)}
+.zctl button{width:28px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:17px;font-weight:600;line-height:1;padding:0;color:var(--ink)}
+.pv-on #zpanel .zscroll:not(.zdetail){touch-action:pan-x pan-y}
 .zctl button:disabled{opacity:.35}
 .zlv{font-size:9.5px;color:var(--muted);line-height:1}
 .pvz .zb .zt{display:block;font-size:10px}
@@ -1189,8 +1190,14 @@ const PHONE = () => phoneMQ.matches;
 const SHORT = {'NS홈쇼핑': 'NS', '현대홈쇼핑': '현대', '롯데홈쇼핑': '롯데', '홈앤쇼핑': '홈앤', '공영쇼핑': '공영', 'CJ온스타일': 'CJ', 'CJ온스타일+': 'CJ+', '현대홈쇼핑+샵': '현대+샵', '롯데OneTV': '롯데One', 'KT알파쇼핑': 'KT알파', 'KT알파쇼핑+': 'KT알파+', '신세계쇼핑': '신세계', 'NS Shop+': 'NS+', '연합뉴스TV': '연합뉴스'};
 const sn = name => PHONE() && SHORT[name] || name;
 let pv = {date: null, i: -1, list: []};
-let pvZoom = 1; try { const z = localStorage.getItem('zap.pvZoom'); if (z !== null) pvZoom = Math.max(0, Math.min(2, +z)); } catch (e) {}
-const PV_SPAN = [0, 30, 15], PV_LABEL = ['전체', '30분', '15분'];
+// phone big view: minutes per screen width (− / + buttons or two-finger pinch); 0 = the whole broadcast
+const PV_SPAN = [0, 60, 30, 15, 10], PV_LABEL = ['전체', '1시간', '30분', '15분', '10분'], PV_MAX = PV_SPAN.length - 1;
+let pvZoom = 2; try { const z = localStorage.getItem('zap.pvZoom2'); if (z !== null) pvZoom = Math.max(0, Math.min(PV_MAX, +z)); } catch (e) {}
+function pvSetZoom(z) {
+  z = Math.max(0, Math.min(PV_MAX, z)); if (z === pvZoom) return;
+  pvZoom = z; try { localStorage.setItem('zap.pvZoom2', pvZoom); } catch (e) {}
+  hideProg(); pvKeepX(renderZoom);
+}
 let zoomView = null;   // {w0, W, ppm} of the last drawn phone grid
 // keep the same minute in the middle of the screen across a redraw (tab change, zoom)
 function pvKeepX(fn) {
@@ -1302,7 +1309,7 @@ function renderZoom() {
   const zfNames = epgCols().filter(c => !c.hs).map(c => c.name);
   const offN = zfNames.filter(n => zapOff.has(n)).length;
   const zfilt = tab === 'zap' ? `<div class="zfilt"><span class="zf-fix"><span class="quiet">채널</span><button data-zf="+" class="zf-all" ${offN ? '' : 'disabled'}>모두 켜기</button><button data-zf="-" class="zf-all" ${offN === zfNames.length ? 'disabled' : ''}>모두 끄기</button></span>${zfNames.map(n => `<button data-zf="${esc(n)}" aria-pressed="${!zapOff.has(n)}">${esc(sn(n))}</button>`).join('')}</div>` : '';
-  const step = PHONE() ? (span <= 15 ? 5 : span <= 30 ? 10 : W > 150 ? 60 : W > 70 ? 15 : 10) : W > 150 ? 30 : W > 70 ? 10 : 5;
+  const step = PHONE() ? (span <= 10 ? 2 : span <= 30 ? 5 : span <= 60 ? 10 : W > 150 ? 60 : W > 70 ? 15 : 10) : W > 150 ? 30 : W > 70 ? 10 : 5;
   const ticks = []; for (let m = Math.ceil(w0 / step) * step; m <= w1; m += step) ticks.push(m);
   const cls = x => {
     const cut = (x.a < w0 ? ' cutl' : '') + (x.b > w1 ? ' cutr' : '');
@@ -1326,7 +1333,7 @@ function renderZoom() {
     const nmz = state.date === boardToday() ? nowMin() : null;
     const lines = (nmz !== null && nmz > w0 && nmz < w1 ? `<div class="znow" style="left:${pct(nmz)}"></div>` : '') + `<div class="zslot" style="left:${pct(sm)};width:calc(${pct(em)} - ${pct(sm)})"></div>` + sw.map(s => `<div class="zsw ${s.list.length >= 3 ? 'big' : ''}" style="left:${pct(s.min)}"></div>`).join('');
     body = tab === 'detail' ? `<div class="zscroll zdetail"><div class="zdin">${openDetail(src.idx, src.pool, true) || ''}</div></div>` : `<div class="zscroll"><div class="zgrid"${gw ? ` style="min-width:${gw}px"` : ''}>
-      <div class="zr zaxis"><div class="zl">${PHONE() ? `<span class="zctl"><button data-zl="-1" ${pvZoom ? '' : 'disabled'} aria-label="축소">−</button><button data-zl="1" ${pvZoom < 2 ? '' : 'disabled'} aria-label="확대">+</button></span><small class="zlv">${PV_LABEL[pvZoom]}</small>` : ''}</div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}">⇄${s.list.length}</span>`).join('')}</div></div>
+      <div class="zr zaxis"><div class="zl">${PHONE() ? `<span class="zctl"><button data-zl="-1" ${pvZoom ? '' : 'disabled'} aria-label="축소">−</button><button data-zl="1" ${pvZoom < PV_MAX ? '' : 'disabled'} aria-label="확대">+</button></span><small class="zlv">${PV_LABEL[pvZoom]}</small>` : ''}</div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}">⇄${s.list.length}</span>`).join('')}</div></div>
       <div class="zbody"><div class="zlines">${lines}</div>${rows}</div></div></div>`;
   }
   $('#zpanel').innerHTML = `<div class="zhead"><div><div class="chname">${head.ch} · <span class="mono">${m2hm(sm)}–${m2hm(em)}</span> <span class="quiet">${em - sm}분</span></div><h3>${esc(head.n)}</h3></div>
@@ -1372,7 +1379,7 @@ $('#zoom').addEventListener('click', e => {
   }
   const t = e.target.closest('[data-zt]'); if (t) { hideProg(); zoomTab = t.dataset.zt; if (PHONE()) pvKeepX(renderZoom); else renderZoom(); return; }
   const zl = e.target.closest('[data-zl]');
-  if (zl && !zl.disabled) { hideProg(); pvZoom = Math.max(0, Math.min(2, pvZoom + +zl.dataset.zl)); try { localStorage.setItem('zap.pvZoom', pvZoom); } catch (er) {} pvKeepX(renderZoom); return; }
+  if (zl && !zl.disabled) { pvSetZoom(pvZoom + +zl.dataset.zl); return; }
   if (e.target.id === 'zpClose') { hideProg(); return; }
   if (e.target.closest('#zpop')) return;
   const zp = e.target.closest('[data-zp]');
@@ -1387,9 +1394,19 @@ $('#zoom').addEventListener('click', e => {
   const b = e.target.closest('.zdetail [data-idx]'); if (b && zoomSrc) zoomItem(zoomSrc.pool.find(i => i.idx === +b.dataset.idx), zoomSrc.pool, 'detail');
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (PHONE()) hideProg(); else closeZoom(); } });
+// phone big view: two-finger pinch on the schedule zooms in / out one step (the page itself does not zoom there)
+(() => { let d0 = 0; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const grid = e => PHONE() && e.target.closest && e.target.closest('#zpanel .zscroll:not(.zdetail)');
+  $('#zoom').addEventListener('touchstart', e => { if (e.touches.length === 2 && grid(e)) d0 = dist(e.touches); }, {passive: true});
+  $('#zoom').addEventListener('touchmove', e => {
+    if (!d0 || e.touches.length !== 2) return; e.preventDefault();
+    const r = dist(e.touches) / d0; if (r > 1.35) { d0 = dist(e.touches); pvSetZoom(pvZoom + 1); } else if (r < 0.74) { d0 = dist(e.touches); pvSetZoom(pvZoom - 1); }
+  }, {passive: false});
+  $('#zoom').addEventListener('touchend', e => { if (e.touches.length < 2) d0 = 0; }, {passive: true});
+})();
 // phone page: swipe sideways for the previous / next NS broadcast
 (() => { let x0 = null, y0 = 0;
-  $('#zoom').addEventListener('touchstart', e => { if (!PHONE() || e.target.closest('#zpop')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  $('#zoom').addEventListener('touchstart', e => { if (!PHONE() || e.target.closest('#zpop')) return; if (e.touches.length > 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
   $('#zoom').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (document.body.classList.contains('pvz')) return;
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) { hideProg(); pvGo(pv.i + (dx < 0 ? 1 : -1), true); } }, {passive: true});
