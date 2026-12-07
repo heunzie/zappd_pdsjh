@@ -659,7 +659,7 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
       <div class="tl-legend" id="epgLegend"></div>
       <div class="tl-scroll" id="epgScroll"><div class="tl" id="epg"></div></div>
     </section>
-    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · NS 방송 칸을 누르면 그 시간 재핑과 경쟁 방송을 크게 볼 수 있어요</p>
+    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · NS 방송 칸을 누르면 크게 볼 수 있어요</p>
   </div>
 </div>
 
@@ -1162,29 +1162,29 @@ function openDetail(idx, pool, asHtml) {
   const ch = CHMAP[it.ch];
   const steps = [['정상가', it.p]];
   if (it.sp && it.sp !== it.p) steps.push(['판매가', it.sp]);
-  const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격이 공개되지 않은 방송입니다 (상담·렌탈·여행·보험 등).</p>`;
+  const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격 미공개</p>`;
   const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
   const rbTxt = rb => `${+rb.slice(5, 7)}/${+rb.slice(8, 10)} ${rb.slice(11, 16)}`;
-  const othersHtml = others.length ? `<details class="calm"><summary>다른 시간 방송 상품 ${others.length}개 <span class="quiet">(홈쇼핑모아에 함께 표시됐지만 이 방송 구성 아님)</span></summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${esc(o.n)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 방송</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
-  const opsHtml = (ops.length ? `<div class="section-h"><h2>이 방송 시간에 함께 판매</h2><p>홈쇼핑사가 이 방송에 같이 등록한 상품 ${oc}개 · 본상품의 다른 구성뿐 아니라 다른 상품도 섞여 있습니다</p></div>
+  const othersHtml = others.length ? `<details class="calm"><summary>다른 시간 방송 상품 ${others.length}개</summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${esc(o.n)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 방송</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
+  const opsHtml = (ops.length ? `<div class="section-h"><h2>함께 등록된 상품 <span class="quiet">${oc}</span></h2></div>
     <ul class="oplist"><li><span><b>${esc(it.n)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${esc(o.n)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
   const overlap = pool.filter(o => o.ch !== it.ch && Math.min(o.em, it.em) - Math.max(o.sm, it.sm) > 0).sort((a, b) => ORD[a.ch] - ORD[b.ch]);
   const html = `
     <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${esc(it.n)}</h3>${chipsHtml(it)}</div>
     ${ladder}
     <dl class="kv">
-      ${offPct(it) ? `<dt>할인</dt><dd>정상가 대비 ${offPct(it)}%</dd>` : ''}
-      ${unitTxt(it) ? `<dt>단가</dt><dd class="mono">${esc(unitTxt(it))} <span class="quiet">(상품명 구성 기준 추정)</span></dd>` : ''}
+      ${offPct(it) ? `<dt>할인</dt><dd>${offPct(it)}%</dd>` : ''}
+      ${unitTxt(it) ? `<dt>단가</dt><dd class="mono">${esc(unitTxt(it))}</dd>` : ''}
       ${it.lp ? `<dt>런칭가</dt><dd class="mono">${won(it.lp)}</dd>` : ''}
-      <dt>무이자</dt><dd>${it.ifm ? `최대 ${it.ifm}개월` : '—'}</dd>
-      <dt>카드할인</dt><dd>${esc(it.cd || '—')} ${it.cd ? '<span class="quiet">(참고, 가격에는 미반영)</span>' : ''}</dd>
-      <dt>브랜드</dt><dd>${esc(it.b && !/^no brand/i.test(it.b) ? it.b : '—')}</dd>
-      ${it.src === 'o' ? '<dt>출처</dt><dd>홈쇼핑사 공식 편성표 (홈쇼핑모아에 없는 방송이라 가격·구성 정보가 적습니다)</dd>' : ''}
+      ${it.ifm ? `<dt>무이자</dt><dd>${it.ifm}개월</dd>` : ''}
+      ${it.cd ? `<dt>카드할인</dt><dd>${esc(it.cd)}</dd>` : ''}
+      ${it.b && !/^no brand/i.test(it.b) ? `<dt>브랜드</dt><dd>${esc(it.b)}</dd>` : ''}
+      ${it.src === 'o' ? '<dt>출처</dt><dd>공식 편성표</dd>' : ''}
       ${it.pg ? `<dt>프로그램</dt><dd>${esc(it.pg)}</dd>` : ''}
     </dl>
     ${it.u ? `<a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>` : ''}
     ${opsHtml}
-    <div class="section-h"><h2>같은 시간대 다른 홈쇼핑</h2></div>
+    <div class="section-h"><h2>같은 시간 다른 홈쇼핑</h2></div>
     <div class="same">${overlap.map(o => `<button class="rv" data-idx="${o.idx}"><span class="who"><b>${chDot(o.ch)}${esc(CHMAP[o.ch].name)}</b><span class="mono">${esc(o.s)}–${esc(o.e)}</span></span><span><span class="nm">${esc(o.n)}</span><br><span class="sub">${esc(comp(o.n).chips.join(' '))}</span></span><span class="px">${o.p ? won(best(o)) : '—'}</span></button>`).join('') || '<p class="quiet">겹치는 방송이 없습니다.</p>'}</div>`;
   if (asHtml) return html;
   $('#panel').innerHTML = '<button class="x" id="closeSheet">닫기</button>' + html;
@@ -1363,9 +1363,8 @@ function progCard(p) {
   const live = p.g === '생', rerun = p.g === '재' || (n && n.rerun);
   const badges = [live ? '<span class="pb live">생방송</span>' : '', rerun ? '<span class="pb re">재방송</span>' : '', !live && !rerun && n && !n.pending ? '<span class="pb first">본방</span>' : '',
     n && n.rerun && n.air ? `<span class="quiet">원 방영 ${n.air.replace(/-/g, '.')}</span>` : ''].join('');
-  const isEp = /\d+회$/.test(p.t) && ['JTBC', 'MBN', 'TV조선', '채널A'].includes(p.ch);
   const body = n && n.full ? `<p class="zp-s">${esc(n.full)}</p>${n.guest ? `<p class="zp-g">게스트 ${esc(n.guest)}</p>` : ''}`
-    : `<p class="quiet zp-s">${n && n.pending ? '다음 방송정보에 줄거리가 아직 올라오지 않았어요. 다음 수집 때 다시 확인해요.' : isEp ? '다음 방송정보에 이 회차 소개가 없어요.' : '회차 소개는 종편(JTBC·MBN·TV조선·채널A)의 회차 프로그램만 가져와요.'}</p>`;
+    : n && n.pending ? `<p class="quiet zp-s">줄거리 준비 중</p>` : '';
   return `<section class="zprog" role="dialog" aria-label="회차 정보"><div class="zp-h"><b>${esc(p.ch)}</b> <span class="mono">${m2hm(p.a)}–${m2hm(p.b)}</span> <span class="quiet">${p.b - p.a}분</span> ${badges}<button class="zp-x" id="zpClose" aria-label="회차 정보 닫기">✕</button></div>
     <div class="zp-t">${esc(p.t)}</div>${body}<a class="zp-a" href="https://search.daum.net/search?w=tot&q=${encodeURIComponent(p.ch + ' ' + p.t)}" target="_blank" rel="noopener">다음에서 보기 ↗</a></section>`;
 }
