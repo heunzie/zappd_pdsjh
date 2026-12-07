@@ -14,6 +14,9 @@ const TC = ['nsmallplus', 'gsmyshop', 'cjmallplus', 'lotteonetv', 'hmallplus', '
 const MIN_TV = 80, MIN_TC = 60, MIN_EPG = 100;
 // today and tomorrow are complete on hsmoa; later days fill in gradually, so they are kept with a lower bar
 const AHEAD = 7, MIN_FUTURE = 20;
+// full = home shopping for today..+7 days, TV schedules (EPG) and episode notes (twice a day)
+// light = home shopping for today and tomorrow only (hourly); TV schedules and episode notes are kept from the last full run
+const MODE = process.env.COLLECT_MODE === 'light' ? 'light' : 'full';
 const near = d => d <= kst(1);
 const minTvFor = d => near(d) ? MIN_TV : MIN_FUTURE;
 
@@ -444,19 +447,19 @@ async function episodeNotes(epg, days) {
 
 async function main() {
   fs.mkdirSync(DATA, { recursive: true });
-  const days = Array.from({ length: AHEAD + 1 }, (_, i) => kst(i));
+  const days = Array.from({ length: (MODE === 'light' ? 1 : AHEAD) + 1 }, (_, i) => kst(i));
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36' });
   const page = await ctx.newPage();
-  const summary = { at: nowIso(), days: {}, hsLog: HS_LOG, epgLog: EPG_LOG, epgCheck: EPG_CHECK, epLog: EP_LOG, officialLog: OFFICIAL_LOG };
+  const summary = { at: nowIso(), mode: MODE, days: {}, hsLog: HS_LOG, epgLog: EPG_LOG, epgCheck: EPG_CHECK, epLog: EP_LOG, officialLog: OFFICIAL_LOG };
 
   const hs = {};
   for (const d of days) hs[d] = await hsmoaDay(page, d);
   // hsmoa first; official sites only for holes still open by the day before broadcast (today and tomorrow)
   for (const d of days) if (near(d) && hs[d].filter(i => TV.includes(i.ch)).length >= minTvFor(d)) hs[d] = hs[d].concat(await fillFromOfficial(ctx.request, d, hs[d]));
   await browser.close();
-  const epg = await epgDays(days);
-  try { await episodeNotes(epg, days); } catch (e) { EP_LOG.push('episode notes failed ' + String(e).slice(0, 120)); }
+  const epg = MODE === 'light' ? {} : await epgDays(days);
+  if (MODE !== 'light') try { await episodeNotes(epg, days); } catch (e) { EP_LOG.push('episode notes failed ' + String(e).slice(0, 120)); }
 
   // once a broadcast has started hsmoa points its products at their next airing, so keep the line-up captured before it aired
   const nowKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16);

@@ -2,9 +2,18 @@ name: collect
 
 on:
   schedule:
-    # KST 06:07, 10:07, 15:07, 21:07 (UTC = KST - 9); "지금 수집" runs it by hand in between
-    - cron: '7 21,1,6,12 * * *'
+    # GitHub runs scheduled jobs late or skips them when busy, so: off the hour, and a light run every hour as a safety net (UTC = KST - 9)
+    # full (오늘~일주일 뒤 홈쇼핑 + TV 편성표 + 회차 줄거리): KST 05:23, 16:23
+    - cron: '23 20,7 * * *'
+    # light (오늘·내일 홈쇼핑만): every hour at :41, KST 06:41 ~ 01:41
+    - cron: '41 0-16,21-23 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = 일주일치 + TV 편성표 / light = 오늘·내일 홈쇼핑만'
+        type: choice
+        options: [full, light]
+        default: full
   push:
     branches: [main]
     paths:
@@ -14,8 +23,12 @@ on:
 permissions:
   contents: write
 
+env:
+  COLLECT_MODE: ${{ (github.event.schedule == '41 0-16,21-23 * * *' || inputs.mode == 'light') && 'light' || 'full' }}
+
+# separate queues, so an hourly light run never cancels a waiting full run
 concurrency:
-  group: collect
+  group: collect-${{ (github.event.schedule == '41 0-16,21-23 * * *' || inputs.mode == 'light') && 'light' || 'full' }}
   cancel-in-progress: false
 
 jobs:
@@ -47,7 +60,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data archive
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "Update schedule data $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git commit -m "Update schedule data $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') ($COLLECT_MODE)"
           for i in 1 2 3 4; do
             if git pull --rebase -X theirs -q origin main && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
