@@ -203,8 +203,9 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
   .blk.own .pline{font-size:11px}
   .blk.own .pline .big{font-size:12.5px}
   .ep{left:2px;right:2px;padding:3px 5px;font-size:11.5px}
-  /* product names only on phones: time and price come up when a broadcast is tapped */
-  .tl .blk .t, .tl .blk .pline, .tl .blk .chips, .tl .ep .t{display:none}
+  /* phones: start time small, NS price kept; other details come up when a broadcast is tapped */
+  .tl .blk .chips, .tl .blk:not(.own) .pline, .tl .blk.tiny .t, .tl .ep.tiny .t{display:none}
+  .tl .blk .t, .tl .ep .t{font-size:9.5px;line-height:1.2}
   .tl .blk .nm, .tl .blk.own .nm{-webkit-line-clamp:5;font-size:12px;line-height:1.3}
   .tl .blk.own .nm{font-weight:700}
   .tl .blk.short .nm, .tl .blk.own.short .nm{-webkit-line-clamp:2}
@@ -472,10 +473,11 @@ tbody tr:hover td{background:var(--surface-2)}
 .betabadge{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:#5a3a00;background:#ffd25e;border:1px solid #e0b240;border-radius:3px;padding:1px 5px}
 .betatag{position:fixed;left:8px;bottom:8px;z-index:90;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:#d63b2f;border-radius:4px;padding:2px 6px;opacity:.85;pointer-events:none}
 /* /BETA-ONLY */
-/* phone page (pv-on): the popup becomes the page under the menu bar */
-.pv-on #app,.pv-on .tabs,.pv-on #epgOrder,.pv-on #setSeg,.pv-on .zsub,.pv-on .zbtns,.pv-on .footnote{display:none!important}
-.pv-on .zoom{position:static;padding:0;background:none;display:block;z-index:auto}
-.pv-on .zpanel{--zl:62px;height:calc(100dvh - var(--barh,0px));max-height:none;width:100%;border:0;border-radius:0;box-shadow:none;padding:6px 0 0;gap:0;background:var(--bg)}
+/* phone (pv-on = the big view is open): it covers the whole screen; the board underneath is the same layout as on a computer */
+.pv-on{overflow:hidden}
+.pv-on .zsub{display:none!important}
+.pv-on .zoom{position:fixed;inset:0;padding:0;background:var(--bg);display:block;z-index:60}
+.pv-on .zpanel{--zl:62px;height:100dvh;padding-top:env(safe-area-inset-top,0px)!important;max-height:none;width:100%;border:0;border-radius:0;box-shadow:none;padding:6px 0 0;gap:0;background:var(--bg)}
 .pv-on .zhead{flex-direction:column;align-items:stretch;padding:0 12px 6px;gap:0}
 .pv-on .zhead h3{font-size:15px;margin-top:2px}
 .pv-on .ztabs{padding:0 6px}
@@ -581,7 +583,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .sk-row{display:flex;align-items:center;gap:8px;height:34px}
 .sk-row .sk{height:24px}
 .sk-row .sk-lab{width:54px;flex:none;height:14px}
-@media (max-width:760px){.skel-pc{display:none}.skel-ph{display:flex}}
+/* phones show the same board as computers, so the same skeleton */
 /* switching dates: what is on screen dims and shimmers until the new day arrives */
 body.loading #app [data-view-panel]:not([hidden]),body.loading.pv-on #zpanel .zscroll{opacity:.4;pointer-events:none;transition:opacity .15s}
 body.loading #app,body.loading.pv-on #zpanel{position:relative}
@@ -591,7 +593,7 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
 /* link to the SCM page: looks like the view tabs but dashed, because it opens another page */
 .scmlink{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center}
 .scmlink:hover{border-style:solid;background:var(--surface)}
-.pv-on .scmlink{display:none}
+@media (max-width:760px){.scmlink{display:none}}
 </style>
 
 <!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><a href="./">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
@@ -783,7 +785,7 @@ function setView(v) {
   if (state.date && v === 'epg' && (reset || epgOrder === 'num')) requestAnimationFrame(() => renderEpg(state.tvItems, true));
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
-const h0 = (location.hash || '').slice(1); setView(['lineup', 'timeline', 'epg'].includes(h0) ? h0 : (matchMedia('(max-width:760px)').matches ? 'lineup' : 'epg'));
+const h0 = (location.hash || '').slice(1); setView(['lineup', 'timeline', 'epg'].includes(h0) ? h0 : 'epg');
 
 // minute on the shown board day for "now" (after midnight it is still on yesterday's board until 02:00)
 function nowMin() {
@@ -812,7 +814,7 @@ const placeGrid = sc => { quiet(); sc.scrollTop = Y(focusMin() - 60) * 2; };
 }, {passive: true}));
 // in NS 기준 비교 the focus is the first NS broadcast visible under the top bar
 let luRaf = 0; addEventListener('scroll', () => {
-  if (state.view !== 'lineup' || PHONE() || luRaf) return;
+  if (state.view !== 'lineup' || document.body.classList.contains('pv-on') || luRaf) return;
   luRaf = requestAnimationFrame(() => { luRaf = 0; if (Date.now() < quietUntil) return;
     const rows = [...document.querySelectorAll('.lu-row')]; if (!rows.length) return;
     const top = parseFloat(getComputedStyle(rows[0]).scrollMarginTop) || 0;
@@ -1226,11 +1228,11 @@ function pvGo(i, keepTab) {
   const live = state.date === boardToday() && nm !== null && it.sm <= nm && nm < it.em;
   requestAnimationFrame(() => pvScrollTo(live ? nm - 5 : it.sm - 2, false));
 }
+// phone: refresh the open big view after new data / another date (it no longer opens by itself)
 function pvShow() {
-  document.body.classList.toggle('pv-on', PHONE());
-  if (!PHONE()) return;
+  if (!PHONE() || !document.body.classList.contains('pv-on')) return;
   pv.list = pvList();
-  if (!pv.list.length) { $('#zoom').hidden = true; return; }
+  if (!pv.list.length) return closeZoom();
   if (pv.date !== state.date || pv.i < 0) {
     const m = viewMin();
     let i = pv.list.findIndex(x => x.sm <= m && m < x.em); if (i < 0) i = pv.list.findIndex(x => x.em > m); if (i < 0) i = pv.list.length - 1;
@@ -1240,7 +1242,7 @@ function pvShow() {
   pvGo(pv.i, true);
 }
 function pvPager() {
-  if (!PHONE() || !pv.list.length) return '';
+  if (!PHONE() || !pv.list.length || pv.i < 0 || !pv.list[pv.i] || !zoomSrc || pv.list[pv.i].idx !== zoomSrc.idx) return '';
   const L = pv.list, i = pv.i, nm = nowMin();
   const lab = x => `${esc(x.s)} ${esc(x.n.replace(/^\[[^\]]*\]\s*|^\([^)]*\)\s*/g, '').slice(0, 6))}`;
   const live = j => state.date === boardToday() && nm !== null && L[j].sm <= nm && nm < L[j].em;
@@ -1260,7 +1262,13 @@ function showHs(key) {
   const [pool, idx] = key.split(':'); const it = (pool === 'tc' ? state.tcAll : state.tvItems).find(i => i.idx === +idx); if (!it) return;
   const pop = $('#zpop'); pop.innerHTML = hsCard(it); pop.hidden = false;
 }
-function openZoom(sm, em, head, src, tab, prog) { zoomProg = prog || null; zoomSrc = src || null; zoomArgs = [sm, em, head]; zoomTab = tab || 'zap'; if (zoomTab === 'detail' && !src) zoomTab = 'zap'; $('#zpop').hidden = true; renderZoom(); $('#zoom').hidden = false; $('#zpanel').scrollTop = 0;
+function openZoom(sm, em, head, src, tab, prog) {
+  if (PHONE()) { // the big view opens as a full-screen sheet; ‹ › move between NS broadcasts of this day
+    const first = !document.body.classList.contains('pv-on'); document.body.classList.add('pv-on');
+    pv.list = pvList(); pv.date = state.date; pv.i = src ? pv.list.findIndex(x => x.idx === src.idx) : -1;
+    if (first) { const nm = nowMin(), live = state.date === boardToday() && nm !== null && sm <= nm && nm < em; requestAnimationFrame(() => requestAnimationFrame(() => pvScrollTo(live ? nm - 5 : sm - 2, false))); }
+  }
+  zoomProg = prog || null; zoomSrc = src || null; zoomArgs = [sm, em, head]; zoomTab = tab || 'zap'; if (zoomTab === 'detail' && !src) zoomTab = 'zap'; $('#zpop').hidden = true; renderZoom(); $('#zoom').hidden = false; $('#zpanel').scrollTop = 0;
   if (zoomProg) requestAnimationFrame(() => { const el = $('#zpanel [data-zp][aria-current]'); if (el) el.scrollIntoView({block: 'nearest', inline: 'nearest'}); showProg(zoomProg); });
 }
 // a home shopping broadcast: open the popup on the given tab
@@ -1346,13 +1354,14 @@ function progCard(p) {
 // mini popup for the programme that was clicked, always in the same corner of the window
 function showProg(p) { const pop = $('#zpop'); pop.innerHTML = progCard(p); pop.hidden = false; }
 function hideProg() { $('#zpop').hidden = true; zoomProg = null; document.querySelectorAll('#zpanel [data-zp][aria-current],#zpanel [data-hs][aria-current]').forEach(x => x.removeAttribute('aria-current')); }
-function closeZoom() { $('#zoom').hidden = true; $('#zpop').hidden = true; }
+function closeZoom() { $('#zoom').hidden = true; $('#zpop').hidden = true; document.body.classList.remove('pv-on'); }
 $('#zoom').addEventListener('click', e => {
   const pg = e.target.closest('[data-pv]'); if (pg && !pg.disabled) { hideProg(); pvGo(+pg.dataset.pv, true); return; }
   const ze = e.target.closest('[data-zexp]'); if (ze && ze.dataset.zexp === 'all') { ze.closest('details').open = false; zapSheetExport('print', allNsSheets()); return; }
   if (ze) { ze.closest('details').open = false; zapSheetExport(ze.dataset.zexp, [{sm: zoomArgs[0], em: zoomArgs[1], n: zoomArgs[2].n, src: zoomSrc}]); return; }
   if (e.target.closest('.zexp') && !e.target.closest('[data-tick]')) return;
-  if (e.target.id === 'zoom' || e.target.id === 'closeZoom') return PHONE() ? undefined : closeZoom();
+  if (e.target.id === 'closeZoom') return closeZoom();
+  if (e.target.id === 'zoom') return PHONE() ? undefined : closeZoom();
   const zf = e.target.closest('[data-zf]');
   if (zf) {
     if (zf.disabled) return;
@@ -1385,7 +1394,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (PHONE(
     if (document.body.classList.contains('pvz')) return;
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) { hideProg(); pvGo(pv.i + (dx < 0 ? 1 : -1), true); } }, {passive: true});
 })();
-phoneMQ.addEventListener('change', () => { if (state.tvItems.length) { if (PHONE()) pvShow(); else { document.body.classList.remove('pv-on'); closeZoom(); render(); } } });
+phoneMQ.addEventListener('change', () => { if (state.tvItems.length && !PHONE() && document.body.classList.contains('pv-on')) { closeZoom(); render(); } });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.id === 'closeSheet') return closeDetail();  const b = e.target.closest('[data-idx]'); if (b) openDetail(+b.dataset.idx, detailPool); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
@@ -1401,7 +1410,7 @@ $('#goNow').addEventListener('click', () => {
     const sc = state.view === 'timeline' ? $('#tlScroll') : state.view === 'epg' ? $('#epgScroll') : null;
     if (sc) sc.scrollTo({top: Y(nowMin() - 60) * 2, behavior: 'smooth'}); else scrollLineup();
   };
-  if (PHONE()) { if (state.date !== today && state.dates.includes(today)) { pv.i = -1; goDate(today); } else { pv.i = -1; pv.date = null; hideProg(); pvShow(); } return; }
+  if (PHONE() && document.body.classList.contains('pv-on')) closeZoom();
   if (state.date !== today && state.dates.includes(today)) goDate(today); else toNow();
 });
 $('#dPick').addEventListener('change', e => { const v = e.target.value; if (state.dates.includes(v)) goDate(v); else { e.target.value = state.date; } });
