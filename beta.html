@@ -43,6 +43,10 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
+/* font trial: body.f-pretendard / body.f-noto swap both the text and the number font (numbers keep equal widths via tabular-nums) */
+body.f-pretendard{--f-body:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-mono:var(--f-body)}
+body.f-noto{--f-body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-mono:var(--f-body)}
+body.f-pretendard,body.f-noto{font-variant-numeric:tabular-nums}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;padding-inline:16px;padding-block:0 32px}
 .wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 button,select,input{font:inherit;color:inherit}
@@ -484,6 +488,10 @@ tbody tr:hover td{background:var(--surface-2)}
 .betabadge{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:#5a3a00;background:#ffd25e;border:1px solid #e0b240;border-radius:3px;padding:1px 5px}
 .betatag{position:fixed;left:8px;bottom:8px;z-index:90;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:#d63b2f;border-radius:4px;padding:2px 6px;opacity:.85;pointer-events:none}
 @media (max-width:760px){.betatag{bottom:calc(var(--tabbar,0px) + 8px)}}
+.fontpick{position:fixed;right:10px;bottom:10px;z-index:80;display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:12px}
+.fontpick button{border:0;border-radius:6px;padding:5px 9px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.fontpick button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:760px){.fontpick{bottom:calc(var(--tabbar,0px) + 8px)}}
 /* /BETA-ONLY */
 /* phone (pv-on = the big view is open): it covers the whole screen; the board underneath is the same layout as on a computer */
 .pv-on{overflow:hidden}
@@ -612,7 +620,8 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
 <!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><a href="./">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
 <div class="wrap">
   <header class="bar">
-    <!--BETA-ONLY--><span class="betatag" title="디자인 테스트용 페이지 · 실제 보드는 index.html">TEST</span><!--/BETA-ONLY-->
+    <!--BETA-ONLY--><span class="betatag" title="디자인 테스트용 페이지 · 실제 보드는 index.html">TEST</span>
+    <div class="fontpick" role="group" aria-label="글꼴 비교 (테스트 페이지에만)"><button data-font="plex">IBM Plex</button><button data-font="pretendard">Pretendard</button><button data-font="noto">Noto Sans</button></div><!--/BETA-ONLY-->
     <span class="credit"><span id="collected"></span><a id="runNow" hidden href="https://github.com/heunzie/zappd_pdsjh/actions/workflows/collect.yml" target="_blank" rel="noopener" title="GitHub에 로그인한 관리자만 실행할 수 있어요. 열린 화면에서 Run workflow를 누르면 3~4분 뒤 반영돼요.">지금 수집 ↗</a><span>2026 TV식품컨텐츠팀 막내 피디 둘</span></span>
     <div class="brand"><span class="onair off" id="onair">OFF AIR</span><h1>NS 재핑 보드</h1><!--BETA-ONLY--><span class="betabadge">TEST</span><!--/BETA-ONLY--></div>
     <span class="clock" id="clock">--:--</span>
@@ -1154,6 +1163,22 @@ function epgSwitches(from, to, skip) {
   return [...byMin.entries()].map(([min, list]) => ({min, s: list[0].s, list}));
 }
 
+// ---------- font trial (test page picker; ?font=pretendard|noto also works) ----------
+const FONTS = {
+  pretendard: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
+  noto: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap',
+};
+function setFont(f) {
+  if (!FONTS[f]) f = 'plex';
+  if (FONTS[f] && !document.querySelector(`link[data-font="${f}"]`)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FONTS[f]; l.dataset.font = f; document.head.appendChild(l); }
+  document.body.classList.toggle('f-pretendard', f === 'pretendard'); document.body.classList.toggle('f-noto', f === 'noto');
+  document.querySelectorAll('.fontpick [data-font]').forEach(b => b.setAttribute('aria-pressed', b.dataset.font === f));
+  try { localStorage.setItem('zap.font', f); } catch (e) {}
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (state.date) render(); });
+}
+(() => { let f = new URLSearchParams(location.search).get('font'); if (!f && document.querySelector('.fontpick')) try { f = localStorage.getItem('zap.font'); } catch (e) {}
+  setFont(f || 'plex');
+  document.querySelectorAll('.fontpick [data-font]').forEach(b => b.addEventListener('click', () => setFont(b.dataset.font))); })();
 // ---------- detail ----------
 let detailPool = null, detailIdx = null;
 function openDetail(idx, pool, asHtml) {
