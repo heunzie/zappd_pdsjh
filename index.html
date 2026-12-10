@@ -591,6 +591,7 @@ body{font-feature-settings:"tnum";font-variant-numeric:tabular-nums;letter-spaci
 h1,h2,h3{letter-spacing:-.02em}
 .mono,.clock,.onair,.rail .h,.blk .t,.tl-head.corner,.lu-it .tm,.lu-ns .t{letter-spacing:0}
 .onair{letter-spacing:.1em;display:inline-block;box-sizing:border-box;min-width:64px;text-align:center;text-indent:.1em} /* ON AIR / OFF AIR 길이가 달라도 자리 고정 → 옆 메뉴가 안 움직임 */
+.brand .mark{width:26px;height:26px;flex:none;border-radius:6px;box-shadow:0 1px 4px -1px rgba(0,0,0,.3)} /* 보드 아이콘 (동료 제작) */
 .onair.off{color:#fff;font-size:11px;font-weight:600} /* 가격 할인율 글자 .off(주황·크게)와 이름이 겹쳐 OFF AIR만 주황·큰 글자가 되던 것 막음 */
 :root[data-theme="dark"] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}
@@ -635,7 +636,7 @@ body:not(.pv-on) .zpop .zprog{animation:popin .2s var(--snap)}
 <div class="wrap">
   <header class="bar">
     <span class="credit"><span id="collected"></span><a id="runNow" hidden href="https://github.com/heunzie/zappd_pdsjh/actions/workflows/collect.yml" target="_blank" rel="noopener" title="GitHub에 로그인한 관리자만 실행할 수 있어요. 열린 화면에서 Run workflow를 누르면 3~4분 뒤 반영돼요.">지금 수집 ↗</a><span>2026 TV식품컨텐츠팀 막내 피디 둘</span></span>
-    <div class="brand"><span class="onair off" id="onair">OFF AIR</span><h1>NS 재핑 보드</h1></div>
+    <div class="brand"><img class="mark" src="assets/main-icon-128.png" alt="" width="26" height="26"><span class="onair off" id="onair">OFF AIR</span><h1>NS 재핑 보드</h1></div>
     <span class="clock" id="clock">--:--</span>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-epg" aria-selected="true" data-view="epg">재핑 타임라인</button>
