@@ -598,6 +598,10 @@ h1,h2,h3{letter-spacing:-.02em}
 .tabs .tablink::before{content:"";width:1px;height:14px;background:var(--line);margin:0 12px 0 -14px}
 .tabs .tablink:hover{color:var(--ink)}
 @media (max-width:760px){.tabs .tablink{display:none}}
+/* 세부 메뉴(채널 순서·TV/데이터)는 PC에선 첫 줄 메뉴 바로 옆, 폰에선 둘째 줄 (JS가 옮김). 첫 줄이 좁으면 긴 이름을 줄임 */
+.subopts{display:flex;align-items:center;gap:8px;min-width:0}
+.subopts:empty{display:none}
+@media (max-width:1360px){.subopts .lg{display:none}}
 /* 메뉴: 한 칸 안에 버튼을 모으고, 누른 버튼으로 흰 바탕이 미끄러져 옮겨감 (살짝 튕김) */
 .tabs,.seg{position:relative;display:inline-flex;flex-wrap:nowrap;gap:0;padding:3px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,var(--surface-2));overflow:visible}
 .tab,.seg button{position:relative;z-index:1;border:0;background:transparent!important;color:var(--muted);border-radius:9px;transition:color .25s,transform .2s}
@@ -624,6 +628,7 @@ h1,h2,h3{letter-spacing:-.02em}
       <button class="tab" role="tab" id="tab-lineup" aria-selected="false" data-view="lineup">NS 기준 비교</button>
       <a class="tablink" href="scm.html" target="_blank" rel="noopener" title="NS 방송 상품이 앞뒤 일주일 안에 경쟁 홈쇼핑에서 방송됐는지 + 상품 검색 (새 탭)">상품별 방송 이력 ↗</a>
     </div>
+    <div class="subopts" id="subopts"></div>
     <span class="spacer"></span>
     <button class="minibtn hot" id="newData" hidden title="새 수집 결과를 불러와요">새 데이터 반영</button>
     <div class="subrow">
@@ -1576,6 +1581,13 @@ boot();
   };
   new ResizeObserver(set).observe(bar); set();
   for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { window.__luTarget = null; }, {passive: true});
+})();
+// 세부 메뉴 자리: PC는 첫 줄 메뉴 옆(#subopts), 폰은 둘째 줄 맨 앞(.subrow)
+(function () {
+  const mq = matchMedia('(min-width:761px)'), box = document.getElementById('subopts'), row = document.querySelector('.subrow');
+  const move = () => { const segs = [document.getElementById('epgOrder'), document.getElementById('setSeg')];
+    if (mq.matches) segs.forEach(x => box.appendChild(x)); else segs.reverse().forEach(x => row.prepend(x)); };
+  move(); mq.addEventListener('change', move);
 })();
 // 메뉴 흰 바탕: 선택이 바뀌면(탭·TV/데이터·채널 순서·시간 눈금 등) 누른 버튼 자리로 옮김
 (function () {
