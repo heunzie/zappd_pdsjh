@@ -7,9 +7,7 @@
 </head>
 <body>
 <title>[테스트] NS 재핑 보드</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" data-font="pretendard" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
@@ -17,6 +15,13 @@
 <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#07101d" media="(prefers-color-scheme: dark)">
 <style>
+/* Type (Pretendard only): numbers keep equal widths (tabular-nums), body text a hair tighter, headings tighter still,
+   small grey labels at normal spacing; text is smoothed thin only on dark backgrounds (on light it would look faint) */
+body{letter-spacing:-.01em;font-feature-settings:"tnum"}
+h1,h2,h3,.zh,.nb-title{letter-spacing:-.02em}
+.mono,.t,.zt,.grp,.kt,.lab,.quiet{letter-spacing:0}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale} }
+:root[data-theme="dark"] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 /* Layout: control-room board. A thin on-air bar, tabbed views; the timeline is one scroll box with sticky channel headers and a sticky timecode rail. */
 :root{
   /* 재핑보드 디자인 토큰 (iOS Theme.swift와 같은 값) — "송출실의 하늘": 따뜻한 흰 바탕, 위쪽 하늘 안개, 노을빛 한 점.
@@ -28,9 +33,9 @@
   --mist:#dce5eb; --glow:#f2c97a; --tint:#b4791f; --rival:rgba(242,201,122,.26); --glass:rgba(255,255,255,.72); --glass-clear:rgba(255,255,255,.5); --rim:rgba(255,255,255,.95); --sun-core:rgba(255,251,240,.9); --glow-a:.5; --glow-b:.16;
   --ch-nsmall:#0a2042; --ch-gsshop:#5e8a3a; --ch-cjmall:#7a5aa6; --ch-lotteimall:#b54a4a; --ch-hmall:#2f7466; --ch-hnsmall:#c27a3a; --ch-immall:#3b67a8;
   --ch-nsmallplus:#0a2042; --ch-gsmyshop:#5e8a3a; --ch-cjmallplus:#7a5aa6; --ch-lotteonetv:#b54a4a; --ch-hmallplus:#2f7466; --ch-kshop:#a84b44; --ch-kshopplus:#8a5530; --ch-bshop:#c0583f; --ch-ssgshop:#9c4c78; --ch-shopnt:#5f55a8; --ch-wshop:#3a7c96;
-  /* 글꼴은 테스트 페이지의 글꼴 비교(IBM Plex / Pretendard / Noto Sans)를 따름 */
-  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --f-index:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* 글꼴은 Pretendard 하나 (숫자도 같은 글꼴, 폭 고정) */
+  --f-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:var(--f-body); --f-index:var(--f-body);
   --ppm:2px; /* timeline pixels per minute */
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -55,10 +60,6 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-/* font trial: body.f-pretendard / body.f-noto swap both the text and the number font (numbers keep equal widths via tabular-nums) */
-body.f-pretendard{--f-body:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-mono:var(--f-body)}
-body.f-noto{--f-body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-mono:var(--f-body)}
-body.f-pretendard,body.f-noto{font-variant-numeric:tabular-nums}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;padding-inline:16px;padding-block:0 32px}
 .wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 button,select,input{font:inherit;color:inherit}
@@ -99,8 +100,8 @@ button{cursor:pointer}
   .bar .tab{padding:5px 10px;font-size:12.5px;white-space:nowrap;flex:none}
   .bar .setseg button{padding:4px 10px}
   #view-timeline > .tl-legend, #view-lineup > .tl-legend{display:none}
-  .nowline span{font-size:9px;padding:0 3px;top:-8px}
-  .tl-head.corner .nowtag{font-size:9px;padding:0 2px}
+  .nowline span{font-size:10px;padding:0 3px;top:-8px}
+  .tl-head.corner .nowtag{font-size:10px;padding:0 2px}
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .onair{font-family:var(--f-mono);font-weight:600;font-size:11px;letter-spacing:.12em;padding:3px 7px;border-radius:3px;background:var(--now);color:#fff}
@@ -219,19 +220,19 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 @media (max-width:760px){
   .tl-head{padding:6px 5px;font-size:12px;gap:4px}
   .tl-head.own{font-size:12.5px}
-  .tl-head .kt,.tl-head .grp{font-size:9.5px}
-  .rail .h{font-size:9.5px;padding-right:3px}
+  .tl-head .kt,.tl-head .grp{font-size:10px}
+  .rail .h{font-size:10px;padding-right:3px}
   .blk{left:2px;right:2px;padding:3px 5px;font-size:11.5px}
-  .blk .t{font-size:9.5px;gap:4px}
+  .blk .t{font-size:10px;gap:4px}
   .blk.own{padding:3px 5px;border-width:1.5px;border-left-width:4px;font-size:11.5px}
-  .blk.own .t{font-size:9.5px}
+  .blk.own .t{font-size:10px}
   .blk.own .nm{font-size:12px;line-height:1.3;-webkit-line-clamp:3}
   .blk.own .pline{font-size:11px}
   .blk.own .pline .big{font-size:12.5px}
   .ep{left:2px;right:2px;padding:3px 5px;font-size:11.5px}
   /* phones: start time small, NS price kept; other details come up when a broadcast is tapped */
   .tl .blk .chips, .tl .blk:not(.own) .pline, .tl .blk.tiny .t, .tl .ep.tiny .t{display:none}
-  .tl .blk .t, .tl .ep .t{font-size:9.5px;line-height:1.2}
+  .tl .blk .t, .tl .ep .t{font-size:10px;line-height:1.2}
   .tl .blk .nm, .tl .blk.own .nm{-webkit-line-clamp:5;font-size:12px;line-height:1.3}
   .tl .blk.own .nm{font-weight:700}
   .tl .blk.short .nm, .tl .blk.own.short .nm{-webkit-line-clamp:2}
@@ -244,7 +245,7 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 .blk.clash{background:var(--warn-soft);border-color:var(--warn);border-left-color:var(--warn);border-width:2px 2px 2px 3px}
 .blk.near{background:var(--caution-soft);border-color:var(--caution);border-style:dashed;border-left-style:solid;border-left-color:var(--caution)}
 .blk .t{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
-.src{font-family:var(--f-body);font-size:9.5px;font-weight:600;line-height:14px;padding:0 4px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.src{font-family:var(--f-body);font-size:10px;font-weight:600;line-height:14px;padding:0 4px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .gapblk{position:absolute;left:4px;right:4px;border:1px dashed var(--line);border-radius:6px;background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--line) 40%,transparent) 6px 12px);color:var(--muted);font-size:11px;line-height:1.35;padding:4px 6px;overflow:hidden}
 .blk .nm{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .blk .cat{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -478,7 +479,7 @@ tbody tr:hover td{background:var(--surface-2)}
 #hovercard .hc-t{font-weight:600;margin:1px 0 3px}
 #hovercard .hc-n{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
 #hovercard .hc-note{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;line-height:1.45;opacity:.92;white-space:pre-line}
-.rr{display:inline-block;font-size:9.5px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-right:4px;line-height:1.35;vertical-align:1px}
+.rr{display:inline-block;font-size:10px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-right:4px;line-height:1.35;vertical-align:1px}
 .zb .zn.one{-webkit-line-clamp:1}
 .zb .zs{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hovercard .hc-p{margin-top:4px;font-weight:700}
@@ -500,10 +501,6 @@ tbody tr:hover td{background:var(--surface-2)}
 .betabadge{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:#5a3a00;background:#ffd25e;border:1px solid #e0b240;border-radius:3px;padding:1px 5px}
 .betatag{position:fixed;left:8px;bottom:8px;z-index:90;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:#d63b2f;border-radius:4px;padding:2px 6px;opacity:.85;pointer-events:none}
 @media (max-width:760px){.betatag{bottom:calc(var(--tabbar,0px) + 8px)}}
-.fontpick{position:fixed;right:10px;bottom:10px;z-index:80;display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:12px}
-.fontpick button{border:0;border-radius:6px;padding:5px 9px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
-.fontpick button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-@media (max-width:760px){.fontpick{bottom:calc(var(--tabbar,0px) + 8px)}}
 /* /BETA-ONLY */
 /* phone (pv-on = the big view is open): it covers the whole screen; the board underneath is the same layout as on a computer */
 .pv-on{overflow:hidden}
@@ -519,7 +516,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .pv-on .zr,.pv-on .ztrack{min-height:40px}
 .pv-on .zaxis,.pv-on .zaxis .ztrack{min-height:34px}
 .pv-on .zaxis .ztrack span{top:3px;font-size:10px}
-.pv-on .zaxis .ztrack span[class]{top:auto;bottom:1px;font-size:9.5px}
+.pv-on .zaxis .ztrack span[class]{top:auto;bottom:1px;font-size:10px}
 .pv-on .subrow{flex-wrap:nowrap}
 .pv-on .subrow .datepick{flex:1 1 auto;order:1;min-width:0}
 .pv-on .subrow .gonow{order:2;margin-left:0}
@@ -538,7 +535,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .zctl button{width:28px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:17px;font-weight:600;line-height:1;padding:0;color:var(--ink)}
 .pv-on #zpanel .zscroll:not(.zdetail){touch-action:pan-x pan-y}
 .zctl button:disabled{opacity:.35}
-.zlv{font-size:9.5px;color:var(--muted);line-height:1}
+.zlv{font-size:10px;color:var(--muted);line-height:1}
 .pvz .zb .zt{display:block;font-size:10px}
 /* channel names stay above the bars when the grid slides sideways */
 .zl{z-index:4}.zr.zref{z-index:5}.zaxis{z-index:6}
@@ -630,7 +627,7 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
 /* ===================== 2차 재설계 (iOS 재핑보드와 같은 디자인) =====================
    토큰은 위 :root 한 곳. 하늘 배경 · 유리 패널 · 누르는 느낌 · 표시등 · 지금 표시 · 유사 경쟁상품(호박색) */
 :root{--spring:linear(0,.1 3%,.5 12%,.82 22%,.97 33%,1.012 43%,1.016 52%,1.004 70%,1);--snap:cubic-bezier(.2,.9,.25,1);--rise:cubic-bezier(.22,1,.36,1)}
-body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
+body{font-variant-numeric:tabular-nums;position:relative;isolation:isolate}
 /* 하늘 배경: 위쪽 안개 + 오른쪽 위 노을빛 한 점이 천천히 숨쉰다 */
 .sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
 .sky::before{content:"";position:absolute;left:0;right:0;top:0;height:380px;background:linear-gradient(180deg,color-mix(in srgb,var(--mist) 95%,transparent),color-mix(in srgb,var(--mist) 45%,transparent) 55%,transparent)}
@@ -787,7 +784,7 @@ h1{font-weight:700;letter-spacing:-.02em}
 .thread .th-h b{font-size:13px;color:var(--ink)}
 .thread .th-h > span:not(#nLive){font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .thread .th-h .sp{flex:1}
-.ktag{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--now);border:1px solid currentColor;border-radius:4px;padding:0 5px;line-height:15px}
+.ktag{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--now);border:1px solid currentColor;border-radius:4px;padding:0 5px;line-height:15px}
 .glowbtn{border:0;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px -4px color-mix(in srgb,var(--glow) 90%,transparent)}
 .scrub{position:relative;height:78px}
 .scrub .sc{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;
@@ -835,7 +832,7 @@ h1{font-weight:700;letter-spacing:-.02em}
 .nrow .rb i{display:block;height:100%;border-radius:2px;background:var(--ink);width:0;transition:width .5s var(--snap),background-color .35s}
 .nrow.rival .rb i{background:var(--tint)}
 .nrow .nx{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ktl{font-size:9.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1px solid currentColor;border-radius:4px;padding:0 4px;line-height:14px;flex:none}
+.ktl{font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1px solid currentColor;border-radius:4px;padding:0 4px;line-height:14px;flex:none}
 .nempty{padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
 .nempty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
 /* 스크롤하면 화면 가장자리의 줄이 옅어지고 살짝 작아짐 */
@@ -863,8 +860,7 @@ h1{font-weight:700;letter-spacing:-.02em}
 <!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지 · 새 디자인</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><a href="https://heunzie.github.io/zappd_pdsjh/">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
 <div class="wrap">
   <header class="bar">
-    <!--BETA-ONLY--><span class="betatag" title="디자인 테스트용 페이지 · 실제 보드는 index.html">TEST</span>
-    <div class="fontpick" role="group" aria-label="글꼴 비교 (테스트 페이지에만)"><button data-font="plex">IBM Plex</button><button data-font="pretendard">Pretendard</button><button data-font="noto">Noto Sans</button></div><!--/BETA-ONLY-->
+    <!--BETA-ONLY--><span class="betatag" title="디자인 테스트용 페이지 · 실제 보드는 index.html">TEST</span><!--/BETA-ONLY-->
     <span class="credit"><span id="collected"></span><a id="runNow" hidden href="https://github.com/heunzie/zappd_pdsjh/actions/workflows/collect.yml" target="_blank" rel="noopener" title="GitHub에 로그인한 관리자만 실행할 수 있어요. 열린 화면에서 Run workflow를 누르면 3~4분 뒤 반영돼요.">지금 수집 ↗</a><span>2026 TV식품컨텐츠팀 막내 피디 둘</span></span>
     <div class="brand"><img class="mark" src="assets/icon-64.png" alt="" width="26" height="26"><span class="onair off" id="onair">OFF AIR</span><h1>NS 재핑 보드</h1><!--BETA-ONLY--><span class="betabadge">TEST</span><!--/BETA-ONLY--></div>
     <span class="clock" id="clock">--:--</span>
@@ -1315,7 +1311,7 @@ let zapTick = 10; try { if (localStorage.getItem('zap.tick') === '5') zapTick = 
 function syncTick() { document.querySelectorAll('[data-tick]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.tick === zapTick))); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-tick]'); if (!t) return; e.preventDefault(); zapTick = +t.dataset.tick; try { localStorage.setItem('zap.tick', zapTick); } catch (er) {} syncTick(); });
 document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.expm')) syncTick(); }, true);
-const SHEET_CSS = `.zs{font-family:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#15202a;background:#fff;width:1100px;padding:18px 20px;box-sizing:border-box}
+const SHEET_CSS = `.zs{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums;color:#15202a;background:#fff;width:1100px;padding:18px 20px;box-sizing:border-box}
 .zs *{box-sizing:border-box}
 .zs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
 .zs-t1{font-size:13px;color:#5b6976}
@@ -1330,7 +1326,7 @@ const SHEET_CSS = `.zs{font-family:"IBM Plex Sans KR","Malgun Gothic","Apple SD 
 .zs-ax{min-height:46px;border-bottom:1px solid #c9d2d8}
 .zs-tk{position:absolute;bottom:0;height:6px;border-left:1px solid #c9d2d8}
 .zs-tk.lb{height:46px;border-left-color:#e1e6ea}
-.zs-tk span{position:absolute;top:3px;left:4px;font-family:"IBM Plex Mono",Consolas,monospace;font-size:12px;color:#5b6976;white-space:nowrap}
+.zs-tk span{position:absolute;top:3px;left:4px;font-size:12px;color:#5b6976;white-space:nowrap}
 .zs-ns{min-height:44px;border-bottom:1px solid #c9d2d8}
 .zs-ns .zs-l{color:#0a7564}
 .zs-b{position:absolute;z-index:2;top:4px;bottom:4px;border-radius:4px;background:rgba(236,240,243,.78);padding:0 7px;overflow:hidden;font-size:12.5px;line-height:1.2;display:flex;align-items:center;white-space:nowrap}
@@ -1342,16 +1338,16 @@ const SHEET_CSS = `.zs{font-family:"IBM Plex Sans KR","Malgun Gothic","Apple SD 
 .zs-slot{position:absolute;top:0;bottom:0;border-left:2px solid #0a7564;border-right:2px solid #0a7564}
 .zs-ln{position:absolute;top:44px;bottom:0;border-left:1.5px dashed #e3a27c}
 .zs-ln.big{border-left:2.5px solid #c2410c}
-.zs-sw{position:absolute;z-index:4;top:-19px;transform:translateX(-50%);font-family:"IBM Plex Mono",Consolas,monospace;font-size:11px;font-weight:700;color:#c2410c;background:#fff;padding:0 2px;line-height:14px}
+.zs-sw{position:absolute;z-index:4;top:-19px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#c2410c;background:#fff;padding:0 2px;line-height:14px}
 .zs-sw.big{color:#fff;background:#c2410c;border-radius:3px;padding:0 4px}
 .zs-pt{margin-top:16px}
 .zs-ph{font-size:14px;font-weight:700;margin-bottom:6px}
 .zs-ph span{font-weight:400;color:#5b6976;font-size:12.5px;margin-left:6px}
 .zs-pts{columns:2;column-gap:28px;column-rule:1px solid #edf0f2;border-top:2px solid #15202a;font-size:12.5px}
 .zs-pi{display:grid;grid-template-columns:52px 34px 1fr;gap:0 6px;padding:5px 4px;border-bottom:1px solid #e1e6ea;break-inside:avoid;page-break-inside:avoid}
-.zs-pi .tm{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:700;font-size:13.5px;line-height:1.3}
+.zs-pi .tm{font-weight:700;font-size:13.5px;line-height:1.3}
 .zs-pi .tm small{display:block;font-weight:400;font-size:10.5px;color:#7a8894}
-.zs-pi .n{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:700;color:#c2410c;line-height:1.55}
+.zs-pi .n{font-weight:700;color:#c2410c;line-height:1.55}
 .zs-pi.big{background:#fff4ec}
 .zs-pt .pc{display:block;line-height:1.55}
 .zs-pt .pc b{display:inline-block;min-width:50px}
@@ -1410,7 +1406,7 @@ async function zapSheetExport(kind, list) {
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
     } else {
       const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
-      f.contentDocument.write(`<!doctype html><html><head><meta charset="utf-8"><title>세부 재핑 ${state.date}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+      f.contentDocument.write(`<!doctype html><html><head><meta charset="utf-8"><title>세부 재핑 ${state.date}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
         <style>@page{size:A4 landscape;margin:7mm}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}${SHEET_CSS}.zs{width:100%;padding:0;break-after:page;page-break-after:always}.zs:last-child{break-after:auto;page-break-after:auto}.zs-g{break-inside:avoid}.zs-pi{break-inside:avoid}.zs-r{min-height:32px}.zs-ax{min-height:46px}.zs-ns{min-height:40px}.zs-h{margin-bottom:8px}.zs-pt{margin-top:10px}.zs-f{margin-top:4px}</style></head><body>${html}</body></html>`);
       f.contentDocument.close();
       try { await Promise.race([f.contentDocument.fonts.ready, new Promise(ok => setTimeout(ok, 2500))]); } catch (er) {}
@@ -1439,22 +1435,6 @@ function epgSwitches(from, to, skip) {
   return [...byMin.entries()].map(([min, list]) => ({min, s: list[0].s, list}));
 }
 
-// ---------- font trial (test page picker; ?font=pretendard|noto also works) ----------
-const FONTS = {
-  pretendard: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
-  noto: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap',
-};
-function setFont(f) {
-  if (!FONTS[f] && f !== 'plex') f = 'pretendard';
-  if (FONTS[f] && !document.querySelector(`link[data-font="${f}"]`)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FONTS[f]; l.dataset.font = f; document.head.appendChild(l); }
-  document.body.classList.toggle('f-pretendard', f === 'pretendard'); document.body.classList.toggle('f-noto', f === 'noto');
-  document.querySelectorAll('.fontpick [data-font]').forEach(b => b.setAttribute('aria-pressed', b.dataset.font === f));
-  try { localStorage.setItem('zap.font', f); } catch (e) {}
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (state.date) render(); });
-}
-(() => { let f = new URLSearchParams(location.search).get('font'); if (!f && document.querySelector('.fontpick')) try { f = localStorage.getItem('zap.font'); } catch (e) {}
-  setFont(f || 'pretendard');
-  document.querySelectorAll('.fontpick [data-font]').forEach(b => b.addEventListener('click', () => setFont(b.dataset.font))); })();
 
 // ---------- 유사 경쟁상품 (iOS Similarity.swift와 같은 규칙) ----------
 // 같은 시간대 NS 방송 상품명과 타사 상품명에서 뜻있는 낱말을 뽑아 겹치면 "유사 · 낱말"로 띄운다.
