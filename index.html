@@ -591,6 +591,7 @@ body{font-feature-settings:"tnum";font-variant-numeric:tabular-nums;letter-spaci
 h1,h2,h3{letter-spacing:-.02em}
 .mono,.clock,.onair,.rail .h,.blk .t,.tl-head.corner,.lu-it .tm,.lu-ns .t{letter-spacing:0}
 .onair{letter-spacing:.1em;display:inline-block;box-sizing:border-box;min-width:64px;text-align:center;text-indent:.1em} /* ON AIR / OFF AIR 길이가 달라도 자리 고정 → 옆 메뉴가 안 움직임 */
+.onair.off{color:#fff;font-size:11px;font-weight:600} /* 가격 할인율 글자 .off(주황·크게)와 이름이 겹쳐 OFF AIR만 주황·큰 글자가 되던 것 막음 */
 :root[data-theme="dark"] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}
 /* 메뉴 안의 '상품별 방송 이력 ↗' (새 탭으로 열리는 링크라 흰 바탕은 안 옮겨감) */
