@@ -587,6 +587,19 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
 .scmlink{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center}
 .scmlink:hover{border-style:solid;background:var(--surface)}
 @media (max-width:760px){.scmlink{display:none}}
+/* 메뉴: 한 칸 안에 버튼을 모으고, 누른 버튼으로 흰 바탕이 미끄러져 옮겨감 (살짝 튕김) */
+.tabs,.seg{position:relative;display:inline-flex;flex-wrap:nowrap;gap:0;padding:3px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,var(--surface-2));overflow:visible}
+.tab,.seg button{position:relative;z-index:1;border:0;background:transparent!important;color:var(--muted);border-radius:9px;transition:color .25s,transform .2s}
+.tab{padding:6px 14px}
+.tab[aria-selected="true"],.seg button[aria-pressed="true"]{color:var(--ink)!important;background:transparent!important;border-color:transparent}
+.tab:hover,.seg button:hover{color:var(--ink)}
+.tab:active,.seg button:active{transform:scale(.96)}
+.menu-thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:9px;background:var(--surface);box-shadow:0 1px 3px rgba(17,17,19,.14),0 0 0 .5px rgba(17,17,19,.05);pointer-events:none;opacity:0;
+  transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1),opacity .2s}
+:root[data-theme="dark"] .menu-thumb{background:color-mix(in srgb,var(--ink) 16%,var(--surface))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .menu-thumb{background:color-mix(in srgb,var(--ink) 16%,var(--surface))}}
+@media (prefers-reduced-motion:reduce){.menu-thumb{transition:none}}
+@media (max-width:760px){ .bar .tabs{overflow-x:auto} }
 </style>
 
 <div class="wrap">
@@ -1552,6 +1565,23 @@ boot();
   };
   new ResizeObserver(set).observe(bar); set();
   for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { window.__luTarget = null; }, {passive: true});
+})();
+// 메뉴 흰 바탕: 선택이 바뀌면(탭·TV/데이터·채널 순서·시간 눈금 등) 누른 버튼 자리로 옮김
+(function () {
+  const place = (instant) => document.querySelectorAll('.tabs,.seg').forEach(g => {
+    let th = g.querySelector(':scope > .menu-thumb');
+    if (!th) { th = document.createElement('span'); th.className = 'menu-thumb'; th.setAttribute('aria-hidden', 'true'); g.prepend(th); instant = true; }
+    const b = g.querySelector(':scope > [aria-selected="true"],:scope > [aria-pressed="true"]');
+    if (!b || !b.offsetWidth) { th.style.opacity = 0; th.dataset.off = '1'; return; }
+    const jump = instant || th.dataset.off; if (jump) th.style.transition = 'none';
+    th.style.opacity = 1; th.style.width = b.offsetWidth + 'px'; th.style.transform = `translateX(${b.offsetLeft}px)`; delete th.dataset.off;
+    if (jump) { void th.offsetWidth; th.style.transition = ''; }
+  });
+  let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; place(false); }); };
+  new MutationObserver(later).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'hidden']});
+  addEventListener('resize', () => place(true));
+  if (document.fonts) document.fonts.ready.then(() => place(true));
+  place(true);
 })();
 </script>
 </body>
