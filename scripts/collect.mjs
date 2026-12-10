@@ -507,6 +507,10 @@ async function main() {
     const m = f.match(/^(?:t-)?(\d{4}-\d{2}-\d{2})\.json$/);
     if (m && !keep.has(m[1])) fs.unlinkSync(path.join(DATA, f));
   }
+  // 상품명 정리(scripts/tidy-name.mjs): 새로 저장한 날짜 파일에 tn·tb·tt·ts·tr만 덧붙인다 (n 등 기존 항목은 그대로).
+  // 덧붙이는 항목이라, 정리 코드에 문제가 생겨도 수집 결과는 그대로 저장되고 summary.tidy에 오류만 남는다.
+  try { const { tidyData } = await import('./tidy-name.mjs'); summary.tidy = tidyData(DATA); }
+  catch (e) { summary.tidy = { error: String(e).slice(0, 200) }; log('tidy failed', e); }
   const tdates = fs.readdirSync(DATA).map(f => (f.match(/^t-(\d{4}-\d{2}-\d{2})\.json$/) || [])[1]).filter(Boolean).sort().reverse();
   writeJson(path.join(DATA, 'index.json'), { dates: [...keep].sort().reverse(), tdates, updatedAt: nowIso(), last: summary });
   log('summary', JSON.stringify(summary));

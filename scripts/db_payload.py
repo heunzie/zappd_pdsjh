@@ -20,8 +20,18 @@ def size(o):
     return len(json.dumps(o, ensure_ascii=False, separators=(',', ':')).encode())
 
 
+# 상품명 정리 항목(scripts/tidy-name.mjs)은 덧붙인 것이라, 넘치면 원래 항목보다 먼저 뺀다
+TIDY_STEPS = (('op', 'tn'), ('item', 'tr'), ('item', 'tt'), ('item', 'ts'), ('item', 'tn'), ('item', 'tb'))
+
+
 def trim(doc):
     doc = json.loads(json.dumps(doc))
+    for where, field in TIDY_STEPS:
+        if size(doc) <= LIMIT:
+            return doc
+        for i in doc['items']:
+            for x in (i.get('op') or [] if where == 'op' else [i]):
+                x.pop(field, None)
     for cap in (6, 4, 2, 0):
         if size(doc) <= LIMIT:
             return doc
