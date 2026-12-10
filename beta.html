@@ -785,7 +785,7 @@ h1{font-weight:700;letter-spacing:-.02em}
 .hero .nx{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .swap{animation:swap .45s var(--rise)}
 @keyframes swap{from{opacity:0;transform:translateY(6px)}}
-/* 가운데: 재핑 실 + 10분 눈금자 */
+/* 가운데: 재핑 실 + 5분 눈금자 */
 .thread{padding:12px 0 6px}
 .thread .th-h{display:flex;align-items:center;gap:8px;padding:0 18px;min-height:26px}
 .thread .th-h b{font-size:13px;color:var(--ink)}
@@ -801,9 +801,10 @@ h1{font-weight:700;letter-spacing:-.02em}
 .scrub .track{position:relative;height:78px}
 .scrub svg{position:absolute;left:0;top:4px;overflow:visible;pointer-events:none}
 .scrub .ticks{position:absolute;left:0;top:0;bottom:0;display:flex}
-.scrub .tk{flex:none;width:16px;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding-bottom:3px}
+.scrub .tk{flex:none;width:10px;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding-bottom:3px}
 .scrub .tk i{display:block;width:1px;height:4px;background:var(--ink3)}
 .scrub .tk.h30 i{height:7px}
+.scrub .tk.m5 i{height:2.5px;opacity:.6}
 .scrub .tk.h i{height:10px;width:1.2px;background:var(--muted)}
 .scrub .tk span{font-size:10px;font-weight:500;color:var(--muted);height:12px;line-height:12px;white-space:nowrap}
 .scrub .tk span.nx{color:var(--tint)}
@@ -965,7 +966,6 @@ function useSet(k) {
   CH = [...SETS.tv.ch, ...SETS.tc.ch.map(c => ({...c, own: false}))];
   OWN = SETS.tv.own; CHORD = Object.fromEntries(CH.map((c, i) => [c.id, i]));
   state.chOn = new Set(CH.map(c => c.id));
-  document.querySelectorAll('#setSeg [data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === state.set)));
   try { localStorage.setItem('zap.set', state.set); } catch (e) {}
 }
 const NEAR_MIN = 120;
@@ -1032,7 +1032,7 @@ const ownOps = it => { const ops = it.op || []; return ops.some(o => o.rb) ? ops
 const otherOps = it => (it.op || []).filter(o => o.rb && o.rb !== `${it.d}T${it.s}`);
 const opCount = it => (it.op || []).some(o => o.rb) ? ownOps(it).length : Math.max(it.opn || 0, (it.op || []).length);
 
-let state = {dates: [], date: null, day: null, docs: {tv: null, tc: null}, items: [], tvItems: [], set: 'tv', view: 'timeline', mode: 'cards', sort: {k: 's', dir: 1}, chOn: new Set()};
+let state = {dates: [], date: null, day: null, docs: {tv: null, tc: null}, items: [], tvItems: [], set: 'tv', tlSet: (() => { try { return localStorage.getItem('zap.tlset') === 'tc' ? 'tc' : 'tv'; } catch (e) { return 'tv'; } })(), view: 'timeline', mode: 'cards', sort: {k: 's', dir: 1}, chOn: new Set()};
 useSet('all');
 try { const m = localStorage.getItem('zap.mode'); if (m === 'table' || m === 'cards') state.mode = m; } catch (e) {}
 let unsubDay = null;
@@ -1060,7 +1060,8 @@ function prep(items, OWN) {
 // options under the view tabs: channel order only matters to 재핑, TV/데이터 only to the shopping views
 function syncViewOpts() {
   const zap = state.view === 'epg', now = state.view === 'now';
-  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = true; // TV/데이터 전환 없음
+  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = state.view !== 'timeline'; // TV/데이터 나눠 보기는 경쟁사 편성표에서만
+  document.querySelectorAll('#setSeg [data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === state.tlSet)));
   $('#setNote').hidden = zap || now || !state.setMissing;
 }
 function setView(v) {
@@ -1191,11 +1192,14 @@ $('#lineup').addEventListener('click', e => {
 });
 
 // ---------- timeline ----------
+const CH_ALL = () => CH;
 function renderTimeline(items) {
   const H = DAY_END;
   const w = colW(); const tlEl = $('#tl'); tlEl.style.setProperty('--railw', w.rail + 'px');
   // column sizes come from the TV set (NS + 6 channels filling the screen), so 데이터홈쇼핑 keeps the same widths and scrolls sideways
   const nsW = nsColW(w), cW = w.narrow ? w.col : Math.max(w.col, Math.floor(gridUnit(w)));
+  // TV홈쇼핑 / 데이터홈쇼핑 나눠 보기 (왼쪽 NS홈쇼핑 칸은 그대로)
+  const TCID = new Set(SETS.tc.ch.map(x => x.id)), CH = CH_ALL().filter(c => c.own || (state.tlSet === 'tc') === TCID.has(c.id));
   tlEl.style.gridTemplateColumns = `${w.rail}px ` + CH.map(c => c.own ? `${nsW}px` : `${cW}px`).join(' '); tlEl.style.minWidth = `${w.rail + nsW + (CH.length - 1) * cW}px`;
   const ktNo = id => (KT_LINEUP.find(r => r[2] === id) || [])[0], ktTag = id => ktNo(id) === undefined ? '' : ` <span class="kt">${ktNo(id)}</span>`;
   let html = `<div class="tl-head corner">KST</div>` + CH.map(c => c.own
@@ -1480,10 +1484,10 @@ const RV_SVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5h8M6.
 const rtag = k => k ? `<span class="rtag" title="같은 시간 NS 방송과 겹치는 낱말: ${esc(k)}">${RV_SVG}유사 · ${esc(k)}</span>` : '';
 
 // ---------- 지금 보드 ----------
-// 위: NS 방송을 큰 숫자(남은 분)와 상품명으로. 가운데: 하루를 가로지르는 "재핑 실" 위에서 10분 단위로 딱 걸리는 시간 눈금자.
+// 위: NS 방송을 큰 숫자(남은 분)와 상품명으로. 가운데: 하루를 가로지르는 "재핑 실" 위에서 5분 단위로 딱 걸리는 시간 눈금자.
 // 아래: 같은 시각 타사·방송을 번호 붙은 줄로. 같은 시간 NS와 낱말이 겹치는 유사 경쟁상품은 노을빛 바탕.
-const NB_STEP = 16, NB_TICKS = []; for (let m = DAY_START; m <= DAY_END; m += 10) NB_TICKS.push(m);
-const nbSnap = m => Math.min(DAY_END, Math.max(DAY_START, Math.floor(m / 10) * 10));
+const NB_MIN = 5, NB_STEP = 10, NB_TICKS = []; for (let m = DAY_START; m <= DAY_END; m += NB_MIN) NB_TICKS.push(m);
+const nbSnap = m => Math.min(DAY_END, Math.max(DAY_START, Math.floor(m / NB_MIN) * NB_MIN));
 let nb = {tick: null, following: true, kind: 'tv', pad: 0, sig: '', heroKey: null, user: false};
 const nbNowTick = () => nbSnap(viewMin());
 const nbMinute = () => { const lm = nowMin(); return nb.following ? (lm ?? nbNowTick()) : (nb.tick ?? nbNowTick()); };
@@ -1534,8 +1538,8 @@ function nbY(c, m, h) {
 function nbBuild() {
   const sc = $('#nSc'), tr = $('#nTrack'); if (!sc.clientWidth) return false;
   nb.pad = Math.max(0, (sc.clientWidth - NB_STEP) / 2);
-  const W = NB_TICKS.length * NB_STEP, H = 44, px = m => (m - DAY_START) / 10 * NB_STEP + NB_STEP / 2;
-  const c = {}; for (const s of epgSwitches(DAY_START, DAY_END)) { const k = nbSnap(s.min); c[k] = (c[k] || 0) + s.list.length; }
+  const W = NB_TICKS.length * NB_STEP, H = 44, px = m => (m - DAY_START) / NB_MIN * NB_STEP + NB_STEP / 2;
+  const c = {}; for (const s of epgSwitches(DAY_START, DAY_END)) { const k = Math.floor(s.min / 10) * 10; c[k] = (c[k] || 0) + s.list.length; }
   const pts = NB_TICKS.map(m => [px(m), nbY(c, m, H)]);
   let d = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
   for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i]; d += ` Q${ax} ${ay.toFixed(1)} ${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(1)}`; if (i === pts.length - 1) d += ` L${bx} ${by.toFixed(1)}`; }
@@ -1547,11 +1551,11 @@ function nbBuild() {
       <path d="${d}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/>
       ${split ? `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#nbPast)" class="past"/>` : ''}${nodes}</svg>
     ${lm !== null ? `<span class="nowmark" style="left:${nb.pad + px(lm)}px;top:${4 + nbY(c, lm, H)}px"></span>` : ''}
-    <div class="ticks" style="left:${nb.pad}px">${NB_TICKS.map(m => `<span class="tk ${m % 60 ? (m % 30 ? '' : 'h30') : 'h'}"><i></i><span class="${m >= 1440 ? 'nx' : ''}">${m % 60 ? '' : String(Math.floor(m / 60) % 24).padStart(2, '0')}</span></span>`).join('')}</div>`;
-  nb.sig = state.date + '|' + (state.nsList || []).length + '|' + sc.clientWidth + '|' + (lm !== null ? Math.floor(lm / 10) : '-');
+    <div class="ticks" style="left:${nb.pad}px">${NB_TICKS.map(m => `<span class="tk ${m % 60 ? (m % 30 ? (m % 10 ? 'm5' : '') : 'h30') : 'h'}"><i></i><span class="${m >= 1440 ? 'nx' : ''}">${m % 60 ? '' : String(Math.floor(m / 60) % 24).padStart(2, '0')}</span></span>`).join('')}</div>`;
+  nb.sig = state.date + '|' + (state.nsList || []).length + '|' + sc.clientWidth + '|' + (lm !== null ? Math.floor(lm / NB_MIN) : '-');
   return true;
 }
-const nbLeft = m => (m - DAY_START) / 10 * NB_STEP;
+const nbLeft = m => (m - DAY_START) / NB_MIN * NB_STEP;
 function nbScrollTo(m, smooth) { const sc = $('#nSc'); nb.prog = true; sc.scrollTo({left: nbLeft(m), behavior: smooth ? 'smooth' : 'instant'}); if (!smooth) { nb.tick = m; nbSync(); } }
 function nbSync() {
   $('#nNeedle').textContent = m2hm(nb.tick ?? nbNowTick());
@@ -1619,7 +1623,7 @@ function nbUpdate() {
 function nbShow(reset) {
   if (!state.date || state.view !== 'now') return;
   const lm = nowMin();
-  const sig = state.date + '|' + (state.nsList || []).length + '|' + $('#nSc').clientWidth + '|' + (lm !== null ? Math.floor(lm / 10) : '-');
+  const sig = state.date + '|' + (state.nsList || []).length + '|' + $('#nSc').clientWidth + '|' + (lm !== null ? Math.floor(lm / NB_MIN) : '-');
   if (reset) { const f = state.focus; nb.following = f == null; if (f != null) nb.tick = nbSnap(f); nb.heroKey = null; }
   if (sig !== nb.sig || reset) { if (!nbBuild()) return; nbScrollTo(nb.following ? nbNowTick() : (nb.tick ?? nbNowTick()), false); }
   else nbSync();
@@ -1638,7 +1642,7 @@ function nbGoNow() {
     clearTimeout(endT); endT = setTimeout(() => { nb.prog = false; nb.user = false; if (!nb.following && nb.tick === nbNowTick() && nowMin() !== null) { nb.following = true; state.focus = null; nbSync(); } }, 160);
   }, {passive: true});
   for (const ev of ['touchstart', 'pointerdown', 'wheel', 'keydown']) sc.addEventListener(ev, () => { nb.user = true; nb.prog = false; }, {passive: true});
-  // 마우스: 끌어서 넘기고, 놓으면 가장 가까운 10분 눈금에 딱 걸림. 휠은 10분씩.
+  // 마우스: 끌어서 넘기고, 놓으면 가장 가까운 5분 눈금에 딱 걸림. 휠은 5분씩.
   let drag = null;
   sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; drag = {x: e.clientX, l: sc.scrollLeft}; sc.classList.add('drag'); sc.setPointerCapture(e.pointerId); });
   sc.addEventListener('pointermove', e => { if (drag) sc.scrollLeft = drag.l - (e.clientX - drag.x); });
@@ -1948,7 +1952,9 @@ phoneMQ.addEventListener('change', () => { if (state.tvItems.length && !PHONE() 
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.id === 'closeSheet') return closeDetail();  const b = e.target.closest('[data-idx]'); if (b) openDetail(+b.dataset.idx, detailPool); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
-$('#setSeg').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b || b.dataset.set === state.set) return; useSet(b.dataset.set); placeThumbs(); state.luScrolled = false; closeDetail(); if (state.docs.tv || state.docs.tc) render(); });
+$('#setSeg').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b || b.dataset.set === state.tlSet) return;
+  state.tlSet = b.dataset.set; try { localStorage.setItem('zap.tlset', state.tlSet); } catch (e) {} syncViewOpts();
+  const sc = $('#tlScroll'), y = sc.scrollTop; if (state.items.length) { renderTimeline(state.items); requestAnimationFrame(() => requestAnimationFrame(() => { sc.scrollTop = y; sc.scrollLeft = 0; tick(); })); } });
 
 $('#dStrip').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) goDate(b.dataset.d); });
 $('#dPrev').addEventListener('click', () => { const a = [...state.dates].sort(); goDate(a[a.indexOf(state.date) - 1]); });
