@@ -1953,7 +1953,7 @@ $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.ta
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
 $('#setSeg').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b || b.dataset.set === state.tlSet) return;
-  state.tlSet = b.dataset.set; try { localStorage.setItem('zap.tlset', state.tlSet); } catch (e) {} syncViewOpts();
+  state.tlSet = b.dataset.set; try { localStorage.setItem('zap.tlset', state.tlSet); } catch (e) {} syncViewOpts(); placeThumbs();
   const sc = $('#tlScroll'), y = sc.scrollTop; if (state.items.length) { renderTimeline(state.items); requestAnimationFrame(() => requestAnimationFrame(() => { sc.scrollTop = y; sc.scrollLeft = 0; tick(); })); } });
 
 $('#dStrip').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) goDate(b.dataset.d); });
