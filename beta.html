@@ -7,54 +7,37 @@
 </head>
 <body>
 <title>[테스트] NS 재핑 보드</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" data-font="pretendard" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#07101d" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* Type (Pretendard only): numbers keep equal widths (tabular-nums), body text a hair tighter, headings tighter still,
-   small grey labels at normal spacing; text is smoothed thin only on dark backgrounds (on light it would look faint) */
-body{letter-spacing:-.01em;font-feature-settings:"tnum"}
-h1,h2,h3,.zh,.nb-title{letter-spacing:-.02em}
-.mono,.t,.zt,.grp,.kt,.lab,.quiet{letter-spacing:0}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale} }
-:root[data-theme="dark"] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 /* Layout: control-room board. A thin on-air bar, tabbed views; the timeline is one scroll box with sticky channel headers and a sticky timecode rail. */
 :root{
-  /* 재핑보드 디자인 토큰 (iOS Theme.swift와 같은 값) — "송출실의 하늘": 따뜻한 흰 바탕, 위쪽 하늘 안개, 노을빛 한 점.
-     색은 셋만: 호박색(지금·선택·유사) / 신호 빨강(ON AIR 하나) / 남색(NS 자리) */
-  --bg:#f6f6f4; --surface:#fbfbfa; --surface-2:#ecece9; --ink:#0a2042; --muted:#4f5a6a; --ink3:#b4bac4; --line:#dcdcd8;
-  --accent:#0a2042; --accent-ink:#ffffff; --accent-soft:#e3e9f1; --accent-text:#0a2042;
-  --warn:#b4791f; --warn-soft:#f9ecd2; --caution:#b4791f; --caution-soft:#faf1df;
-  --now:#e5371c; --shadow:0 10px 30px -12px rgba(17,17,19,.14),0 1px 2px rgba(17,17,19,.05);
-  --mist:#dce5eb; --glow:#f2c97a; --tint:#b4791f; --rival:rgba(242,201,122,.26); --glass:rgba(255,255,255,.72); --glass-clear:rgba(255,255,255,.5); --rim:rgba(255,255,255,.95); --sun-core:rgba(255,251,240,.9); --glow-a:.5; --glow-b:.16;
-  --ch-nsmall:#0a2042; --ch-gsshop:#5e8a3a; --ch-cjmall:#7a5aa6; --ch-lotteimall:#b54a4a; --ch-hmall:#2f7466; --ch-hnsmall:#c27a3a; --ch-immall:#3b67a8;
-  --ch-nsmallplus:#0a2042; --ch-gsmyshop:#5e8a3a; --ch-cjmallplus:#7a5aa6; --ch-lotteonetv:#b54a4a; --ch-hmallplus:#2f7466; --ch-kshop:#a84b44; --ch-kshopplus:#8a5530; --ch-bshop:#c0583f; --ch-ssgshop:#9c4c78; --ch-shopnt:#5f55a8; --ch-wshop:#3a7c96;
-  /* 글꼴은 Pretendard 하나 (숫자도 같은 글꼴, 폭 고정) */
-  --f-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --f-mono:var(--f-body); --f-index:var(--f-body);
+  --bg:#eef1f3; --surface:#ffffff; --surface-2:#f6f8f9; --ink:#15202a; --muted:#5b6976; --line:#d6dde2;
+  --accent:#0a7564; --accent-ink:#ffffff; --accent-soft:#dcefea;
+  --warn:#b8430b; --warn-soft:#fbe7da; --caution:#8a6a00; --caution-soft:#f6eecb;
+  --now:#d1291b; --shadow:0 1px 2px rgba(21,32,42,.06),0 4px 14px rgba(21,32,42,.06);
+  --ch-nsmall:#0a7564; --ch-gsshop:#4a7d1e; --ch-cjmall:#7b3fa8; --ch-lotteimall:#c0262f; --ch-hmall:#1f6a5c; --ch-hnsmall:#d1661a; --ch-immall:#2b5ea7;
+  --ch-nsmallplus:#0a7564; --ch-gsmyshop:#4a7d1e; --ch-cjmallplus:#7b3fa8; --ch-lotteonetv:#c0262f; --ch-hmallplus:#1f6a5c; --ch-kshop:#b3261e; --ch-kshopplus:#8a3b12; --ch-bshop:#d4442a; --ch-ssgshop:#a8326e; --ch-shopnt:#5b4bb5; --ch-wshop:#2f7f9e;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --ppm:2px; /* timeline pixels per minute */
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#07101d; --surface:#13223a; --surface-2:#1c2c44; --ink:#f2f5f9; --muted:#b0bccc; --ink3:#4a5b72; --line:#22344d;
-  --accent:#234a86; --accent-ink:#ffffff; --accent-soft:#13284a; --accent-text:#8fb4f0;
-  --warn:#e9b45c; --warn-soft:#3a2f1c; --caution:#e9b45c; --caution-soft:#2e2718;
-  --now:#ff5a3d; --shadow:0 10px 30px -12px rgba(0,0,0,.5);
-  --mist:#10213a; --glow:#f3cb84; --tint:#e9b45c; --rival:rgba(233,180,92,.18); --glass:rgba(22,38,61,.62); --glass-clear:rgba(22,38,61,.42); --rim:rgba(255,255,255,.18); --sun-core:rgba(247,220,166,.35); --glow-a:.26; --glow-b:.08;
-  --ch-nsmall:#8fb4f0; --ch-gsshop:#9cc77a; --ch-cjmall:#b59ae0; --ch-lotteimall:#ec8c8c; --ch-hmall:#6dc1af; --ch-hnsmall:#edb27a; --ch-immall:#8daee6;
-  --ch-nsmallplus:#8fb4f0; --ch-gsmyshop:#9cc77a; --ch-cjmallplus:#b59ae0; --ch-lotteonetv:#ec8c8c; --ch-hmallplus:#6dc1af; --ch-kshop:#e99a93; --ch-kshopplus:#ddaa7e; --ch-bshop:#f39a7e; --ch-ssgshop:#e89bc0; --ch-shopnt:#a9a0ec; --ch-wshop:#78bfd8;
+  --bg:#0e1418; --surface:#161f25; --surface-2:#1b262d; --ink:#e4ebef; --muted:#93a2ad; --line:#2a3741;
+  --accent:#3bbfa8; --accent-ink:#06201b; --accent-soft:#123029;
+  --warn:#f5894a; --warn-soft:#3a2216; --caution:#e2c15a; --caution-soft:#332b10;
+  --now:#ff6b5e; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  --ch-nsmall:#3bbfa8; --ch-gsshop:#8cc35a; --ch-cjmall:#b88ae0; --ch-lotteimall:#f07178; --ch-hmall:#5cc2ad; --ch-hnsmall:#f3a15e; --ch-immall:#7fa8ec;
+  --ch-nsmallplus:#3bbfa8; --ch-gsmyshop:#8cc35a; --ch-cjmallplus:#b88ae0; --ch-lotteonetv:#f07178; --ch-hmallplus:#5cc2ad; --ch-kshop:#f28b82; --ch-kshopplus:#e2a36b; --ch-bshop:#ff8a65; --ch-ssgshop:#f48fb1; --ch-shopnt:#a99cf0; --ch-wshop:#6cc3e0;
   color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#07101d; --surface:#13223a; --surface-2:#1c2c44; --ink:#f2f5f9; --muted:#b0bccc; --ink3:#4a5b72; --line:#22344d;
-  --accent:#234a86; --accent-ink:#ffffff; --accent-soft:#13284a; --accent-text:#8fb4f0;
-  --warn:#e9b45c; --warn-soft:#3a2f1c; --caution:#e9b45c; --caution-soft:#2e2718;
-  --now:#ff5a3d; --shadow:0 10px 30px -12px rgba(0,0,0,.5);
-  --mist:#10213a; --glow:#f3cb84; --tint:#e9b45c; --rival:rgba(233,180,92,.18); --glass:rgba(22,38,61,.62); --glass-clear:rgba(22,38,61,.42); --rim:rgba(255,255,255,.18); --sun-core:rgba(247,220,166,.35); --glow-a:.26; --glow-b:.08;
-  --ch-nsmall:#8fb4f0; --ch-gsshop:#9cc77a; --ch-cjmall:#b59ae0; --ch-lotteimall:#ec8c8c; --ch-hmall:#6dc1af; --ch-hnsmall:#edb27a; --ch-immall:#8daee6;
-  --ch-nsmallplus:#8fb4f0; --ch-gsmyshop:#9cc77a; --ch-cjmallplus:#b59ae0; --ch-lotteonetv:#ec8c8c; --ch-hmallplus:#6dc1af; --ch-kshop:#e99a93; --ch-kshopplus:#ddaa7e; --ch-bshop:#f39a7e; --ch-ssgshop:#e89bc0; --ch-shopnt:#a9a0ec; --ch-wshop:#78bfd8;
+  --bg:#0e1418; --surface:#161f25; --surface-2:#1b262d; --ink:#e4ebef; --muted:#93a2ad; --line:#2a3741;
+  --accent:#3bbfa8; --accent-ink:#06201b; --accent-soft:#123029;
+  --warn:#f5894a; --warn-soft:#3a2216; --caution:#e2c15a; --caution-soft:#332b10;
+  --now:#ff6b5e; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  --ch-nsmall:#3bbfa8; --ch-gsshop:#8cc35a; --ch-cjmall:#b88ae0; --ch-lotteimall:#f07178; --ch-hmall:#5cc2ad; --ch-hnsmall:#f3a15e; --ch-immall:#7fa8ec;
+  --ch-nsmallplus:#3bbfa8; --ch-gsmyshop:#8cc35a; --ch-cjmallplus:#b88ae0; --ch-lotteonetv:#f07178; --ch-hmallplus:#5cc2ad; --ch-kshop:#f28b82; --ch-kshopplus:#e2a36b; --ch-bshop:#ff8a65; --ch-ssgshop:#f48fb1; --ch-shopnt:#a99cf0; --ch-wshop:#6cc3e0;
   color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -68,20 +51,10 @@ button{cursor:pointer}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
 /* on-air bar */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);margin-inline:-16px;padding-inline:16px;padding-block:12px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);padding-block:12px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-bottom:1px solid var(--line)}
 /* phone: the menu bar stays on top; grids fill the space below it */
-@media (max-width:760px){.tl-scroll{height:calc(100dvh - var(--barh,0px) - 64px - var(--tabbar,0px))}}
-/* phones: the three views sit in a bar at the bottom of the screen (thumb reach); the date row stays on top */
-@media (max-width:760px){
-  :root{--tabbar:calc(58px + env(safe-area-inset-bottom,0px))}
-  body{padding-bottom:var(--tabbar)}
-  .bar .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;max-width:none;margin:0;overflow:visible;
-    padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.12)}
-  .bar .tabs .tab{flex:1 1 0;justify-content:center;border:0;border-radius:10px;padding:11px 4px;font-size:13.5px;font-weight:600;background:transparent;color:var(--muted);white-space:nowrap}
-  .bar .tabs .tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
-  .pv-on .bar .tabs{display:none}
-}
-.credit{position:absolute;top:3px;right:4px;font-size:11px;line-height:1;color:var(--muted);opacity:.85;pointer-events:none;white-space:nowrap;display:flex;gap:0}
+@media (max-width:760px){.tl-scroll{height:calc(100dvh - var(--barh,0px) - 64px)}}
+.credit{position:absolute;top:3px;right:4px;font-size:11px;line-height:1;color:var(--muted);opacity:.6;pointer-events:none;white-space:nowrap;display:flex;gap:0}
 .credit > *:not([hidden]) ~ *:not([hidden])::before{content:"·";margin:0 6px}
 .credit a{pointer-events:auto;color:inherit;text-decoration:none}
 .credit a:hover{text-decoration:underline}
@@ -100,8 +73,8 @@ button{cursor:pointer}
   .bar .tab{padding:5px 10px;font-size:12.5px;white-space:nowrap;flex:none}
   .bar .setseg button{padding:4px 10px}
   #view-timeline > .tl-legend, #view-lineup > .tl-legend{display:none}
-  .nowline span{font-size:10px;padding:0 3px;top:-8px}
-  .tl-head.corner .nowtag{font-size:10px;padding:0 2px}
+  .nowline span{font-size:9px;padding:0 3px;top:-8px}
+  .tl-head.corner .nowtag{font-size:9px;padding:0 2px}
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .onair{font-family:var(--f-mono);font-weight:600;font-size:11px;letter-spacing:.12em;padding:3px 7px;border-radius:3px;background:var(--now);color:#fff}
@@ -152,7 +125,7 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 .lu-row.now{border-color:var(--now);box-shadow:0 0 0 1px var(--now)}
 .lu-row.past{opacity:.62}
 .lu-ns{text-align:left;border:0;border-right:3px solid var(--accent);background:var(--accent-soft);padding:12px 14px;display:flex;flex-direction:column;gap:5px;min-width:0}
-.lu-ns .t{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent-text);display:flex;gap:8px;align-items:center}
+.lu-ns .t{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);display:flex;gap:8px;align-items:center}
 .lu-ns .t .live{font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.08em;background:var(--now);color:#fff;border-radius:3px;padding:0 5px}
 .lu-ns .nm{font-size:15.5px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
 .lu-ns .px{font-family:var(--f-mono);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -197,7 +170,7 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 .tl-head.own{background:var(--accent);color:var(--accent-ink);left:var(--railw,52px);z-index:6;font-size:14px}
 .tl-head.own .tag{color:var(--accent-ink);border-color:var(--accent-ink)}
 .tl-head.own .kt{color:var(--accent-ink)}
-.tl-head .tag{font-size:10px;font-weight:600;color:var(--accent-text);border:1px solid var(--accent);border-radius:3px;padding:0 4px}
+.tl-head .tag{font-size:10px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 4px}
 .rail{position:sticky;left:0;z-index:4;background:var(--surface);border-right:1px solid var(--line)}
 .rail .h{position:absolute;left:0;right:0;font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:right;padding-right:6px;transform:translateY(-7px)}
 .col{position:relative;border-right:1px solid var(--line)}
@@ -211,7 +184,7 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 .blk{position:absolute;left:4px;right:4px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--c);padding:4px 6px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.3;transition:box-shadow .15s}
 .blk:hover{box-shadow:var(--shadow);z-index:2}
 .blk.own{background:var(--surface);border:2px solid var(--accent);border-left:6px solid var(--accent);padding:6px 9px;gap:2px;font-size:13px}
-.blk.own .t{font-size:11.5px;color:var(--accent-text);font-weight:600}
+.blk.own .t{font-size:11.5px;color:var(--accent);font-weight:600}
 .blk.own .nm{font-size:14.5px;font-weight:700;-webkit-line-clamp:3;line-height:1.35}
 .blk.own .pline{font-size:13px}
 .blk.own .pline .big{font-size:16px;font-weight:700}
@@ -220,19 +193,19 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 @media (max-width:760px){
   .tl-head{padding:6px 5px;font-size:12px;gap:4px}
   .tl-head.own{font-size:12.5px}
-  .tl-head .kt,.tl-head .grp{font-size:10px}
-  .rail .h{font-size:10px;padding-right:3px}
+  .tl-head .kt,.tl-head .grp{font-size:9.5px}
+  .rail .h{font-size:9.5px;padding-right:3px}
   .blk{left:2px;right:2px;padding:3px 5px;font-size:11.5px}
-  .blk .t{font-size:10px;gap:4px}
+  .blk .t{font-size:9.5px;gap:4px}
   .blk.own{padding:3px 5px;border-width:1.5px;border-left-width:4px;font-size:11.5px}
-  .blk.own .t{font-size:10px}
+  .blk.own .t{font-size:9.5px}
   .blk.own .nm{font-size:12px;line-height:1.3;-webkit-line-clamp:3}
   .blk.own .pline{font-size:11px}
   .blk.own .pline .big{font-size:12.5px}
   .ep{left:2px;right:2px;padding:3px 5px;font-size:11.5px}
   /* phones: start time small, NS price kept; other details come up when a broadcast is tapped */
   .tl .blk .chips, .tl .blk:not(.own) .pline, .tl .blk.tiny .t, .tl .ep.tiny .t{display:none}
-  .tl .blk .t, .tl .ep .t{font-size:10px;line-height:1.2}
+  .tl .blk .t, .tl .ep .t{font-size:9.5px;line-height:1.2}
   .tl .blk .nm, .tl .blk.own .nm{-webkit-line-clamp:5;font-size:12px;line-height:1.3}
   .tl .blk.own .nm{font-weight:700}
   .tl .blk.short .nm, .tl .blk.own.short .nm{-webkit-line-clamp:2}
@@ -245,7 +218,7 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 .blk.clash{background:var(--warn-soft);border-color:var(--warn);border-left-color:var(--warn);border-width:2px 2px 2px 3px}
 .blk.near{background:var(--caution-soft);border-color:var(--caution);border-style:dashed;border-left-style:solid;border-left-color:var(--caution)}
 .blk .t{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
-.src{font-family:var(--f-body);font-size:10px;font-weight:600;line-height:14px;padding:0 4px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.src{font-family:var(--f-body);font-size:9.5px;font-weight:600;line-height:14px;padding:0 4px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .gapblk{position:absolute;left:4px;right:4px;border:1px dashed var(--line);border-radius:6px;background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--line) 40%,transparent) 6px 12px);color:var(--muted);font-size:11px;line-height:1.35;padding:4px 6px;overflow:hidden}
 .blk .nm{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .blk .cat{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -265,9 +238,6 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 
 /* price + composition atoms */
 .chips{display:flex;flex-wrap:wrap;gap:3px}
-b.br{font-weight:760}
-.rawn{font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
-.ttags{display:flex;flex-wrap:wrap;gap:4px}.ttags span{font-size:11px;line-height:18px;padding:0 6px;border-radius:9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .cpc{font-size:10.5px;line-height:16px;padding:0 5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);white-space:nowrap;font-weight:500}
 .pline{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .pline .big{font-weight:600}
@@ -276,7 +246,7 @@ b.br{font-weight:760}
 .more{font-family:var(--f-body);font-size:10.5px;color:var(--muted);font-weight:500}
 .unit{font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
 .delta{font-family:var(--f-mono);font-size:11px;font-weight:600}
-.delta.up{color:var(--warn)} .delta.down{color:var(--accent-text)}
+.delta.up{color:var(--warn)} .delta.down{color:var(--accent)}
 
 /* alerts: one comparison table per NS broadcast */
 .alerts{display:flex;flex-direction:column;gap:14px}
@@ -396,10 +366,9 @@ tbody tr:hover td{background:var(--surface-2)}
 .col.own.flow{position:relative;left:auto;z-index:auto}
 .sw.g{background:color-mix(in srgb,var(--g) 18%,var(--surface));border-left:3px solid var(--g)}
 .epgnow{display:flex;flex-direction:column;gap:4px}
-/* NS column: the same text width in 재핑 타임라인 and 경쟁사 편성표 (same line breaks); ⇄N stands upright in the narrow right margin */
-.tl .col.own .blk{padding-right:24px}
-.zapmark{position:absolute;right:0;width:22px;border-top:2px solid var(--warn);z-index:2;pointer-events:none}
-.zapmark span{position:absolute;right:3px;top:-8px;min-width:16px;box-sizing:border-box;text-align:center;background:var(--warn);color:#fff;font-family:var(--f-mono);font-size:10.5px;font-weight:700;padding:0 3px;border-radius:3px;line-height:16px;white-space:nowrap}
+.col.zapcol .blk{padding-right:38px}
+.zapmark{position:absolute;right:0;width:34px;border-top:2px solid var(--warn);z-index:2;pointer-events:none}
+.zapmark span{position:absolute;right:3px;top:-8px;background:var(--warn);color:#fff;font-family:var(--f-mono);font-size:10px;font-weight:600;padding:0 4px;border-radius:3px;line-height:16px;white-space:nowrap}
 .zaplist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .zg{display:grid;grid-template-columns:52px 38px minmax(0,1fr);gap:4px 8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;align-items:baseline}
 .zg:last-child{border-bottom:0}
@@ -415,7 +384,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .zhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .zhead h3{margin:4px 0 0;font-size:18px;line-height:1.35}
 .zbtns{display:flex;gap:8px;align-items:center;flex-shrink:0}
-.btn.ghost{background:transparent;color:var(--accent-text);border:1px solid var(--accent);padding:7px 12px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:7px 12px;font-size:13px}
 .zsub{margin:0;font-size:12px}
 .ztabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
 .ztabs button{border:0;background:transparent;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
@@ -435,22 +404,22 @@ tbody tr:hover td{background:var(--surface-2)}
 .zp-t{font-size:15px;font-weight:700}
 .zp-s{margin:0;font-size:12.5px;line-height:1.55;max-height:9.5em;overflow:auto}
 .zp-g{margin:0;font-size:12px;color:var(--muted)}
-.zp-a{font-size:12px;color:var(--accent-text);align-self:flex-start}
+.zp-a{font-size:12px;color:var(--accent);align-self:flex-start}
 .zp-x{position:absolute;top:8px;right:8px;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;padding:4px}
 .pb{font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px;border:1px solid currentColor}
-.pb.live{color:#d63b2f}.pb.re{color:var(--warn)}.pb.first{color:var(--accent-text)}
+.pb.live{color:#d63b2f}.pb.re{color:var(--warn)}.pb.first{color:var(--accent)}
 .zb.sel{box-shadow:0 0 0 2px var(--ink);z-index:3}
 .zscroll{overflow:auto;min-height:0;border:1px solid var(--line);border-radius:8px}
 .zgrid{min-width:760px}
 .zr{display:grid;grid-template-columns:var(--zl) minmax(0,1fr);border-bottom:1px solid var(--line);min-height:58px}
 .zr.own{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
-.zr.own .zl{color:var(--accent-text);font-weight:800}
+.zr.own .zl{color:var(--accent);font-weight:800}
 .zl{display:flex;align-items:center;gap:4px;padding:4px 10px;font-size:12.5px;font-weight:600;border-right:1px solid var(--line);background:var(--surface-2);position:sticky;left:0;z-index:2;overflow:hidden;white-space:nowrap}
 .zr.own .zl{background:color-mix(in srgb,var(--accent) 10%,var(--surface-2))}
 .ztrack{position:relative;min-height:58px}
 .zaxis{position:sticky;top:0;z-index:4;background:var(--surface);min-height:30px}
 .zaxis .ztrack{min-height:30px}
-.zaxis .ztrack span{position:absolute;top:6px;transform:translateX(-50%);font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.zaxis .ztrack span{position:absolute;top:7px;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
 .zaxis .ztrack span[class]{top:auto;bottom:-1px;font-size:10px;color:var(--warn);font-weight:700}
 .zbody{position:relative}
 .zlines{position:absolute;top:0;bottom:0;left:var(--zl);right:0;pointer-events:none;z-index:1}
@@ -458,7 +427,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .zsw{position:absolute;top:0;bottom:0;border-left:1px dashed color-mix(in srgb,var(--warn) 60%,transparent)}
 .zsw.big{border-left:2px dashed var(--warn)}
 .zg-h{position:sticky;left:0;padding:5px 10px;font-size:11px;font-weight:700;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line)}
-.zb{position:absolute;top:4px;bottom:4px;gap:1px;border-radius:5px;border:1px solid var(--line);background:var(--surface);padding:3px 6px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;font-size:13px;font-weight:500;line-height:1.25;min-width:0;z-index:2}
+.zb{position:absolute;top:4px;bottom:4px;gap:1px;border-radius:5px;border:1px solid var(--line);background:var(--surface);padding:3px 6px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;font-size:12px;line-height:1.25;min-width:0;z-index:2}
 .zb.hs{border-left:3px solid var(--c,var(--muted))}
 .zr.own .zb{border-color:var(--accent);border-left-width:3px;font-weight:700}
 .zb.out{opacity:.45}
@@ -470,7 +439,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .zb.off{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,var(--surface) 6px 12px);color:var(--muted)}
 .zb.cutl{border-top-left-radius:0;border-bottom-left-radius:0;border-left-style:dashed}
 .zb.cutr{border-top-right-radius:0;border-bottom-right-radius:0;border-right-style:dashed}
-.zb .zt{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zb .zt{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zb .zt b{color:var(--ink)}
 .zb.nar{padding:0}.zb.nar > *{display:none}
 .zb .zn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -482,11 +451,11 @@ tbody tr:hover td{background:var(--surface-2)}
 #hovercard .hc-t{font-weight:600;margin:1px 0 3px}
 #hovercard .hc-n{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
 #hovercard .hc-note{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;line-height:1.45;opacity:.92;white-space:pre-line}
-.rr{display:inline-block;font-size:10px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-right:4px;line-height:1.35;vertical-align:1px}
+.rr{display:inline-block;font-size:9.5px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-right:4px;line-height:1.35;vertical-align:1px}
 .zb .zn.one{-webkit-line-clamp:1}
 .zb .zs{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hovercard .hc-p{margin-top:4px;font-weight:700}
-@media (max-width:760px){.tl .col.own .blk{padding-right:10px}.zapmark{width:8px;border-top-width:3px}.zapmark span{display:none}.zg{grid-template-columns:44px minmax(0,1fr)}.zg .zn{display:none}}
+@media (max-width:760px){.tl .col.zapcol .blk{padding-right:10px}.zapmark{width:8px;border-top-width:3px}.zapmark span{display:none}.zg{grid-template-columns:44px minmax(0,1fr)}.zg .zn{display:none}}
 .epgnow div{display:grid;grid-template-columns:88px 48px minmax(0,1fr);gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line)}
 .epgnow div:last-child{border-bottom:0}
 .epgnow b{font-weight:600}
@@ -501,10 +470,8 @@ tbody tr:hover td{background:var(--surface-2)}
 .betabar b{font-weight:800;letter-spacing:.02em}
 .betabar a{margin-left:auto;color:#5a3a00;font-weight:700;text-decoration:underline}
 @media (max-width:760px){.betabar span{display:none}}
-.nmseg{display:flex;align-items:center;gap:4px;font-weight:700}.nmseg button{font:inherit;font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px;border:1px solid #e0b240;background:#fff6d6;color:#5a3a00;cursor:pointer}.nmseg button[aria-pressed="true"]{background:#5a3a00;color:#fff}
 .betabadge{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:#5a3a00;background:#ffd25e;border:1px solid #e0b240;border-radius:3px;padding:1px 5px}
 .betatag{position:fixed;left:8px;bottom:8px;z-index:90;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:#d63b2f;border-radius:4px;padding:2px 6px;opacity:.85;pointer-events:none}
-@media (max-width:760px){.betatag{bottom:calc(var(--tabbar,0px) + 8px)}}
 /* /BETA-ONLY */
 /* phone (pv-on = the big view is open): it covers the whole screen; the board underneath is the same layout as on a computer */
 .pv-on{overflow:hidden}
@@ -520,7 +487,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .pv-on .zr,.pv-on .ztrack{min-height:40px}
 .pv-on .zaxis,.pv-on .zaxis .ztrack{min-height:34px}
 .pv-on .zaxis .ztrack span{top:3px;font-size:10px}
-.pv-on .zaxis .ztrack span[class]{top:auto;bottom:1px;font-size:10px}
+.pv-on .zaxis .ztrack span[class]{top:auto;bottom:1px;font-size:9.5px}
 .pv-on .subrow{flex-wrap:nowrap}
 .pv-on .subrow .datepick{flex:1 1 auto;order:1;min-width:0}
 .pv-on .subrow .gonow{order:2;margin-left:0}
@@ -539,7 +506,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .zctl button{width:28px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:17px;font-weight:600;line-height:1;padding:0;color:var(--ink)}
 .pv-on #zpanel .zscroll:not(.zdetail){touch-action:pan-x pan-y}
 .zctl button:disabled{opacity:.35}
-.zlv{font-size:10px;color:var(--muted);line-height:1}
+.zlv{font-size:9.5px;color:var(--muted);line-height:1}
 .pvz .zb .zt{display:block;font-size:10px}
 /* channel names stay above the bars when the grid slides sideways */
 .zl{z-index:4}.zr.zref{z-index:5}.zaxis{z-index:6}
@@ -628,258 +595,31 @@ body.loading #app::after,body.loading.pv-on #zpanel::after{content:"";position:a
 .scmlink{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center}
 .scmlink:hover{border-style:solid;background:var(--surface)}
 @media (max-width:760px){.scmlink{display:none}}
-/* ===================== 2차 재설계 (iOS 재핑보드와 같은 디자인) =====================
-   토큰은 위 :root 한 곳. 하늘 배경 · 유리 패널 · 누르는 느낌 · 표시등 · 지금 표시 · 유사 경쟁상품(호박색) */
-:root{--spring:linear(0,.1 3%,.5 12%,.82 22%,.97 33%,1.012 43%,1.016 52%,1.004 70%,1);--snap:cubic-bezier(.2,.9,.25,1);--rise:cubic-bezier(.22,1,.36,1)}
-body{font-variant-numeric:tabular-nums;position:relative;isolation:isolate}
-/* 하늘 배경: 위쪽 안개 + 오른쪽 위 노을빛 한 점이 천천히 숨쉰다 */
-.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
-.sky::before{content:"";position:absolute;left:0;right:0;top:0;height:380px;background:linear-gradient(180deg,color-mix(in srgb,var(--mist) 95%,transparent),color-mix(in srgb,var(--mist) 45%,transparent) 55%,transparent)}
-.sky .sun{position:absolute;width:min(100vw,900px);aspect-ratio:1;right:calc(14vw - min(50vw,450px));top:calc(96px - min(50vw,450px));border-radius:50%;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) calc(var(--glow-a)*100%),transparent),color-mix(in srgb,var(--glow) calc(var(--glow-b)*100%),transparent) 45%,transparent);animation:breathe 8s ease-in-out infinite alternate}
-.sky .core{position:absolute;width:26px;height:26px;right:calc(14vw - 13px);top:83px;border-radius:50%;background:var(--sun-core);filter:blur(3px)}
-@keyframes breathe{from{transform:scale(.97)}to{transform:scale(1.06)}}
-
-/* 메뉴 막대: 유리 */
-.bar{background:transparent;border-bottom:.5px solid var(--line);margin-inline:-16px;padding-inline:16px}
-/* 유리 효과는 ::before에 (막대 자체에 걸면 안의 고정 표시가 막대 기준으로 붙어 버림) */
-.bar::before{content:"";position:absolute;inset:0 -8px;z-index:-1;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);pointer-events:none}
-.brand .mark{width:26px;height:26px;border-radius:7px;flex:none;box-shadow:0 2px 8px -2px rgba(10,32,66,.35)}
-h1{font-weight:700;letter-spacing:-.02em}
-.clock{font-weight:600;letter-spacing:-.01em}
-/* ON AIR: 표시등 하나 (빨간 점이 퍼지며 맥박) */
-.onair{position:relative;display:inline-flex;align-items:center;gap:7px;background:transparent!important;color:var(--now);border:1px solid color-mix(in srgb,var(--now) 85%,transparent);border-radius:5px;padding:2px 7px 2px 6px;font-family:var(--f-body);font-size:10.5px;letter-spacing:.1em}
-.onair::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--now);box-shadow:0 0 0 0 color-mix(in srgb,var(--now) 50%,transparent);animation:led 1.6s ease-out infinite}
-.onair.off{color:var(--muted);border-color:var(--ink3)}
-.onair.off::before{background:transparent;border:1px solid var(--ink3);box-sizing:border-box;animation:none}
-@keyframes led{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--now) 55%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
-
-/* 탭 · 세그먼트: 오목한 트랙 위로 미끄러지는 흰 손잡이 */
-.tabs,.seg{position:relative;display:inline-flex;gap:0;padding:3px;border-radius:12px;background:var(--surface-2);border:0;overflow:visible;flex-wrap:nowrap}
-.tab,.seg button{position:relative;z-index:1;border:0;background:transparent!important;color:var(--muted);border-radius:9px;padding:6px 14px;font-weight:600;transition:color .25s}
-.tab[aria-selected="true"],.seg button[aria-pressed="true"]{color:var(--ink)!important;background:transparent!important}
-.thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:9px;background:var(--surface);box-shadow:0 1px 3px rgba(17,17,19,.12),0 0 0 .5px rgba(17,17,19,.04);transition:transform .45s var(--spring),width .45s var(--spring);pointer-events:none}
-:root[data-theme="dark"] .thumb{background:#2a3d5a}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .thumb{background:#2a3d5a}}
-
-/* 누르는 느낌: 살짝 작아지고 옅어짐 */
-.tab,.seg button,.dchip,.dnav,.minibtn,.lu-it,.lu-ns,.rv,.pager button,.zfilt button,.hero,.glowbtn,.btn{transition:transform .25s var(--spring),opacity .25s,color .25s,background-color .25s,box-shadow .25s}
-.tab:active,.seg button:active,.dchip:active,.dnav:active,.minibtn:active,.pager button:active,.zfilt button:active,.glowbtn:active,.btn:active{transform:scale(.96);opacity:.72}
-.lu-it:active,.lu-ns:active,.rv:active{transform:scale(.985);opacity:.8}
-.nrow{transition:scale .25s var(--spring),opacity .25s}.nrow:active{scale:.985;opacity:.8}
-.hero:active{transform:scale(.99)}
-.blk{transition:box-shadow .2s,transform .25s var(--spring)}
-.blk:active{transform:scale(.97)}
-
-/* 날짜 칩 */
-.dchip,.dnav,.minibtn{border-color:transparent;background:var(--surface-2);border-radius:10px}
-.dchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ink) 60%,transparent)}
-.dchip.sun,.dchip.sun small{color:var(--now)}
-.dchip[aria-pressed="true"].sun,.dchip[aria-pressed="true"].sun small{color:var(--bg)}
-.minibtn.hot,.glowbtn{background:var(--glow)!important;color:#111113!important;border-color:transparent!important;font-weight:600}
-.gonow{border-radius:999px}
-
-/* 유리 패널 */
-.glass,.tl-scroll,.lu-row,.empty,.setnote,.vsbox,.zpanel,.expm-pop,.tbl-wrap{border:.5px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:26px;box-shadow:var(--shadow)}
-.glass{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:.5px;background:linear-gradient(180deg,var(--rim),color-mix(in srgb,var(--rim) 25%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.glass.clear{background:var(--glass-clear)}
-.tl-scroll{border-radius:24px;background:var(--surface)}
-.lu-row{border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.lu-row.now{border-color:color-mix(in srgb,var(--tint) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--tint) 60%,transparent),0 14px 36px -14px color-mix(in srgb,var(--glow) 80%,transparent)}
-.lu-ns{border-right-width:0;background:var(--accent);color:var(--accent-ink)}
-.lu-ns .t,.lu-ns .sub{color:color-mix(in srgb,var(--accent-ink) 75%,transparent)!important}
-.lu-ns .t .live{background:var(--glow);color:#111113}
-.lu-ns .off{color:var(--glow)}
-.lu-ch .who{background:transparent}
-.empty{background:var(--glass)}
-
-/* 격자: NS 남색 판 위 흰 글자, 지금 선은 빨간 표시등 */
-.tl-head{background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.tl-head.own{background:var(--accent)}
-.col.own{background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface));box-shadow:2px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}
-.blk{border-radius:8px;border:.5px solid var(--line);border-left:3px solid var(--c);background:var(--surface)}
-.blk.own{background:var(--accent);color:var(--accent-ink);border:0;border-left:0;border-radius:10px;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
-.blk.own .t,.blk.own .pline .more{color:color-mix(in srgb,var(--accent-ink) 72%,transparent)!important}
-.blk.own.now{box-shadow:0 0 0 2px var(--glow),0 8px 22px -6px color-mix(in srgb,var(--glow) 90%,transparent)}
-.ep{border-radius:7px}
-.nowline{border-top:1.5px solid var(--now);box-shadow:0 0 10px color-mix(in srgb,var(--now) 60%,transparent)}
-.nowline span{border-radius:999px;padding:1px 7px;box-shadow:0 2px 8px -2px color-mix(in srgb,var(--now) 70%,transparent)}
-.nowline::before{content:"";position:absolute;left:-5px;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--now);box-shadow:0 0 0 0 color-mix(in srgb,var(--now) 50%,transparent);animation:led 1.6s ease-out infinite}
-.zapmark{border-top-color:var(--tint)}
-.zapmark span{background:var(--tint);border-radius:999px}
-.zsw{border-left-color:color-mix(in srgb,var(--tint) 60%,transparent)}.zsw.big{border-left-color:var(--tint)}
-.zg.big{background:var(--rival)}.zg.big .zn{color:var(--tint)}
-.znow{border-left-color:var(--now);box-shadow:0 0 8px color-mix(in srgb,var(--now) 60%,transparent)}
-
-/* 유사 경쟁상품: 노을빛 바탕 + "유사 · 낱말" */
-.rtag{display:inline-flex;align-items:center;gap:3px;flex:none;max-width:100%;padding:1px 7px 1px 6px;border-radius:999px;background:var(--rival);color:var(--tint);font-family:var(--f-body);font-size:10.5px;font-weight:700;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rtag svg{width:9px;height:9px;flex:none}
-.blk.rival:not(.own){background:color-mix(in srgb,var(--glow) 24%,var(--surface));border-color:color-mix(in srgb,var(--tint) 45%,transparent);border-left-color:var(--tint)}
-.blk.rival .nm{font-weight:700}
-.blk .rtag{align-self:flex-start;margin-top:1px}
-.lu-it.rival{background:var(--rival);border-radius:12px}
-.lu-it.rival .nm{font-weight:700}
-.lu-it .rtag{margin-right:6px;vertical-align:1px}
-.rv.rival{background:color-mix(in srgb,var(--glow) 22%,var(--surface));border-color:color-mix(in srgb,var(--tint) 40%,transparent)}
-.zb.rival{background:color-mix(in srgb,var(--glow) 26%,var(--surface));border-color:color-mix(in srgb,var(--tint) 55%,transparent)}
-.sw.rv{background:var(--rival);border:2px solid var(--tint);border-radius:50%}
-@media (max-width:760px){.tl .blk .rtag{display:none}.tl .blk.rival:not(.own){box-shadow:inset 0 0 0 1.5px var(--tint)}}
-
-/* 시트 · 크게 보기: 스프링으로 떠오름 */
-.sheet{background:color-mix(in srgb,#0a2042 24%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fadein .25s ease-out}
-.sheet .panel{background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border-left:.5px solid var(--line);border-radius:26px 0 0 26px;animation:slidein .55s var(--spring)}
-@media (max-width:760px){.sheet{align-items:flex-end}.sheet .panel{height:auto;max-height:92dvh;border-radius:26px 26px 0 0;border-left:0;animation:sheetup .55s var(--spring)}
-  .sheet .panel::before{content:"";align-self:center;width:36px;height:5px;border-radius:3px;background:var(--ink3);margin:-6px 0 -4px}}
-.zoom{background:color-mix(in srgb,#0a2042 28%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.zoom:not(.pv-on .zoom) .zpanel{animation:zoomin .45s var(--spring)}
-.zpanel{background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:26px}
-.zprog{border-radius:20px;border-left:0;box-shadow:0 20px 50px -16px rgba(10,32,66,.4);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-.pv-on .zprog{border-top:0;animation:sheetup .5s var(--spring)}
-.ztabs button[aria-selected="true"]{border-bottom-color:var(--tint)}
-.zslot{background:color-mix(in srgb,var(--glow) 14%,transparent);border-color:var(--tint)}
-.pager .dots i.on{background:var(--tint)}
-.pager .dots i{transition:width .35s var(--spring),background .25s}
-.btn{border-radius:12px;background:var(--accent)}
-.zpanel .x,.panel .x{border:0;background:var(--surface-2);border-radius:999px;padding:4px 12px}
-@keyframes fadein{from{opacity:0}}
-@keyframes slidein{from{transform:translateX(40px);opacity:0}}
-@keyframes sheetup{from{transform:translateY(60px);opacity:0}}
-@keyframes zoomin{from{transform:scale(.96) translateY(10px);opacity:0}}
-#hovercard{background:color-mix(in srgb,#0a2042 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:14px}
-
-/* 화면 전환: 8pt 아래에서 살짝 떠오르기 */
-[data-view-panel].enter{animation:rise .5s var(--rise) both}
-@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
-
-/* ===================== 지금 보드 ===================== */
-.nowb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:14px 20px;align-items:start;padding-top:4px}
-.nowb .lists{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-/* 세 칸일 때: 상품명·프로그램명은 두 줄까지 보이고, 가격은 첫 줄 오른쪽 */
-.nowb .lists .nrow .h2{align-items:flex-start}
-.nowb .lists .nrow .h2 .t{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
-.nowb .lists .nrow .h2 .p{line-height:1.35}
-.nowb .lists .lhead .rtag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:1100px){ .nowb .lists{grid-template-columns:1fr 1fr} .nowb .lists .lcol.bc{grid-column:2;grid-row:1 / span 2} }
-.nowb .lcol{display:flex;flex-direction:column;gap:10px;min-width:0}
-.nowb .lhead{display:flex;align-items:center;gap:10px;min-height:38px;padding-left:4px;font-size:13px;font-weight:600;color:var(--muted)}
-@media (max-width:900px){
-  .nowb{grid-template-columns:1fr}
-  .nowb .lists{grid-template-columns:1fr}
-  .nowb .lists .lcol.bc{grid-column:auto;grid-row:auto}
-}
-/* 맨 위: NS 방송 */
-.hero{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;cursor:pointer;padding:6px 4px;min-width:0;-webkit-tap-highlight-color:transparent}
-.hero:focus-visible{outline:2px solid var(--tint);outline-offset:4px;border-radius:12px}
-.hero .eb{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--muted)}
-.hero .eb .tm{margin-left:auto;font-size:12.5px;font-weight:500}
-.led{position:relative;width:7px;height:7px;border-radius:50%;flex:none;background:var(--now);box-shadow:0 0 0 0 color-mix(in srgb,var(--now) 50%,transparent);animation:led 1.6s ease-out infinite}
-.led.off{background:transparent;border:1px solid var(--ink3);animation:none}
-.hero .fig{display:flex;align-items:baseline;gap:12px}
-.figure{display:inline-flex;align-items:baseline;gap:4px;font-size:clamp(46px,8vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--ink)}
-.figure .unit{font-size:.36em;font-weight:500;letter-spacing:0;color:var(--muted)}
-.figure .digits{display:inline-flex;height:1.08em;align-items:flex-start;padding:.12em 0;margin:-.12em 0;-webkit-mask:linear-gradient(transparent 0,#000 .2em,#000 calc(100% - .2em),transparent);mask:linear-gradient(transparent 0,#000 .2em,#000 calc(100% - .2em),transparent);overflow:hidden}
-.figure .dg{display:block;width:.6em;height:1.08em;text-align:center}
-.figure .dg i{display:block;font-style:normal;line-height:1.08em;transform:translateY(calc(var(--d,0) * -1.08em));transition:transform .8s var(--spring),filter .8s var(--spring)}
-.figure .dg.moving i{filter:blur(1.2px)}
-.figure .dg.dash{width:auto}
-.hero .px{margin-left:auto;font-size:17px;font-weight:650;color:var(--ink);white-space:nowrap}
-.hero .px .off{font-size:12.5px;margin-left:4px;color:var(--tint)}
-.hero .nm{font-size:19px;font-weight:600;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hero .nx{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.swap{animation:swap .45s var(--rise)}
-@keyframes swap{from{opacity:0;transform:translateY(6px)}}
-/* 가운데: 재핑 실 + 5분 눈금자 */
-.thread{padding:12px 0 6px}
-.thread .th-h{display:flex;align-items:center;gap:8px;padding:0 18px;min-height:26px}
-.thread .th-h b{font-size:13px;color:var(--ink)}
-.thread .th-h > span:not(#nLive){font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.thread .th-h .sp{flex:1}
-.ktag{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--now);border:1px solid currentColor;border-radius:4px;padding:0 5px;line-height:15px}
-.glowbtn{border:0;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px -4px color-mix(in srgb,var(--glow) 90%,transparent)}
-.scrub{position:relative;height:78px}
-.scrub .sc{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.scrub .sc::-webkit-scrollbar{display:none}
-.scrub .sc.drag{cursor:grabbing;scroll-snap-type:none}
-.scrub .track{position:relative;height:78px}
-.scrub svg{position:absolute;left:0;top:4px;overflow:visible;pointer-events:none}
-.scrub .ticks{position:absolute;left:0;top:0;bottom:0;display:flex}
-.scrub .tk{flex:none;width:10px;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding-bottom:3px}
-.scrub .tk i{display:block;width:1px;height:4px;background:var(--ink3)}
-.scrub .tk.h30 i{height:7px}
-.scrub .tk.m5 i{height:2.5px;opacity:.6}
-.scrub .tk.h i{height:10px;width:1.2px;background:var(--muted)}
-.scrub .tk span{font-size:10px;font-weight:500;color:var(--muted);height:12px;line-height:12px;white-space:nowrap}
-.scrub .tk span.nx{color:var(--tint)}
-.nowmark{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;pointer-events:none}
-.nowmark::before{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 80%,transparent),transparent);animation:breathe 2s ease-in-out infinite alternate}
-.nowmark::after{content:"";position:absolute;inset:-3.5px;border-radius:50%;background:var(--tint);border:3.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.needle{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
-.needle b{font-size:11px;font-weight:600;color:var(--bg);background:var(--ink);border-radius:999px;padding:1.5px 7px;line-height:14px;box-shadow:0 3px 10px -3px color-mix(in srgb,var(--ink) 60%,transparent)}
-.needle i{display:block;width:1.5px;height:56px;background:var(--ink)}
-/* 아래: 번호 붙은 채널 줄 */
-.nlist{padding:4px 0;border-radius:26px}
-.nrow{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;width:100%;padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.nrow:focus-visible{outline:2px solid var(--tint);outline-offset:-4px;border-radius:18px}
-.nrow::before{content:"";position:absolute;inset:4px;border-radius:18px;background:var(--rival);opacity:0;transition:opacity .35s ease}
-.nrow.rival::before{opacity:1}
-.nrow + .nrow::after{content:"";position:absolute;top:0;left:52px;right:14px;border-top:.5px solid var(--line)}
-.nrow > *{position:relative}
-.nrow .ix{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:2px}
-.nrow .ix em{font-style:normal;font-family:var(--f-index);font-size:11px;font-weight:500;color:var(--ink3)}
-.nrow .ix .dot{width:7px;height:7px}
-.nrow .ix .kt{font-size:10px;font-weight:600;color:var(--muted)}
-.nrow .bd{display:flex;flex-direction:column;gap:3px;min-width:0}
-.nrow .h1{display:flex;align-items:center;gap:6px;min-width:0}
-.nrow .h1 .cn{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:45%}
-.nrow .h1 .tm{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;padding-left:4px}
-.nrow .h2{display:flex;align-items:baseline;gap:8px;min-width:0}
-.nrow .h2 .t{font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-.nrow .h2 .t.none{color:var(--muted)}
-.nrow .h2 .p{font-size:15px;color:var(--muted);white-space:nowrap}
-.nrow.rival .h2 .t{font-weight:650}
-.nrow.rival .h2 .p{font-weight:650;color:var(--ink)}
-.nrow .rb{height:2.5px;border-radius:2px;background:var(--surface-2);margin-top:3px;overflow:hidden;transition:opacity .3s}
-.nrow .rb i{display:block;height:100%;border-radius:2px;background:var(--ink);width:0;transition:width .5s var(--snap),background-color .35s}
-.nrow.rival .rb i{background:var(--tint)}
-.nrow .nx{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ktl{font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1px solid currentColor;border-radius:4px;padding:0 4px;line-height:14px;flex:none}
-.nempty{padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
-.nempty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-/* 스크롤하면 화면 가장자리의 줄이 옅어지고 살짝 작아짐 */
-@supports (animation-timeline: view()){
-  .nrow{animation:edge linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  @keyframes edge{0%{opacity:.35;transform:scale(.97)}12%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:.35;transform:scale(.97)}}
-}
-.nrow.in{animation:rise .5s var(--rise) both}
-/* 휴대폰: 아래 고정 탭 막대는 유리로, 고른 탭 아래로 손잡이가 미끄러짐 ('지금'은 짧아서 좁게) */
-@media (max-width:760px){
-  .bar .tabs{border-radius:0;background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border-top:.5px solid var(--line);box-shadow:0 -8px 24px -12px rgba(10,32,66,.25)}
-  .bar .tabs .thumb{top:7px;bottom:calc(7px + env(safe-area-inset-bottom,0px));border-radius:10px;background:var(--ink)!important;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ink) 60%,transparent)}
-  .bar .tabs .tab[aria-selected="true"]{color:var(--bg)!important}
-  .bar .tabs #tab-now{flex:0 0 auto;padding-inline:16px}
-  body[data-view="now"]:not(.pv-on) .subrow .gonow{display:none} /* 지금 보드에는 자체 '지금으로' 단추가 있음 */
-  .figure{font-size:54px}
-  .hero{padding:2px 2px}
-  .thread{margin-inline:-4px}
-}
-@media (max-width:760px){.section-h{flex-direction:column;gap:2px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.figure .dg i,.thumb{transition:none!important}}
+/* 메뉴: 한 칸 안에 버튼을 모으고, 누른 버튼으로 흰 바탕이 미끄러져 옮겨감 (살짝 튕김) */
+.tabs,.seg{position:relative;display:inline-flex;flex-wrap:nowrap;gap:0;padding:3px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,var(--surface-2));overflow:visible}
+.tab,.seg button{position:relative;z-index:1;border:0;background:transparent!important;color:var(--muted);border-radius:9px;transition:color .25s,transform .2s}
+.tab{padding:6px 14px}
+.tab[aria-selected="true"],.seg button[aria-pressed="true"]{color:var(--ink)!important;background:transparent!important;border-color:transparent}
+.tab:hover,.seg button:hover{color:var(--ink)}
+.tab:active,.seg button:active{transform:scale(.96)}
+.menu-thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:9px;background:var(--surface);box-shadow:0 1px 3px rgba(17,17,19,.14),0 0 0 .5px rgba(17,17,19,.05);pointer-events:none;opacity:0;
+  transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1),opacity .2s}
+:root[data-theme="dark"] .menu-thumb{background:color-mix(in srgb,var(--ink) 16%,var(--surface))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .menu-thumb{background:color-mix(in srgb,var(--ink) 16%,var(--surface))}}
+@media (prefers-reduced-motion:reduce){.menu-thumb{transition:none}}
+@media (max-width:760px){ .bar .tabs{overflow-x:auto} }
 </style>
 
-<div class="sky" aria-hidden="true"><div class="sun"></div><div class="core"></div></div>
-<!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지 · 새 디자인</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><div class="nmseg" role="group" aria-label="상품명 표시">상품명 <button data-nm="tidy">정리</button><button data-nm="raw">원문</button></div><a href="https://heunzie.github.io/zappd_pdsjh/">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
+<!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><a href="./">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
 <div class="wrap">
   <header class="bar">
     <!--BETA-ONLY--><span class="betatag" title="디자인 테스트용 페이지 · 실제 보드는 index.html">TEST</span><!--/BETA-ONLY-->
     <span class="credit"><span id="collected"></span><a id="runNow" hidden href="https://github.com/heunzie/zappd_pdsjh/actions/workflows/collect.yml" target="_blank" rel="noopener" title="GitHub에 로그인한 관리자만 실행할 수 있어요. 열린 화면에서 Run workflow를 누르면 3~4분 뒤 반영돼요.">지금 수집 ↗</a><span>2026 TV식품컨텐츠팀 막내 피디 둘</span></span>
-    <div class="brand"><img class="mark" src="assets/icon-64.png" alt="" width="26" height="26"><span class="onair off" id="onair">OFF AIR</span><h1>NS 재핑 보드</h1><!--BETA-ONLY--><span class="betabadge">TEST</span><!--/BETA-ONLY--></div>
+    <div class="brand"><span class="onair off" id="onair">OFF AIR</span><h1>NS 재핑 보드</h1><!--BETA-ONLY--><span class="betabadge">TEST</span><!--/BETA-ONLY--></div>
     <span class="clock" id="clock">--:--</span>
-    <div class="tabs" role="tablist"><span class="thumb" aria-hidden="true"></span>
-      <button class="tab" role="tab" id="tab-now" aria-selected="true" data-view="now">지금</button>
-      <button class="tab" role="tab" id="tab-epg" aria-selected="false" data-view="epg">재핑 타임라인</button>
-      <button class="tab" role="tab" id="tab-timeline" aria-selected="false" data-view="timeline">경쟁사<span class="lg"> 홈쇼핑</span> 편성표</button>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-epg" aria-selected="true" data-view="epg">재핑 타임라인</button>
+      <button class="tab" role="tab" id="tab-timeline" aria-selected="false" data-view="timeline">경쟁사 홈쇼핑 편성표</button>
       <button class="tab" role="tab" id="tab-lineup" aria-selected="false" data-view="lineup">NS 기준 비교</button>
     </div>
     <a class="scmlink" href="scm.html" target="_blank" rel="noopener" title="NS 방송 상품이 앞뒤 일주일 안에 경쟁 홈쇼핑에서 방송됐는지 + 상품 검색 (새 탭)">상품별 방송 이력 ↗</a>
@@ -908,29 +648,6 @@ h1{font-weight:700;letter-spacing:-.02em}
 
   <div id="app" hidden>
     <p class="setnote" id="setNote" hidden></p>
-    <section id="view-now" data-view-panel="now" hidden>
-      <div class="nowb">
-        <button class="hero" id="nHero" aria-label="NS 방송 상품 정보 보기"></button>
-        <div class="thread glass clear">
-          <div class="th-h"><b>재핑 타임라인</b><span>높을수록 채널 전환이 몰려요</span><span class="sp"></span><span id="nLive"></span></div>
-          <div class="scrub"><div class="sc" id="nSc" tabindex="0" role="slider" aria-label="기준 시각" aria-valuemin="60" aria-valuemax="1560"><div class="track" id="nTrack"></div></div><div class="needle"><b id="nNeedle">--:--</b><i></i></div></div>
-        </div>
-        <div class="lists" id="nLists">
-          <div class="lcol sh">
-            <div class="lhead">TV홈쇼핑 <span class="sp" style="flex:1"></span><span class="rtag"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5h8M6.5 1 9 3.5 6.5 6M9 6.5H1M3.5 4 1 6.5 3.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>유사 · 같은 시간 NS와 겹치는 낱말</span></div>
-            <div class="nlist glass" id="nShop"></div>
-          </div>
-          <div class="lcol tc">
-            <div class="lhead">데이터홈쇼핑</div>
-            <div class="nlist glass" id="nShopTc"></div>
-          </div>
-          <div class="lcol bc">
-            <div class="lhead">방송</div>
-            <div class="nlist glass" id="nBc"></div>
-          </div>
-        </div>
-      </div>
-    </section>
     <section id="view-lineup" data-view-panel="lineup" hidden style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
       <div class="tl-legend"><span id="lineupNote"></span></div>
       <div class="lineup" id="lineup"></div>
@@ -944,7 +661,7 @@ h1{font-weight:700;letter-spacing:-.02em}
       <div class="tl-legend" id="epgLegend"></div>
       <div class="tl-scroll" id="epgScroll"><div class="tl" id="epg"></div></div>
     </section>
-    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · NS 방송 칸을 누르면 크게 볼 수 있어요</p>
+    <p class="footnote">가격은 방송 판매가(쿠폰·카드할인 제외) · NS 방송 칸을 누르면 그 시간 재핑과 경쟁 방송을 크게 볼 수 있어요</p>
   </div>
 </div>
 
@@ -965,32 +682,17 @@ const SETS = {
 const CHMAP = Object.fromEntries([...SETS.tv.ch, ...SETS.tc.ch].map(c => [c.id, c]));
 let CH = SETS.tv.ch, CHORD = {}, OWN = 'nsmall';
 function useSet(k) {
-  // 미리보기: TV홈쇼핑과 데이터홈쇼핑을 나누지 않고 한 화면에 (기준은 늘 NS홈쇼핑 TV, 데이터 채널은 TV 채널 뒤에)
-  state.set = 'all';
-  CH = [...SETS.tv.ch, ...SETS.tc.ch.map(c => ({...c, own: false}))];
+  state.set = SETS[k] ? k : 'tv'; const S = SETS[state.set];
+  // the reference is always NS홈쇼핑 TV; '데이터홈쇼핑' only changes who it is compared with (NS Shop+ included)
+  CH = state.set === 'tv' ? S.ch : [CHMAP[SETS.tv.own], ...S.ch.map(c => ({...c, own: false}))];
   OWN = SETS.tv.own; CHORD = Object.fromEntries(CH.map((c, i) => [c.id, i]));
   state.chOn = new Set(CH.map(c => c.id));
+  document.querySelectorAll('#setSeg [data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === state.set)));
   try { localStorage.setItem('zap.set', state.set); } catch (e) {}
 }
 const NEAR_MIN = 120;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-// ---------- 상품명 정리: 수집 단계(scripts/tidy-name.mjs)에서 덧붙인 값을 씀 ----------
-// tn 정리된 이름 · tb 브랜드(굵게) · tt 꼬리표 · ts 시즌 · tr 기준가. 아직 없는 날짜는 원문 n 그대로 보임.
-// 원문은 it.raw로 남겨서 구성·단가 칩, 유사 상품 비교, 같은 방송 합치기는 전처럼 원문으로 계산.
-const TIDY = {on: true};
-try { if (document.querySelector('[data-nm]')) TIDY.on = localStorage.getItem('zap.tidy') !== 'raw'; } catch (e) {} // 원문 보기 버튼은 테스트 페이지에만
-function tidyItem(i) {
-  const raw = i.raw || i.n;
-  const op = i.op && i.op.map(o => ({...o, raw: o.raw || o.n, n: (TIDY.on && o.tn) || o.raw || o.n}));
-  return {...i, raw, n: (TIDY.on && i.tn) || raw, tb: TIDY.on ? i.tb || '' : '', op};
-}
-// 상세: 시즌·꼬리표·기준가 + 홈쇼핑모아 원문
-const tidyMeta = it => { if (!TIDY.on || !it || !it.raw) return ''; const tg = [it.ts, ...(it.tt || [])].filter(Boolean).slice(0, 4);
-  return (tg.length || it.tr ? `<div class="ttags">${tg.map(x => `<span>${esc(x)}</span>`).join('')}${it.tr ? `<span>${esc(it.tr)}</span>` : ''}</div>` : '') + (it.raw !== it.n ? `<div class="rawn">홈쇼핑모아 원문 · ${esc(it.raw)}</div>` : ''); };
-// 브랜드는 굵게
-const nmh = x => { const n = String((x && x.n) ?? ''), b = x && x.tb; return b && TIDY.on && n.startsWith(b) ? `<b class="br">${esc(b)}</b>${esc(n.slice(b.length))}` : esc(n); };
 const won = n => n ? Math.round(n).toLocaleString('ko-KR') + '원' : '—';
 const m2hm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 // hover card data for a block: channel, start-end with length, full name, price
@@ -1041,9 +743,9 @@ function comp(name){
   else if(single && PACK.has(single[2]) && +single[1]>=2) unit={l:single[2]+'당',n:+single[1]};
   const r={chips,unit}; compCache.set(name,r); return r;
 }
-const unitPrice = it => { const u = comp(it.raw || it.n).unit; const b = best(it); return u && b ? Math.round(b / u.n / 10) * 10 : 0; };
-const unitTxt = it => { const u = comp(it.raw || it.n).unit; const v = unitPrice(it); return v ? `≈ ${u.l} ${won(v)}` : ''; };
-const chipsHtml = it => { const c = comp(it.raw || it.n).chips; return c.length ? `<span class="chips">${c.map(x => `<span class="cpc">${esc(x)}</span>`).join('')}</span>` : ''; };
+const unitPrice = it => { const u = comp(it.n).unit; const b = best(it); return u && b ? Math.round(b / u.n / 10) * 10 : 0; };
+const unitTxt = it => { const u = comp(it.n).unit; const v = unitPrice(it); return v ? `≈ ${u.l} ${won(v)}` : ''; };
+const chipsHtml = it => { const c = comp(it.n).chips; return c.length ? `<span class="chips">${c.map(x => `<span class="cpc">${esc(x)}</span>`).join('')}</span>` : ''; };
 const offPct = it => { const b = best(it); return it.p && b && b < it.p ? Math.round((1 - b / it.p) * 100) : 0; };
 const benefits = it => [it.ifm ? `무이자 ${it.ifm}개월` : '', it.cd ? `카드 ${it.cd}` : '', it.lp ? `런칭가 ${won(it.lp)}` : ''].filter(Boolean);
 const opPrice = o => o.sp || o.p || 0;
@@ -1052,15 +754,16 @@ const ownOps = it => { const ops = it.op || []; return ops.some(o => o.rb) ? ops
 const otherOps = it => (it.op || []).filter(o => o.rb && o.rb !== `${it.d}T${it.s}`);
 const opCount = it => (it.op || []).some(o => o.rb) ? ownOps(it).length : Math.max(it.opn || 0, (it.op || []).length);
 
-let state = {dates: [], date: null, day: null, docs: {tv: null, tc: null}, items: [], tvItems: [], set: 'tv', tlSet: (() => { try { return localStorage.getItem('zap.tlset') === 'tc' ? 'tc' : 'tv'; } catch (e) { return 'tv'; } })(), view: 'timeline', mode: 'cards', sort: {k: 's', dir: 1}, chOn: new Set()};
-useSet('all');
+let state = {dates: [], date: null, day: null, docs: {tv: null, tc: null}, items: [], tvItems: [], set: 'tv', view: 'timeline', mode: 'cards', sort: {k: 's', dir: 1}, chOn: new Set()};
+let savedSet = 'tv'; try { savedSet = localStorage.getItem('zap.set') || 'tv'; } catch (e) {}
+useSet(savedSet);
 try { const m = localStorage.getItem('zap.mode'); if (m === 'table' || m === 'cards') state.mode = m; } catch (e) {}
 let unsubDay = null;
 
 // ---------- data prep ----------
 function prep(items, OWN) {
   // items flagged nx come from the next day's file and sit after 24:00
-  const timed = items.filter(i => CHMAP[i.ch]).map(tidyItem).map(i => {
+  const timed = items.filter(i => CHMAP[i.ch]).map(i => {
     const off = i.nx ? 1440 : 0; const s = toMin(i.s); let e = toMin(i.e); if (!i.e || e <= s) e += 1440; if (e - s > 360) e = s + 60;
     return {...i, sm: s + off, em: e + off};
   });
@@ -1070,7 +773,7 @@ function prep(items, OWN) {
   const merged = [];
   for (const i of raw) {
     const last = merged[merged.length - 1];
-    if (last && last.ch === i.ch && last.raw === i.raw && last.e === i.s) { last.e = i.e; last.em = i.em; continue; }
+    if (last && last.ch === i.ch && last.n === i.n && last.e === i.s) { last.e = i.e; last.em = i.em; continue; }
     merged.push({...i});
   }
   return merged.map((i, idx) => ({...i, idx}));
@@ -1079,28 +782,24 @@ function prep(items, OWN) {
 // ---------- shell ----------
 // options under the view tabs: channel order only matters to 재핑, TV/데이터 only to the shopping views
 function syncViewOpts() {
-  const zap = state.view === 'epg', now = state.view === 'now';
-  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = state.view !== 'timeline'; // TV/데이터 나눠 보기는 경쟁사 편성표에서만
-  document.querySelectorAll('#setSeg [data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === state.tlSet)));
-  $('#setNote').hidden = zap || now || !state.setMissing;
+  const zap = state.view === 'epg';
+  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = zap;
+  $('#setNote').hidden = zap || !state.setMissing;
 }
 function setView(v) {
-  const from = state.view; state.view = v; document.body.dataset.view = v; syncViewOpts();
+  const from = state.view; state.view = v; syncViewOpts();
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
-  document.querySelectorAll('[data-view-panel]').forEach(p => { p.hidden = p.dataset.viewPanel !== v;
-    if (!p.hidden && from !== v) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
-  requestAnimationFrame(placeThumbs);
-  if (v === 'now' && state.date) requestAnimationFrame(() => nbShow(from !== v));
+  document.querySelectorAll('[data-view-panel]').forEach(p => p.hidden = p.dataset.viewPanel !== v);
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
   const sc = v === 'timeline' ? $('#tlScroll') : v === 'epg' ? $('#epgScroll') : null;
   if (sc && state.date) placeGrid(sc);
   if (v === 'lineup' && state.date) { state.luScrolled = false; scrollLineup(); }
   // 지니TV 번호 순 is a quick look: coming back to 재핑 타임라인 from another view starts again from 지상파·종편·케이블 순
   const reset = !!state.date && v === 'epg' && from !== 'epg' && epgOrder === 'num'; if (reset) epgOrder = 'grp';
-  if (state.date && v === 'epg' && (reset || epgOrder === 'num')) requestAnimationFrame(() => { renderEpg(state.tvItems, true); placeThumbs(); });
+  if (state.date && v === 'epg' && (reset || epgOrder === 'num')) requestAnimationFrame(() => renderEpg(state.tvItems, true));
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
-const h0 = (location.hash || '').slice(1); setView(['now', 'lineup', 'timeline', 'epg'].includes(h0) ? h0 : 'now');
+const h0 = (location.hash || '').slice(1); setView(['lineup', 'timeline', 'epg'].includes(h0) ? h0 : 'epg');
 
 // minute on the shown board day for "now" (after midnight it is still on yesterday's board until 02:00)
 function nowMin() {
@@ -1147,33 +846,24 @@ function tick() {
 }
 setInterval(tick, 30000); tick();
 
-// 상품명 정리/원문 비교 버튼 (테스트 페이지 띠에만 있음)
-(() => { const bs = document.querySelectorAll('[data-nm]'); if (!bs.length) return;
-  const sync = () => bs.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.nm === 'tidy') === TIDY.on)));
-  bs.forEach(b => b.addEventListener('click', () => { TIDY.on = b.dataset.nm === 'tidy'; try { localStorage.setItem('zap.tidy', TIDY.on ? 'tidy' : 'raw'); } catch (e) {} sync(); if (state.date) render(); })); sync(); })();
 function render() {
-  const tvDoc = state.docs.tv, setDoc = tvDoc || state.docs.tc;
+  const tvDoc = state.docs.tv, setDoc = state.docs[state.set];
   const withNext = (doc, nd) => [...((doc && doc.items) || []), ...((nd && nd.items) || []).filter(i => toMin(i.s) < DAY_END - 1440).map(i => ({...i, nx: 1}))];
   state.tvItems = prep(withNext(tvDoc, state.docs.tvNext), SETS.tv.own);
   state.tcAll = prep(withNext(state.docs.tc, state.docs.tcNext), SETS.tc.own);
-  state.nsList = state.tvItems.filter(i => i.ch === SETS.tv.own).sort((a, b) => a.sm - b.sm);
   // 데이터홈쇼핑: NS TV broadcasts (ids shifted so they don't clash with the data channels') + the data channels
-  // TV + 데이터 함께 (데이터 채널 방송은 번호가 겹치지 않게 +100000)
-  state.items = [...state.tvItems, ...state.tcAll.map(i => ({...i, idx: i.idx + 100000}))];
+  state.items = state.set === 'tv' ? state.tvItems : [...state.tcAll, ...state.tvItems.filter(i => i.ch === SETS.tv.own).map(i => ({...i, idx: i.idx + 100000}))];
   state.day = setDoc || tvDoc;
   const items = state.items;
   $('#emptyState').hidden = true; $('#app').hidden = false;
-  const miss = [tvDoc ? '' : 'TV홈쇼핑', state.docs.tc ? '' : '데이터홈쇼핑'].filter(Boolean);
-  state.setMissing = miss.length > 0;
-  if (miss.length) $('#setNote').textContent = `${miss.join('·')} 편성이 이 날짜에는 아직 수집되지 않았습니다. 다음 자동 수집 후 표시됩니다.`;
+  state.setMissing = !setDoc;
+  if (!setDoc) $('#setNote').textContent = `${SETS[state.set].label} 편성이 이 날짜에는 아직 수집되지 않았습니다. 다음 자동 수집 후 표시됩니다.`;
   syncViewOpts();
   // one "last collected" time for the whole board (the collect run that wrote the newest data)
   const ca = state.lastAt || [tvDoc, state.docs.tc].map(d => d && d.collectedAt).filter(Boolean).sort().pop();
   const k = ca ? new Date(new Date(ca).getTime() + 9 * 3600e3).toISOString() : '';
   $('#collected').innerHTML = ca ? `<span class="lg">마지막 </span>수집 ${+k.slice(5, 7)}/${+k.slice(8, 10)} ${k.slice(11, 16)}` : '';
   renderLineup(items); renderTimeline(items); renderEpg(state.tvItems); tick();
-  if (state.view === 'now') requestAnimationFrame(() => nbShow(true)); else nb.sig = '';
-  requestAnimationFrame(placeThumbs); // 글꼴이 바뀌면 탭 폭도 바뀜
   if (PHONE()) pvShow();
 }
 
@@ -1182,7 +872,7 @@ function renderLineup(items) {
   const own = items.filter(i => i.ch === OWN && i.em > DAY_START).sort((a, b) => a.sm - b.sm);
   const rivals = CH.filter(c => !c.own);
   const nm = nowMin(); const live = nm !== null;
-  $('#lineupNote').textContent = `${CHMAP[OWN].name} TV 방송 ${own.length}건마다 같은 시간에 방송한 TV·데이터홈쇼핑 ${rivals.length}개 채널을 나란히 보여줍니다.`;
+  $('#lineupNote').textContent = `${CHMAP[OWN].name} TV 방송 ${own.length}건마다 같은 시간에 방송한 ${state.set === 'tv' ? '경쟁' : '데이터홈쇼핑'} ${rivals.length}개 채널을 나란히 보여줍니다.`;
   if (!own.length) { $('#lineup').innerHTML = `<p class="quiet">이 날짜에는 ${esc(CHMAP[OWN].name)} 편성이 수집되지 않았습니다.</p>`; return; }
   $('#lineup').innerHTML = own.map(it => {
     const isNow = live && it.sm <= nm && nm < it.em; const past = live && it.em <= nm;
@@ -1193,12 +883,12 @@ function renderLineup(items) {
       const ovl = o => Math.min(o.em, it.em) - Math.max(o.sm, it.sm);
       const main = l.reduce((m, o) => (!m || ovl(o) > ovl(m) ? o : m), null);
       const extra = l.length - 1;
-      const progs = l.length ? l.map(o => { const rv = rivalKw(o); return `<button class="lu-it ${o === main ? '' : 'extra'} ${rv ? 'rival' : ''}" data-idx="${o.idx}" title="${esc(o.s + '–' + o.e + ' ' + o.n)}"><span class="tm">${esc(o.s)}–${esc(o.e)}${o.src === 'o' ? ' <span class="src">공식</span>' : ''}</span><span class="nm">${rtag(rv)}${nmh(o)}</span>${o.p ? `<span class="pr">${won(best(o))}</span>` : '<span class="pr na">가격 미표기</span>'}</button>`; }).join('') : '<span class="lu-none">편성 정보 없음</span>';
+      const progs = l.length ? l.map(o => `<button class="lu-it ${o === main ? '' : 'extra'}" data-idx="${o.idx}" title="${esc(o.s + '–' + o.e + ' ' + o.n)}"><span class="tm">${esc(o.s)}–${esc(o.e)}${o.src === 'o' ? ' <span class="src">공식</span>' : ''}</span><span class="nm">${esc(o.n)}</span>${o.p ? `<span class="pr">${won(best(o))}</span>` : '<span class="pr na">가격 미표기</span>'}</button>`).join('') : '<span class="lu-none">편성 정보 없음</span>';
       const more = extra > 0 ? `<button class="lu-more" data-n="${extra}" title="이 시간에 걸친 앞뒤 방송 ${extra}개 더 보기">+${extra}</button>` : '';
       return `<div class="lu-ch"><div class="who"><span class="wn">${chDot(c.id)}${esc(c.name)}</span>${more}</div><div class="progs">${progs}</div></div>`;
     }).join('');
     return `<article class="lu-row ${isNow ? 'now' : ''} ${past ? 'past' : ''}" data-sm="${it.sm}" data-em="${it.em}" ${isNow ? 'id="luNow"' : ''}>
-      <button class="lu-ns" data-idx="${it.idx}"><span class="t">${it.nx ? '<span class="nx">익일</span>' : ''}${esc(it.s)}–${esc(it.e)}${isNow ? '<span class="live">지금</span>' : ''}</span><span class="nm">${nmh(it)}</span>${nsPrice}</button>
+      <button class="lu-ns" data-idx="${it.idx}"><span class="t">${it.nx ? '<span class="nx">익일</span>' : ''}${esc(it.s)}–${esc(it.e)}${isNow ? '<span class="live">지금</span>' : ''}</span><span class="nm">${esc(it.n)}</span>${nsPrice}</button>
       <div class="lu-rv">${rows}</div></article>`;
   }).join('');
   if (state.view === 'lineup') scrollLineup();
@@ -1212,23 +902,20 @@ function scrollLineup() {
 $('#lineup').addEventListener('click', e => {
   const m = e.target.closest('.lu-more');
   if (m) { const ch = m.closest('.lu-ch'); const open = ch.classList.toggle('all'); m.textContent = open ? '접기' : `+${m.dataset.n}`; return; }
-  const b = e.target.closest('[data-idx]'); if (b) { const [it, pool] = pickItem(+b.dataset.idx); zoomItem(it, pool, 'detail'); }
+  const b = e.target.closest('[data-idx]'); if (b) zoomItem(state.items.find(i => i.idx === +b.dataset.idx), state.items, 'detail');
 });
 
 // ---------- timeline ----------
-const CH_ALL = () => CH;
 function renderTimeline(items) {
   const H = DAY_END;
   const w = colW(); const tlEl = $('#tl'); tlEl.style.setProperty('--railw', w.rail + 'px');
   // column sizes come from the TV set (NS + 6 channels filling the screen), so 데이터홈쇼핑 keeps the same widths and scrolls sideways
   const nsW = nsColW(w), cW = w.narrow ? w.col : Math.max(w.col, Math.floor(gridUnit(w)));
-  // TV홈쇼핑 / 데이터홈쇼핑 나눠 보기 (왼쪽 NS홈쇼핑 칸은 그대로)
-  const TCID = new Set(SETS.tc.ch.map(x => x.id)), CH = CH_ALL().filter(c => c.own || (state.tlSet === 'tc') === TCID.has(c.id));
   tlEl.style.gridTemplateColumns = `${w.rail}px ` + CH.map(c => c.own ? `${nsW}px` : `${cW}px`).join(' '); tlEl.style.minWidth = `${w.rail + nsW + (CH.length - 1) * cW}px`;
   const ktNo = id => (KT_LINEUP.find(r => r[2] === id) || [])[0], ktTag = id => ktNo(id) === undefined ? '' : ` <span class="kt">${ktNo(id)}</span>`;
   let html = `<div class="tl-head corner">KST</div>` + CH.map(c => c.own
     ? `<div class="tl-head own">${chDot(c.id)}${esc(c.name)}${ktTag(c.id)}</div>`
-    : `<div class="tl-head"><span style="display:flex;flex-direction:column;min-width:0"><span class="grp">${SETS.tc.ch.some(x => x.id === c.id) ? '데이터홈쇼핑' : '홈쇼핑'}</span><span>${chDot(c.id)}${esc(c.name)}${ktTag(c.id)}</span></span></div>`).join('');
+    : `<div class="tl-head"><span style="display:flex;flex-direction:column;min-width:0"><span class="grp">${state.set === 'tv' ? '홈쇼핑' : '데이터홈쇼핑'}</span><span>${chDot(c.id)}${esc(c.name)}${ktTag(c.id)}</span></span></div>`).join('');
   let rail = `<div class="rail" style="height:calc(${H - DAY_START} * var(--ppm))">`;
   for (let hr = DAY_START / 60; hr <= H / 60; hr++) rail += `<span class="h ${hr >= 24 ? 'nx' : ''} ${hr * 60 === DAY_START ? 'first' : ''}" style="top:calc(${Y(hr * 60)} * var(--ppm))">${hh(hr)}</span>`;
   html += rail + '</div>';
@@ -1241,11 +928,10 @@ function renderTimeline(items) {
     for (const it of mine) {
       const dur = Math.min(it.em, H) - Math.max(it.sm, DAY_START); const px = dur * 2;
       const own = c.own;
-      const rv = own ? null : rivalKw(it);
-      const cls = ['blk', own ? 'own' : '', rv ? 'rival' : '', px < 96 ? 'short' : '', px < 50 ? 'tiny' : ''].join(' ');
+      const cls = ['blk', own ? 'own' : '', px < 96 ? 'short' : '', px < 50 ? 'tiny' : ''].join(' ');
       const price = it.p ? `<span class="pline"><span class="big">${won(best(it))}</span></span>` : `<span class="pline"><span class="more">가격 미표기</span></span>`;
       col += `<button class="${cls}" style="--c:var(--ch-${c.id});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" ${tip(c.name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}>
-        <span class="t">${esc(it.s)}–${esc(it.e)}${it.src === 'o' ? '<span class="src" title="홈쇼핑모아에 없어 홈쇼핑사 공식 편성표에서 가져온 방송">공식</span>' : ''}</span><span class="nm">${nmh(it)}</span>${px >= 70 ? rtag(rv) : ''}${price}</button>`;
+        <span class="t">${esc(it.s)}–${esc(it.e)}${it.src === 'o' ? '<span class="src" title="홈쇼핑모아에 없어 홈쇼핑사 공식 편성표에서 가져온 방송">공식</span>' : ''}</span><span class="nm">${esc(it.n)}</span>${price}</button>`;
     }
     html += col + '</div>';
   }
@@ -1259,9 +945,7 @@ function renderTimeline(items) {
   if (!state.items.length || $('#app').hidden) return; const sc = $('#tlScroll'), y = sc.scrollTop, x = sc.scrollLeft;
   renderTimeline(state.items); requestAnimationFrame(() => requestAnimationFrame(() => { sc.scrollTop = y; sc.scrollLeft = x; tick(); }));
 }, 200); }); })();
-// 한 화면에 섞인 방송을 원래 목록(TV 또는 데이터)으로 되돌려 크게 보기에 넘김
-const pickItem = idx => idx >= 100000 ? [state.tcAll.find(i => i.idx === idx - 100000), state.tcAll, 'tc'] : [state.tvItems.find(i => i.idx === idx), state.tvItems, 'tv'];
-$('#tl').addEventListener('click', e => { const b = e.target.closest('.blk'); if (!b) return; const [it, pool, tab] = pickItem(+b.dataset.idx); zoomItem(it, pool, tab); });
+$('#tl').addEventListener('click', e => { const b = e.target.closest('.blk'); if (b) zoomItem(state.items.find(i => i.idx === +b.dataset.idx), state.items, state.set); });
 
 
 // ---------- broadcast schedule (EPG) ----------
@@ -1315,12 +999,11 @@ function renderEpg(items, keepScroll) {
       let hc = `<div class="col ${c.ns ? 'own zapcol' + flow : ''}" style="height:calc(${H - DAY_START} * var(--ppm))">${grid()}`;
       for (const it of pool.filter(i => i.ch === c.ch && i.em > DAY_START)) {
         const dur = Math.min(it.em, H) - Math.max(it.sm, DAY_START); const px = dur * 2;
-        const rv = c.ns ? null : rivalKw(it);
-        hc += `<button class="blk ${c.ns ? 'own' : ''} ${rv ? 'rival' : ''} ${px < 96 ? 'short' : ''} ${px < 50 ? 'tiny' : ''}" style="--c:var(--ch-${c.ch});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" data-pool="${c.pool}" ${tip(CHMAP[c.ch].name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}><span class="t">${esc(it.s)}–${esc(it.e)}</span><span class="nm">${nmh(it)}</span>${px >= 70 ? rtag(rv) : ''}<span class="pline">${it.p ? `<span class="big">${won(best(it))}</span>` : '<span class="more">가격 미표기</span>'}</span></button>`;
+        hc += `<button class="blk ${c.ns ? 'own' : ''} ${px < 96 ? 'short' : ''} ${px < 50 ? 'tiny' : ''}" style="--c:var(--ch-${c.ch});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" data-pool="${c.pool}" ${tip(CHMAP[c.ch].name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}><span class="t">${esc(it.s)}–${esc(it.e)}</span><span class="nm">${esc(it.n)}</span><span class="pline">${it.p ? `<span class="big">${won(best(it))}</span>` : '<span class="more">가격 미표기</span>'}</span></button>`;
       }
       // zapping moments: minutes when three or more TV channels change programme at once
       if (c.ns) for (const g of epgSwitches(DAY_START, H)) if (g.list.length >= 3)
-        hc += `<div class="zapmark" style="top:calc(${Y(g.min)} * var(--ppm))" title="${esc(g.s + ' 채널 전환 ' + g.list.length + '곳: ' + g.list.map(e => e.c.name + ' ' + e.to).join(' / '))}"><span>${g.list.length}</span></div>`;
+        hc += `<div class="zapmark" style="top:calc(${Y(g.min)} * var(--ppm))" title="${esc(g.s + ' 채널 전환 ' + g.list.length + '곳: ' + g.list.map(e => e.c.name + ' ' + e.to).join(' / '))}"><span>⇄${g.list.length}</span></div>`;
       html += hc + '</div>'; continue;
     }
     let col = `<div class="col" style="height:calc(${H - DAY_START} * var(--ppm))">${grid()}`;
@@ -1348,7 +1031,7 @@ let zapTick = 10; try { if (localStorage.getItem('zap.tick') === '5') zapTick = 
 function syncTick() { document.querySelectorAll('[data-tick]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.tick === zapTick))); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-tick]'); if (!t) return; e.preventDefault(); zapTick = +t.dataset.tick; try { localStorage.setItem('zap.tick', zapTick); } catch (er) {} syncTick(); });
 document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.expm')) syncTick(); }, true);
-const SHEET_CSS = `.zs{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums;color:#15202a;background:#fff;width:1100px;padding:18px 20px;box-sizing:border-box}
+const SHEET_CSS = `.zs{font-family:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#15202a;background:#fff;width:1100px;padding:18px 20px;box-sizing:border-box}
 .zs *{box-sizing:border-box}
 .zs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
 .zs-t1{font-size:13px;color:#5b6976}
@@ -1363,7 +1046,7 @@ const SHEET_CSS = `.zs{font-family:"Pretendard Variable",Pretendard,"Malgun Goth
 .zs-ax{min-height:46px;border-bottom:1px solid #c9d2d8}
 .zs-tk{position:absolute;bottom:0;height:6px;border-left:1px solid #c9d2d8}
 .zs-tk.lb{height:46px;border-left-color:#e1e6ea}
-.zs-tk span{position:absolute;top:3px;left:4px;font-size:12px;color:#5b6976;white-space:nowrap}
+.zs-tk span{position:absolute;top:3px;left:4px;font-family:"IBM Plex Mono",Consolas,monospace;font-size:12px;color:#5b6976;white-space:nowrap}
 .zs-ns{min-height:44px;border-bottom:1px solid #c9d2d8}
 .zs-ns .zs-l{color:#0a7564}
 .zs-b{position:absolute;z-index:2;top:4px;bottom:4px;border-radius:4px;background:rgba(236,240,243,.78);padding:0 7px;overflow:hidden;font-size:12.5px;line-height:1.2;display:flex;align-items:center;white-space:nowrap}
@@ -1375,16 +1058,16 @@ const SHEET_CSS = `.zs{font-family:"Pretendard Variable",Pretendard,"Malgun Goth
 .zs-slot{position:absolute;top:0;bottom:0;border-left:2px solid #0a7564;border-right:2px solid #0a7564}
 .zs-ln{position:absolute;top:44px;bottom:0;border-left:1.5px dashed #e3a27c}
 .zs-ln.big{border-left:2.5px solid #c2410c}
-.zs-sw{position:absolute;z-index:4;top:-19px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#c2410c;background:#fff;padding:0 2px;line-height:14px}
+.zs-sw{position:absolute;z-index:4;top:-19px;transform:translateX(-50%);font-family:"IBM Plex Mono",Consolas,monospace;font-size:11px;font-weight:700;color:#c2410c;background:#fff;padding:0 2px;line-height:14px}
 .zs-sw.big{color:#fff;background:#c2410c;border-radius:3px;padding:0 4px}
 .zs-pt{margin-top:16px}
 .zs-ph{font-size:14px;font-weight:700;margin-bottom:6px}
 .zs-ph span{font-weight:400;color:#5b6976;font-size:12.5px;margin-left:6px}
 .zs-pts{columns:2;column-gap:28px;column-rule:1px solid #edf0f2;border-top:2px solid #15202a;font-size:12.5px}
 .zs-pi{display:grid;grid-template-columns:52px 34px 1fr;gap:0 6px;padding:5px 4px;border-bottom:1px solid #e1e6ea;break-inside:avoid;page-break-inside:avoid}
-.zs-pi .tm{font-weight:700;font-size:13.5px;line-height:1.3}
+.zs-pi .tm{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:700;font-size:13.5px;line-height:1.3}
 .zs-pi .tm small{display:block;font-weight:400;font-size:10.5px;color:#7a8894}
-.zs-pi .n{font-weight:700;color:#c2410c;line-height:1.55}
+.zs-pi .n{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:700;color:#c2410c;line-height:1.55}
 .zs-pi.big{background:#fff4ec}
 .zs-pt .pc{display:block;line-height:1.55}
 .zs-pt .pc b{display:inline-block;min-width:50px}
@@ -1443,7 +1126,7 @@ async function zapSheetExport(kind, list) {
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
     } else {
       const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
-      f.contentDocument.write(`<!doctype html><html><head><meta charset="utf-8"><title>세부 재핑 ${state.date}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+      f.contentDocument.write(`<!doctype html><html><head><meta charset="utf-8"><title>세부 재핑 ${state.date}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
         <style>@page{size:A4 landscape;margin:7mm}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}${SHEET_CSS}.zs{width:100%;padding:0;break-after:page;page-break-after:always}.zs:last-child{break-after:auto;page-break-after:auto}.zs-g{break-inside:avoid}.zs-pi{break-inside:avoid}.zs-r{min-height:32px}.zs-ax{min-height:46px}.zs-ns{min-height:40px}.zs-h{margin-bottom:8px}.zs-pt{margin-top:10px}.zs-f{margin-top:4px}</style></head><body>${html}</body></html>`);
       f.contentDocument.close();
       try { await Promise.race([f.contentDocument.fonts.ready, new Promise(ok => setTimeout(ok, 2500))]); } catch (er) {}
@@ -1453,7 +1136,7 @@ async function zapSheetExport(kind, list) {
   finally { busy.remove(); }
 }
 function alertBox(msg) { const d = document.createElement('div'); d.className = 'expm-busy'; d.textContent = msg; d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
-$('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; renderEpg(state.tvItems, true); placeThumbs(); });
+$('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; renderEpg(state.tvItems, true); });
 $('#epg').addEventListener('click', e => {
   // only NS홈쇼핑 broadcasts open the detailed zapping view; other channels just show the hover card
   const b = e.target.closest('.blk.own');
@@ -1472,239 +1155,6 @@ function epgSwitches(from, to, skip) {
   return [...byMin.entries()].map(([min, list]) => ({min, s: list[0].s, list}));
 }
 
-
-// ---------- 유사 경쟁상품 (iOS Similarity.swift와 같은 규칙) ----------
-// 같은 시간대 NS 방송 상품명과 타사 상품명에서 뜻있는 낱말을 뽑아 겹치면 "유사 · 낱말"로 띄운다.
-// 예) "이시형 마그네슘 12개월" ↔ "오한진 마그네슘 6박스" → 마그네슘. 수량·단위·홍보 문구는 빼고 두 글자 이상 낱말만.
-const SIM_STOP = new Set(('방송 방송에서만 단독 특가 최신상 신상 신제품 세트 구성 증정 한정 추가 무료 할인 기획 스페셜 에디션 프리미엄 오리지널 남성 여성 남녀 공용 정품 국내산 국산 ' +
-  '최대 혜택 사은품 시즌 컬렉션 대용량 패키지 박스 개월 개월분 플러스 리뉴얼 런칭 최초 오직 단하루 마지막 앵콜 쇼핑 홈쇼핑 상품 제품 브랜드 공식 최저가 역대 ' +
-  '구매 고객 선물 전용 인기 베스트 슈퍼 빅 더블 트리플 균일가 균일 기본 풀 외 및 등 총 종 개 팩 병 포 통 봉 매 장 켤레 마리 미 입 구 ' +
-  '가격 미표기 보험 상담 렌탈 직구 정기 택 중 대 소 용 형 세 the new set plus ss fw pro max mini ver edition').split(' '));
-const kwCache = new Map();
-function simKeywords(name) {
-  if (kwCache.has(name)) return kwCache.get(name);
-  const t = String(name || '').replace(/\([^)]*\)|\[[^\]]*\]|【[^】]*】/g, ' ').toLowerCase();
-  const out = new Set();
-  for (const p of t.split(/[^\p{L}\p{N}]+/u)) { if ([...p].length < 2 || SIM_STOP.has(p) || /\d/.test(p)) continue; out.add(p); }
-  kwCache.set(name, out); return out;
-}
-function simShared(a, b) {
-  const ka = simKeywords(a), kb = simKeywords(b); if (!ka.size || !kb.size) return null;
-  let best = null; for (const x of ka) if (kb.has(x) && (!best || x.length > best.length)) best = x;
-  if (best) return best;
-  for (const x of ka) if (x.length >= 3) for (const y of kb) if (y.length >= 3) { if (x.includes(y)) return y; if (y.includes(x)) return x; }
-  return null;
-}
-const rivalMemo = new WeakMap();
-// 타사 상품 하나가 같은 시간대 NS 방송 중 하나와 겹치면 그 낱말
-function rivalKw(it) {
-  if (!it || it.ch === SETS.tv.own) return null;
-  if (rivalMemo.has(it)) return rivalMemo.get(it);
-  let k = null;
-  for (const n of state.nsList || []) if (Math.min(n.em, it.em) - Math.max(n.sm, it.sm) > 0) { k = simShared(n.raw || n.n, it.raw || it.n); if (k) break; }
-  rivalMemo.set(it, k); return k;
-}
-const RV_SVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5h8M6.5 1 9 3.5 6.5 6M9 6.5H1M3.5 4 1 6.5 3.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const rtag = k => k ? `<span class="rtag" title="같은 시간 NS 방송과 겹치는 낱말: ${esc(k)}">${RV_SVG}유사 · ${esc(k)}</span>` : '';
-
-// ---------- 지금 보드 ----------
-// 위: NS 방송을 큰 숫자(남은 분)와 상품명으로. 가운데: 하루를 가로지르는 "재핑 실" 위에서 5분 단위로 딱 걸리는 시간 눈금자.
-// 아래: 같은 시각 타사·방송을 번호 붙은 줄로. 같은 시간 NS와 낱말이 겹치는 유사 경쟁상품은 노을빛 바탕.
-const NB_MIN = 5, NB_STEP = 10, NB_TICKS = []; for (let m = DAY_START; m <= DAY_END; m += NB_MIN) NB_TICKS.push(m);
-const nbSnap = m => Math.min(DAY_END, Math.max(DAY_START, Math.floor(m / NB_MIN) * NB_MIN));
-let nb = {tick: null, following: true, kind: 'tv', pad: 0, sig: '', heroKey: null, user: false};
-const nbNowTick = () => nbSnap(viewMin());
-const nbMinute = () => { const lm = nowMin(); return nb.following ? (lm ?? nbNowTick()) : (nb.tick ?? nbNowTick()); };
-const nbLive = () => nb.following && nowMin() !== null;
-const ktNo = id => { const r = KT_LINEUP.find(x => x[2] === id); return r ? r[0] : null; };
-
-// 큰 숫자: 자리마다 숫자 띠가 굴러 새 값에 살짝 튕기며 멈춘다 (COREVIS '튕기며 굴러 바뀌는 숫자' 방식)
-function rollTo(el, str) {
-  if (el.dataset.v === str) return;
-  const chars = [...str], digit = c => c >= '0' && c <= '9';
-  const shape = chars.map(c => digit(c) ? 'd' : c).join('');
-  if (el.dataset.shape !== shape) {
-    el.dataset.shape = shape;
-    el.innerHTML = chars.map(c => digit(c) ? '<span class="dg"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>' : `<span class="dg dash">${esc(c)}</span>`).join('');
-    void el.offsetWidth;
-  }
-  el.dataset.v = str;
-  [...el.children].forEach((s, i) => { if (!digit(chars[i])) return; const d = +chars[i]; if (s.style.getPropertyValue('--d') === String(d)) return;
-    s.classList.add('moving'); s.style.setProperty('--d', d); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('moving'), 500); });
-  el.setAttribute('aria-label', str);
-}
-function nbHero(m) {
-  const el = $('#nHero'), ns = state.nsList || [];
-  if (!el.dataset.built) { el.dataset.built = '1'; el.innerHTML = `<div class="eb"><span class="led"></span><span class="lab"></span><span class="tm mono"></span></div>
-    <div class="fig"><span class="figure"><span class="digits" id="nDig"></span><span class="unit"></span></span><span class="px"></span></div><div class="nm"></div><div class="nx"></div>`; }
-  const cur = ns.find(i => i.sm <= m && m < i.em);
-  const nxt = cur ? ns.find(i => i.sm >= cur.em) : ns.find(i => i.sm > m);
-  const live = nbLive();
-  el.querySelector('.led').classList.toggle('off', !live);
-  el.querySelector('.lab').textContent = live ? 'NS홈쇼핑 · 방송 중' : `NS홈쇼핑 · ${m2hm(m)} 기준`;
-  el.querySelector('.tm').textContent = cur ? `${cur.s}–${cur.e}` : '';
-  rollTo($('#nDig'), cur ? String(Math.max(0, cur.em - m)) : '—');
-  el.querySelector('.unit').textContent = cur ? '분 남음' : '';
-  const off = cur ? offPct(cur) : 0;
-  el.querySelector('.px').innerHTML = cur ? (cur.p ? `${won(best(cur))}${off ? `<span class="off">-${off}%</span>` : ''}` : '<span class="quiet">가격 미표기</span>') : '';
-  const nm = el.querySelector('.nm'), key = cur ? cur.idx : (ns.length ? 'none' : 'empty');
-  if (nb.heroKey !== key) { nb.heroKey = key; nm.textContent = cur ? cur.n : ns.length ? '이 시각에는 NS 방송이 없어요' : '이 날짜의 NS 편성이 아직 수집되지 않았어요';
-    nm.classList.remove('swap'); void nm.offsetWidth; nm.classList.add('swap'); }
-  el.querySelector('.nx').textContent = nxt ? `다음 ${nxt.s}  ${nxt.n}` : '';
-  el.dataset.idx = cur ? cur.idx : '';
-}
-// 재핑 실 높이: 10분 칸마다 동시에 프로그램이 바뀌는 방송 채널 수
-function nbY(c, m, h) {
-  const vals = Object.values(c); const maxV = Math.max(4, vals.length ? Math.max(...vals) : 4);
-  const b = Math.floor(m / 10) * 10; const v = (c[b - 10] || 0) * .25 + (c[b] || 0) * .5 + (c[b + 10] || 0) * .25;
-  return h - 8 - Math.min(1, v / maxV * 1.6) * (h - 16);
-}
-function nbBuild() {
-  const sc = $('#nSc'), tr = $('#nTrack'); if (!sc.clientWidth) return false;
-  nb.pad = Math.max(0, (sc.clientWidth - NB_STEP) / 2);
-  const W = NB_TICKS.length * NB_STEP, H = 44, px = m => (m - DAY_START) / NB_MIN * NB_STEP + NB_STEP / 2;
-  const c = {}; for (const s of epgSwitches(DAY_START, DAY_END)) { const k = Math.floor(s.min / 10) * 10; c[k] = (c[k] || 0) + s.list.length; }
-  const pts = NB_TICKS.map(m => [px(m), nbY(c, m, H)]);
-  let d = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
-  for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i]; d += ` Q${ax} ${ay.toFixed(1)} ${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(1)}`; if (i === pts.length - 1) d += ` L${bx} ${by.toFixed(1)}`; }
-  const lm = nowMin(), split = lm !== null ? px(lm) : 0;
-  const nodes = (state.nsList || []).filter(i => i.sm >= DAY_START && i.sm <= DAY_END).map(i => { const done = lm !== null && i.sm <= lm;
-    return `<circle cx="${px(i.sm)}" cy="${nbY(c, i.sm, H).toFixed(1)}" r="3.5" fill="${done ? 'var(--ink)' : 'var(--bg)'}" stroke="${done ? 'none' : 'var(--muted)'}" stroke-width="1.2"/>`; }).join('');
-  tr.style.width = (W + nb.pad * 2) + 'px';
-  tr.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="left:${nb.pad}px"><defs><clipPath id="nbPast"><rect x="0" y="-10" width="${split}" height="${H + 20}"/></clipPath></defs>
-      <path d="${d}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-      ${split ? `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#nbPast)" class="past"/>` : ''}${nodes}</svg>
-    ${lm !== null ? `<span class="nowmark" style="left:${nb.pad + px(lm)}px;top:${4 + nbY(c, lm, H)}px"></span>` : ''}
-    <div class="ticks" style="left:${nb.pad}px">${NB_TICKS.map(m => `<span class="tk ${m % 60 ? (m % 30 ? (m % 10 ? 'm5' : '') : 'h30') : 'h'}"><i></i><span class="${m >= 1440 ? 'nx' : ''}">${m % 60 ? '' : String(Math.floor(m / 60) % 24).padStart(2, '0')}</span></span>`).join('')}</div>`;
-  nb.sig = state.date + '|' + (state.nsList || []).length + '|' + sc.clientWidth + '|' + (lm !== null ? Math.floor(lm / NB_MIN) : '-');
-  return true;
-}
-const nbLeft = m => (m - DAY_START) / NB_MIN * NB_STEP;
-function nbScrollTo(m, smooth) { const sc = $('#nSc'); nb.prog = true; sc.scrollTo({left: nbLeft(m), behavior: smooth ? 'smooth' : 'instant'}); if (!smooth) { nb.tick = m; nbSync(); } }
-function nbSync() {
-  $('#nNeedle').textContent = m2hm(nb.tick ?? nbNowTick());
-  $('#nSc').setAttribute('aria-valuenow', nb.tick ?? ''); $('#nSc').setAttribute('aria-valuetext', m2hm(nb.tick ?? nbNowTick()));
-  $('#nLive').innerHTML = nbLive() ? '<span class="ktag">LIVE</span>' : '<button class="glowbtn" id="nGoNow">지금으로</button>';
-  nbUpdate();
-}
-function nbRowsShop(k, m) {
-  const pool = k === 'tc' ? (state.tcAll || []) : (state.tvItems || []);
-  if (!pool.length) return [];
-  const ns = state.nsList || [], nsNow = ns.filter(i => i.sm <= m && m < i.em);
-  return SETS[k].ch.filter(c => c.id !== SETS.tv.own).map(c => {
-    const mine = pool.filter(i => i.ch === c.id).sort((a, b) => a.sm - b.sm);
-    const cur = mine.find(i => i.sm <= m && m < i.em);
-    const nxt = cur ? mine.find(i => i.sm >= cur.em) : mine.find(i => i.sm > m);
-    let rv = null; if (cur) for (const n of nsNow) { rv = simShared(n.raw || n.n, cur.raw || cur.n); if (rv) break; }
-    return {key: 's-' + c.id, ch: c.name, dot: c.id, kt: ktNo(c.id), s: cur && cur.sm, e: cur && cur.em, t: cur ? cur.n : (mine.length ? '방송 없음' : '편성 정보 없음'), tb: cur ? cur.tb : '',
-      p: cur ? (cur.p ? won(best(cur)) : '가격 미표기') : '', nx: nxt ? `${nxt.s} ${nxt.n}` : '', rv, tap: cur ? `s:${k}:${cur.idx}` : ''};
-  });
-}
-function nbRowsBc(m) {
-  let rows = epgRows(); if (!rows.length) return [];
-  if (epgOrder === 'num') rows = [...rows].sort((a, b) => (ktNo(a.name) ?? 99) - (ktNo(b.name) ?? 99));
-  return rows.map(r => {
-    const cur = r.rows.find(x => x.sm <= m && m < x.em);
-    const nxt = cur ? r.rows.find(x => x.sm >= cur.em) : r.rows.find(x => x.sm > m);
-    let rerun = false; if (cur) { const n = epNote(r.name, cur.t, cur.nx ? addDays(state.date, 1) : state.date); rerun = n ? n.rerun : cur.g === '재'; }
-    return {key: 'b-' + r.name, ch: r.name, kt: ktNo(r.name), s: cur && cur.sm, e: cur && cur.em, t: cur ? (isOff(cur.t) ? '정파' : cur.t) : '편성 정보 없음',
-      nx: nxt ? `${m2hm(nxt.sm)} ${isOff(nxt.t) ? '정파' : nxt.t}` : '', rerun, tap: cur && !isOff(cur.t) ? `b:${r.name}:${cur.sm}` : ''};
-  });
-}
-function nbList(el, rows, m, emptyIcon) {
-  if (!rows.length) { el.dataset.sig = ''; el.innerHTML = `<div class="nempty"><b>편성 정보 없음</b>이 날짜의 편성이 아직 수집되지 않았어요.</div>`; return; }
-  const sig = rows.map(r => r.key).join(',');
-  if (el.dataset.sig !== sig) {
-    el.dataset.sig = sig;
-    el.innerHTML = rows.map((r, i) => `<button class="nrow in" data-key="${esc(r.key)}" style="animation-delay:${Math.min(i, 14) * 22}ms"><div class="ix"><em>${String(i + 1).padStart(2, '0')}</em>${r.dot ? chDot(r.dot) : r.kt != null ? `<span class="kt">${r.kt}</span>` : ''}</div><div class="bd"><div class="h1"></div><div class="h2"></div><div class="rb"><i></i></div><div class="nx"></div></div></button>`).join('');
-    el.querySelectorAll('.nrow.in').forEach(b => b.addEventListener('animationend', () => b.classList.remove('in'), {once: true}));
-  }
-  const kids = el.children;
-  rows.forEach((r, i) => {
-    const b = kids[i]; if (!b) return;
-    const h1 = `<span class="cn">${esc(r.ch)}</span>${r.rerun ? '<span class="ktl">재방</span>' : ''}${rtag(r.rv)}<span class="tm">${r.s != null ? `${m2hm(r.s)}–${m2hm(r.e)}` : ''}</span>`;
-    const h2 = `<span class="t ${r.s == null ? 'none' : ''}">${nmh({n: r.t, tb: r.tb})}</span>${r.p ? `<span class="p">${esc(r.p)}</span>` : ''}`;
-    const q = s => b.querySelector(s);
-    if (b._h1 !== h1) { b._h1 = h1; q('.h1').innerHTML = h1; }
-    if (b._h2 !== h2) { const first = b._h2 === undefined; b._h2 = h2; const e2 = q('.h2'); e2.innerHTML = h2; if (!first) { e2.classList.remove('swap'); void e2.offsetWidth; e2.classList.add('swap'); } }
-    const nx = r.nx ? '다음  ' + r.nx : '다음 편성 없음'; if (b._nx !== nx) { b._nx = nx; q('.nx').textContent = nx; }
-    const pct = r.s != null && r.e > r.s ? Math.min(1, Math.max(0, (m - r.s) / (r.e - r.s))) : 0;
-    q('.rb').style.opacity = r.s == null ? 0 : 1; q('.rb i').style.width = (pct * 100).toFixed(1) + '%';
-    b.classList.toggle('rival', !!r.rv); b.dataset.tap = r.tap;
-    b.setAttribute('aria-label', `${r.ch} ${r.t}${r.p ? ' ' + r.p : ''}${r.rv ? ', NS 방송과 비슷한 상품, 겹치는 낱말 ' + r.rv : ''}`);
-  });
-}
-function nbUpdate() {
-  if (!state.date || state.view !== 'now') return;
-  const m = nbMinute();
-  nbHero(m);
-  // TV홈쇼핑 · 데이터홈쇼핑 · 방송을 탭 없이 한 화면에 (넓으면 두 칸, 좁으면 위아래로)
-  nbList($('#nShop'), nbRowsShop('tv', m), m);
-  nbList($('#nShopTc'), nbRowsShop('tc', m), m);
-  nbList($('#nBc'), nbRowsBc(m), m);
-}
-// 지금 탭을 열거나 날짜·데이터가 바뀌면 눈금자를 다시 그림. 다른 화면에서 보던 시간(state.focus)이 있으면 그 시각, 없으면 지금 시각을 따라감
-function nbShow(reset) {
-  if (!state.date || state.view !== 'now') return;
-  const lm = nowMin();
-  const sig = state.date + '|' + (state.nsList || []).length + '|' + $('#nSc').clientWidth + '|' + (lm !== null ? Math.floor(lm / NB_MIN) : '-');
-  if (reset) { const f = state.focus; nb.following = f == null; if (f != null) nb.tick = nbSnap(f); nb.heroKey = null; }
-  if (sig !== nb.sig || reset) { if (!nbBuild()) return; nbScrollTo(nb.following ? nbNowTick() : (nb.tick ?? nbNowTick()), false); }
-  else nbSync();
-}
-function nbGoNow() {
-  if (state.date !== boardToday() && state.dates.includes(boardToday())) { goDate(boardToday()); return; }
-  state.focus = null; nb.following = true; nbScrollTo(nbNowTick(), true); nbSync();
-}
-(() => {
-  const sc = $('#nSc'); let raf = 0, endT = 0;
-  sc.addEventListener('scroll', () => {
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
-      const i = Math.max(0, Math.min(NB_TICKS.length - 1, Math.round(sc.scrollLeft / NB_STEP))); const m = NB_TICKS[i];
-      if (m !== nb.tick) { nb.tick = m; if (!nb.prog) { nb.following = m === nbNowTick() && nowMin() !== null; state.focus = nb.following ? null : m; } if (nb.user && navigator.vibrate) try { navigator.vibrate(3); } catch (e) {} nbSync(); }
-    });
-    clearTimeout(endT); endT = setTimeout(() => { nb.prog = false; nb.user = false; if (!nb.following && nb.tick === nbNowTick() && nowMin() !== null) { nb.following = true; state.focus = null; nbSync(); } }, 160);
-  }, {passive: true});
-  for (const ev of ['touchstart', 'pointerdown', 'wheel', 'keydown']) sc.addEventListener(ev, () => { nb.user = true; nb.prog = false; }, {passive: true});
-  // 마우스: 끌어서 넘기고, 놓으면 가장 가까운 5분 눈금에 딱 걸림. 휠은 5분씩.
-  let drag = null;
-  sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; drag = {x: e.clientX, l: sc.scrollLeft}; sc.classList.add('drag'); sc.setPointerCapture(e.pointerId); });
-  sc.addEventListener('pointermove', e => { if (drag) sc.scrollLeft = drag.l - (e.clientX - drag.x); });
-  const drop = () => { if (!drag) return; drag = null; const i = Math.round(sc.scrollLeft / NB_STEP); sc.classList.remove('drag'); sc.scrollTo({left: i * NB_STEP, behavior: 'smooth'}); };
-  sc.addEventListener('pointerup', drop); sc.addEventListener('pointercancel', drop);
-  let wheelAt = 0;
-  sc.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); const t = performance.now(); if (t - wheelAt < 70) return; wheelAt = t;
-    sc.scrollTo({left: sc.scrollLeft + Math.sign(e.deltaY) * NB_STEP, behavior: 'smooth'}); }, {passive: false});
-  sc.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); sc.scrollTo({left: sc.scrollLeft + d * NB_STEP, behavior: 'smooth'}); });
-  $('#nLive').addEventListener('click', e => { if (e.target.closest('#nGoNow')) nbGoNow(); });
-  $('#nHero').addEventListener('click', () => { const i = $('#nHero').dataset.idx; if (i !== '') openDetail(+i, state.tvItems); });
-  $('#nLists').addEventListener('click', e => {
-    const b = e.target.closest('.nrow'); if (!b || !b.dataset.tap) return; const [t, a, c] = b.dataset.tap.split(':');
-    if (t === 's') openDetail(+c, a === 'tc' ? state.tcAll : state.tvItems);
-    else { const r = epgRows().find(x => x.name === a); const p = r && r.rows.find(x => x.sm === +c); if (p) openProgSheet(a, p); }
-  });
-  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { placeThumbs(); if (state.view === 'now') nbShow(false); }, 150); });
-  setInterval(() => { if (state.view !== 'now' || !state.date) return; if (nb.following && nb.tick !== nbNowTick()) nbScrollTo(nbNowTick(), true); nbShow(false); }, 20000);
-})();
-// 방송 프로그램 한 편: 아래에서 올라오는 시트
-function openProgSheet(chName, r) {
-  const day = r.nx ? addDays(state.date, 1) : state.date; const n = epNote(chName, r.t, day);
-  $('#panel').innerHTML = `<button class="x" id="closeSheet">닫기</button><div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${esc(chName)} · ${r.nx ? '익일 ' : ''}<span class="mono">${m2hm(r.sm)}–${m2hm(r.em)}</span> <span class="quiet">${r.em - r.sm}분</span></span><h3 id="pTitle">${esc(r.t)}</h3></div>
-    <dl class="kv"><dt>구분</dt><dd>${n ? (n.rerun ? `재방 · 원 방영 ${esc(n.air.replace(/-/g, '.'))}` : '본방') : r.g === '재' ? '재방' : r.g ? esc(r.g) : '—'}</dd>${n && n.line ? `<dt>내용</dt><dd>${esc(n.full || n.line)}</dd>` : ''}${n && n.guest ? `<dt>게스트</dt><dd>${esc(n.guest)}</dd>` : ''}</dl>`;
-  $('#sheet').hidden = false; $('#closeSheet').focus();
-}
-// 탭·세그먼트의 흰 손잡이를 고른 버튼 아래로 미끄러뜨림
-function placeThumbs() {
-  document.querySelectorAll('.tabs,.seg').forEach(g => {
-    let th = g.querySelector(':scope > .thumb'); if (!th) { th = document.createElement('span'); th.className = 'thumb'; th.setAttribute('aria-hidden', 'true'); g.prepend(th); }
-    const b = g.querySelector(':scope > [aria-selected="true"],:scope > [aria-pressed="true"]');
-    if (!b || !b.offsetWidth) { th.style.opacity = 0; return; }
-    const first = !th.style.width; if (first) th.style.transition = 'none';
-    th.style.opacity = 1; th.style.width = b.offsetWidth + 'px'; th.style.transform = `translateX(${b.offsetLeft}px)`;
-    if (first) { void th.offsetWidth; th.style.transition = ''; }
-  });
-}
-
 // ---------- detail ----------
 let detailPool = null, detailIdx = null;
 function openDetail(idx, pool, asHtml) {
@@ -1714,30 +1164,30 @@ function openDetail(idx, pool, asHtml) {
   const ch = CHMAP[it.ch];
   const steps = [['정상가', it.p]];
   if (it.sp && it.sp !== it.p) steps.push(['판매가', it.sp]);
-  const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격 미공개</p>`;
+  const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격이 공개되지 않은 방송입니다 (상담·렌탈·여행·보험 등).</p>`;
   const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
   const rbTxt = rb => `${+rb.slice(5, 7)}/${+rb.slice(8, 10)} ${rb.slice(11, 16)}`;
-  const othersHtml = others.length ? `<details class="calm"><summary>다른 시간 방송 상품 ${others.length}개</summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${nmh(o)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 방송</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
-  const opsHtml = (ops.length ? `<div class="section-h"><h2>함께 등록된 상품 <span class="quiet">${oc}</span></h2></div>
-    <ul class="oplist"><li><span><b>${nmh(it)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${nmh(o)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
+  const othersHtml = others.length ? `<details class="calm"><summary>다른 시간 방송 상품 ${others.length}개 <span class="quiet">(홈쇼핑모아에 함께 표시됐지만 이 방송 구성 아님)</span></summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${esc(o.n)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 방송</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
+  const opsHtml = (ops.length ? `<div class="section-h"><h2>이 방송 시간에 함께 판매</h2><p>홈쇼핑사가 이 방송에 같이 등록한 상품 ${oc}개 · 본상품의 다른 구성뿐 아니라 다른 상품도 섞여 있습니다</p></div>
+    <ul class="oplist"><li><span><b>${esc(it.n)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${esc(o.n)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
   const overlap = pool.filter(o => o.ch !== it.ch && Math.min(o.em, it.em) - Math.max(o.sm, it.sm) > 0).sort((a, b) => ORD[a.ch] - ORD[b.ch]);
   const html = `
-    <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${nmh(it)}</h3>${rivalKw(it) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${chipsHtml(it)}${tidyMeta(it)}</div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${esc(it.n)}</h3>${chipsHtml(it)}</div>
     ${ladder}
     <dl class="kv">
-      ${offPct(it) ? `<dt>할인</dt><dd>${offPct(it)}%</dd>` : ''}
-      ${unitTxt(it) ? `<dt>단가</dt><dd class="mono">${esc(unitTxt(it))}</dd>` : ''}
+      ${offPct(it) ? `<dt>할인</dt><dd>정상가 대비 ${offPct(it)}%</dd>` : ''}
+      ${unitTxt(it) ? `<dt>단가</dt><dd class="mono">${esc(unitTxt(it))} <span class="quiet">(상품명 구성 기준 추정)</span></dd>` : ''}
       ${it.lp ? `<dt>런칭가</dt><dd class="mono">${won(it.lp)}</dd>` : ''}
-      ${it.ifm ? `<dt>무이자</dt><dd>${it.ifm}개월</dd>` : ''}
-      ${it.cd ? `<dt>카드할인</dt><dd>${esc(it.cd)}</dd>` : ''}
-      ${it.b && !/^no brand/i.test(it.b) ? `<dt>브랜드</dt><dd>${esc(it.b)}</dd>` : ''}
-      ${it.src === 'o' ? '<dt>출처</dt><dd>공식 편성표</dd>' : ''}
+      <dt>무이자</dt><dd>${it.ifm ? `최대 ${it.ifm}개월` : '—'}</dd>
+      <dt>카드할인</dt><dd>${esc(it.cd || '—')} ${it.cd ? '<span class="quiet">(참고, 가격에는 미반영)</span>' : ''}</dd>
+      <dt>브랜드</dt><dd>${esc(it.b && !/^no brand/i.test(it.b) ? it.b : '—')}</dd>
+      ${it.src === 'o' ? '<dt>출처</dt><dd>홈쇼핑사 공식 편성표 (홈쇼핑모아에 없는 방송이라 가격·구성 정보가 적습니다)</dd>' : ''}
       ${it.pg ? `<dt>프로그램</dt><dd>${esc(it.pg)}</dd>` : ''}
     </dl>
     ${it.u ? `<a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>` : ''}
     ${opsHtml}
-    <div class="section-h"><h2>같은 시간 다른 홈쇼핑</h2></div>
-    <div class="same">${overlap.map(o => { const rv = rivalKw(o); return `<button class="rv ${rv ? 'rival' : ''}" data-idx="${o.idx}"><span class="who"><b>${chDot(o.ch)}${esc(CHMAP[o.ch].name)}</b><span class="mono">${esc(o.s)}–${esc(o.e)}</span></span><span><span class="nm">${nmh(o)}</span><br>${rtag(rv)} <span class="sub">${esc(comp(o.raw || o.n).chips.join(' '))}</span></span><span class="px">${o.p ? won(best(o)) : '—'}</span></button>`; }).join('') || '<p class="quiet">겹치는 방송이 없습니다.</p>'}</div>`;
+    <div class="section-h"><h2>같은 시간대 다른 홈쇼핑</h2></div>
+    <div class="same">${overlap.map(o => `<button class="rv" data-idx="${o.idx}"><span class="who"><b>${chDot(o.ch)}${esc(CHMAP[o.ch].name)}</b><span class="mono">${esc(o.s)}–${esc(o.e)}</span></span><span><span class="nm">${esc(o.n)}</span><br><span class="sub">${esc(comp(o.n).chips.join(' '))}</span></span><span class="px">${o.p ? won(best(o)) : '—'}</span></button>`).join('') || '<p class="quiet">겹치는 방송이 없습니다.</p>'}</div>`;
   if (asHtml) return html;
   $('#panel').innerHTML = '<button class="x" id="closeSheet">닫기</button>' + html;
   $('#sheet').hidden = false; $('#closeSheet').focus();
@@ -1745,8 +1195,7 @@ function openDetail(idx, pool, asHtml) {
 function closeDetail() { $('#sheet').hidden = true; }
 // one slot blown up: every channel across the slot's time, laid out left to right so names fit
 let zoomSrc = null, zoomArgs = null, zoomTab = 'zap';
-// 미리보기: 경쟁 TV · 경쟁 데이터를 한 탭(경쟁 홈쇼핑)에 위아래로
-const ZTABS = [['zap', '재핑 타임라인', '재핑'], ['hs', '경쟁사 홈쇼핑 (TV·데이터)', '경쟁 홈쇼핑'], ['detail', '상품 상세', '상세']];
+const ZTABS = [['zap', '재핑 타임라인', '재핑'], ['tv', '경쟁사 홈쇼핑(TV)', '경쟁 TV'], ['tc', '경쟁사 홈쇼핑(데이터)', '경쟁 데이터'], ['detail', '상품 상세', '상세']];
 let zoomProg = null, zoomProgs = [];
 // ---------- phone page: one NS broadcast per screen, time running sideways ----------
 const phoneMQ = matchMedia('(max-width:760px)');
@@ -1825,7 +1274,7 @@ function pvPager() {
 function hsCard(it) {
   const off = offPct(it);
   return `<section class="zprog hsc" role="dialog" aria-label="방송 상품"><div class="zp-h">${chDot(it.ch)}<b>${esc(CHMAP[it.ch].name)}</b> <span class="mono">${esc(it.s)}–${esc(it.e)}</span> <span class="quiet">${it.em - it.sm}분</span><button class="zp-x" id="zpClose" aria-label="닫기">✕</button></div>
-    <div class="zp-t">${nmh(it)}</div>${rtag(rivalKw(it)) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${tidyMeta(it)}
+    <div class="zp-t">${esc(it.n)}</div>
     <div class="hsc-p">${it.p ? `<b class="mono">${won(best(it))}</b>${off ? ` <span class="off">-${off}%</span>` : ''}` : '<span class="quiet">가격 미표기</span>'}${it.ifm ? ` <span class="quiet">· 무이자 ${it.ifm}개월</span>` : ''}</div>
     ${it.u ? `<a class="zp-a" href="${esc(it.u)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>` : ''}</section>`;
 }
@@ -1839,7 +1288,7 @@ function openZoom(sm, em, head, src, tab, prog) {
     pv.list = pvList(); pv.date = state.date; pv.i = src ? pv.list.findIndex(x => x.idx === src.idx) : -1;
     if (first) { const nm = nowMin(), live = state.date === boardToday() && nm !== null && sm <= nm && nm < em; requestAnimationFrame(() => requestAnimationFrame(() => pvScrollTo(live ? nm - 5 : sm - 2, false))); }
   }
-  zoomProg = prog || null; zoomSrc = src || null; zoomArgs = [sm, em, head]; zoomTab = tab === 'tv' || tab === 'tc' ? 'hs' : (tab || 'zap'); if (zoomTab === 'detail' && !src) zoomTab = 'zap'; $('#zpop').hidden = true; renderZoom(); $('#zoom').hidden = false; $('#zpanel').scrollTop = 0;
+  zoomProg = prog || null; zoomSrc = src || null; zoomArgs = [sm, em, head]; zoomTab = tab || 'zap'; if (zoomTab === 'detail' && !src) zoomTab = 'zap'; $('#zpop').hidden = true; renderZoom(); $('#zoom').hidden = false; $('#zpanel').scrollTop = 0;
   if (zoomProg) requestAnimationFrame(() => { const el = $('#zpanel [data-zp][aria-current]'); if (el) el.scrollIntoView({block: 'nearest', inline: 'nearest'}); showProg(zoomProg); });
 }
 // a home shopping broadcast: open the popup on the given tab
@@ -1855,13 +1304,14 @@ function renderZoom() {
   document.body.classList.toggle('pvz', !!gw);
   // every channel as a lane of programmes, home shopping first
   const selIdx = src ? src.idx : -1, selPool = src ? src.pool : null;
-  const hsMap = (pool, ch) => (pool || []).filter(i => i.ch === ch).map(i => ({a: i.sm, b: i.em, n: i.n, tb: i.tb, cls: 'hs' + (pool === selPool && i.idx === selIdx ? ' sel' : '') + (rivalKw(i) ? ' rival' : ''), sub: i.p ? won(best(i)) : '', ch: i.ch, hs: (pool === state.tcAll ? 'tc' : 'tv') + ':' + i.idx}));
+  const hsMap = (pool, ch) => (pool || []).filter(i => i.ch === ch).map(i => ({a: i.sm, b: i.em, n: i.n, cls: 'hs' + (pool === selPool && i.idx === selIdx ? ' sel' : ''), sub: i.p ? won(best(i)) : '', ch: i.ch, hs: (pool === state.tcAll ? 'tc' : 'tv') + ':' + i.idx}));
   const hsLanes = (set, pool, grp) => SETS[set].ch.map(c => ({grp, own: set === 'tv' && c.own, label: `${chDot(c.id)}${esc(sn(c.name))}`, items: hsMap(pool, c.id)}));
   // same channels and order as the 재핑 타임라인 (TV 편성표); other home shopping channels follow at the end
   const byNum = epgOrder === 'num';
   const hsItems = (pool, ch) => hsMap(pool === 'tc' ? state.tcAll : state.tvItems, ch);
   const tab = zoomTab;
-  const lanes = tab === 'hs' ? [...hsLanes('tv', state.tvItems, 'TV홈쇼핑').filter(l => !l.own), ...hsLanes('tc', state.tcAll, '데이터홈쇼핑')]
+  const lanes = tab === 'tv' ? hsLanes('tv', state.tvItems, '').filter(l => !l.own)
+    : tab === 'tc' ? hsLanes('tc', state.tcAll, '')
     : epgCols().map(c => c.hs
     ? {grp: c.ns && !byNum ? '' : byNum ? '지니TV 번호순' : '홈쇼핑', own: c.ns, label: `${chDot(c.ch)}${esc(sn(CHMAP[c.ch].name))}${byNum ? ` <span class="quiet mono">${c.no}</span>` : ''}`, items: hsItems(c.pool, c.ch)}
     : {tv: c.name, grp: byNum ? '지니TV 번호순' : (c.grp || 'TV'), label: `${esc(sn(c.name))} <span class="quiet mono">${c.no ?? ''}</span>`,
@@ -1879,7 +1329,7 @@ function renderZoom() {
     const inSlot = Math.min(x.b, em) - Math.max(x.a, sm) > 0;
     return `zb ${x.cls}${cut}${inSlot ? '' : ' out'}`;
   };
-  const txt = x => `<span class="zt mono">${m2hm(x.a)}–${m2hm(x.b)}${x.sub ? ` · <b>${esc(x.sub)}</b>` : ''}</span><span class="zn">${nmh(x)}</span>`;
+  const txt = x => `<span class="zt mono">${m2hm(x.a)}–${m2hm(x.b)}${x.sub ? ` · <b>${esc(x.sub)}</b>` : ''}</span><span class="zn">${esc(x.n)}</span>`;
   const tipT = x => esc(m2hm(x.a) + '–' + m2hm(x.b) + ' ' + x.n);
   zoomProgs = [];
   const progAttr = x => { if (!x.prog) return ''; zoomProgs.push(x.prog); const p = zoomProg; return ` data-zp="${zoomProgs.length - 1}"${p && p.ch === x.prog.ch && p.a === x.prog.a ? ' aria-current="true"' : ''}`; };
@@ -1906,6 +1356,7 @@ function renderZoom() {
         <b>이 날 NS 방송 전부 (한 방송 = 한 장)</b><button data-zexp="all">전부 인쇄 · PDF 저장</button>
         <span class="expm-tick">시간 눈금 <button data-tick="10">10분</button><button data-tick="5">5분</button></span><span class="expm-note">켜둔 채널만 나와요</span></div></details>`}<button class="x" id="closeZoom">닫기</button></div></div>${pvPager()}
     <nav class="ztabs" role="tablist">${ZTABS.filter(([k]) => k !== 'detail' || src).map(([k, l, sh]) => `<button role="tab" data-zt="${k}" aria-selected="${k === tab}"><span class="full">${l}</span><span class="short">${sh}</span></button>`).join('')}</nav>${zfilt}
+    ${tab === 'detail' ? '' : `<p class="quiet zsub">${tab === 'zap' ? `재핑 타임라인과 같은 채널 순서(${byNum ? '지니TV 번호순' : '지상파·종편·케이블 순'})예요.` : tab === 'tv' ? '같은 시간 경쟁 TV홈쇼핑 방송이에요.' : '같은 시간 데이터홈쇼핑 방송이에요. 기준은 NS홈쇼핑 TV 방송이에요.'} 맨 위 NS 줄이 기준이고, 초록 구간이 이 방송 시간이에요. 주황 점선은 TV 채널이 프로그램을 바꾸는 시점(⇄ 채널 수)이에요.${tab === 'zap' ? ' TV 프로그램 막대를 누르면 회차 정보가 작게 떠요.' : ''}</p>`}
     ${body}`;
 }
 // one TV programme picked in the popup: live/repeat, first airing, and Daum's episode synopsis
@@ -1914,8 +1365,9 @@ function progCard(p) {
   const live = p.g === '생', rerun = p.g === '재' || (n && n.rerun);
   const badges = [live ? '<span class="pb live">생방송</span>' : '', rerun ? '<span class="pb re">재방송</span>' : '', !live && !rerun && n && !n.pending ? '<span class="pb first">본방</span>' : '',
     n && n.rerun && n.air ? `<span class="quiet">원 방영 ${n.air.replace(/-/g, '.')}</span>` : ''].join('');
+  const isEp = /\d+회$/.test(p.t) && ['JTBC', 'MBN', 'TV조선', '채널A'].includes(p.ch);
   const body = n && n.full ? `<p class="zp-s">${esc(n.full)}</p>${n.guest ? `<p class="zp-g">게스트 ${esc(n.guest)}</p>` : ''}`
-    : n && n.pending ? `<p class="quiet zp-s">줄거리 준비 중</p>` : '';
+    : `<p class="quiet zp-s">${n && n.pending ? '다음 방송정보에 줄거리가 아직 올라오지 않았어요. 다음 수집 때 다시 확인해요.' : isEp ? '다음 방송정보에 이 회차 소개가 없어요.' : '회차 소개는 종편(JTBC·MBN·TV조선·채널A)의 회차 프로그램만 가져와요.'}</p>`;
   return `<section class="zprog" role="dialog" aria-label="회차 정보"><div class="zp-h"><b>${esc(p.ch)}</b> <span class="mono">${m2hm(p.a)}–${m2hm(p.b)}</span> <span class="quiet">${p.b - p.a}분</span> ${badges}<button class="zp-x" id="zpClose" aria-label="회차 정보 닫기">✕</button></div>
     <div class="zp-t">${esc(p.t)}</div>${body}<a class="zp-a" href="https://search.daum.net/search?w=tot&q=${encodeURIComponent(p.ch + ' ' + p.t)}" target="_blank" rel="noopener">다음에서 보기 ↗</a></section>`;
 }
@@ -1972,19 +1424,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (PHONE(
     if (document.body.classList.contains('pvz')) return;
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) { hideProg(); pvGo(pv.i + (dx < 0 ? 1 : -1), true); } }, {passive: true});
 })();
-phoneMQ.addEventListener('change', () => { if (state.tvItems.length && !PHONE() && document.body.classList.contains('pv-on')) { closeZoom(); render(); } placeThumbs(); });
+phoneMQ.addEventListener('change', () => { if (state.tvItems.length && !PHONE() && document.body.classList.contains('pv-on')) { closeZoom(); render(); } });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.id === 'closeSheet') return closeDetail();  const b = e.target.closest('[data-idx]'); if (b) openDetail(+b.dataset.idx, detailPool); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
-$('#setSeg').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b || b.dataset.set === state.tlSet) return;
-  state.tlSet = b.dataset.set; try { localStorage.setItem('zap.tlset', state.tlSet); } catch (e) {} syncViewOpts(); placeThumbs();
-  const sc = $('#tlScroll'), y = sc.scrollTop; if (state.items.length) { renderTimeline(state.items); requestAnimationFrame(() => requestAnimationFrame(() => { sc.scrollTop = y; sc.scrollLeft = 0; tick(); })); } });
+$('#setSeg').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b || b.dataset.set === state.set) return; useSet(b.dataset.set); state.luScrolled = false; closeDetail(); if (state.docs.tv || state.docs.tc) render(); });
 
 $('#dStrip').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) goDate(b.dataset.d); });
 $('#dPrev').addEventListener('click', () => { const a = [...state.dates].sort(); goDate(a[a.indexOf(state.date) - 1]); });
 $('#dNext').addEventListener('click', () => { const a = [...state.dates].sort(); goDate(a[a.indexOf(state.date) + 1]); });
 $('#goNow').addEventListener('click', () => {
-  if (state.view === 'now') { state.focus = null; nbGoNow(); return; }
   const today = boardToday(); state.focus = null;
   const toNow = () => {
     state.luScrolled = false; quiet();
@@ -2019,9 +1468,7 @@ function fillDates() {
 }
 // Static hosting (GitHub Pages 등): data/index.json + data/<date>.json 을 읽는다.
 async function bootStatic() {
-  // 같은 사이트의 data/ (안 되면 GitHub 원본 파일)
-  const DATA_BASES = ['', 'https://raw.githubusercontent.com/heunzie/zappd_pdsjh/main/'];
-  const get = async p => { let err; for (const b of DATA_BASES) { try { const r = await fetch(b + p + '?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { err = e; } } throw err; };
+  const get = async p => { const r = await fetch(p + '?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
   let idx;
   try { idx = await get('data/index.json'); } catch (e) { return false; }
   let tset = new Set(idx.tdates || []);
@@ -2128,6 +1575,23 @@ boot();
   };
   new ResizeObserver(set).observe(bar); set();
   for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { window.__luTarget = null; }, {passive: true});
+})();
+// 메뉴 흰 바탕: 선택이 바뀌면(탭·TV/데이터·채널 순서·시간 눈금 등) 누른 버튼 자리로 옮김
+(function () {
+  const place = (instant) => document.querySelectorAll('.tabs,.seg').forEach(g => {
+    let th = g.querySelector(':scope > .menu-thumb');
+    if (!th) { th = document.createElement('span'); th.className = 'menu-thumb'; th.setAttribute('aria-hidden', 'true'); g.prepend(th); instant = true; }
+    const b = g.querySelector(':scope > [aria-selected="true"],:scope > [aria-pressed="true"]');
+    if (!b || !b.offsetWidth) { th.style.opacity = 0; th.dataset.off = '1'; return; }
+    const jump = instant || th.dataset.off; if (jump) th.style.transition = 'none';
+    th.style.opacity = 1; th.style.width = b.offsetWidth + 'px'; th.style.transform = `translateX(${b.offsetLeft}px)`; delete th.dataset.off;
+    if (jump) { void th.offsetWidth; th.style.transition = ''; }
+  });
+  let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; place(false); }); };
+  new MutationObserver(later).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'hidden']});
+  addEventListener('resize', () => place(true));
+  if (document.fonts) document.fonts.ready.then(() => place(true));
+  place(true);
 })();
 </script>
 </body>
