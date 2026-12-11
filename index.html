@@ -600,6 +600,116 @@ h1,h2,h3{letter-spacing:-.02em}
 .tabs .tablink::before{content:"";width:1px;height:14px;background:var(--line);margin:0 12px 0 -14px}
 .tabs .tablink:hover{color:var(--ink)}
 @media (max-width:760px){.tabs .tablink{display:none}}
+/* ===================== 실시간 (테스트 페이지 '지금' 보드를 옮김, 유사 상품 표시·상품명 정리는 빼고) ===================== */
+:root{--rise:cubic-bezier(.16,1,.3,1)}
+.nowb{--ink3:color-mix(in srgb,var(--muted) 45%,var(--bg));--tint:var(--now);--glow:color-mix(in srgb,var(--now) 55%,transparent)}
+@keyframes led{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--now) 55%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
+@keyframes breathe{from{transform:scale(.97)}to{transform:scale(1.06)}}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}}
+@keyframes nrowin{from{opacity:0;transform:translateY(10px)}}
+.nowb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:14px 20px;align-items:start;padding-top:4px}
+.nowb .lists{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+/* 세 칸일 때: 상품명·프로그램명은 두 줄까지 보이고, 가격은 첫 줄 오른쪽 */
+.nowb .lists .nrow .h2{align-items:flex-start}
+.nowb .lists .nrow .h2 .t{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.nowb .lists .nrow .h2 .p{line-height:1.35}
+@media (max-width:1100px){ .nowb .lists{grid-template-columns:1fr 1fr} .nowb .lists .lcol.bc{grid-column:2;grid-row:1 / span 2} }
+.nowb .lcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.nowb .lhead{display:flex;align-items:center;gap:10px;min-height:38px;padding-left:4px;font-size:13px;font-weight:600;color:var(--muted)}
+@media (max-width:900px){
+  .nowb{grid-template-columns:1fr}
+  .nowb .lists{grid-template-columns:1fr}
+  .nowb .lists .lcol.bc{grid-column:auto;grid-row:auto}
+}
+/* 맨 위: NS 방송 */
+.hero{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;cursor:pointer;padding:6px 4px;min-width:0;-webkit-tap-highlight-color:transparent}
+.hero:focus-visible{outline:2px solid var(--tint);outline-offset:4px;border-radius:12px}
+.hero .eb{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--muted)}
+.hero .eb .tm{margin-left:auto;font-size:12.5px;font-weight:500}
+.led{position:relative;width:7px;height:7px;border-radius:50%;flex:none;background:var(--now);box-shadow:0 0 0 0 color-mix(in srgb,var(--now) 50%,transparent);animation:led 1.6s ease-out infinite}
+.led.off{background:transparent;border:1px solid var(--ink3);animation:none}
+.hero .fig{display:flex;align-items:baseline;gap:12px}
+.figure{display:inline-flex;align-items:baseline;gap:4px;font-size:clamp(46px,8vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.figure .unit{font-size:.36em;font-weight:500;letter-spacing:0;color:var(--muted)}
+.figure .digits{display:inline-flex;height:1.08em;align-items:flex-start;padding:.12em 0;margin:-.12em 0;-webkit-mask:linear-gradient(transparent 0,#000 .2em,#000 calc(100% - .2em),transparent);mask:linear-gradient(transparent 0,#000 .2em,#000 calc(100% - .2em),transparent);overflow:hidden}
+.figure .dg{display:block;width:.6em;height:1.08em;text-align:center}
+.figure .dg i{display:block;font-style:normal;line-height:1.08em;transform:translateY(calc(var(--d,0) * -1.08em));transition:transform .8s var(--spring),filter .8s var(--spring)}
+.figure .dg.moving i{filter:blur(1.2px)}
+.figure .dg.dash{width:auto}
+.hero .px{margin-left:auto;font-size:17px;font-weight:650;color:var(--ink);white-space:nowrap}
+.hero .px .off{font-size:12.5px;margin-left:4px;color:var(--tint)}
+.hero .nm{font-size:19px;font-weight:600;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero .nx{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swap{animation:swap .45s var(--rise)}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}}
+/* 가운데: 재핑 실 + 5분 눈금자 */
+.thread{padding:12px 0 6px}
+.thread .th-h{display:flex;align-items:center;gap:8px;padding:0 18px;min-height:26px}
+.thread .th-h b{font-size:13px;color:var(--ink)}
+.thread .th-h > span:not(#nLive){font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.thread .th-h .sp{flex:1}
+.ktag{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--now);border:1px solid currentColor;border-radius:4px;padding:0 5px;line-height:15px}
+.glowbtn{border:0;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px -4px color-mix(in srgb,var(--glow) 90%,transparent)}
+.scrub{position:relative;height:78px}
+.scrub .sc{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.scrub .sc::-webkit-scrollbar{display:none}
+.scrub .sc.drag{cursor:grabbing;scroll-snap-type:none}
+.scrub .track{position:relative;height:78px}
+.scrub svg{position:absolute;left:0;top:4px;overflow:visible;pointer-events:none}
+.scrub .ticks{position:absolute;left:0;top:0;bottom:0;display:flex}
+.scrub .tk{flex:none;width:10px;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding-bottom:3px}
+.scrub .tk i{display:block;width:1px;height:4px;background:var(--ink3)}
+.scrub .tk.h30 i{height:7px}
+.scrub .tk.m5 i{height:2.5px;opacity:.6}
+.scrub .tk.h i{height:10px;width:1.2px;background:var(--muted)}
+.scrub .tk span{font-size:10px;font-weight:500;color:var(--muted);height:12px;line-height:12px;white-space:nowrap}
+.scrub .tk span.nx{color:var(--tint)}
+.nowmark{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;pointer-events:none}
+.nowmark::before{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 80%,transparent),transparent);animation:breathe 2s ease-in-out infinite alternate}
+.nowmark::after{content:"";position:absolute;inset:-3.5px;border-radius:50%;background:var(--tint);border:3.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.needle{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
+.needle b{font-size:11px;font-weight:600;color:var(--bg);background:var(--ink);border-radius:999px;padding:1.5px 7px;line-height:14px;box-shadow:0 3px 10px -3px color-mix(in srgb,var(--ink) 60%,transparent)}
+.needle i{display:block;width:1.5px;height:56px;background:var(--ink)}
+/* 아래: 번호 붙은 채널 줄 */
+.nlist{padding:4px 0;border-radius:26px}
+.nrow{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;width:100%;padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nrow:focus-visible{outline:2px solid var(--tint);outline-offset:-4px;border-radius:18px}
+.nrow + .nrow::after{content:"";position:absolute;top:0;left:52px;right:14px;border-top:.5px solid var(--line)}
+.nrow > *{position:relative}
+.nrow .ix{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:2px}
+.nrow .ix em{font-style:normal;font-family:var(--f-index);font-size:11px;font-weight:500;color:var(--ink3)}
+.nrow .ix .dot{width:7px;height:7px}
+.nrow .ix .kt{font-size:10px;font-weight:600;color:var(--muted)}
+.nrow .bd{display:flex;flex-direction:column;gap:3px;min-width:0}
+.nrow .h1{display:flex;align-items:center;gap:6px;min-width:0}
+.nrow .h1 .cn{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:45%}
+.nrow .h1 .tm{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;padding-left:4px}
+.nrow .h2{display:flex;align-items:baseline;gap:8px;min-width:0}
+.nrow .h2 .t{font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.nrow .h2 .t.none{color:var(--muted)}
+.nrow .h2 .p{font-size:15px;color:var(--muted);white-space:nowrap}
+.nrow .rb{height:2.5px;border-radius:2px;background:var(--surface-2);margin-top:3px;overflow:hidden;transition:opacity .3s}
+.nrow .rb i{display:block;height:100%;border-radius:2px;background:var(--ink);width:0;transition:width .5s var(--snap),background-color .35s}
+.nrow .nx{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ktl{font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1px solid currentColor;border-radius:4px;padding:0 4px;line-height:14px;flex:none}
+.nempty{padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
+.nempty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+/* 스크롤하면 화면 가장자리의 줄이 옅어지고 살짝 작아짐 */
+@supports (animation-timeline: view()){
+  .nrow{animation:edge linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  @keyframes edge{0%{opacity:.35;transform:scale(.97)}12%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:.35;transform:scale(.97)}}
+}
+.nrow.in{animation:nrowin .5s var(--rise) both}
+.nrow{transition:scale .25s var(--spring),opacity .25s}.nrow:active{scale:.985;opacity:.8}
+.hero:active{transform:scale(.99)}
+.nowb .thread,.nowb .nlist{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.nowb .thread{border-radius:20px}
+.nowb .hero .px .off{color:var(--warn)}
+.glowbtn{background:var(--ink);color:var(--bg)}
+#view-now{margin-top:6px}
+.thread .th-h b{white-space:nowrap;flex:none}
+
 /* 세부 메뉴(채널 순서·TV/데이터)는 PC에선 첫 줄 메뉴 바로 옆, 폰에선 둘째 줄 (JS가 옮김). 첫 줄이 좁으면 긴 이름을 줄임 */
 .subopts{display:flex;align-items:center;gap:8px;min-width:0}
 .subopts:empty{display:none}
@@ -639,6 +749,7 @@ body:not(.pv-on) .zpop .zprog{animation:popin .2s var(--snap)}
     <div class="brand"><img class="mark" src="assets/main-icon-128.png" alt="" width="26" height="26"><span class="onair off" id="onair">OFF AIR</span><h1>NS 재핑 보드</h1></div>
     <span class="clock" id="clock">--:--</span>
     <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-now" aria-selected="false" data-view="now">실시간</button>
       <button class="tab" role="tab" id="tab-epg" aria-selected="true" data-view="epg">재핑 타임라인</button>
       <button class="tab" role="tab" id="tab-timeline" aria-selected="false" data-view="timeline">경쟁사 홈쇼핑 편성표</button>
       <button class="tab" role="tab" id="tab-lineup" aria-selected="false" data-view="lineup">NS 기준 비교</button>
@@ -670,6 +781,20 @@ body:not(.pv-on) .zpop .zprog{animation:popin .2s var(--snap)}
 
   <div id="app" hidden>
     <p class="setnote" id="setNote" hidden></p>
+    <section id="view-now" data-view-panel="now" hidden>
+      <div class="nowb">
+        <button class="hero" id="nHero" aria-label="NS 방송 상품 정보 보기"></button>
+        <div class="thread">
+          <div class="th-h"><b>재핑 흐름</b><span>높을수록 채널 전환이 몰려요 · 끌거나 휠로 5분씩</span><span class="sp"></span><span id="nLive"></span></div>
+          <div class="scrub"><div class="sc" id="nSc" tabindex="0" role="slider" aria-label="기준 시각" aria-valuemin="60" aria-valuemax="1560"><div class="track" id="nTrack"></div></div><div class="needle"><b id="nNeedle">--:--</b><i></i></div></div>
+        </div>
+        <div class="lists" id="nLists">
+          <div class="lcol sh"><div class="lhead">TV홈쇼핑</div><div class="nlist" id="nShop"></div></div>
+          <div class="lcol tc"><div class="lhead">데이터홈쇼핑</div><div class="nlist" id="nShopTc"></div></div>
+          <div class="lcol bc"><div class="lhead">방송</div><div class="nlist" id="nBc"></div></div>
+        </div>
+      </div>
+    </section>
     <section id="view-lineup" data-view-panel="lineup" hidden style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
       <div class="tl-legend"><span id="lineupNote"></span></div>
       <div class="lineup" id="lineup"></div>
@@ -804,14 +929,15 @@ function prep(items, OWN) {
 // ---------- shell ----------
 // options under the view tabs: channel order only matters to 재핑, TV/데이터 only to the shopping views
 function syncViewOpts() {
-  const zap = state.view === 'epg';
-  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = zap;
-  $('#setNote').hidden = zap || !state.setMissing;
+  const zap = state.view === 'epg', now = state.view === 'now';
+  $('#epgOrder').hidden = !zap; $('#setSeg').hidden = zap || now;
+  $('#setNote').hidden = zap || now || !state.setMissing;
 }
 function setView(v) {
   const from = state.view; state.view = v; syncViewOpts();
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   document.querySelectorAll('[data-view-panel]').forEach(p => p.hidden = p.dataset.viewPanel !== v);
+  if (v === 'now' && state.date) requestAnimationFrame(() => nbShow(from !== v));
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
   const sc = v === 'timeline' ? $('#tlScroll') : v === 'epg' ? $('#epgScroll') : null;
   if (sc && state.date) placeGrid(sc);
@@ -821,7 +947,193 @@ function setView(v) {
   if (state.date && v === 'epg' && (reset || epgOrder === 'num')) requestAnimationFrame(() => renderEpg(state.tvItems, true));
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
-const h0 = (location.hash || '').slice(1); setView(['lineup', 'timeline', 'epg'].includes(h0) ? h0 : 'epg');
+const h0 = (location.hash || '').slice(1); setView(['now', 'lineup', 'timeline', 'epg'].includes(h0) ? h0 : 'epg');
+
+// ---------- 실시간 (테스트 페이지 '지금' 보드를 옮김: 유사 상품 표시·상품명 정리는 뺌) ----------
+// 위: NS 방송을 큰 숫자(남은 분)와 상품명으로. 가운데: 하루를 가로지르는 "재핑 실" 위에서 5분 단위로 딱 걸리는 시간 눈금자.
+// 아래: 같은 시각 타사·방송을 번호 붙은 줄로. 같은 시간 NS와 낱말이 겹치는 유사 경쟁상품은 노을빛 바탕.
+const NB_MIN = 5, NB_STEP = 10, NB_TICKS = []; for (let m = DAY_START; m <= DAY_END; m += NB_MIN) NB_TICKS.push(m);
+const nbSnap = m => Math.min(DAY_END, Math.max(DAY_START, Math.floor(m / NB_MIN) * NB_MIN));
+let nb = {tick: null, following: true, kind: 'tv', pad: 0, sig: '', heroKey: null, user: false};
+const nbNowTick = () => nbSnap(viewMin());
+const nbMinute = () => { const lm = nowMin(); return nb.following ? (lm ?? nbNowTick()) : (nb.tick ?? nbNowTick()); };
+const nbLive = () => nb.following && nowMin() !== null;
+const ktNo = id => { const r = KT_LINEUP.find(x => x[2] === id); return r ? r[0] : null; };
+
+// 큰 숫자: 자리마다 숫자 띠가 굴러 새 값에 살짝 튕기며 멈춘다 (COREVIS '튕기며 굴러 바뀌는 숫자' 방식)
+function rollTo(el, str) {
+  if (el.dataset.v === str) return;
+  const chars = [...str], digit = c => c >= '0' && c <= '9';
+  const shape = chars.map(c => digit(c) ? 'd' : c).join('');
+  if (el.dataset.shape !== shape) {
+    el.dataset.shape = shape;
+    el.innerHTML = chars.map(c => digit(c) ? '<span class="dg"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>' : `<span class="dg dash">${esc(c)}</span>`).join('');
+    void el.offsetWidth;
+  }
+  el.dataset.v = str;
+  [...el.children].forEach((s, i) => { if (!digit(chars[i])) return; const d = +chars[i]; if (s.style.getPropertyValue('--d') === String(d)) return;
+    s.classList.add('moving'); s.style.setProperty('--d', d); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('moving'), 500); });
+  el.setAttribute('aria-label', str);
+}
+function nbHero(m) {
+  const el = $('#nHero'), ns = state.nsList || [];
+  if (!el.dataset.built) { el.dataset.built = '1'; el.innerHTML = `<div class="eb"><span class="led"></span><span class="lab"></span><span class="tm mono"></span></div>
+    <div class="fig"><span class="figure"><span class="digits" id="nDig"></span><span class="unit"></span></span><span class="px"></span></div><div class="nm"></div><div class="nx"></div>`; }
+  const cur = ns.find(i => i.sm <= m && m < i.em);
+  const nxt = cur ? ns.find(i => i.sm >= cur.em) : ns.find(i => i.sm > m);
+  const live = nbLive();
+  el.querySelector('.led').classList.toggle('off', !live);
+  el.querySelector('.lab').textContent = live ? 'NS홈쇼핑 · 방송 중' : `NS홈쇼핑 · ${m2hm(m)} 기준`;
+  el.querySelector('.tm').textContent = cur ? `${cur.s}–${cur.e}` : '';
+  rollTo($('#nDig'), cur ? String(Math.max(0, cur.em - m)) : '—');
+  el.querySelector('.unit').textContent = cur ? '분 남음' : '';
+  const off = cur ? offPct(cur) : 0;
+  el.querySelector('.px').innerHTML = cur ? (cur.p ? `${won(best(cur))}${off ? `<span class="off">-${off}%</span>` : ''}` : '<span class="quiet">가격 미표기</span>') : '';
+  const nm = el.querySelector('.nm'), key = cur ? cur.idx : (ns.length ? 'none' : 'empty');
+  if (nb.heroKey !== key) { nb.heroKey = key; nm.textContent = cur ? cur.n : ns.length ? '이 시각에는 NS 방송이 없어요' : '이 날짜의 NS 편성이 아직 수집되지 않았어요';
+    nm.classList.remove('swap'); void nm.offsetWidth; nm.classList.add('swap'); }
+  el.querySelector('.nx').textContent = nxt ? `다음 ${nxt.s}  ${nxt.n}` : '';
+  el.dataset.idx = cur ? cur.idx : '';
+}
+// 재핑 실 높이: 10분 칸마다 동시에 프로그램이 바뀌는 방송 채널 수
+function nbY(c, m, h) {
+  const vals = Object.values(c); const maxV = Math.max(4, vals.length ? Math.max(...vals) : 4);
+  const b = Math.floor(m / 10) * 10; const v = (c[b - 10] || 0) * .25 + (c[b] || 0) * .5 + (c[b + 10] || 0) * .25;
+  return h - 8 - Math.min(1, v / maxV * 1.6) * (h - 16);
+}
+function nbBuild() {
+  const sc = $('#nSc'), tr = $('#nTrack'); if (!sc.clientWidth) return false;
+  nb.pad = Math.max(0, (sc.clientWidth - NB_STEP) / 2);
+  const W = NB_TICKS.length * NB_STEP, H = 44, px = m => (m - DAY_START) / NB_MIN * NB_STEP + NB_STEP / 2;
+  const c = {}; for (const s of epgSwitches(DAY_START, DAY_END)) { const k = Math.floor(s.min / 10) * 10; c[k] = (c[k] || 0) + s.list.length; }
+  const pts = NB_TICKS.map(m => [px(m), nbY(c, m, H)]);
+  let d = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i]; d += ` Q${ax} ${ay.toFixed(1)} ${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(1)}`; if (i === pts.length - 1) d += ` L${bx} ${by.toFixed(1)}`; }
+  const lm = nowMin(), split = lm !== null ? px(lm) : 0;
+  const nodes = (state.nsList || []).filter(i => i.sm >= DAY_START && i.sm <= DAY_END).map(i => { const done = lm !== null && i.sm <= lm;
+    return `<circle cx="${px(i.sm)}" cy="${nbY(c, i.sm, H).toFixed(1)}" r="3.5" fill="${done ? 'var(--ink)' : 'var(--bg)'}" stroke="${done ? 'none' : 'var(--muted)'}" stroke-width="1.2"/>`; }).join('');
+  tr.style.width = (W + nb.pad * 2) + 'px';
+  tr.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="left:${nb.pad}px"><defs><clipPath id="nbPast"><rect x="0" y="-10" width="${split}" height="${H + 20}"/></clipPath></defs>
+      <path d="${d}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+      ${split ? `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#nbPast)" class="past"/>` : ''}${nodes}</svg>
+    ${lm !== null ? `<span class="nowmark" style="left:${nb.pad + px(lm)}px;top:${4 + nbY(c, lm, H)}px"></span>` : ''}
+    <div class="ticks" style="left:${nb.pad}px">${NB_TICKS.map(m => `<span class="tk ${m % 60 ? (m % 30 ? (m % 10 ? 'm5' : '') : 'h30') : 'h'}"><i></i><span class="${m >= 1440 ? 'nx' : ''}">${m % 60 ? '' : String(Math.floor(m / 60) % 24).padStart(2, '0')}</span></span>`).join('')}</div>`;
+  nb.sig = state.date + '|' + (state.nsList || []).length + '|' + sc.clientWidth + '|' + (lm !== null ? Math.floor(lm / NB_MIN) : '-');
+  return true;
+}
+const nbLeft = m => (m - DAY_START) / NB_MIN * NB_STEP;
+function nbScrollTo(m, smooth) { const sc = $('#nSc'); nb.prog = true; sc.scrollTo({left: nbLeft(m), behavior: smooth ? 'smooth' : 'instant'}); if (!smooth) { nb.tick = m; nbSync(); } }
+function nbSync() {
+  $('#nNeedle').textContent = m2hm(nb.tick ?? nbNowTick());
+  $('#nSc').setAttribute('aria-valuenow', nb.tick ?? ''); $('#nSc').setAttribute('aria-valuetext', m2hm(nb.tick ?? nbNowTick()));
+  $('#nLive').innerHTML = nbLive() ? '<span class="ktag">LIVE</span>' : '<button class="glowbtn" id="nGoNow">지금으로</button>';
+  nbUpdate();
+}
+function nbRowsShop(k, m) {
+  const pool = k === 'tc' ? (state.tcAll || []) : (state.tvItems || []);
+  if (!pool.length) return [];
+  return SETS[k].ch.filter(c => c.id !== SETS.tv.own).map(c => {
+    const mine = pool.filter(i => i.ch === c.id).sort((a, b) => a.sm - b.sm);
+    const cur = mine.find(i => i.sm <= m && m < i.em);
+    const nxt = cur ? mine.find(i => i.sm >= cur.em) : mine.find(i => i.sm > m);
+    const rv = null;
+    return {key: 's-' + c.id, ch: c.name, dot: c.id, kt: ktNo(c.id), s: cur && cur.sm, e: cur && cur.em, t: cur ? cur.n : (mine.length ? '방송 없음' : '편성 정보 없음'),
+      p: cur ? (cur.p ? won(best(cur)) : '가격 미표기') : '', nx: nxt ? `${nxt.s} ${nxt.n}` : '', rv, tap: cur ? `s:${k}:${cur.idx}` : ''};
+  });
+}
+function nbRowsBc(m) {
+  let rows = epgRows(); if (!rows.length) return [];
+  if (epgOrder === 'num') rows = [...rows].sort((a, b) => (ktNo(a.name) ?? 99) - (ktNo(b.name) ?? 99));
+  return rows.map(r => {
+    const cur = r.rows.find(x => x.sm <= m && m < x.em);
+    const nxt = cur ? r.rows.find(x => x.sm >= cur.em) : r.rows.find(x => x.sm > m);
+    let rerun = false; if (cur) { const n = epNote(r.name, cur.t, cur.nx ? addDays(state.date, 1) : state.date); rerun = n ? n.rerun : cur.g === '재'; }
+    return {key: 'b-' + r.name, ch: r.name, kt: ktNo(r.name), s: cur && cur.sm, e: cur && cur.em, t: cur ? (isOff(cur.t) ? '정파' : cur.t) : '편성 정보 없음',
+      nx: nxt ? `${m2hm(nxt.sm)} ${isOff(nxt.t) ? '정파' : nxt.t}` : '', rerun, tap: cur && !isOff(cur.t) ? `b:${r.name}:${cur.sm}` : ''};
+  });
+}
+function nbList(el, rows, m, emptyIcon) {
+  if (!rows.length) { el.dataset.sig = ''; el.innerHTML = `<div class="nempty"><b>편성 정보 없음</b>이 날짜의 편성이 아직 수집되지 않았어요.</div>`; return; }
+  const sig = rows.map(r => r.key).join(',');
+  if (el.dataset.sig !== sig) {
+    el.dataset.sig = sig;
+    el.innerHTML = rows.map((r, i) => `<button class="nrow in" data-key="${esc(r.key)}" style="animation-delay:${Math.min(i, 14) * 22}ms"><div class="ix"><em>${String(i + 1).padStart(2, '0')}</em>${r.dot ? chDot(r.dot) : r.kt != null ? `<span class="kt">${r.kt}</span>` : ''}</div><div class="bd"><div class="h1"></div><div class="h2"></div><div class="rb"><i></i></div><div class="nx"></div></div></button>`).join('');
+    el.querySelectorAll('.nrow.in').forEach(b => b.addEventListener('animationend', () => b.classList.remove('in'), {once: true}));
+  }
+  const kids = el.children;
+  rows.forEach((r, i) => {
+    const b = kids[i]; if (!b) return;
+    const h1 = `<span class="cn">${esc(r.ch)}</span>${r.rerun ? '<span class="ktl">재방</span>' : ''}<span class="tm">${r.s != null ? `${m2hm(r.s)}–${m2hm(r.e)}` : ''}</span>`;
+    const h2 = `<span class="t ${r.s == null ? 'none' : ''}">${esc(r.t)}</span>${r.p ? `<span class="p">${esc(r.p)}</span>` : ''}`;
+    const q = s => b.querySelector(s);
+    if (b._h1 !== h1) { b._h1 = h1; q('.h1').innerHTML = h1; }
+    if (b._h2 !== h2) { const first = b._h2 === undefined; b._h2 = h2; const e2 = q('.h2'); e2.innerHTML = h2; if (!first) { e2.classList.remove('swap'); void e2.offsetWidth; e2.classList.add('swap'); } }
+    const nx = r.nx ? '다음  ' + r.nx : '다음 편성 없음'; if (b._nx !== nx) { b._nx = nx; q('.nx').textContent = nx; }
+    const pct = r.s != null && r.e > r.s ? Math.min(1, Math.max(0, (m - r.s) / (r.e - r.s))) : 0;
+    q('.rb').style.opacity = r.s == null ? 0 : 1; q('.rb i').style.width = (pct * 100).toFixed(1) + '%';
+    b.dataset.tap = r.tap;
+    b.setAttribute('aria-label', `${r.ch} ${r.t}${r.p ? ' ' + r.p : ''}`);
+  });
+}
+function nbUpdate() {
+  if (!state.date || state.view !== 'now') return;
+  const m = nbMinute();
+  nbHero(m);
+  // TV홈쇼핑 · 데이터홈쇼핑 · 방송을 탭 없이 한 화면에 (넓으면 두 칸, 좁으면 위아래로)
+  nbList($('#nShop'), nbRowsShop('tv', m), m);
+  nbList($('#nShopTc'), nbRowsShop('tc', m), m);
+  nbList($('#nBc'), nbRowsBc(m), m);
+}
+// 지금 탭을 열거나 날짜·데이터가 바뀌면 눈금자를 다시 그림. 다른 화면에서 보던 시간(state.focus)이 있으면 그 시각, 없으면 지금 시각을 따라감
+function nbShow(reset) {
+  if (!state.date || state.view !== 'now') return;
+  const lm = nowMin();
+  const sig = state.date + '|' + (state.nsList || []).length + '|' + $('#nSc').clientWidth + '|' + (lm !== null ? Math.floor(lm / NB_MIN) : '-');
+  if (reset) { const f = state.focus; nb.following = f == null; if (f != null) nb.tick = nbSnap(f); nb.heroKey = null; }
+  if (sig !== nb.sig || reset) { if (!nbBuild()) return; nbScrollTo(nb.following ? nbNowTick() : (nb.tick ?? nbNowTick()), false); }
+  else nbSync();
+}
+function nbGoNow() {
+  if (state.date !== boardToday() && state.dates.includes(boardToday())) { goDate(boardToday()); return; }
+  state.focus = null; nb.following = true; nbScrollTo(nbNowTick(), true); nbSync();
+}
+(() => {
+  const sc = $('#nSc'); let raf = 0, endT = 0;
+  sc.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const i = Math.max(0, Math.min(NB_TICKS.length - 1, Math.round(sc.scrollLeft / NB_STEP))); const m = NB_TICKS[i];
+      if (m !== nb.tick) { nb.tick = m; if (!nb.prog) { nb.following = m === nbNowTick() && nowMin() !== null; state.focus = nb.following ? null : m; } if (nb.user && navigator.vibrate) try { navigator.vibrate(3); } catch (e) {} nbSync(); }
+    });
+    clearTimeout(endT); endT = setTimeout(() => { nb.prog = false; nb.user = false; if (!nb.following && nb.tick === nbNowTick() && nowMin() !== null) { nb.following = true; state.focus = null; nbSync(); } }, 160);
+  }, {passive: true});
+  for (const ev of ['touchstart', 'pointerdown', 'wheel', 'keydown']) sc.addEventListener(ev, () => { nb.user = true; nb.prog = false; }, {passive: true});
+  // 마우스: 끌어서 넘기고, 놓으면 가장 가까운 5분 눈금에 딱 걸림. 휠은 5분씩.
+  let drag = null;
+  sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; drag = {x: e.clientX, l: sc.scrollLeft}; sc.classList.add('drag'); sc.setPointerCapture(e.pointerId); });
+  sc.addEventListener('pointermove', e => { if (drag) sc.scrollLeft = drag.l - (e.clientX - drag.x); });
+  const drop = () => { if (!drag) return; drag = null; const i = Math.round(sc.scrollLeft / NB_STEP); sc.classList.remove('drag'); sc.scrollTo({left: i * NB_STEP, behavior: 'smooth'}); };
+  sc.addEventListener('pointerup', drop); sc.addEventListener('pointercancel', drop);
+  let wheelAt = 0;
+  sc.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); const t = performance.now(); if (t - wheelAt < 70) return; wheelAt = t;
+    sc.scrollTo({left: sc.scrollLeft + Math.sign(e.deltaY) * NB_STEP, behavior: 'smooth'}); }, {passive: false});
+  sc.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); sc.scrollTo({left: sc.scrollLeft + d * NB_STEP, behavior: 'smooth'}); });
+  $('#nLive').addEventListener('click', e => { if (e.target.closest('#nGoNow')) nbGoNow(); });
+  $('#nHero').addEventListener('click', () => { const i = $('#nHero').dataset.idx; if (i !== '') openDetail(+i, state.tvItems); });
+  $('#nLists').addEventListener('click', e => {
+    const b = e.target.closest('.nrow'); if (!b || !b.dataset.tap) return; const [t, a, c] = b.dataset.tap.split(':');
+    if (t === 's') openDetail(+c, a === 'tc' ? state.tcAll : state.tvItems);
+    else { const r = epgRows().find(x => x.name === a); const p = r && r.rows.find(x => x.sm === +c); if (p) openProgSheet(a, p); }
+  });
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (state.view === 'now') nbShow(false); }, 150); });
+  setInterval(() => { if (state.view !== 'now' || !state.date) return; if (nb.following && nb.tick !== nbNowTick()) nbScrollTo(nbNowTick(), true); nbShow(false); }, 20000);
+})();
+// 방송 프로그램 한 편: 아래에서 올라오는 시트
+function openProgSheet(chName, r) {
+  const day = r.nx ? addDays(state.date, 1) : state.date; const n = epNote(chName, r.t, day);
+  $('#panel').innerHTML = `<button class="x" id="closeSheet">닫기</button><div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${esc(chName)} · ${r.nx ? '익일 ' : ''}<span class="mono">${m2hm(r.sm)}–${m2hm(r.em)}</span> <span class="quiet">${r.em - r.sm}분</span></span><h3 id="pTitle">${esc(r.t)}</h3></div>
+    <dl class="kv"><dt>구분</dt><dd>${n ? (n.rerun ? `재방 · 원 방영 ${esc(n.air.replace(/-/g, '.'))}` : '본방') : r.g === '재' ? '재방' : r.g ? esc(r.g) : '—'}</dd>${n && n.line ? `<dt>내용</dt><dd>${esc(n.full || n.line)}</dd>` : ''}${n && n.guest ? `<dt>게스트</dt><dd>${esc(n.guest)}</dd>` : ''}</dl>`;
+  $('#sheet').hidden = false; $('#closeSheet').focus();
+}
 
 // minute on the shown board day for "now" (after midnight it is still on yesterday's board until 02:00)
 function nowMin() {
@@ -873,6 +1185,7 @@ function render() {
   const withNext = (doc, nd) => [...((doc && doc.items) || []), ...((nd && nd.items) || []).filter(i => toMin(i.s) < DAY_END - 1440).map(i => ({...i, nx: 1}))];
   state.tvItems = prep(withNext(tvDoc, state.docs.tvNext), SETS.tv.own);
   state.tcAll = prep(withNext(state.docs.tc, state.docs.tcNext), SETS.tc.own);
+  state.nsList = state.tvItems.filter(i => i.ch === SETS.tv.own).sort((a, b) => a.sm - b.sm);
   // 데이터홈쇼핑: NS TV broadcasts (ids shifted so they don't clash with the data channels') + the data channels
   state.items = state.set === 'tv' ? state.tvItems : [...state.tcAll, ...state.tvItems.filter(i => i.ch === SETS.tv.own).map(i => ({...i, idx: i.idx + 100000}))];
   state.day = setDoc || tvDoc;
@@ -886,6 +1199,7 @@ function render() {
   const k = ca ? new Date(new Date(ca).getTime() + 9 * 3600e3).toISOString() : '';
   $('#collected').innerHTML = ca ? `<span class="lg">마지막 </span>수집 ${+k.slice(5, 7)}/${+k.slice(8, 10)} ${k.slice(11, 16)}` : '';
   renderLineup(items); renderTimeline(items); renderEpg(state.tvItems); tick();
+  if (state.view === 'now') requestAnimationFrame(() => nbShow(true)); else nb.sig = '';
   if (PHONE()) pvShow();
 }
 
@@ -1457,6 +1771,7 @@ $('#dPrev').addEventListener('click', () => { const a = [...state.dates].sort();
 $('#dNext').addEventListener('click', () => { const a = [...state.dates].sort(); goDate(a[a.indexOf(state.date) + 1]); });
 $('#goNow').addEventListener('click', () => {
   const today = boardToday(); state.focus = null;
+  if (state.view === 'now') { nbGoNow(); return; }
   const toNow = () => {
     state.luScrolled = false; quiet();
     const sc = state.view === 'timeline' ? $('#tlScroll') : state.view === 'epg' ? $('#epgScroll') : null;
