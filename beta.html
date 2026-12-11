@@ -758,6 +758,24 @@ h1{font-weight:700;letter-spacing:-.02em}
 .themebtn svg{width:14px;height:14px;flex:none}
 @media (min-width:761px){.subrow #themeBtn{order:5}}
 @media (max-width:760px){.subrow #themeBtn{order:2;margin-left:auto}.subrow .themebtn ~ .gonow{margin-left:0}}
+/* 재핑 알기 쉽게: 위 한 줄 설명 · ⇄ 배지에 마우스 올리면 바뀌는 채널 · NS 칸 '세부 재핑 ›' · 실시간 '이 방송 재핑 보기' */
+#epgLegend .zkey{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+#epgLegend .zkey b{background:var(--tint);border-radius:999px;color:#fff;font-size:10.5px;font-weight:700;line-height:16px;padding:0 5px}
+#epgLegend .zkey2{color:var(--muted)}
+#epgLegend .zhint{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 6px 5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);color:var(--ink)}
+#epgLegend .zhint .minibtn{padding:2px 10px;border-radius:999px}
+.zapmark span{pointer-events:auto;cursor:help}
+.blk.own:not(.short):not(.tiny){padding-bottom:20px}
+.blk.own .zmore{position:absolute;left:9px;bottom:4px;font-size:11px;font-weight:600;color:rgba(255,255,255,.8);opacity:.7;transition:opacity .2s;white-space:nowrap}
+.blk.own.short .zmore{font-size:0;left:auto;right:28px;bottom:3px}
+.blk.own.short .zmore::after{content:"›";font-size:14px}
+.blk.own.tiny .zmore{display:none}
+.blk.own{transition:box-shadow .2s,transform .25s var(--spring)}
+.blk.own:hover{transform:translateY(-1px)}
+.blk.own:hover .zmore{opacity:1}
+@media (max-width:760px){.blk.own .zmore{display:none}.blk.own:not(.short):not(.tiny){padding-bottom:3px}}
+.hero .hzap{margin-left:10px;font-size:12.5px;font-weight:600;color:var(--ink);padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap;cursor:pointer}
+.hero .hzap:hover{border-color:var(--ink)}
 /* ===================== 지금 보드 ===================== */
 .nowb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:14px 20px;align-items:start;padding-top:4px}
 .nowb .lists{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -1299,7 +1317,7 @@ function renderEpg(items, keepScroll) {
   document.querySelectorAll('#epgOrder [data-o]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.o === epgOrder)));
   if (!chans.length) { $('#epg').innerHTML = ''; $('#epgLegend').innerHTML = '<span>이 날짜의 방송 편성표는 아직 수집되지 않았습니다. 다음 자동 수집부터 함께 표시됩니다.</span>'; $('#tab-epg').hidden = false; return; }
   const byNum = epgOrder === 'num';
-  $('#epgLegend').innerHTML = '';
+  $('#epgLegend').innerHTML = zapLegend();
   const H = DAY_END;
   const cols = epgCols(chans);
   const tl = $('#epg');
@@ -1323,11 +1341,11 @@ function renderEpg(items, keepScroll) {
       for (const it of pool.filter(i => i.ch === c.ch && i.em > DAY_START)) {
         const dur = Math.min(it.em, H) - Math.max(it.sm, DAY_START); const px = dur * 2;
         const rv = c.ns ? null : rivalKw(it);
-        hc += `<button class="blk ${c.ns ? 'own' : ''} ${rv ? 'rival' : ''} ${px < 96 ? 'short' : ''} ${px < 50 ? 'tiny' : ''}" style="--c:var(--ch-${c.ch});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" data-pool="${c.pool}" ${tip(CHMAP[c.ch].name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}><span class="t">${esc(it.s)}–${esc(it.e)}</span><span class="nm">${nmh(it)}</span>${px >= 70 ? rtag(rv) : ''}<span class="pline">${it.p ? `<span class="big">${won(best(it))}</span>` : '<span class="more">가격 미표기</span>'}</span></button>`;
+        hc += `<button class="blk ${c.ns ? 'own' : ''} ${rv ? 'rival' : ''} ${px < 96 ? 'short' : ''} ${px < 50 ? 'tiny' : ''}" style="--c:var(--ch-${c.ch});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" data-pool="${c.pool}" ${tip(CHMAP[c.ch].name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}><span class="t">${esc(it.s)}–${esc(it.e)}</span><span class="nm">${nmh(it)}</span>${px >= 70 ? rtag(rv) : ''}<span class="pline">${it.p ? `<span class="big">${won(best(it))}</span>` : '<span class="more">가격 미표기</span>'}</span>${c.ns ? '<span class="zmore" aria-hidden="true">세부 재핑 ›</span>' : ''}</button>`;
       }
       // zapping moments: minutes when three or more TV channels change programme at once
       if (c.ns) for (const g of epgSwitches(DAY_START, H)) if (g.list.length >= 3)
-        hc += `<div class="zapmark" style="top:calc(${Y(g.min)} * var(--ppm))" title="${esc(g.s + ' 채널 전환 ' + g.list.length + '곳: ' + g.list.map(e => e.c.name + ' ' + e.to).join(' / '))}"><span>${g.list.length}</span></div>`;
+        hc += `<div class="zapmark" style="top:calc(${Y(g.min)} * var(--ppm))"><span title="${esc(g.s + ' 재핑 ' + g.list.length + '곳 · ' + g.list.map(e => e.c.name + ' → ' + e.to).join(' / '))}">${g.list.length}</span></div>`;
       html += hc + '</div>'; continue;
     }
     let col = `<div class="col" style="height:calc(${H - DAY_START} * var(--ppm))">${grid()}`;
@@ -1461,6 +1479,13 @@ async function zapSheetExport(kind, list) {
 }
 function alertBox(msg) { const d = document.createElement('div'); d.className = 'expm-busy'; d.textContent = msg; d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
 $('#epgOrder').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b || b.dataset.o === epgOrder) return; epgOrder = b.dataset.o; renderEpg(state.tvItems, true); placeThumbs(); });
+// 재핑 타임라인 위 한 줄: ⇄ 표시 뜻 + (처음 한 번) NS 칸을 누르면 세부 재핑이 열린다는 안내
+const zapHintSeen = () => { try { return localStorage.getItem('zap.hint.zoom') === '1'; } catch (e) { return true; } };
+function zapLegend() {
+  return `<span class="zkey"><b>⇄</b>재핑 개수</span>` + (zapHintSeen() ? `<span class="zkey2">NS 방송 칸을 누르면 세부 재핑</span>`
+    : `<span class="zhint">NS 방송 칸을 누르면 그 방송 시간의 채널별 재핑을 크게 볼 수 있어요 <button class="minibtn" type="button" id="zhintOk">알겠어요</button></span>`);
+}
+$('#epgLegend').addEventListener('click', e => { if (!e.target.closest('#zhintOk')) return; try { localStorage.setItem('zap.hint.zoom', '1'); } catch (er) {} $('#epgLegend').innerHTML = zapLegend(); });
 $('#epg').addEventListener('click', e => {
   // only NS홈쇼핑 broadcasts open the detailed zapping view; other channels just show the hover card
   const b = e.target.closest('.blk.own');
@@ -1542,14 +1567,14 @@ function rollTo(el, str) {
 }
 function nbHero(m) {
   const el = $('#nHero'), ns = state.nsList || [];
-  if (!el.dataset.built) { el.dataset.built = '1'; el.innerHTML = `<div class="eb"><span class="led"></span><span class="lab"></span><span class="tm mono"></span></div>
+  if (!el.dataset.built) { el.dataset.built = '1'; el.innerHTML = `<div class="eb"><span class="led"></span><span class="lab"></span><span class="tm mono"></span><span class="hzap" data-zap>이 방송 재핑 보기 ›</span></div>
     <div class="fig"><span class="figure"><span class="digits" id="nDig"></span><span class="unit"></span></span><span class="px"></span></div><div class="nm"></div><div class="nx"></div>`; }
   const cur = ns.find(i => i.sm <= m && m < i.em);
   const nxt = cur ? ns.find(i => i.sm >= cur.em) : ns.find(i => i.sm > m);
   const live = nbLive();
   el.querySelector('.led').classList.toggle('off', !live);
   el.querySelector('.lab').textContent = live ? 'NS홈쇼핑 · 방송 중' : `NS홈쇼핑 · ${m2hm(m)} 기준`;
-  el.querySelector('.tm').textContent = cur ? `${cur.s}–${cur.e}` : '';
+  el.querySelector('.tm').textContent = cur ? `${cur.s}–${cur.e}` : ''; el.querySelector('.hzap').hidden = !cur;
   rollTo($('#nDig'), cur ? String(Math.max(0, cur.em - m)) : '—');
   el.querySelector('.unit').textContent = cur ? '분 남음' : '';
   const off = cur ? offPct(cur) : 0;
@@ -1684,7 +1709,8 @@ function nbGoNow() {
     sc.scrollTo({left: sc.scrollLeft + Math.sign(e.deltaY) * NB_STEP, behavior: 'smooth'}); }, {passive: false});
   sc.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); sc.scrollTo({left: sc.scrollLeft + d * NB_STEP, behavior: 'smooth'}); });
   $('#nLive').addEventListener('click', e => { if (e.target.closest('#nGoNow')) nbGoNow(); });
-  $('#nHero').addEventListener('click', () => { const i = $('#nHero').dataset.idx; if (i !== '') openDetail(+i, state.tvItems); });
+  $('#nHero').addEventListener('click', e => { const i = $('#nHero').dataset.idx; if (i === '') return; const it = state.tvItems.find(x => x.idx === +i);
+    if (e.target.closest('[data-zap]')) zoomItem(it, state.tvItems, 'zap'); else openDetail(+i, state.tvItems); });
   $('#nLists').addEventListener('click', e => {
     const b = e.target.closest('.nrow'); if (!b || !b.dataset.tap) return; const [t, a, c] = b.dataset.tap.split(':');
     if (t === 's') openDetail(+c, a === 'tc' ? state.tcAll : state.tvItems);
