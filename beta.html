@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* 화면 밝기: 저장해 둔 밝게/어둡게를 그리기 전에 적용 (자동이면 기기 설정을 따름) */try{var t=localStorage.getItem("zap.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
@@ -752,6 +753,11 @@ h1{font-weight:700;letter-spacing:-.02em}
 [data-view-panel].enter{animation:rise .5s var(--rise) both}
 @keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 
+/* 화면 밝기 버튼: 자동(기기 설정) → 밝게 → 어둡게 */
+.themebtn{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.themebtn svg{width:14px;height:14px;flex:none}
+@media (min-width:761px){.subrow #themeBtn{order:5}}
+@media (max-width:760px){.subrow #themeBtn{order:2;margin-left:auto}.subrow .themebtn ~ .gonow{margin-left:0}}
 /* ===================== 지금 보드 ===================== */
 .nowb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:14px 20px;align-items:start;padding-top:4px}
 .nowb .lists{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -887,6 +893,7 @@ h1{font-weight:700;letter-spacing:-.02em}
     <button class="minibtn hot" id="newData" hidden title="새 수집 결과를 불러와요">새 데이터 반영</button>
     <div class="subrow">
     <div class="seg" id="epgOrder" role="group" aria-label="채널 순서" hidden><button data-o="grp" aria-pressed="true">지상파<span class="lg">·종편·케이블</span> 순</button><button data-o="num" aria-pressed="false">지니<span class="lg">TV</span> 채널번호 순<span class="lg"> (0~24)</span></button></div>
+    <button class="minibtn themebtn" id="themeBtn" type="button" aria-label="화면 밝기"></button>
     <details class="expm" id="expMenu"><summary class="minibtn">저장·인쇄</summary><div class="expm-pop right">
       <b>이 날 NS 방송 전부 (한 방송 = 한 장)</b>
       <button data-exp="sheets">전부 인쇄 · PDF 저장</button>
@@ -1693,6 +1700,25 @@ function openProgSheet(chName, r) {
     <dl class="kv"><dt>구분</dt><dd>${n ? (n.rerun ? `재방 · 원 방영 ${esc(n.air.replace(/-/g, '.'))}` : '본방') : r.g === '재' ? '재방' : r.g ? esc(r.g) : '—'}</dd>${n && n.line ? `<dt>내용</dt><dd>${esc(n.full || n.line)}</dd>` : ''}${n && n.guest ? `<dt>게스트</dt><dd>${esc(n.guest)}</dd>` : ''}</dl>`;
   $('#sheet').hidden = false; $('#closeSheet').focus();
 }
+// 화면 밝기 버튼: 자동(기기 설정을 따름) → 밝게 → 어둡게. 고른 건 이 브라우저에 기억
+(function () {
+  const btn = document.getElementById('themeBtn'); if (!btn) return;
+  const ORDER = ['auto', 'light', 'dark'], LAB = {auto: '자동', light: '밝게', dark: '어둡게'};
+  const ICON = {
+    auto: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>',
+    light: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3 3l1.3 1.3M11.7 11.7 13 13M3 13l1.3-1.3M11.7 4.3 13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    dark: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+  };
+  const get = () => { try { const t = localStorage.getItem('zap.theme'); return t === 'light' || t === 'dark' ? t : 'auto'; } catch (e) { return 'auto'; } };
+  const apply = t => {
+    if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+    const nx = ORDER[(ORDER.indexOf(t) + 1) % 3];
+    btn.innerHTML = ICON[t] + `<span class="lg">${LAB[t]}</span>`;
+    btn.setAttribute('aria-label', `화면 밝기: ${LAB[t]}`); btn.title = `화면 밝기: ${LAB[t]}${t === 'auto' ? ' (기기 설정 따름)' : ''} · 누르면 ${LAB[nx]}`;
+  };
+  btn.addEventListener('click', () => { const t = ORDER[(ORDER.indexOf(get()) + 1) % 3]; try { t === 'auto' ? localStorage.removeItem('zap.theme') : localStorage.setItem('zap.theme', t); } catch (e) {} apply(t); });
+  apply(get());
+})();
 // 탭·세그먼트의 흰 손잡이를 고른 버튼 아래로 미끄러뜨림
 function placeThumbs() {
   document.querySelectorAll('.tabs,.seg').forEach(g => {
