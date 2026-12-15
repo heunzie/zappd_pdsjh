@@ -893,7 +893,7 @@ h1{font-weight:700;letter-spacing:-.02em}
 </style>
 
 <div class="sky" aria-hidden="true"><div class="sun"></div><div class="core"></div></div>
-<!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지 · 새 디자인</b><span>새 기능·디자인을 미리 써보는 곳이에요. 동료에게 공유할 땐 실제 보드 주소로.</span><div class="nmseg" role="group" aria-label="상품명 표시">상품명 <button data-nm="tidy">정리</button><button data-nm="raw">원문</button></div><a href="https://heunzie.github.io/zappd_pdsjh/">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
+<!--BETA-ONLY--><div class="betabar" role="note"><b>테스트 페이지 · 새 디자인</b><span>방송중 구매가능·다구성 메인 판별을 미리 검증하는 곳이에요.</span><div class="nmseg" role="group" aria-label="메인 상품 기준">메인 <button data-main="live">방송중코드</button><button data-main="base">기존(0번)</button></div><div class="nmseg" role="group" aria-label="상품명 표시">상품명 <button data-nm="tidy">정리</button><button data-nm="raw">원문</button></div><a href="https://heunzie.github.io/zappd_pdsjh/">실제 보드로 가기 →</a></div><!--/BETA-ONLY-->
 <div class="wrap">
   <header class="bar">
     <!--BETA-ONLY--><span class="betatag" title="디자인 테스트용 페이지 · 실제 보드는 index.html">TEST</span><!--/BETA-ONLY-->
@@ -1005,15 +1005,520 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 // tn 정리된 이름 · tb 브랜드(굵게) · tt 꼬리표 · ts 시즌 · tr 기준가. 아직 없는 날짜는 원문 n 그대로 보임.
 // 원문은 it.raw로 남겨서 구성·단가 칩, 유사 상품 비교, 같은 방송 합치기는 전처럼 원문으로 계산.
 const TIDY = {on: true};
-try { if (document.querySelector('[data-nm]')) TIDY.on = localStorage.getItem('zap.tidy') !== 'raw'; } catch (e) {} // 원문 보기 버튼은 테스트 페이지에만
-function tidyItem(i) {
-  const raw = i.raw || i.n;
-  const op = i.op && i.op.map(o => ({...o, raw: o.raw || o.n, n: (TIDY.on && o.tn) || o.raw || o.n}));
-  return {...i, raw, n: (TIDY.on && i.tn) || raw, tb: TIDY.on ? i.tb || '' : '', op};
+const MAIN_LIVE = {on: true};
+const HBH_API_URL = ''; // 공개 저장소라 HBH 아카이브 API 주소는 넣지 않음 (비어 있으면 HBH 힌트 없이 동작)
+const HBH_HINTS = new Map(); // key: "ch|YYYY-MM-DD|HH:MM" -> PD 기입 상품명
+let MANUAL_PINS = {};        // key: "ch|YYYY-MM-DD|HH:MM" -> 수동 지정 상품명
+try {
+  if (document.querySelector('[data-nm]')) TIDY.on = localStorage.getItem('zap.tidy') !== 'raw';
+  if (document.querySelector('[data-main]')) MAIN_LIVE.on = localStorage.getItem('zap.main') !== 'base';
+  MANUAL_PINS = JSON.parse(localStorage.getItem('zap.main.pins') || '{}') || {};
+} catch (e) {}
+
+const LIVE_RX = /방송에서만|방송\s*중\s*(?:구매|판매|특가|혜택|전용|조건)|방송시간에만|생방송\s*(?:중|전용|특가)|라이브\s*(?:전용|특가)/i;
+const SALE_HEAD_RX = /(?:^|\s)[\[(【]\s*(?:\d{1,2}\s*%\s*(?:세일|할인|특가|OFF)|회차\s*세일|초특가|기획\s*특가|원데이\s*특가|세일|특가\s*세일)\b/i;
+const PLUS_BONUS_RX = /(\d+)\s*[+＋]\s*(\d+)\s*(개월(?:분)?|주분|박스|통|병|팩|포|봉|세트|종|매|캔|마리)/gi;
+const MTAG_RX = /최다\s*구성|더블\s*구성|점보\s*구성|특별\s*구성|매진\s*구성|대용량\s*구성|\+\s*\d+\s*(?:개월|박스|통|병|팩|포|봉|세트|종|매|캔)\s*더/i;
+const ACC_RX = /(?:^\s*[\[(]?\s*단품\s*[\])]?|추가\s*구매|별도\s*구매|전용\s*(?:케이스|유리포트|포트|용기|파우치|거치대|필터|채반|패드|커버)|리필\s*단품|교체용\s*필터|맛보기\s*구성|체험분\s*단품)/i;
+const GENERIC_LEAD = new Set(['국내산', '국산', '유기농', '프리미엄', '특집', '신상', '최신상', '명품', '정품', '단독', '초특가', '방송', '직수입', '무료체험', '이태리직수입', '무항생제']);
+const UNIT_ORDER = ['개월', '주', '박스', '통', '병', '세트', '팩', '포', '봉', '종', '캔', '마리', '매'];
+const CONSUMABLE_UNITS = new Set(['개월', '주', '박스', '통', '병', '팩', '포', '봉']);
+const REASON_KO = {
+  pin: '수동 메인 지정', hbh: 'HBH 실방송 매칭', live: '방송중전용 코드',
+  sale: '세일·방송할인 메인', pack: '다구성 메인 승격', review: '주력 리뷰·판매 상품',
+  single: '단품→다구성 본품', multi: '다구성 메인', off: '공식편성 코드'
+};
+const nKey = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+const stripTags = s => String(s || '').replace(/^(?:\s*(?:\[[^\]]*\]|\([^)]*\)|【[^】]*】))+\s*/g, '').trim();
+
+function coreStem(name) {
+  let s = stripTags(name).replace(/\([^)]*\)/g, ' ');
+  s = s.replace(/^(?:\s*(?:\d{4}년산|국내산|국산|유기농|무항생제|프리미엄|특등급|햇)\b)+/g, ' ').trim();
+  s = s.replace(/(?:총\s*)?\d+(?:\.\d+)?\s*(?:[xX×*+＋/]\s*\d+(?:\.\d+)?\s*)*(?:개월(?:분)?|주분|박스|통|병|팩|포|봉|세트|종|매|캔|마리|개입|개|입|구|장|인용|kg|g|ml|l)\b.*/i, '');
+  s = s.replace(/[xX×*]\s*\d+\b.*/, '');
+  return nKey(s).slice(0, 12);
 }
-// 상세: 시즌·꼬리표·기준가 + 홈쇼핑모아 원문
-const tidyMeta = it => { if (!TIDY.on || !it || !it.raw) return ''; const tg = [it.ts, ...(it.tt || [])].filter(Boolean).slice(0, 4);
-  return (tg.length || it.tr ? `<div class="ttags">${tg.map(x => `<span>${esc(x)}</span>`).join('')}${it.tr ? `<span>${esc(it.tr)}</span>` : ''}</div>` : '') + (it.raw !== it.n ? `<div class="rawn">홈쇼핑모아 원문 · ${esc(it.raw)}</div>` : ''); };
+function leadBrandToken(raw, explicitBrand) {
+  const b = String(explicitBrand || '').trim();
+  if (b.length >= 2 && !/^no\s*brand/i.test(b) && !b.startsWith('[')) return nKey(b);
+  const s = stripTags(raw).replace(/^(?:\s*(?:\d{4}년산|국내산|국산|유기농|무항생제|프리미엄)\b)+/g, ' ').trim();
+  const first = (s.split(/[\s/·,+]+/)[0] || '').replace(/[^0-9A-Za-z가-힣]/g, '');
+  return (first.length >= 2 && !GENERIC_LEAD.has(first)) ? nKey(first) : '';
+}
+function isRelatedToBase(candRaw, candBrand, baseRaw, baseBrand, baseStem) {
+  const bk = leadBrandToken(baseRaw, baseBrand);
+  const ck = nKey((candBrand || '') + ' ' + candRaw);
+  if (bk && bk.length >= 2 && ck.includes(bk)) return true;
+  const cs = coreStem(candRaw);
+  if (baseStem && cs && baseStem.length >= 3 && cs.length >= 3) {
+    if (baseStem.slice(0, 4) === cs.slice(0, 4) || cs.includes(baseStem) || baseStem.includes(cs)) return true;
+  }
+  return false;
+}
+function isBareOptionName(name, baseRaw) {
+  const t = String(name || '').trim();
+  if (t.length < 3 || /^(?:선택\s*\d+|옵션\s*\d+|색상|사이즈)\b/i.test(t)) return true;
+  const pk = packInfo(t);
+  if (!pk.unit && /\b(?:85|90|95|100|105|110|115|XS|S|M|L|XL|XXL|FREE|슈퍼싱글|퀸|킹)\b/i.test(t)) {
+    const bk = nKey(baseRaw).slice(0, 4);
+    if (bk && !nKey(t).includes(bk)) return true;
+  }
+  return false;
+}
+function codeFromUrl(u, c) {
+  if (c && String(c).trim()) return String(c).trim();
+  let s = String(u || ''); if (!s) return '';
+  try { if (s.includes('%2F') || s.includes('%3F')) s = decodeURIComponent(s); } catch (e) {}
+  const m = s.match(/(?:\/goods\/|\/item\/|[?&](?:partNumber|goodsCd|goods_no|goodsNo|prdid|prdId|prd_id|itemCd|item_cd|slitmCd|goods_code|itemId)=)(\d{5,12})/i);
+  return m ? m[1] : '';
+}
+function urlFromCode(ch, code, fallbackUrl) {
+  if (!code || !/^\d{5,12}$/.test(code)) return fallbackUrl || '';
+  const M = {
+    nsmall: `https://m.nsmall.com/goods/${code}`, nsmallplus: `https://m.nsmall.com/goods/${code}`,
+    cjmall: `https://display.cjonstyle.com/p/item/${code}`, cjmallplus: `https://display.cjonstyle.com/p/item/${code}`,
+    gsshop: `https://m.gsshop.com/prd/prd.gs?prdid=${code}`, gsmyshop: `https://m.gsshop.com/prd/prd.gs?prdid=${code}`,
+    lotteimall: `https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=${code}`, lotteonetv: `https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=${code}`,
+    hmall: `https://www.hmall.com/md/pda/itemPtc?slitmCd=${code}`, hmallplus: `https://www.hmall.com/md/pda/itemPtc?slitmCd=${code}`,
+    immall: `https://m.gongyoungshop.kr/goods/selectGoodsDetail.do?prdId=${code}`,
+    kshop: `https://m.kshop.co.kr/goods/${code}`, kshopplus: `https://m.kshop.co.kr/goods/${code}`
+  };
+  return M[ch] || fallbackUrl || '';
+}
+function packInfo(name) {
+  const s = String(name || '').replace(/[xX*]/g, '×'), by = {};
+  let plus = false;
+  const nu = u => u.replace(/분$/, '');
+  for (const m of s.matchAll(PLUS_BONUS_RX)) { const u = nu(m[3]); by[u] = Math.max(by[u] || 0, +m[1] + +m[2]); plus = true; }
+  for (const m of s.matchAll(/(?:총\s*)?(\d+(?:\.\d+)?)\s*(개월(?:분)?|주분|박스|통|병|팩|포|봉|세트|종|매|캔|마리)(?![가-힣A-Za-z])/gi)) { const u = nu(m[2]); by[u] = Math.max(by[u] || 0, +m[1]); }
+  const unit = UNIT_ORDER.find(u => by[u]) || Object.keys(by)[0] || '';
+  return {unit, qty: unit ? by[unit] : 0, by, plus};
+}
+function primarySharedUnit(pa, pb) {
+  for (const u of UNIT_ORDER) if (pa.by[u] && pb.by[u]) return u;
+  return '';
+}
+function cleanPromotedTidy(rawName, brand) {
+  let s = String(rawName || '').replace(/[xX*](?=\d)/g, '×').replace(/\s+/g, ' ').trim();
+  const noise = /^\s*(?:\[[^\]]*(?:방송에서만|방송중|생방송|특집|단독|NS단독|무이자|일시불|초특가|원데이|최다|더블|점보|긴급|앵콜|매진|특가|무료체험|TV|샵플러스|세일|할인)[^\]]*\]|\([^)]*(?:방송에서만|방송중|무이자|일시불|초특가|단독|특가|\d+%\s*세일|\d+%\s*할인)[^)]*\))\s*/i;
+  while (noise.test(s)) s = s.replace(noise, '');
+  s = s.replace(/^\s*\[([^\]]{2,14})\]\s*/, '$1 ').trim() || rawName;
+  if (brand && !nKey(s).includes(nKey(brand))) s = `${brand} ${s}`;
+  return s;
+}
+
+// 같은 날 편성표 안에서 opn > op.length로 잘린 동일 브랜드 다구성·세일 후보(예: 12/15 08:20 ↔ 20:35 뉴밋 19개 묶음) 복원 풀 생성
+function buildDayBrandPool(items) {
+  const pool = new Map();
+  for (const it of (items || [])) {
+    if (!it || it.nx) continue;
+    const baseName = it._slotOn || it.on || it._slotRaw || it.raw || it.n;
+    const bk = leadBrandToken(baseName, it._slotTb || it.tb || it.b);
+    if (!bk) continue;
+    const key = `${it.ch}|${bk}`;
+    if (!pool.has(key)) pool.set(key, []);
+    const list = pool.get(key);
+    const sources = [it, ...(it._slotOp || it.op || [])];
+    for (const s of sources) {
+      const nm = s && (s._slotRaw || s._opRaw || s.raw || s.n);
+      if (!nm) continue;
+      const sb = s._slotTb || s._opTb || s.tb || s.b || '';
+      if (!nKey(sb + ' ' + nm).includes(bk)) continue;
+      const bp = (s._slotSp ?? s.sp) || (s._slotP ?? s.p) || 0;
+      const nk = nKey(nm);
+      if (!list.some(x => x.nk === nk && x.bp === bp)) {
+        list.push({
+          nk, bp, n: nm, tn: s._slotTn ?? s._opTn ?? s.tn ?? '', tb: sb,
+          p: (s._slotP ?? s.p) || 0, sp: (s._slotSp ?? s.sp) || 0,
+          u: s._slotU || s.u || '', c: codeFromUrl(s._slotU || s.u, s._slotC || s.c),
+          lv: Boolean(s._slotLv || s.lv), rc: +(s._slotRc || s.rc || 0),
+          rb: s.rb || '', fromPool: true
+        });
+      }
+    }
+  }
+  return pool;
+}
+
+// HBH 시트의 일자·시각별 PD 기입 상품명 조회 (±10분 근접 슬롯 허용)
+function findHbhHintTitle(ch, d, s) {
+  if ((ch !== 'nsmall' && ch !== 'nsmallplus') || !HBH_HINTS.size || !d || !s) return '';
+  const direct = HBH_HINTS.get(`${ch}|${d}|${s}`);
+  if (direct) return direct;
+  const targetMin = toMin(s);
+  for (let diff = 5; diff <= 10; diff += 5) {
+    for (const delta of [-diff, diff]) {
+      const m = targetMin + delta;
+      if (m < 0 || m >= 1440) continue;
+      const hm = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      const hit = HBH_HINTS.get(`${ch}|${d}|${hm}`);
+      if (hit) return hit;
+    }
+  }
+  return '';
+}
+function extractHintTokens(hbhTitle) {
+  const clean = String(hbhTitle || '').replace(/^\(상품명 미기입\)\s*/, '').replace(/[()[\]【】]/g, ' ');
+  return clean.split(/\s+/).map(nKey).filter(t => t.length >= 2);
+}
+
+// 백그라운드에서 HBH 시트 상품명 힌트 로드 (실패 시 무시, 세션 캐시 15분)
+(async function loadHbhHintsQuietly() {
+  if (!HBH_API_URL) return;
+  try {
+    let items = null;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('zap.hbh.hints') || 'null');
+      if (cached && (Date.now() - cached.ts) < 15 * 60e3) items = cached.items;
+    } catch (e) {}
+    if (!items) {
+      const r = await fetch(HBH_API_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'bootstrap'})});
+      if (!r.ok) return;
+      const j = await r.json();
+      if (!j || !j.ok || !Array.isArray(j.items)) return;
+      items = j.items.map(x => [x.channel, x.date, x.time, x.product]);
+      try { sessionStorage.setItem('zap.hbh.hints', JSON.stringify({ts: Date.now(), items})); } catch (e) {}
+    }
+    for (const [chType, dt, tm, prod] of items) {
+      if (!dt || !tm || !prod || String(prod).startsWith('(상품명 미기입)')) continue;
+      const chId = chType === 'TC' ? 'nsmallplus' : 'nsmall';
+      const m = String(tm).match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) continue;
+      const h = +m[1], hm = String(h).padStart(2, '0') + ':' + m[2];
+      const calDate = h < 3 ? addDays(dt, 1) : dt;
+      HBH_HINTS.set(`${chId}|${calDate}|${hm}`, String(prod).trim());
+      HBH_HINTS.set(`${chId}|${dt}|${hm}`, String(prod).trim());
+    }
+    if (state.date && (state.docs.tv || state.docs.tc)) render();
+  } catch (e) {}
+})();
+
+function slotPinKey(it) { return `${it.ch}|${it.d}|${it.s}`; }
+function setSlotMainPin(slotKey, rawTarget) {
+  if (!rawTarget) delete MANUAL_PINS[slotKey];
+  else MANUAL_PINS[slotKey] = rawTarget;
+  try { localStorage.setItem('zap.main.pins', JSON.stringify(MANUAL_PINS)); } catch (e) {}
+  if (state.date) render();
+}
+window.setSlotMainPin = setSlotMainPin;
+
+function resolveLiveMain(src, dayPool) {
+  const stamp = `${src.d}T${src.s}`;
+  const slotOp = src._slotOp || [];
+  const brandHint = src._slotTb || src.b || '';
+  const origZeroHintName = src._slotOn || src._slotRaw;
+  const bk = leadBrandToken(origZeroHintName, brandHint);
+
+  // 1) 슬롯 상단 항목 + op 후보 + (opn > op.length로 잘린 경우) 당일 동일 브랜드 풀 통합
+  const rawPool = [
+    {
+      fromSlotTop: true, raw: src._slotRaw, tn: src._slotTn, tb: src._slotTb,
+      tt: src._slotTt, ts: src._slotTs, tr: src._slotTr,
+      p: src._slotP || 0, sp: src._slotSp || 0, lp: src._slotLp || 0,
+      u: src._slotU || '', code: codeFromUrl(src._slotU, src._slotC),
+      lv: Boolean(src._slotLv || LIVE_RX.test(`${src._slotRaw} ${src.cpw || ''}`)),
+      rc: +(src._slotRc || 0), rb: stamp, src: src.src || '', demoted: false, fromPool: false
+    },
+    ...slotOp.filter(o => o && o._opRaw).map(o => ({
+      fromSlotTop: false, ref: o, raw: o._opRaw, tn: o._opTn, tb: o._opTb || o.b || '',
+      p: o.p || 0, sp: o.sp || 0, lp: 0,
+      u: o.u || '', code: codeFromUrl(o.u, o.c),
+      lv: Boolean(o.lv || LIVE_RX.test(o._opRaw)),
+      rc: +(o.rc || 0), rb: o.rb || '', src: o.src || '', demoted: Boolean(o.demoted), fromPool: false
+    }))
+  ];
+
+  if (src._slotMn && !rawPool.some(c => nKey(c.raw) === nKey(src._slotMn))) {
+    rawPool.push({
+      fromSlotTop: false, raw: src._slotMn, tn: '', tb: brandHint,
+      p: src.mp || src._slotP || 0, sp: src.msp || src._slotSp || 0, lp: 0,
+      u: src.mu || '', code: src.mc || '', lv: Boolean(src.mlv || LIVE_RX.test(src._slotMn)),
+      rc: +(src.mrc || 0), rb: stamp, src: 'o', demoted: false, fromPool: false
+    });
+  }
+
+  if (dayPool && (src.opn || 0) > slotOp.length && bk) {
+    for (const ex of (dayPool.get(`${src.ch}|${bk}`) || [])) {
+      rawPool.push({
+        fromSlotTop: false, raw: ex.n, tn: ex.tn || '', tb: ex.tb || brandHint,
+        p: ex.p || 0, sp: ex.sp || 0, lp: 0,
+        u: ex.u || '', code: ex.c || '', lv: Boolean(ex.lv || LIVE_RX.test(ex.n)),
+        rc: ex.rc || 0, rb: ex.rb || '', src: '', demoted: false, fromPool: true
+      });
+    }
+  }
+
+  // 중복 정리 (단, 동일 상품명이라도 방송 할인가가 따로 등록된 경우 두 가격 후보를 모두 보존)
+  const deduped = [];
+  for (const c of rawPool) {
+    const ck = nKey(c.raw);
+    if (!ck) continue;
+    const bp = c.sp || c.p || 0;
+    const ex = deduped.find(x => (c.code && x.code && c.code === x.code) || (nKey(x.raw) === ck && ((x.sp || x.p || 0) === bp || c.fromPool)));
+    if (ex) {
+      if (c.code && !ex.code) ex.code = c.code;
+      if (c.u && !ex.u) ex.u = c.u;
+      if (c.tn && !ex.tn) ex.tn = c.tn;
+      if (c.lv) ex.lv = true;
+      if (c.demoted) ex.demoted = true;
+      if (!c.fromPool) ex.fromPool = false;
+      if (c.rc > ex.rc) ex.rc = c.rc;
+      if (c.rb === stamp) ex.rb = stamp;
+    } else {
+      deduped.push(c);
+    }
+  }
+
+  // 2) 원래 편성표 0번 기준 상품 식별 (collect.mjs v2에서 이미 승격된 JSON에서도 원래 0번을 정확히 복원)
+  let origZero = null;
+  if (src._slotOn) {
+    const onKey = nKey(src._slotOn);
+    origZero = deduped.find(c => c.demoted) ||
+               (src._slotOc && deduped.find(c => c.code === src._slotOc)) ||
+               deduped.find(c => nKey(c.raw) === onKey);
+    if (!origZero) {
+      origZero = {
+        fromSlotTop: false, raw: src._slotOn, tn: cleanPromotedTidy(src._slotOn, brandHint), tb: brandHint,
+        p: src._slotP || 0, sp: src._slotSp || 0, lp: 0, u: '', code: src._slotOc || '',
+        lv: false, rc: 0, rb: stamp, src: '', demoted: true, fromPool: false
+      };
+      deduped.push(origZero);
+    }
+  } else {
+    origZero = deduped[0];
+  }
+  if (!origZero) origZero = deduped[0];
+
+  const buildOpsExcluding = (win, markOrigDemoted) => deduped
+    .filter(c => c !== win && !c.fromPool)
+    .map(c => {
+      const isOrig = markOrigDemoted && c === origZero;
+      return {
+        ...(c.ref || {}),
+        n: c.raw, raw: c.raw, tn: c.tn || '', tb: c.tb || '',
+        p: c.p || c.sp || 0, sp: c.sp || c.p || 0,
+        c: c.code || '', u: c.u || '',
+        rb: isOrig ? stamp : (c.rb || (c.fromSlotTop ? stamp : '')),
+        ...(c.lv ? {lv: 1} : {}),
+        ...(isOrig ? {demoted: 1} : {demoted: 0})
+      };
+    });
+
+  // [기존(0번)] 모드 선택 시: collect.mjs v2 적용 여부와 무관하게 항상 원래 편성표 0번으로 복원
+  if (!MAIN_LIVE.on) {
+    const zTn = origZero.tn || (origZero.fromSlotTop ? src._slotTn : cleanPromotedTidy(origZero.raw, brandHint));
+    return {
+      promoted: false, pinned: false, raw: origZero.raw, tn: zTn,
+      tt: origZero.fromSlotTop ? src._slotTt : null, ts: origZero.fromSlotTop ? src._slotTs : '', tr: origZero.fromSlotTop ? src._slotTr : '',
+      p: origZero.p, sp: origZero.sp, lp: origZero.fromSlotTop ? origZero.lp : 0,
+      u: urlFromCode(src.ch, origZero.code, origZero.u), code: origZero.code || '', live: Boolean(origZero.lv),
+      op: buildOpsExcluding(origZero, false)
+    };
+  }
+
+  // 3) [방송중코드] 모드 후보 자격 및 스코어링
+  const pinTarget = MANUAL_PINS[slotPinKey(src)] || '';
+  const pinKey = pinTarget ? nKey(pinTarget) : '';
+  const hbhTokens = extractHintTokens(findHbhHintTitle(src.ch, src.d, src.s));
+  const distHbhTokens = hbhTokens.filter(tk => tk !== bk);
+  const baseStem = coreStem(origZero.raw);
+  const hasRb = slotOp.some(o => o && o.rb);
+
+  const eligible = deduped.filter(c => {
+    if (c === origZero) return true;
+    if (pinKey && nKey(c.raw) === pinKey) return true;
+    if (isBareOptionName(c.raw, origZero.raw)) return false;
+    const hbhHit = hbhTokens.length > 0 && hbhTokens.some(tk => nKey(c.raw).includes(tk));
+    const related = isRelatedToBase(c.raw, c.tb, origZero.raw, brandHint, baseStem);
+    if (!related && !hbhHit) return false;
+    if (c.src === 'o' || c.demoted || c.fromSlotTop || c.fromPool || !hasRb || c.rb === stamp || related || hbhHit) return true;
+    return false;
+  });
+
+  eligible.forEach(c => {
+    c.pack = packInfo(c.raw);
+    c.stem = coreStem(c.raw);
+    c.sale = SALE_HEAD_RX.test(c.raw) || (c.p > 0 && c.sp > 0 && c.sp <= c.p * 0.80);
+  });
+
+  const baseBest = origZero.sp || origZero.p || 0;
+  const bPack = origZero.pack || packInfo(origZero.raw);
+  const baseRc = origZero.rc || 0;
+  const baseNorm = nKey(origZero.raw);
+  const serverWinKey = (src.mv >= 2 && src._slotMn) ? nKey(src._slotMn) : '';
+
+  // 동일 품목 후보 간 다구성 우위(Peer Dominance: 같거나 더 싼 가격에 주단위 수량이 더 많은 방송중 증량 코드) 계산
+  eligible.forEach(c => {
+    const bp = c.sp || c.p || 0;
+    c.peerDom = 0;
+    c.sameCheap = (c !== origZero && baseBest > 0 && nKey(c.raw) === baseNorm && bp >= baseBest * 0.80 && bp <= baseBest * 0.98);
+    for (const other of eligible) {
+      if (other === c) continue;
+      const obp = other.sp || other.p || 0;
+      if (bp <= 0 || obp <= 0) continue;
+      if (c.stem.length >= 3 && c.stem === other.stem) {
+        const pu = primarySharedUnit(c.pack, other.pack);
+        if (pu) {
+          const q = c.pack.by[pu], oq = other.pack.by[pu];
+          if (oq >= 2 && q > oq && bp <= obp * 1.03) c.peerDom = Math.max(c.peerDom, 100 + Math.min(25, Math.round((q - oq) * 2)));
+          else if (oq === 1 && q >= 2 && bp <= obp * 1.03) c.peerDom = Math.max(c.peerDom, 100);
+        }
+      }
+    }
+  });
+
+  const baseIsSingle = (bPack.qty === 1 && CONSUMABLE_UNITS.has(bPack.unit)) ||
+    (bPack.qty === 0 && baseBest > 0 && baseBest <= 45000 && eligible.some(c => c !== origZero && c.stem.length >= 3 && c.stem === baseStem && c.pack.qty >= 2));
+
+  eligible.forEach((c, idx) => {
+    const isOrig = c === origZero;
+    let sc = isOrig ? 10 : 0;
+    let rs = (!isOrig && src._slotMrs) ? src._slotMrs : 'base';
+    const bp = c.sp || c.p || 0;
+    const cn = nKey(c.raw);
+
+    if (pinKey && cn === pinKey) { c.sc = 1000; c.rs = 'pin'; c._ord = idx; return; }
+    if (ACC_RX.test(c.raw)) sc -= 130;
+    if (c.lv) { sc += 120; rs = 'live'; }
+    if (c.peerDom > 0) { sc += c.peerDom; if (rs === 'base') rs = 'pack'; }
+    if (c.sameCheap) { sc += 35; if (rs === 'base') rs = 'sale'; }
+    if (SALE_HEAD_RX.test(c.raw)) { sc += 65; if (rs === 'base') rs = 'sale'; }
+    else if (c.sale) { sc += 20; if (rs === 'base') rs = 'sale'; }
+
+    if (baseBest > 0 && bp > 0) {
+      const ratio = bp / baseBest;
+      if ((MTAG_RX.test(c.raw) || c.pack.plus) && (ratio <= 1.12 || baseIsSingle || c.peerDom > 0)) {
+        sc += 35;
+        if (rs === 'base') rs = 'multi';
+      }
+      if (baseIsSingle) {
+        const sameStem = baseStem.length >= 3 && c.stem === baseStem;
+        if (!isOrig && sameStem && c.pack.qty >= 2 && bp >= 45000) {
+          sc += 55 + Math.min(25, Math.round(c.pack.qty));
+          if (rs === 'base') rs = 'single';
+        } else if (isOrig && eligible.some(x => x !== origZero && x.stem === baseStem && x.pack.qty >= 2 && (x.sp || x.p) >= 45000)) {
+          sc -= 30;
+        }
+      } else {
+        const pu = primarySharedUnit(bPack, c.pack);
+        if (((bp < 39000 && ratio < 0.55) || ratio < 0.38) && !ACC_RX.test(origZero.raw)) {
+          sc -= 120;
+        } else if (pu && c.pack.by[pu] < bPack.by[pu] && !c.lv && !SALE_HEAD_RX.test(c.raw)) {
+          sc -= 45;
+        } else if (bp >= 45000 && ratio >= 0.38 && ratio <= 1.12) {
+          const u = pu || bPack.unit;
+          const sq = u ? (c.pack.by[u] || 0) : 0, bq = u ? (bPack.by[u] || 0) : 0;
+          if (bq > 0 && sq > bq) {
+            sc += 80 + Math.min(25, Math.round((sq - bq) * 3));
+            if (rs === 'base') rs = SALE_HEAD_RX.test(c.raw) ? 'sale' : 'pack';
+          }
+        }
+      }
+    }
+
+    if (c.rc >= 30 && c.rc >= Math.max(30, (baseRc + 1) * 8) && (bp >= 45000 || !baseBest)) {
+      sc += 45;
+      if (rs === 'base') rs = 'review';
+    }
+
+    // HBH 시트 기입 상품명 대칭 매칭 (구분 키워드가 일치하는 후보 확정 승격, 불일치 후보 감점)
+    if (distHbhTokens.length) {
+      const distHit = distHbhTokens.filter(tk => cn.includes(tk)).length;
+      if (distHit > 0) { sc += 240 + distHit * 40; rs = 'hbh'; }
+      else sc -= 160;
+    } else if (hbhTokens.length) {
+      const hit = hbhTokens.filter(tk => cn.includes(tk)).length;
+      if (hit === hbhTokens.length) sc += 40;
+      else if (hit === 0) sc -= 40;
+    }
+
+    if (serverWinKey && cn === serverWinKey) sc += 4;
+    if (!isOrig && origZero.code && c.code && /^\d+$/.test(origZero.code) && /^\d+$/.test(c.code) && +c.code > +origZero.code && sc > 15) sc += 4;
+
+    c.sc = sc;
+    c.rs = rs;
+    c._ord = idx;
+  });
+
+  eligible.sort((a, b) => b.sc - a.sc || (b === origZero ? 1 : 0) - (a === origZero ? 1 : 0) || a._ord - b._ord);
+  const w = eligible[0] || origZero;
+  const isDiff = w !== origZero && (nKey(w.raw) !== baseNorm || (w.sp || w.p || 0) !== baseBest);
+
+  if (!isDiff) {
+    const zTn = origZero.tn || (origZero.fromSlotTop ? src._slotTn : cleanPromotedTidy(origZero.raw, brandHint));
+    return {
+      promoted: false, pinned: Boolean(pinKey && nKey(origZero.raw) === pinKey),
+      raw: origZero.raw, tn: zTn,
+      tt: origZero.fromSlotTop ? src._slotTt : null, ts: origZero.fromSlotTop ? src._slotTs : '', tr: origZero.fromSlotTop ? src._slotTr : '',
+      p: origZero.p, sp: origZero.sp, lp: origZero.fromSlotTop ? origZero.lp : 0,
+      u: urlFromCode(src.ch, origZero.code, origZero.u), code: origZero.code || '', live: Boolean(origZero.lv),
+      op: buildOpsExcluding(origZero, false)
+    };
+  }
+
+  const wTn = w.tn || cleanPromotedTidy(w.raw, w.tb || brandHint);
+  return {
+    promoted: true, pinned: w.rs === 'pin', reason: REASON_KO[w.rs] || '방송중 다구성 메인',
+    prevRaw: origZero.raw, prevCode: origZero.code || '',
+    raw: w.raw, tn: wTn,
+    tt: w.fromSlotTop ? src._slotTt : null, ts: w.fromSlotTop ? src._slotTs : '', tr: w.fromSlotTop ? src._slotTr : '',
+    p: w.p || origZero.p, sp: w.sp || w.p || origZero.sp, lp: w.fromSlotTop ? w.lp : 0,
+    u: urlFromCode(src.ch, w.code, w.u || origZero.u),
+    code: w.code || '', live: Boolean(w.lv),
+    op: buildOpsExcluding(w, true)
+  };
+}
+
+function tidyItem(i, dayPool) {
+  const saved = {
+    ...i,
+    _slotRaw: i._slotRaw ?? i.raw ?? i.n,
+    _slotTn: i._slotTn ?? i.tn,
+    _slotTb: i._slotTb ?? i.tb,
+    _slotTt: i._slotTt ?? i.tt,
+    _slotTs: i._slotTs ?? i.ts,
+    _slotTr: i._slotTr ?? i.tr,
+    _slotP: i._slotP ?? i.p,
+    _slotSp: i._slotSp ?? i.sp,
+    _slotLp: i._slotLp ?? i.lp,
+    _slotU: i._slotU ?? i.u,
+    _slotC: i._slotC ?? i.c,
+    _slotLv: i._slotLv ?? i.lv,
+    _slotRc: i._slotRc ?? i.rc,
+    _slotOn: i._slotOn ?? i.on ?? '',
+    _slotOc: i._slotOc ?? i.oc ?? '',
+    _slotMn: i._slotMn ?? i.mn ?? '',
+    _slotMrs: i._slotMrs ?? i.mrs ?? '',
+    _slotOp: i._slotOp ?? (i.op ? i.op.map(o => ({...o, _opRaw: o._opRaw ?? o.raw ?? o.n, _opTn: o._opTn ?? o.tn, _opTb: o._opTb ?? o.tb})) : [])
+  };
+  const res = resolveLiveMain(saved, dayPool);
+  const op = res.op && res.op.map(o => ({...o, raw: o.raw || o.n, n: (TIDY.on && o.tn) || o.raw || o.n}));
+  const disp = (TIDY.on && res.tn) ? res.tn : res.raw;
+  const brandCandidate = saved._slotTb || saved.b || '';
+  const brand = (TIDY.on && brandCandidate && disp.startsWith(brandCandidate)) ? brandCandidate : '';
+  return {
+    ...saved, raw: res.raw, n: disp, tb: brand, tt: res.tt, ts: res.ts, tr: res.tr,
+    p: res.p, sp: res.sp, lp: res.lp, u: res.u, op,
+    mcode: res.code || '', mlive: res.live, mPromoted: res.promoted, mPinned: !!res.pinned,
+    mReason: res.reason || '', mPrevRaw: res.prevRaw || '', mPrevCode: res.prevCode || ''
+  };
+}
+
+const tidyMeta = it => {
+  if (!it) return '';
+  const badges = [];
+  if (it.mlive) badges.push('<span style="border-color:var(--now);color:var(--now);font-weight:700">방송중 구매전용</span>');
+  if (it.mPromoted) badges.push(`<span style="border-color:var(--tint);color:var(--tint);font-weight:700">메인교정 · ${esc(it.mReason)}</span>`);
+  if (it.mcode) badges.push(`<span class="mono">코드 ${esc(it.mcode)}</span>`);
+  const tg = TIDY.on ? [it.ts, ...(it.tt || [])].filter(Boolean).slice(0, 4) : [];
+  const pinReset = MANUAL_PINS[slotPinKey(it)]
+    ? ` <button type="button" class="minibtn" style="padding:1px 7px;font-size:11px" data-pin-slot="${esc(slotPinKey(it))}" data-pin-raw="">자동판별 복귀</button>` : '';
+  const tagsHtml = (badges.length || tg.length || (TIDY.on && it.tr) || pinReset)
+    ? `<div class="ttags">${badges.join('')}${tg.map(x => `<span>${esc(x)}</span>`).join('')}${TIDY.on && it.tr ? `<span>${esc(it.tr)}</span>` : ''}${pinReset}</div>` : '';
+  const rawHtml = (TIDY.on && it.raw && it.raw !== it.n ? `<div class="rawn">메인 원문 · ${esc(it.raw)}</div>` : '') +
+    (it.mPromoted && it.mPrevRaw ? `<div class="rawn">교정 전 편성표 0번 · ${esc(it.mPrevRaw)}${it.mPrevCode ? ` (${esc(it.mPrevCode)})` : ''}</div>` : '');
+  return tagsHtml + rawHtml;
+};
 // 브랜드는 굵게
 const nmh = x => { const n = String((x && x.n) ?? ''), b = x && x.tb; return b && TIDY.on && n.startsWith(b) ? `<b class="br">${esc(b)}</b>${esc(n.slice(b.length))}` : esc(n); };
 const won = n => n ? Math.round(n).toLocaleString('ko-KR') + '원' : '—';
@@ -1073,8 +1578,9 @@ const offPct = it => { const b = best(it); return it.p && b && b < it.p ? Math.r
 const benefits = it => [it.ifm ? `무이자 ${it.ifm}개월` : '', it.cd ? `카드 ${it.cd}` : '', it.lp ? `런칭가 ${won(it.lp)}` : ''].filter(Boolean);
 const opPrice = o => o.sp || o.p || 0;
 // hsmoa lists products of other broadcast slots alongside; rb tells them apart (older data has no rb)
-const ownOps = it => { const ops = it.op || []; return ops.some(o => o.rb) ? ops.filter(o => o.rb === `${it.d}T${it.s}`) : ops; };
-const otherOps = it => (it.op || []).filter(o => o.rb && o.rb !== `${it.d}T${it.s}`);
+const isOwnSlotOp = (o, it) => !o.rb || o.rb === `${it.d}T${it.s}` || o.demoted || o.src === 'o';
+const ownOps = it => (it.op || []).filter(o => isOwnSlotOp(o, it));
+const otherOps = it => (it.op || []).filter(o => !isOwnSlotOp(o, it));
 const opCount = it => (it.op || []).some(o => o.rb) ? ownOps(it).length : Math.max(it.opn || 0, (it.op || []).length);
 
 let state = {dates: [], date: null, day: null, docs: {tv: null, tc: null}, items: [], tvItems: [], set: 'tv', tlSet: (() => { try { return localStorage.getItem('zap.tlset') === 'tc' ? 'tc' : 'tv'; } catch (e) { return 'tv'; } })(), view: 'timeline', mode: 'cards', sort: {k: 's', dir: 1}, chOn: new Set()};
@@ -1084,8 +1590,10 @@ let unsubDay = null;
 
 // ---------- data prep ----------
 function prep(items, OWN) {
+  const valid = items.filter(i => CHMAP[i.ch]);
+  const dayPool = buildDayBrandPool(valid);
   // items flagged nx come from the next day's file and sit after 24:00
-  const timed = items.filter(i => CHMAP[i.ch]).map(tidyItem).map(i => {
+  const timed = valid.map(i => tidyItem(i, dayPool)).map(i => {
     const off = i.nx ? 1440 : 0; const s = toMin(i.s); let e = toMin(i.e); if (!i.e || e <= s) e += 1440; if (e - s > 360) e = s + 60;
     return {...i, sm: s + off, em: e + off};
   });
@@ -1172,10 +1680,25 @@ function tick() {
 }
 setInterval(tick, 30000); tick();
 
-// 상품명 정리/원문 비교 버튼 (테스트 페이지 띠에만 있음)
-(() => { const bs = document.querySelectorAll('[data-nm]'); if (!bs.length) return;
-  const sync = () => bs.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.nm === 'tidy') === TIDY.on)));
-  bs.forEach(b => b.addEventListener('click', () => { TIDY.on = b.dataset.nm === 'tidy'; try { localStorage.setItem('zap.tidy', TIDY.on ? 'tidy' : 'raw'); } catch (e) {} sync(); if (state.date) render(); })); sync(); })();
+// 상품명 정리/원문 및 방송중코드 메인/기존(0번) 비교 버튼 (테스트 페이지 띠 전용)
+function updateMainToggleBadge() {
+  const liveBtn = document.querySelector('[data-main="live"]'); if (!liveBtn) return;
+  const nsCnt = (state.nsList || []).filter(i => !i.nx && i.mPromoted).length;
+  const allCnt = (state.items || []).filter(i => !i.nx && i.mPromoted).length;
+  liveBtn.textContent = MAIN_LIVE.on && allCnt ? `방송중코드 (NS ${nsCnt}·전체 ${allCnt})` : '방송중코드';
+}
+(() => {
+  const bs = document.querySelectorAll('[data-nm]');
+  if (bs.length) {
+    const sync = () => bs.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.nm === 'tidy') === TIDY.on)));
+    bs.forEach(b => b.addEventListener('click', () => { TIDY.on = b.dataset.nm === 'tidy'; try { localStorage.setItem('zap.tidy', TIDY.on ? 'tidy' : 'raw'); } catch (e) {} sync(); if (state.date) render(); })); sync();
+  }
+  const ms = document.querySelectorAll('[data-main]');
+  if (ms.length) {
+    const syncM = () => ms.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.main === 'live') === MAIN_LIVE.on)));
+    ms.forEach(b => b.addEventListener('click', () => { MAIN_LIVE.on = b.dataset.main === 'live'; try { localStorage.setItem('zap.main', MAIN_LIVE.on ? 'live' : 'base'); } catch (e) {} syncM(); if (state.date) render(); })); syncM();
+  }
+})();
 function render() {
   const tvDoc = state.docs.tv, setDoc = tvDoc || state.docs.tc;
   const withNext = (doc, nd) => [...((doc && doc.items) || []), ...((nd && nd.items) || []).filter(i => toMin(i.s) < DAY_END - 1440).map(i => ({...i, nx: 1}))];
@@ -1196,9 +1719,21 @@ function render() {
   const ca = state.lastAt || [tvDoc, state.docs.tc].map(d => d && d.collectedAt).filter(Boolean).sort().pop();
   const k = ca ? new Date(new Date(ca).getTime() + 9 * 3600e3).toISOString() : '';
   $('#collected').innerHTML = ca ? `<span class="lg">마지막 </span>수집 ${+k.slice(5, 7)}/${+k.slice(8, 10)} ${k.slice(11, 16)}` : '';
+  updateMainToggleBadge();
   renderLineup(items); renderTimeline(items); renderEpg(state.tvItems); tick();
   if (state.view === 'now') requestAnimationFrame(() => nbShow(true)); else nb.sig = '';
   requestAnimationFrame(placeThumbs); // 글꼴이 바뀌면 탭 폭도 바뀜
+  if (!$('#zoom').hidden && zoomArgs && zoomSrc) {
+    const nextPool = SETS.tc.ch.some(c => c.id === zoomSrc.ch) ? state.tcAll : state.tvItems;
+    const found = nextPool.find(x => x.ch === zoomSrc.ch && x.d === zoomSrc.d && x.s === zoomSrc.s) || nextPool.find(x => x.idx === zoomSrc.idx);
+    if (found) { zoomSrc = {idx: found.idx, pool: nextPool, ch: found.ch, d: found.d, s: found.s}; zoomArgs[2].n = found.n; renderZoom(); }
+  }
+  if (!$('#sheet').hidden && detailSlotKey) {
+    const [dCh, dDt, dSt] = detailSlotKey.split('|');
+    const nextPool = SETS.tc.ch.some(c => c.id === dCh) ? state.tcAll : state.tvItems;
+    const found = nextPool.find(x => x.ch === dCh && x.d === dDt && x.s === dSt);
+    if (found) openDetail(found.idx, nextPool);
+  }
   if (PHONE()) pvShow();
 }
 
@@ -1758,20 +2293,23 @@ function placeThumbs() {
 }
 
 // ---------- detail ----------
-let detailPool = null, detailIdx = null;
+let detailPool = null, detailIdx = null, detailSlotKey = '';
 function openDetail(idx, pool, asHtml) {
   pool = pool || state.items; detailPool = pool; detailIdx = idx;
   const it = pool.find(i => i.idx === idx); if (!it) return;
+  if (!asHtml) detailSlotKey = slotPinKey(it);
   const ORD = Object.fromEntries([...SETS.tv.ch, ...SETS.tc.ch].map((c, i) => [c.id, i]));
   const ch = CHMAP[it.ch];
   const steps = [['정상가', it.p]];
   if (it.sp && it.sp !== it.p) steps.push(['판매가', it.sp]);
   const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격 미공개</p>`;
-  const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
+const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
+  const pKey = slotPinKey(it);
+  const pinBtn = o => `${o.demoted ? ' <span class="src">기존 0번</span>' : ''}<button type="button" class="minibtn" style="padding:1px 6px;font-size:10.5px;margin-left:6px" data-pin-slot="${esc(pKey)}" data-pin-raw="${esc(o.raw || o.n)}">메인 지정</button>`;
   const rbTxt = rb => `${+rb.slice(5, 7)}/${+rb.slice(8, 10)} ${rb.slice(11, 16)}`;
-  const othersHtml = others.length ? `<details class="calm"><summary>다른 시간 방송 상품 ${others.length}개</summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${nmh(o)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 방송</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
+  const othersHtml = others.length ? `<details class="calm"><summary>함께 묶인 타 회차·동일 브랜드 상품 ${others.length}개</summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${nmh(o)}${pinBtn(o)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 기준</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
   const opsHtml = (ops.length ? `<div class="section-h"><h2>함께 등록된 상품 <span class="quiet">${oc}</span></h2></div>
-    <ul class="oplist"><li><span><b>${nmh(it)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${nmh(o)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
+    <ul class="oplist"><li><span><b>${nmh(it)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${nmh(o)}${pinBtn(o)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
   const overlap = pool.filter(o => o.ch !== it.ch && Math.min(o.em, it.em) - Math.max(o.sm, it.sm) > 0).sort((a, b) => ORD[a.ch] - ORD[b.ch]);
   const html = `
     <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${nmh(it)}</h3>${rivalKw(it) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${chipsHtml(it)}${tidyMeta(it)}</div>
@@ -1895,7 +2433,7 @@ function openZoom(sm, em, head, src, tab, prog) {
   if (zoomProg) requestAnimationFrame(() => { const el = $('#zpanel [data-zp][aria-current]'); if (el) el.scrollIntoView({block: 'nearest', inline: 'nearest'}); showProg(zoomProg); });
 }
 // a home shopping broadcast: open the popup on the given tab
-function zoomItem(it, pool, tab) { if (it) openZoom(it.sm, it.em, {ch: chDot(it.ch) + esc(CHMAP[it.ch].name), n: it.n}, {idx: it.idx, pool}, tab); }
+function zoomItem(it, pool, tab) { if (it) openZoom(it.sm, it.em, {ch: chDot(it.ch) + esc(CHMAP[it.ch].name), n: it.n}, {idx: it.idx, pool, ch: it.ch, d: it.d, s: it.s}, tab); }
 function renderZoom() {
   const [sm, em, head] = zoomArgs; const src = zoomSrc;
   const w0 = Math.max(DAY_START, Math.floor((sm - 10) / 5) * 5), w1 = Math.min(DAY_END, Math.ceil((em + 10) / 5) * 5), W = w1 - w0;
@@ -1976,6 +2514,7 @@ function showProg(p) { const pop = $('#zpop'); pop.innerHTML = progCard(p); pop.
 function hideProg() { $('#zpop').hidden = true; zoomProg = null; document.querySelectorAll('#zpanel [data-zp][aria-current],#zpanel [data-hs][aria-current]').forEach(x => x.removeAttribute('aria-current')); }
 function closeZoom() { $('#zoom').hidden = true; $('#zpop').hidden = true; document.body.classList.remove('pv-on'); }
 $('#zoom').addEventListener('click', e => {
+  const pb = e.target.closest('[data-pin-slot]'); if (pb) { e.preventDefault(); setSlotMainPin(pb.dataset.pinSlot, pb.dataset.pinRaw); return; }
   const pg = e.target.closest('[data-pv]'); if (pg && !pg.disabled) { hideProg(); pvGo(+pg.dataset.pv, true); return; }
   const ze = e.target.closest('[data-zexp]'); if (ze && ze.dataset.zexp === 'all') { ze.closest('details').open = false; zapSheetExport('print', allNsSheets()); return; }
   if (ze) { ze.closest('details').open = false; zapSheetExport(ze.dataset.zexp, [{sm: zoomArgs[0], em: zoomArgs[1], n: zoomArgs[2].n, src: zoomSrc}]); return; }
@@ -2025,7 +2564,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (PHONE(
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) { hideProg(); pvGo(pv.i + (dx < 0 ? 1 : -1), true); } }, {passive: true});
 })();
 phoneMQ.addEventListener('change', () => { if (state.tvItems.length && !PHONE() && document.body.classList.contains('pv-on')) { closeZoom(); render(); } placeThumbs(); });
-$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.id === 'closeSheet') return closeDetail();  const b = e.target.closest('[data-idx]'); if (b) openDetail(+b.dataset.idx, detailPool); });
+$('#sheet').addEventListener('click', e => {
+  const pb = e.target.closest('[data-pin-slot]'); if (pb) { setSlotMainPin(pb.dataset.pinSlot, pb.dataset.pinRaw); return; }
+  if (e.target.id === 'sheet' || e.target.id === 'closeSheet') return closeDetail();
+  const b = e.target.closest('[data-idx]'); if (b) openDetail(+b.dataset.idx, detailPool);
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
 $('#setSeg').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b || b.dataset.set === state.tlSet) return;
