@@ -1,0 +1,30 @@
+{
+ "ch": "hnsmall",
+ "code": "86205100",
+ "name": "[꼼빠니아] 26FW FAUX 밍크퍼 하프코트 1종",
+ "url": "http://m.hnsmall.com/goods/view/86205100?channel_code=20397&utm_source=Hsmoa&utm_medium=AF&utm_campaign=TV_Fashion_86205100&hsmoa_userid=&hsmoa_code=moa",
+ "fetch": {
+  "status": 200,
+  "final": "https://m.hnsmall.com/goods/view/86205100?channel_code=20397&utm_source=Hsmoa&utm_medium=AF&utm_campaign=TV_Fashion_86205100&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 19398,
+  "title": "HOME & SHOPPING",
+  "og": "쇼핑에 적립을 더한다!",
+  "snips": [],
+  "apis": [
+   "https://botmanager.stclab.com/api/v1/macro",
+   "/api/appsidenav"
+  ]
+ },
+ "render": {
+  "final": "https://m.hnsmall.com/goods/view/86205100?nfn=Y&channel_code=20397&utm_source=Hsmoa&utm_medium=AF&utm_campaign=TV_Fashion_86205100&hsmoa_userid=&hsmoa_code=moa",
+  "textLen": 4320,
+  "bigImages": 11,
+  "snips": [
+   "쇼핑특별가 53,910원 [데미안(DEMIAN)] 26FW 소프트 웜 르네 하이넥 텐션 니트 4종 쇼핑특별가 62,910원 [특별구성] 고래사어묵 프리미엄 어묵 세트 (29개 / 16종) 최종혜택가 45,039원~ 휴홈 무표백 순수 대나무 키친타월 100매, 12팩 (1200매) 쇼핑특별가 16,900원 [에끌라뜨]26F",
+   "제되었습니다. 찜한 목록에 추가되었습니다. 담기 완료 바로가기 닫기 [꼼빠니아] 26FW FAUX 밍크퍼 하프코트 1종 총 637개 4.8점 Quick Search 누르면 바로 대답! AI 한줄 요약 품질 장/단점 가격 배송 추천 AI가 답해주는 상품평 ChatGPT 기반 상품평 문답 솔루션 궁금증 얼마든지! 해결 "
+  ],
+  "head": "이전 [꼼빠니아] 26FW FAUX 밍크퍼 하프코트 1종 홈 장바구니 0 검색 방송예정 내일 02:00 편성표 방송알림 4.8 상품평 (637) 하프코트 랭킹 [TV쇼핑][꼼빠니아] 26FW FAUX 밍크퍼 하프코트 1종 쇼핑특별가 71,910원 79,900원 10% 적립금 사용가능합니다. 찜 510 공유 홈쇼핑모아 고객님 혜택가 홈쇼핑모아 혜택가 안내 보기 71,910원 홈쇼핑모아 전용 쿠폰 받기 WELCOME (신규)등급은 10만원만 구매해도 &클럽 혜택을 드려요. 최대3개월 무이자 (23,970 x 3개월) 오늘출발 남은시간 00:24:14 자세히보기 오늘 17시 이전 결제 시 오늘출발 됩니다. 평균 12/18(금)이내 도착 확률 97% 무료배송 고객님 취향저격 💘 [고객감사특가][꼼빠니아] 26FW 다이아몬드 퀼팅 자켓 1종 판매가 49,900원 [꼼빠니아] 26FW 롱웨이브 자수 퀼팅 판초패딩 판매가 59,900원 [데미안(DEMIAN)] 26FW FAUX 밍크 카라 하프 코트 1종 쇼핑특별가 62,100원 [데미안(DEMIAN)] 26WINTER FAUX MINK FUR 후드 하프 코트 1종 쇼핑특별가 71,",
+  "xhr": [],
+  "xhrCount": 16
+ }
+}

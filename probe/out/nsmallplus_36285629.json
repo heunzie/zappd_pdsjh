@@ -1,0 +1,51 @@
+{
+ "ch": "nsmallplus",
+ "code": "36285629",
+ "name": "프리미엄 들기름 4병(350ml*4병)",
+ "url": "https://m.nsmall.com/gate?ptnCd=539&hsmoa_userid=&target=/goods/36285629&hsmoa_code=moa",
+ "fetch": {
+  "status": 200,
+  "final": "https://m.nsmall.com/gate?ptnCd=539&hsmoa_userid=&target=/goods/36285629&hsmoa_code=moa",
+  "bytes": 7220,
+  "title": "NS홈쇼핑 - 건강한 아이디어",
+  "og": "방송상품 구매만 해도 3천원 적립금 즉시 지급! 신규가입 첫 구매 5천원 적립금까지, 혜택 더드림!",
+  "snips": [],
+  "apis": []
+ },
+ "render": {
+  "final": "https://m.nsmall.com/goods/36285629?ptnCd=539",
+  "textLen": 2165,
+  "bigImages": 0,
+  "snips": [
+   " 소스 20gX8팩 5%24,600원 25,900원 TV쇼핑 무료배송 미식본가 더 구수한 오곡 누룽지 2봉+파로 누룽지 2봉/총 4봉 5%28,310원 29,800원 TV쇼핑 무료배송 26년산 영양고추유통공사 빛깔찬 햇 고춧가루 2kg(500gX4팩) 84,900원 TV쇼핑 무료배송 신덕재명인 손두부 만들기세트(손두부9팩",
+   "치볼 시래기 17봉 5%30,300원 31,900원 TV쇼핑 무료배송 미식본가 더 구수한 오곡 누룽지 2봉+파로 누룽지 2봉/총 4봉 5%28,310원 29,800원 TV쇼핑 무료배송 깨통령 국산 햇 참깨 105gX5통 5%37,900원 39,900원 TV쇼핑 무료배송 2026년산 국산 찰수수 3kg(500gX6봉) 5%",
+   "고춧가루 500gX6팩(3kg) 5%94,810원 99,800원 TV쇼핑 무료배송 영광농협 특등급 햇 고춧가루 500gX6팩(총 3kg) 5%94,810원 99,800원 TV쇼핑 무료배송 26년산 영양고추유통공사 빛깔찬 햇 고춧가루 2kg(500gX4팩) 84,900원 TV쇼핑 무료배송 햇 완주 꿀편강 5개 5%24,60"
+  ],
+  "head": "이전 페이지로 이동 홈 이동 검색 장바구니 1 / 2 TV Shop+12.17(목) 01:42 방송예정 방송알림 구매 후 3천원 적립 프리미엄 들기름 4병(350ml*4병) 원산지: 상품정보 참조 5%37,900원 안내 39,900원 별점 4.5 (29) 고객추천 328 구매 TV쇼핑 무료배송 [NS멤버십] 등급별 혜택 받기 무이자 최대 6개월 안내 공유하기 선물받기 찜하기 배송 정보 모레 12.18(금) 이내 도착 예정 안내 무료배송 제주·도서산간 배송 불가 배송·교환·반품 안내 함께 보면 좋은 상품 프리미엄 들기름 2병(350ml*2병) 5%21,750원 22,900원 TV쇼핑 무료배송 상품설명 상품정보 상품평29 상품문의 상품평 (29) 별점 4.5 / 5.0 29 명의 고객이 평가했어요. 맛 맛있어요 72% 신선도 신선해요 75% 포장상태 꼼꼼해요 82% 본 상품은 표시광고법 기타 관련 법규에 의거하여 당사 심의 기준을 준수한 상품평만 제공합니다. 상품평 전체보기 선물 구매요청하기&선물하기 장바구니 바로구매 지금 가장 많은 선택을 받고 있어요 프리미엄 들기름 350mlX4병 5%37,900원 39,900원 TV쇼",
+  "xhr": [
+   {
+    "url": "https://mapi.nsmall.com/md/api/v1/display/store/tplt/gnb-menuList",
+    "bytes": 15654,
+    "snips": [
+     "{\"linkSpr\":\"1\",\"sprOrd\":5,\"menuSeq\":8,\"menuNm\":\"보람상조\",\"mktSntnc\":\"최신가전증정\",\"mktUseYn\":\"Y\",\"badgeUseYn\":\"N\",\"badgeSprType\":null,\"lndMenuYn\":\"N\",\"linkUrl\":\"/store/atypical/1009576708\""
+    ]
+   },
+   {
+    "url": "https://mapi.nsmall.com/md/api/v1/discovery/scenario/CAT/001?subType=CAT&sequence=001&currentGoodsCd=36285629&limit=16&categoryCd=1009574360&upperCategoryCd=1009574359",
+    "bytes": 28690,
+    "snips": [
+     "OutType\":\"\",\"unitCd\":null,\"productNm\":\"미식본가 더 구수한 오곡 누룽지 2봉+파로 누룽지 2봉/총 4봉\",\"otlocId\":\"\",\"qstCnt\":0,\"giftExistYn\":\"\",\"ftcGoodsClssfCd\":\"21\",\"custPrchQtyLimitYn\":\"N\",\"maxOrderPossQt"
+    ]
+   },
+   {
+    "url": "https://mapi.nsmall.com/md/api/v1/discovery/scenario/CAT/003?subType=CAT&sequence=003&currentGoodsCd=36285629&limit=16&categoryCd=1009574359&upperCategoryCd=1009574312",
+    "bytes": 35294,
+    "snips": [
+     "OutType\":\"\",\"unitCd\":null,\"productNm\":\"미식본가 더 구수한 오곡 누룽지 2봉+파로 누룽지 2봉/총 4봉\",\"otlocId\":\"\",\"qstCnt\":0,\"giftExistYn\":\"\",\"ftcGoodsClssfCd\":\"21\",\"custPrchQtyLimitYn\":\"N\",\"maxOrderPossQt",
+     ",\"stockOutType\":\"\",\"unitCd\":null,\"productNm\":\"영광농협 특등급 햇 고춧가루 500gX6팩(총 3kg)\",\"otlocId\":\"\",\"qstCnt\":0,\"giftExistYn\":\"\",\"ftcGoodsClssfCd\":\"21\",\"custPrchQtyLimitYn\":\"N\",\"maxOrderPoss"
+    ]
+   }
+  ],
+  "xhrCount": 38
+ }
+}

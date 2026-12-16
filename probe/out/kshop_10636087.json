@@ -1,0 +1,23 @@
+{
+ "ch": "kshop",
+ "code": "10636087",
+ "name": "[방송에서만] 더마클라센 시노덤 리페어 헤어팩 방송특집",
+ "url": "http://m.kshop.co.kr/display/mc/product/10636087?with_code=100315&utm_source=hsmoa_ep&utm_medium=cps&utm_campaign=prd_01_%ED%99%94%EC%9E%A5%ED%92%88/%EC%9D%B4%EB%AF%B8%EC%9A%A9_10636087&utm_content=mo_schedule&hsmoa_userid=&hsmoa_code=moa",
+ "fetch": {
+  "status": 403,
+  "final": "http://m.kshop.co.kr/display/mc/product/10636087?with_code=100315&utm_source=hsmoa_ep&utm_medium=cps&utm_campaign=prd_01_%ED%99%94%EC%9E%A5%ED%92%88/%EC%9D%B4%EB%AF%B8%EC%9A%A9_10636087&utm_content=mo_schedule&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 1520,
+  "title": "차단안내",
+  "snips": [],
+  "apis": []
+ },
+ "render": {
+  "final": "http://m.kshop.co.kr/display/mc/product/10636087?with_code=100315&utm_source=hsmoa_ep&utm_medium=cps&utm_campaign=prd_01_%ED%99%94%EC%9E%A5%ED%92%88/%EC%9D%B4%EB%AF%B8%EC%9A%A9_10636087&utm_content=mo_schedule&hsmoa_userid=&hsmoa_code=moa",
+  "textLen": 97,
+  "bigImages": 0,
+  "snips": [],
+  "head": "KT알파 쇼핑 비정상적인 이용이 감지되었습니다. 서비스 이용에 불편을 드려 죄송합니다. 고객센터(1899-2211)로 문의 주시면 친절하게 안내해 드리겠습니다. 상세 내용",
+  "xhr": [],
+  "xhrCount": 0
+ }
+}

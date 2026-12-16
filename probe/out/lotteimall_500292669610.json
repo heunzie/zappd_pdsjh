@@ -1,0 +1,22 @@
+{
+ "ch": "lotteimall",
+ "code": "500292669610",
+ "name": "[하우스만]멜로우 논스틱 IH 세라믹 팬/냄비 풀세트 (26팬+26웍+계란말이팬) ★특별구성★편수 냄비+나이프 1종(랜덤배송)",
+ "url": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002926696101&hsmoa_userid=&hsmoa_code=moa",
+ "fetch": {
+  "status": 200,
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002926696101&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 5436,
+  "snips": [],
+  "apis": []
+ },
+ "render": {
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002926696101&hsmoa_userid=&hsmoa_code=moa",
+  "textLen": 0,
+  "bigImages": 0,
+  "snips": [],
+  "head": "",
+  "xhr": [],
+  "xhrCount": 1
+ }
+}

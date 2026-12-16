@@ -1,0 +1,22 @@
+{
+ "ch": "lotteonetv",
+ "code": "12911268",
+ "name": "★방송에서만★ 한우 진 사골곰탕 스틱 10개입x10팩 (총 100개입) ",
+ "url": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12911268&hsmoa_userid=&hsmoa_code=moa",
+ "fetch": {
+  "status": 200,
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12911268&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 5426,
+  "snips": [],
+  "apis": []
+ },
+ "render": {
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12911268&hsmoa_userid=&hsmoa_code=moa",
+  "textLen": 0,
+  "bigImages": 0,
+  "snips": [],
+  "head": "",
+  "xhr": [],
+  "xhrCount": 1
+ }
+}

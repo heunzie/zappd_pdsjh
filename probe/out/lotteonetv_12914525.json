@@ -1,0 +1,22 @@
+{
+ "ch": "lotteonetv",
+ "code": "12914525",
+ "name": "[방송에서만 2팩더]BBQ 통닭다리 바베큐(로스트갈릭 8팩, 매콤달콤 8팩), 총170gx16팩 ",
+ "url": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12914525&hsmoa_userid=&hsmoa_code=moa",
+ "fetch": {
+  "status": 200,
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12914525&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 5426,
+  "snips": [],
+  "apis": []
+ },
+ "render": {
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12914525&hsmoa_userid=&hsmoa_code=moa",
+  "textLen": 0,
+  "bigImages": 0,
+  "snips": [],
+  "head": "",
+  "xhr": [],
+  "xhrCount": 1
+ }
+}

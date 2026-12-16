@@ -1,0 +1,12 @@
+{
+ "ch": "shopnt",
+ "code": "28796143",
+ "name": "이정용 만복이 어육바 200g x 9팩",
+ "url": "https://m.shoppingntmall.com/display/goods/28796143?mediaCode=SH04&hsmoa_userid=&hsmoa_code=moa",
+ "fetch": {
+  "error": "TypeError: fetch failed"
+ },
+ "render": {
+  "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://m.shoppingntmall.com/display/goods/28796143?mediaCode=SH04&hsmoa_userid=&hsmoa_code=moa\", waiting until \"domcont"
+ }
+}
