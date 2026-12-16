@@ -18,7 +18,7 @@ jobs:
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
       - run: git fetch -q origin main && git checkout origin/main -- data
-      - run: node probe/probe-one.mjs
+      - run: CODE=live node probe/probe-one.mjs
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |
