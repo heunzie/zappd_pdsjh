@@ -1,7 +1,7 @@
 // NS 상품 구성 — NS 상품 페이지 '상품정보' 탭의 '방송 상품 구성항목'(본상품구성·특별구성)과 사은품을
 // NS 데이터 주소(mapi.nsmall.com)에서 받아 NS홈쇼핑·NS Shop+ 방송에 **새 칸 nc로 덧붙인다.** (기존 칸은 하나도 안 바꿈)
 //
-//   nc = { b: 본상품구성 원문, s: 특별구성 원문(없으면 없음), g: [사은품], q: 정규화 }
+//   nc = { b: 본상품구성 원문, s: 특별구성 원문(없으면 없음), g: [사은품], q: 정규화, br: NS에 등록된 브랜드명 }
 //   q  = { n: 총 수량, u: 단위, nb: 본 수량, ns: 특별(추가) 수량, e: 한 개 규격('1kg', '30ml×10포'),
 //          w: 총 무게(g)·v: 총 용량(ml) — 계산될 때만, m: 총 개월분 — 있을 때만, k: 'ok' | 'guess' }
 //   (화면에서 판매가 ÷ n = 단위당 가격)
@@ -215,16 +215,17 @@ export async function fetchGoods(code) {
   const rd = d?.data?.resultData || {};
   const items = rd.brdctGoodsCmpstItemList || [];
   const pick = re => { const x = items.find(i => re.test(i.goodsSpecsItemNm || '')); return x ? String(x.specsInputVal ?? '').trim() : ''; };
-  let gifts = [];
+  let gifts = [], br = '';
   try {
     const f = await getJson(`${API}/product/info/${code}?deviceChnId=MOBIL`);
     gifts = (f?.data?.resultData?.giftInfo?.giftBnftList || []).map(g => String(g.giftTitle || g.giftNm || '').trim()).filter(Boolean);
+    br = String(f?.data?.resultData?.detailInfo?.brandNm || '').trim();
   } catch {}
-  return { b: pick(/본\s*상품\s*구성/), s: pick(/특별\s*구성|추가\s*구성/), g: [...new Set(gifts)], at: new Date().toISOString().slice(0, 10) };
+  return { b: pick(/본\s*상품\s*구성/), s: pick(/특별\s*구성|추가\s*구성/), g: [...new Set(gifts)], br, at: new Date().toISOString().slice(0, 10) };
 }
 // 여러 상품을 4개씩 나눠 받기 (새 상품만), limit개까지
 export async function fillCache(cache, codes, limit = 600) {
-  const todo = [...new Set(codes.map(String))].filter(c => /^\d{6,10}$/.test(c) && !cache[c]).slice(0, limit);
+  const todo = [...new Set(codes.map(String))].filter(c => /^\d{6,10}$/.test(c) && (!cache[c] || cache[c].br === undefined)).slice(0, limit);   // br(브랜드) 없이 저장된 옛 상품도 다시 받음
   let ok = 0, fail = 0;
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async c => {
@@ -235,11 +236,13 @@ export async function fillCache(cache, codes, limit = 600) {
   return { asked: todo.length, ok, fail };
 }
 const ncOf = (g, name) => {
-  if (!g || g.none) return null;
+  if (!g) return null;
+  if (g.none) return g.br ? { br: g.br } : null;
   const nc = { b: g.b };
   if (g.s && !isEmpty(g.s)) nc.s = g.s;
   if (g.g && g.g.length) nc.g = g.g;
   const q = normalize(g.b, g.s, name); if (q) nc.q = q;
+  if (g.br) nc.br = g.br;
   return nc;
 };
 const codeOf = it => String(it.c || ((() => { try { return decodeURIComponent(String(it.u || '')); } catch { return String(it.u || ''); } })().match(/goods\/(\d{6,10})|target=\/goods\/(\d{6,10})/) || []).slice(1).find(Boolean) || '');

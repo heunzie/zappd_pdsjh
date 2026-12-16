@@ -1,6 +1,6 @@
-# 한 번만 쓰는 작업: 지난 날짜(8/16~10/9) NS 방송을 NS 공식 편성으로 archive에 채우고, archive의 NS 방송에 구성(nc)을 붙인다.
+# 한 번만 쓰는 작업: 이미 받아둔 NS 상품(약 1,700개)에 브랜드명(br)을 다시 받아 data/·archive의 NS 방송에 붙인다.
 # 끝나면 이 파일은 지운다. (수집 코드와 같은 방식으로 data/·archive/만 바꿈)
-name: NS 지난 날짜 채우기 (한 번만)
+name: NS 브랜드명 채우기 (한 번만)
 on:
   push:
     branches: [main]
@@ -20,10 +20,10 @@ jobs:
         with: { node-version: '22' }
       - name: NS 구성 붙이기 (data)
         env: { TZ: Asia/Seoul }
-        run: node scripts/ns-goods.mjs attach data
-      - name: 지난 날짜 NS 방송 채우기 + archive NS 방송 구성
+        run: NS_GOODS_LIMIT=3000 node scripts/ns-goods.mjs attach data
+      - name: archive NS 방송에 브랜드 붙이기 (빠진 날짜 없음 → 붙이기만)
         env: { TZ: Asia/Seoul }
-        run: node scripts/ns-goods.mjs backfill 2026-08-16 2026-10-09 archive data
+        run: node scripts/ns-goods.mjs backfill 2026-12-16 2026-12-16 archive data
       - name: archive 목록 다시 만들기
         run: node scripts/archive.mjs data archive
       - name: Commit
@@ -32,7 +32,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data archive
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "NS 지난 날짜 채우기 + 상품 구성 (8/16~)"
+          git commit -m "NS 상품 브랜드명 채우기"
           for i in 1 2 3 4 5; do
             if git pull --rebase -X theirs -q origin main && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true

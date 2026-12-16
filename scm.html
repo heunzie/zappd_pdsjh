@@ -301,7 +301,7 @@ async function loadMonths(from, to) {
   if (!want.length) return false;
   const docs = await Promise.all(want.map(m => fetch(`archive/${m}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {items: []})));
   const fresh = docs.flatMap(d => d.items || []);
-  fresh.forEach(it => prep(it, S.dict));
+  fresh.forEach(it => { if (it.nc && it.nc.br && !brandKey(it)) it.b = it.nc.br; prep(it, S.dict); });   // NS 브랜드가 비었으면 NS에 등록된 브랜드명으로
   S.items = S.items.concat(fresh);
   fillBrands(S.items);
   want.forEach(m => S.loadedMonths.add(m));
@@ -392,7 +392,7 @@ function perUnit(q, p) {
   return `${q.u}당 ${won(p / q.n)}`;
 }
 function ncLine(nc, p) {
-  if (!nc) return '';
+  if (!nc || !(nc.b || nc.s || nc.q || (nc.g && nc.g.length))) return '';
   const q = nc.q, bits = [];
   if (q) {
     bits.push(`<span><span class="k">구성</span><b>총 ${qtyText(q)}</b>${q.ns ? ` <span class="add">(본 ${q.nb} + 방송 추가 ${q.ns})</span>` : ''}</span>`);
@@ -406,7 +406,7 @@ function ncLine(nc, p) {
   return `<div class="pcmp" title="${esc(['본상품구성: ' + (nc.b || '-'), nc.s ? '특별구성: ' + nc.s : '', nc.g ? '사은품: ' + nc.g.join(', ') : ''].filter(Boolean).join('\n'))}">${bits.join('<span class="quiet">·</span>')}</div>`;
 }
 function ncRaw(nc) {
-  if (!nc) return '';
+  if (!nc || !(nc.b || nc.s || (nc.g && nc.g.length))) return '';
   return `<dl class="craw"><dt>본상품구성</dt><dd>${esc(nc.b || '-')}</dd>${nc.s ? `<dt>특별구성</dt><dd>${esc(nc.s)}</dd>` : ''}${nc.g ? `<dt>사은품</dt><dd>${esc(nc.g.join(', '))}</dd>` : ''}</dl>`;
 }
 function prodHtml(c) {
@@ -423,7 +423,7 @@ function prodHtml(c) {
       <div class="pside"><span class="price">${ps.length ? ps.map(won).join(' / ') : '가격 미표기'}</span>
         <span class="counts">${counts || '<span class="none">경쟁사 방송 없음</span>'}</span></div>
     </button>
-    ${open && (c.vis.length || ncOf(c)) ? `<div class="pbody">${ncRaw(ncOf(c))}${c.vis.length ? matchTable(c) : ''}</div>` : ''}
+    ${open && (c.vis.length || ncRaw(ncOf(c))) ? `<div class="pbody">${ncRaw(ncOf(c))}${c.vis.length ? matchTable(c) : ''}</div>` : ''}
   </div>`;
 }
 function matchTable(c) {
