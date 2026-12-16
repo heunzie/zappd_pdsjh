@@ -1,0 +1,28 @@
+{
+ "ch": "lotteimall",
+ "code": "500289433010",
+ "name": "☆방송에서만[6+4박스+오메가 2박스]대원제약 마그네슘킹 10박스(1박스:30mlX14병)+오메가 2박스 ",
+ "when": "2026-12-16 05:15~06:15",
+ "url": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002894330101&hsmoa_userid=&hsmoa_code=moa",
+ "html": {
+  "status": 403,
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002894330101&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 938,
+  "hits": []
+ },
+ "dom": {
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002894330101&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 866,
+  "hits": [],
+  "text": []
+ },
+ "json": [
+  {
+   "url": "https://m.lotteimall.com/yrnane-borne-Theremble-scorpion-could-Ioyes-no-c",
+   "bytes": 827361,
+   "hits": [
+    "BwECAQ6AX8CHAQ+AAgECASDAAsCCwIcBAgECATnAwsCCwI+AAgE5wM+AKEDoQPnA/YB9gE+AKEDoQM+AMQBxAG3ATABCASTAsQBHAShAwgEoQP2ARwE9gELAqEDCwKAA/YB9gH3AQsC9wEOAvYB9gE+APcB9wEyBJ4BCwI+APcB9wE6ARwBDgI+APcB9wFDAUMDQwMOAvcB9wELAkMDCwI+APcB9wFqAkEDDgI"
+   ]
+  }
+ ]
+}

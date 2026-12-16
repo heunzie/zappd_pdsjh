@@ -1,0 +1,20 @@
+{
+ "ch": "cjmallplus",
+ "code": "2093351051",
+ "name": "[방송에서만 3봉 더] 무조미 두번 구운 감태김 10매(23g) x 15봉 / 총 150매(345g)",
+ "when": "2026-12-17 15:15~15:45",
+ "url": "https://display.cjonstyle.com/m/item/2093351051?infl_cd=I0482&utm_medium=pcs&utm_source=hsmoa&channelCode=30002002&chn_cd=30002002&hsmoa_userid=&hsmoa_code=moa",
+ "html": {
+  "status": 200,
+  "final": "https://base.cjonstyle.com/c/inflow/I0482?targetUrl=https%3A%2F%2Fdisplay.cjonstyle.com%2Fm%2Fitem%2F2093351051%3FchannelCode%3D30002002%26chn_cd%3D30002002%26hsmoa_code%3Dmoa%26hsmoa_userid%3D%26utm_medium%3Dpcs%26utm_source%3Dhsmoa",
+  "bytes": 20331,
+  "hits": []
+ },
+ "dom": {
+  "final": "https://display.cjonstyle.com/m/item/2093351051?infl_cd=I0482&utm_medium=pcs&utm_source=hsmoa&channelCode=30002002&chn_cd=30002002&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 60827,
+  "hits": [],
+  "text": []
+ },
+ "json": []
+}

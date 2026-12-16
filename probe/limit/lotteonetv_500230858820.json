@@ -1,0 +1,28 @@
+{
+ "ch": "lotteonetv",
+ "code": "500230858820",
+ "name": "★방송에서만 5천원 할인쿠폰★쿠펜하임 밀폐 스텐쌀통 10kg(12L) + 스텐 계량컵 ",
+ "when": "2026-12-16 04:41~05:01",
+ "url": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002308588201&hsmoa_userid=&hsmoa_code=moa",
+ "html": {
+  "status": 403,
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002308588201&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 830,
+  "hits": []
+ },
+ "dom": {
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171634&chl_dtl_no=2584694&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002308588201&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 868,
+  "hits": [],
+  "text": []
+ },
+ "json": [
+  {
+   "url": "https://m.lotteimall.com/yrnane-borne-Theremble-scorpion-could-Ioyes-no-c",
+   "bytes": 827361,
+   "hits": [
+    "BwECAQ6AX8CHAQ+AAgECASDAAsCCwIcBAgECATnAwsCCwI+AAgE5wM+AKEDoQPnA/YB9gE+AKEDoQM+AMQBxAG3ATABCASTAsQBHAShAwgEoQP2ARwE9gELAqEDCwKAA/YB9gH3AQsC9wEOAvYB9gE+APcB9wEyBJ4BCwI+APcB9wE6ARwBDgI+APcB9wFDAUMDQwMOAvcB9wELAkMDCwI+APcB9wFqAkEDDgI"
+   ]
+  }
+ ]
+}

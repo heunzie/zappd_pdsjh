@@ -1,0 +1,89 @@
+{
+ "ch": "nsmallplus",
+ "code": "36307553",
+ "name": "(방송에서만 굴3팩더)통영냉동굴100gX10팩+완도매생이100gX7팩",
+ "when": "2026-12-16 04:41~05:41",
+ "url": "https://m.nsmall.com/gate?ptnCd=536&target=/goods/36307553",
+ "html": {
+  "status": 200,
+  "final": "https://m.nsmall.com/gate?ptnCd=536&target=/goods/36307553",
+  "bytes": 7220,
+  "hits": [
+   "/title> <meta name=\"author\" content=\"NS홈쇼핑\" /> <meta name=\"description\" content=\"방송상품 구매만 해도 3천원 적립금 즉시 지급! 신규가입 첫 구매 5천원 적립금까지, 혜택 더드림!\" /> <meta property=\"og:site_name\" content=\"NS홈쇼핑- 건강한 아이디어\" /> <meta propert",
+   "erty=\"og:title\" content=\"NS홈쇼핑- 건강한 아이디어\" /> <meta property=\"og:description\" content=\"방송상품 구매만 해도 3천원 적립금 즉시 지급! 신규가입 첫 구매 5천원 적립금까지, 혜택 더드림!\" /> <meta property=\"og:image\" content=\"https://image.nsmall.com/ec_comimages/nsd"
+  ]
+ },
+ "dom": {
+  "final": "https://m.nsmall.com/goods/36307553?ptnCd=536",
+  "bytes": 178842,
+  "hits": [
+   "UUY1v.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/assets/modal-notify-broadcast.vue_vue_type_script_setup_true_lang-Cg0RhuLK.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/assets/modal-detail-c",
+   "></div><!----><!----></div><!----></div><div class=\"goods-detail-info\"><!----><div class=\"broadcast-info\"><div class=\"inner-wrap\"><!----><span class=\"basic\">TV Shop+</span><!----><button type=\"button\" class=\"broadcast-btn\"><span c",
+   "inner-wrap\"><!----><span class=\"basic\">TV Shop+</span><!----><button type=\"button\" class=\"broadcast-btn\"><span class=\"icon\">방송알림</span></button></div></div><!----><div class=\"detail-info-wrap\"><span class=\"head-copy\">구매 후 3천원 적립</",
+   "v data-v-240dd7f2=\"\" class=\"btn-wrap\"><button data-v-240dd7f2=\"\" type=\"button\" class=\"buy-broadcast-btn\" disabled=\"\">방송중 구매가능</button><button data-v-240dd7f2=\"\" type=\"button\" class=\"broadcast-btn\"><span data-v-240dd7f2=\"\" class=\"i",
+   "\"btn-wrap\"><button data-v-240dd7f2=\"\" type=\"button\" class=\"buy-broadcast-btn\" disabled=\"\">방송중 구매가능</button><button data-v-240dd7f2=\"\" type=\"button\" class=\"broadcast-btn\"><span data-v-240dd7f2=\"\" class=\"icon\">방송 알림</span></button><",
+   "oadcast-btn\" disabled=\"\">방송중 구매가능</button><button data-v-240dd7f2=\"\" type=\"button\" class=\"broadcast-btn\"><span data-v-240dd7f2=\"\" class=\"icon\">방송 알림</span></button></div><!----><!----><!----></div></div></div><div class=\"goods-bot"
+  ],
+  "text": [
+   "선도 신선해요 72% 포장상태 꼼꼼해요 83% 본 상품은 표시광고법 기타 관련 법규에 의거하여 당사 심의 기준을 준수한 상품평만 제공합니다. 상품평 전체보기 방송중 구매가능 방송 알림 지금 가장 많은 선택을 받고 있어요 완도 왕특특大활전복 8미(미당 106g~120g) 20%31,920원 39,900원 TV쇼핑 쿠폰20% 무료배송 완도 활전복 대사이즈 14미 5%36,950원 38,900원 TV쇼핑 무료배"
+  ]
+ },
+ "json": [
+  {
+   "url": "https://connect.facebook.net/signals/config/1164815017046073?v=2.9.447&r=stable&domain=m.nsmall.com&im=1&hme=d6c5a4e4680060267c61deaa4a2a9b115029cdb5fe4e639a58139dbb8d8fe0ff&ex_mb=",
+   "bytes": 525203,
+   "hits": [
+    "ry_category\":true,\"departing_arrival_date\":true,\"departing_departure_date\":true,\"destination_airport\":true,\"destination_ids\":true,\"dma_code\":true,\"drivetrain\":true,\"exterior_color\":true,\"fuel_type\":true,\"ga_client_id\":true,\"ga_mea",
+    "\\/\\n1Bose_Lisa\\/\\n1Branch Metrics API\\n1Branch+Metrics+API\\n1Break\\n1Bring!\\/\\n1Bring\\/\\n1BroadSign Reach DOOH Player\\/\\n1BroadSign+Reach+DOOH+Player\\/\\n1Bullhorn\\/\\n1CC WiFi 3\\/\\n1CC+WiFi+3\\/\\n1CDM\\n0CFNetwork\\n1CMC\\n1CadentAAE\\/",
+    "s API\\n1Branch+Metrics+API\\n1Break\\n1Bring!\\/\\n1Bring\\/\\n1BroadSign Reach DOOH Player\\/\\n1BroadSign+Reach+DOOH+Player\\/\\n1Bullhorn\\/\\n1CC WiFi 3\\/\\n1CC+WiFi+3\\/\\n1CDM\\n0CFNetwork\\n1CMC\\n1CadentAAE\\/\\n1CanoeSTB\\n1CanoeVentures\\/Req"
+   ]
+  },
+  {
+   "url": "https://mapi.nsmall.com/md/api/v1/product/info/36307553?deviceChnId=MOBIL",
+   "bytes": 5545,
+   "hits": [
+    "d-nsmall.com/itemimg/3/36/553/36307553_Q2.jpg\"}],\"alcoholicInfo\":null,\"recomDealYn\":\"N\",\"nliveCd\":\"\"},\"dlvrInfo\":{\"dlvrWayCd1\":\"10\",\"outgoLocLsc\":\"CJ대한통운\",\"rmaDlvrYn\":\"N\",\"rmaGnrlRegnDlvrExpns\":0,\"rmaJejuRegnDlvrExpns\":0,\"rsrvDlvr",
+    ":null,\"dispId\":null,\"prmtType\":null,\"prmtId\":null,\"rcmdGoodsCnt\":0,\"rcmdGoodsList\":[]}]},\"brdctInfo\":{\"goodsCd\":36307553,\"brdctLimitYn\":\"Y\",\"brdctType\":\"CTCOM\",\"pgmCd\":1138757,\"brdctDate\":\"20261216\",\"cnnlNumCd\":\"02\",\"formStartDttm",
+    "ull,\"prmtId\":null,\"rcmdGoodsCnt\":0,\"rcmdGoodsList\":[]}]},\"brdctInfo\":{\"goodsCd\":36307553,\"brdctLimitYn\":\"Y\",\"brdctType\":\"CTCOM\",\"pgmCd\":1138757,\"brdctDate\":\"20261216\",\"cnnlNumCd\":\"02\",\"formStartDttm\":\"2026-12-16 05:21:10\",\"formEnd",
+    "rcmdGoodsCnt\":0,\"rcmdGoodsList\":[]}]},\"brdctInfo\":{\"goodsCd\":36307553,\"brdctLimitYn\":\"Y\",\"brdctType\":\"CTCOM\",\"pgmCd\":1138757,\"brdctDate\":\"20261216\",\"cnnlNumCd\":\"02\",\"formStartDttm\":\"2026-12-16 05:21:10\",\"formEndDttm\":\"2026-12-16 0",
+    "},\"brdctInfo\":{\"goodsCd\":36307553,\"brdctLimitYn\":\"Y\",\"brdctType\":\"CTCOM\",\"pgmCd\":1138757,\"brdctDate\":\"20261216\",\"cnnlNumCd\":\"02\",\"formStartDttm\":\"2026-12-16 05:21:10\",\"formEndDttm\":\"2026-12-16 05:40:00\",\"pastVod\":\"\",\"liveCd\":\"C\",\"",
+    "\",\"formStartDttm\":\"2026-12-16 05:21:10\",\"formEndDttm\":\"2026-12-16 05:40:00\",\"pastVod\":\"\",\"liveCd\":\"C\",\"redisSaveDttm\":null,\"brdctPrgrsYn\":null},\"promotionInfo\":{\"iefrInstmMnmnt\":0,\"lspAmt\":0,\"sbDcAmt\":0,\"acamtDcWay\":\"\",\"acamtRto\":",
+    "1:10\",\"formEndDttm\":\"2026-12-16 05:40:00\",\"pastVod\":\"\",\"liveCd\":\"C\",\"redisSaveDttm\":null,\"brdctPrgrsYn\":null},\"promotionInfo\":{\"iefrInstmMnmnt\":0,\"lspAmt\":0,\"sbDcAmt\":0,\"acamtDcWay\":\"\",\"acamtRto\":0,\"acamtAmt\":0,\"acamtApplyEndDttm\""
+   ]
+  },
+  {
+   "url": "https://mapi.nsmall.com/md/api/v1/discovery/scenario/CAT/001?subType=CAT&sequence=001&currentGoodsCd=36307553&limit=16&categoryCd=1009574330&upperCategoryCd=1009574328",
+   "bytes": 35616,
+   "hits": [
+    "ull,\"rmaJejuRegnDlvrExpns\":null,\"instGoodsYn\":\"N\",\"orderPostPrdnYn\":\"\",\"adltGoodsYn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"",
+    "s\":null,\"instGoodsYn\":\"N\",\"orderPostPrdnYn\":\"\",\"adltGoodsYn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"mmRntalPrc\":null,\"apprSt",
+    "derPostPrdnYn\":\"\",\"adltGoodsYn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"mmRntalPrc\":null,\"apprStatCd\":\"\",\"unitRegiTypeCd\":\"\",",
+    "Yn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"mmRntalPrc\":null,\"apprStatCd\":\"\",\"unitRegiTypeCd\":\"\",\"itnEpsuYn\":\"Y\",\"cnnlCd\":\"TV",
+    "DlvrPossAmt\":\"\",\"qcDlvrYn\":\"\",\"ermrnDlvrYn\":\"\",\"headCopy\":\"\",\"ordQty\":483,\"unitCnt\":null,\"brdctContractYn\":\"Y\",\"displayYn\":\"\",\"salePrice\":39900,\"dcPrice\":31920,\"dcRate\":20,\"applyPrice\":39900,\"cstTypeCd\":\"10\",\"costBase\":27930,\"minS",
+    "2,\"wishYn\":\"N\"},\"headCopyInfo\":null,\"dlvrInfo\":null,\"staffBnftInfo\":null,\"giftInfo\":null,\"brdctInfo\":null,\"promotionInfo\":null,\"labelInfo\":{\"labelList\":[{\"classNm\":\"tv\",\"labelCd\":\"TV\",\"text\":\"TV쇼핑\"},{\"classNm\":\"text\",\"labelCd\":\"CO",
+    "ON\",\"text\":\"쿠폰20%\"},{\"classNm\":\"free\",\"labelCd\":\"FREE\",\"text\":\"무료배송\"}]},\"emblmInfo\":null,\"brdctAlarmInfo\":null,\"anchorInfo\":null,\"vodThumbYn\":\"\",\"alcoholGoodsYn\":\"\",\"chkSaleYn\":\"Y\",\"brdctType\":\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":",
+    "dctAlarmInfo\":null,\"anchorInfo\":null,\"vodThumbYn\":\"\",\"alcoholGoodsYn\":\"\",\"chkSaleYn\":\"Y\",\"brdctType\":\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"U\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShape",
+    "Info\":null,\"vodThumbYn\":\"\",\"alcoholGoodsYn\":\"\",\"chkSaleYn\":\"Y\",\"brdctType\":\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"U\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShapeCd\":\"\"},{\"sysDate\":\"2026-1",
+    "\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"U\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShapeCd\":\"\"},{\"sysDate\":\"2026-12-16 22:20:05\",\"accptPathCd\":\"500\",\"busChnId\":\"CTCOM\",\"deviceChnId\":\"INT\",\"",
+    "\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"U\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShapeCd\":\"\"},{\"sysDate\":\"2026-12-16 22:20:05\",\"accptPathCd\":\"500\",\"busChnId\":\"CTCOM\",\"deviceChnId\":\"INT\",\"ptnCd\":\"536\""
+   ]
+  },
+  {
+   "url": "https://mapi.nsmall.com/md/api/v1/discovery/scenario/CAT/003?subType=CAT&sequence=003&currentGoodsCd=36307553&limit=16&categoryCd=1009574328&upperCategoryCd=1009574311",
+   "bytes": 35496,
+   "hits": [
+    "ull,\"rmaJejuRegnDlvrExpns\":null,\"instGoodsYn\":\"N\",\"orderPostPrdnYn\":\"\",\"adltGoodsYn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"",
+    "s\":null,\"instGoodsYn\":\"N\",\"orderPostPrdnYn\":\"\",\"adltGoodsYn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"mmRntalPrc\":null,\"apprSt",
+    "derPostPrdnYn\":\"\",\"adltGoodsYn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"mmRntalPrc\":null,\"apprStatCd\":\"\",\"unitRegiTypeCd\":\"\",",
+    "Yn\":\"N\",\"brdctLimitGoodsYn\":\"N\",\"brdctStartPreOrderPossMi\":0,\"brdctEndPostOrderPossMi\":0,\"brdctDateLimitYn\":\"N\",\"dispTypeCd\":\"10\",\"dutyUseDur\":null,\"mmRntalPrc\":null,\"apprStatCd\":\"\",\"unitRegiTypeCd\":\"\",\"itnEpsuYn\":\"Y\",\"cnnlCd\":\"CT",
+    "lvrPossAmt\":\"\",\"qcDlvrYn\":\"\",\"ermrnDlvrYn\":\"\",\"headCopy\":\"\",\"ordQty\":2464,\"unitCnt\":null,\"brdctContractYn\":\"Y\",\"displayYn\":\"\",\"salePrice\":29900,\"dcPrice\":28400,\"dcRate\":5,\"applyPrice\":29900,\"cstTypeCd\":\"10\",\"costBase\":20631,\"minSa",
+    "8,\"wishYn\":\"N\"},\"headCopyInfo\":null,\"dlvrInfo\":null,\"staffBnftInfo\":null,\"giftInfo\":null,\"brdctInfo\":null,\"promotionInfo\":null,\"labelInfo\":{\"labelList\":[{\"classNm\":\"tv\",\"labelCd\":\"TV\",\"text\":\"TV쇼핑\"},{\"classNm\":\"free\",\"labelCd\":\"FR",
+    "\"TV\",\"text\":\"TV쇼핑\"},{\"classNm\":\"free\",\"labelCd\":\"FREE\",\"text\":\"무료배송\"}]},\"emblmInfo\":null,\"brdctAlarmInfo\":null,\"anchorInfo\":null,\"vodThumbYn\":\"\",\"alcoholGoodsYn\":\"\",\"chkSaleYn\":\"Y\",\"brdctType\":\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":",
+    "dctAlarmInfo\":null,\"anchorInfo\":null,\"vodThumbYn\":\"\",\"alcoholGoodsYn\":\"\",\"chkSaleYn\":\"Y\",\"brdctType\":\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"I\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShape",
+    "Info\":null,\"vodThumbYn\":\"\",\"alcoholGoodsYn\":\"\",\"chkSaleYn\":\"Y\",\"brdctType\":\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"I\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShapeCd\":\"\"},{\"sysDate\":\"2026-1",
+    "\"\",\"pgmCd\":\"\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"I\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShapeCd\":\"\"},{\"sysDate\":\"2026-12-16 22:20:05\",\"accptPathCd\":\"500\",\"busChnId\":\"TV\",\"deviceChnId\":\"INT\",\"ptn",
+    "\",\"brdctDate\":\"\",\"isRel\":null,\"flag\":\"I\",\"formStartDttm\":\"\",\"formEndDttm\":\"\",\"liveCd\":\"\",\"brdctPrgrsYn\":\"\",\"rfndShapeCd\":\"\"},{\"sysDate\":\"2026-12-16 22:20:05\",\"accptPathCd\":\"500\",\"busChnId\":\"TV\",\"deviceChnId\":\"INT\",\"ptnCd\":\"536\",\"m"
+   ]
+  }
+ ]
+}

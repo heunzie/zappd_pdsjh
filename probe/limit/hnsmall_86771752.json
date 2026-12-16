@@ -1,0 +1,46 @@
+{
+ "ch": "hnsmall",
+ "code": "86771752",
+ "name": "[방송에서만 무료체험1p] 브리즈덴 파노라마 초극세모 칫솔 풀세트(30개)",
+ "when": "2026-12-16 13:30~14:20",
+ "url": "http://m.hnsmall.com/goods/view/86771752?channel_code=20397&utm_source=Hsmoa&utm_medium=AF&utm_campaign=TV_None_86771752&hsmoa_userid=&hsmoa_code=moa",
+ "html": {
+  "status": 200,
+  "final": "https://m.hnsmall.com/goods/view/86771752?channel_code=20397&utm_source=Hsmoa&utm_medium=AF&utm_campaign=TV_None_86771752&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 19386,
+  "hits": []
+ },
+ "dom": {
+  "final": "https://m.hnsmall.com/goods/view/86771752?nfn=Y&channel_code=20397&utm_source=Hsmoa&utm_medium=AF&utm_campaign=TV_None_86771752&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 227967,
+  "hits": [
+   "er-container-horizontal swiper-container-free-mode\" id=\"goods_recommend_goods_case2\" goodsbroadlistcnt=\"2\" style=\"\"> <ul class=\"swiper-wrapper\" style=\"transition-duration: 0ms;\"> ",
+   " </div> </li> <input type=\"hidden\" id=\"broadGoodsCodeArr\" value=\"88386828,88387396\"> <li class=\"swiper-slide\"> <div class=\"goods-box\"> <div class",
+   "promo10Cnt\" value=\"0\"> <div class=\"soldout-box\"> <p class=\"ico-info-txt\">방송중에만 주문이 가능합니다.</p> </div> </div> </div> <div class=\"total-price-wrap\" id=\"totalPriceArea\" style=\"display:none;\"> <d",
+   "mPopupTr('01','86771752');\">방송알림</a> <a href=\"javascript:;\" class=\"btn-buy disabled\">방송중에만 주문가능</a> </div> </div> </div> <div class=\"calendarPopWrap\"> <div id=\"hopeDelivery\" class=\"calendarWrap\"></div> <button type=\"butto",
+   "> </div> <div class=\"btn_toggle\"> <input type=\"checkbox\" id=\"arimAgree01\" name=\"broadAlarmSmsYn\" mobiledeviceyn=\"\"> <label for=\"arimAgree01\"></label> </div> </div> <div class=\"notice-area\"> <ul class=\"dot-l",
+   "ose();\"><span>취소</span></a> <a href=\"javascript:;\" class=\"btn-buy btn-red\" onclick=\"regBroadAlarm(jQuery('#alarmTarget').val());\"><span>알림신청</span></a> </div> </div> </div> <div class=\"arim-dim\"></div> <div id=\"tvArimpop01\" ",
+   "><span>해제완료</span></p></div> <form name=\"alarm_frm\" id=\"alarm_frm\" method=\"post\" target=\"broadalarm_process_iframe\" action=\"https://m.hnsmall.com/display/regBroadAlarm\"> <input type=\"hidden\" name=\"forwardUrl\" id=\"forwardUrl\" val",
+   "method=\"post\" target=\"broadalarm_process_iframe\" action=\"https://m.hnsmall.com/display/regBroadAlarm\"> <input type=\"hidden\" name=\"forwardUrl\" id=\"forwardUrl\" value=\"\"> <input type=\"hidden\" name=\"alarmType\" id=\"alarmType\"> <inpu",
+   "\" ,\"commentOpen\":\"\" ,\"qnaOpen\":\"\" ,\"detailOpen\":\"\" ,\"coupon10Yn\":\"\" ,\"bdBtimeSecond\":\"\" ,\"onAirRemainTime\":\"\" ,\"delyHopeYn\":\"0\" ,\"imageG\":\"86771752_g.png\" ,\"imageH\":\"86771752_h.png\" ,\"imageUrl\":\"/goods/752/\" ,\"lmsdCode\":\"60030104\"",
+   "e\":\"69800\" ,\"appFlag\":false ,\"appDcAmt\":\"0\" ,\"cardAmt\":\"0\" ,\"dcAmt\":\"0\" ,\"nonUserYn\":\"\" ,\"onAirStr\":\"0\" ,\"temp2SalePrice\":\"0\" ,\"custNoSHA\":( \"\" == \"\" ) ? \"\" : \"1431af6247ac9a36ef7697e56d7f8866213834087559270ee3738de2c3a31628\" ,\"cr"
+  ],
+  "text": [
+   "026 HOME&SHOPPING CO. Ltd. 정보보호관리체계인증 위해상품차단시스템 운영매장 가족친화 우수기업 모바일어워드 소비자중심경영 기업인증 닫기 방송중에만 주문이 가능합니다. 방송알림 방송중에만 주문가능 찜한 목록에서 삭제되었습니다. 찜한 목록에 추가되었습니다. 담기 완료 바로가기 닫기 [방송에서만 무료체험1p] 브리즈덴 파노라마 초극세모 칫솔 풀세트(30개) 총 4개 5점 Quick",
+   "td. 정보보호관리체계인증 위해상품차단시스템 운영매장 가족친화 우수기업 모바일어워드 소비자중심경영 기업인증 닫기 방송중에만 주문이 가능합니다. 방송알림 방송중에만 주문가능 찜한 목록에서 삭제되었습니다. 찜한 목록에 추가되었습니다. 담기 완료 바로가기 닫기 [방송에서만 무료체험1p] 브리즈덴 파노라마 초극세모 칫솔 풀세트(30개) 총 4개 5점 Quick Search 누르면 바로 대답! AI 한"
+  ]
+ },
+ "json": [
+  {
+   "url": "https://js.tosspayments.com/v1/brandpay?_=1797426943548",
+   "bytes": 347922,
+   "hits": [
+    "...s]),timestamp:new Date}),i}})}(n):n}})}publish(e,t){this.inConnectMessageProcessor.sendBroadcast({eventName:e,payload:t,context:this.context})}subscribe(e,t){var r;return this.eventSubscriberMap.set(e,[...null!=(r=this.eventSub",
+    "is.type=t,this.body=r}static of({eventName:t,payload:r}){return new e(hh(),\"TOSSPAYMENTS__BROADCAST\",{eventName:t,payload:r})}send(e){return bl(this,null,function*(){e.sendMessage(this)})}handleReceive(e){e.triggerEventSubscribers",
+    "ESPONSE\"],yh),bh=class{ofMessageEvent(e){const t=e.data;switch(t.type){case\"TOSSPAYMENTS__BROADCAST\":return new wh(t.id,\"TOSSPAYMENTS__BROADCAST\",t.body);case\"TOSSPAYMENTS__REQUEST_RESPONSE\":return new Sh(t.id,\"TOSSPAYMENTS__REQUE",
+    "t t=e.data;switch(t.type){case\"TOSSPAYMENTS__BROADCAST\":return new wh(t.id,\"TOSSPAYMENTS__BROADCAST\",t.body);case\"TOSSPAYMENTS__REQUEST_RESPONSE\":return new Sh(t.id,\"TOSSPAYMENTS__REQUEST_RESPONSE\",t.body);case\"TOSSPAYMENTS__ACK\":",
+    "ONSE\",t.body);case\"TOSSPAYMENTS__ACK\":return new vh(t.id,\"TOSSPAYMENTS__ACK\",t.body)}}sendBroadcast({eventName:e,payload:t,context:r}){wh.of({eventName:e,payload:t}).send(r)}sendRequest({requestName:e,payload:t,context:r,timeout:n"
+   ]
+  }
+ ]
+}

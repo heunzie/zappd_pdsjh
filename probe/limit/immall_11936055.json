@@ -1,0 +1,63 @@
+{
+ "ch": "immall",
+ "code": "11936055",
+ "name": "횡성한우 별우별미 횡성한우 곱창 모둠 2026",
+ "when": "2026-12-16 01:00~02:00",
+ "url": "https://m.gongyoungshop.kr/goods/selectGoodsDetail.do?prdId=11936055",
+ "html": {
+  "status": 200,
+  "final": "https://m.gongyoungshop.kr/goods/selectGoodsDetail.do?prdId=11936055",
+  "bytes": 120065,
+  "hits": [
+   "\").trigger('click'); } } //방송과 함께하는 상품리스트 if( 'N' == 'N') { me.getBrdCstTgtPrdList(); } // 카테고리 인기 상품리스트 me.getCtgBestPrdList(); // 그룹상품 대상상품리스트 me.getGpTgtPrdList(); // 구매하기객체",
+   "\").length > 0) { // 타이머 설정 let startDt = $(\".dv-timeDeal .dv-timeCount\").attr(\"saleStrtDtime\"); let endDt = $(\".dv-timeDeal .dv-timeCount\").attr(\"saleEndDtime\"); let currentDtm = $(\".dv-timeDeal .dv-timeCount",
+   "imeCount\").attr(\"saleStrtDtime\"); let endDt = $(\".dv-timeDeal .dv-timeCount\").attr(\"saleEndDtime\"); let currentDtm = $(\".dv-timeDeal .dv-timeCount\").attr(\"currentDtm\"); let format = \"yyyyMMddHHmmss\"; let tim",
+   "type: 'bullets', clickable: true, } }); }, // 방송과 함계하는 상품리스트 getBrdCstTgtPrdList: function() { let appId = \"brdCstGoodsUnitApp\"; let params = { prdId: '11936055' }; $.ajax({ ",
+   " }); }, // 방송과 함계하는 상품리스트 getBrdCstTgtPrdList: function() { let appId = \"brdCstGoodsUnitApp\"; let params = { prdId: '11936055' }; $.ajax({ url : \"/goods/getBrdCstTgtPrdList.do\" , typ",
+   "; let params = { prdId: '11936055' }; $.ajax({ url : \"/goods/getBrdCstTgtPrdList.do\" , type : \"POST\" , dataType : \"json\" , data : params , success : function(result) { if( result",
+   "taType : \"json\" , data : params , success : function(result) { if( result.brdCstTgtPrdList.length > 0 ) { $(\".dv-brdCstGoodsList\").show(); goodsUnitTool.appendPrdList(appId, result.brdCstTgtPrdList).d",
+   "ccess : function(result) { if( result.brdCstTgtPrdList.length > 0 ) { $(\".dv-brdCstGoodsList\").show(); goodsUnitTool.appendPrdList(appId, result.brdCstTgtPrdList).done(function(){ Waypoint.refreshAll();",
+   " $(\".dv-brdCstGoodsList\").show(); goodsUnitTool.appendPrdList(appId, result.brdCstTgtPrdList).done(function(){ Waypoint.refreshAll(); }); } } , fail : function(data,status,err){ c",
+   "AR / 공영라방 && 라이브예고 --> <!-- 방송과 함께하는 상품 --> <section class=\"s-goodsDetailWithTv dv-brdCstGoodsList\" style=\"display:none;\"> <header class=\"hd-container-m\"> <h3 class=\"hd-m\">방송과 함께하는 상품</h3> </header> <ul",
+   "ass=\"hd-container-m\"> <h3 class=\"hd-m\">방송과 함께하는 상품</h3> </header> <ul id=\"brdCstGoodsUnitApp\" class=\"c-goodsXSmallRowSnap scroll-prd-xs scroll-snap-x swiper-no-swiping\"> <li v-for=\"(prd,idx) in prdList\" :clas"
+  ]
+ },
+ "dom": {
+  "final": "https://m.gongyoungshop.kr/goods/selectGoodsDetail.do?prdId=11936055",
+  "bytes": 116438,
+  "hits": [
+   "tn > a\").trigger('click'); } } //방송과 함께하는 상품리스트 if( 'N' == 'N') { me.getBrdCstTgtPrdList(); } // 카테고리 인기 상품리스트 me.getCtgBestPrdList(); // 그룹상품 대상상품리스트 me.getGpTgtPrdList(); // 구매하기객체생성 me.",
+   "al\").length > 0) { // 타이머 설정 let startDt = $(\".dv-timeDeal .dv-timeCount\").attr(\"saleStrtDtime\"); let endDt = $(\".dv-timeDeal .dv-timeCount\").attr(\"saleEndDtime\"); let currentDtm = $(\".dv-timeDeal .dv-timeCount\")",
+   "timeCount\").attr(\"saleStrtDtime\"); let endDt = $(\".dv-timeDeal .dv-timeCount\").attr(\"saleEndDtime\"); let currentDtm = $(\".dv-timeDeal .dv-timeCount\").attr(\"currentDtm\"); let format = \"yyyyMMddHHmmss\"; let timer =",
+   ", type: 'bullets', clickable: true, } }); }, // 방송과 함계하는 상품리스트 getBrdCstTgtPrdList: function() { let appId = \"brdCstGoodsUnitApp\"; let params = { prdId: '11936055' }; $.ajax({ url : \"",
+   " } }); }, // 방송과 함계하는 상품리스트 getBrdCstTgtPrdList: function() { let appId = \"brdCstGoodsUnitApp\"; let params = { prdId: '11936055' }; $.ajax({ url : \"/goods/getBrdCstTgtPrdList.do\" , type : \"POS",
+   "nitApp\"; let params = { prdId: '11936055' }; $.ajax({ url : \"/goods/getBrdCstTgtPrdList.do\" , type : \"POST\" , dataType : \"json\" , data : params , success : function(result) { if( result.brdC",
+   " dataType : \"json\" , data : params , success : function(result) { if( result.brdCstTgtPrdList.length > 0 ) { $(\".dv-brdCstGoodsList\").show(); goodsUnitTool.appendPrdList(appId, result.brdCstTgtPrdList).don",
+   "success : function(result) { if( result.brdCstTgtPrdList.length > 0 ) { $(\".dv-brdCstGoodsList\").show(); goodsUnitTool.appendPrdList(appId, result.brdCstTgtPrdList).done(function(){ Waypoint.refreshAll(); ",
+   " { $(\".dv-brdCstGoodsList\").show(); goodsUnitTool.appendPrdList(appId, result.brdCstTgtPrdList).done(function(){ Waypoint.refreshAll(); }); } } , fail : function(data,status,err){ console",
+   " BAR / 공영라방 && 라이브예고 --> <!-- 방송과 함께하는 상품 --> <section class=\"s-goodsDetailWithTv dv-brdCstGoodsList\" style=\"display:none;\"> <header class=\"hd-container-m\"> <h3 class=\"hd-m\">방송과 함께하는 상품</h3> </header> <ul id=",
+   " class=\"hd-container-m\"> <h3 class=\"hd-m\">방송과 함께하는 상품</h3> </header> <ul id=\"brdCstGoodsUnitApp\" class=\"c-goodsXSmallRowSnap scroll-prd-xs scroll-snap-x swiper-no-swiping\"> <li v-for=\"(prd,idx) in prdList\" :class"
+  ],
+  "text": [
+   "본문 바로가기 뒤로가기 홈 횡성한우 별우별미 횡성한우 곱창 모둠 2026 검색 0 TV 방송시간을 알려드릴까요? 알림 받기 횡성한우 별우별미 횡성한우 곱창 모둠 2026 원산지 : - 별우별미횡성한우곱창 : 소곱창[한우곱창(국산)]100% - 별우별미횡성한우대창 : 소내장(한우대창)98%, 양념(마늘,양파,파인애플,간장(탈지대두,"
+  ]
+ },
+ "json": [
+  {
+   "url": "https://m.gongyoungshop.kr/goods/getBrdCstTgtPrdList.do",
+   "bytes": 23,
+   "hits": [
+    "{\"brdCstTgtPrdList\":[]}"
+   ]
+  },
+  {
+   "url": "https://m.gongyoungshop.kr/goods/getGoodsUnitInfo.do",
+   "bytes": 7595,
+   "hits": [
+    "ull,\"allianceLoginYn\":null,\"cacheYn\":\"N\",\"alramYn\":\"N\",\"dispCatNm\":\"식품\",\"imgLbList\":null,\"brdCstTgtPrdList\":null,\"apntDailyDlvPssYn\":\"N\",\"gpPrdYn\":\"N\",\"dlgPrdId\":0,\"expoPattnCd\":null,\"thmimgExpoTpCd\":null,\"prdBrcType\":null,\"prdBrc",
+    "rdId\":0,\"expoPattnCd\":null,\"thmimgExpoTpCd\":null,\"prdBrcType\":null,\"prdBrcStatus\":null,\"isOnAir\":null,\"cachUseDtm\":\"2026-12-16 22:15:51\",\"cachAddDtm\":\"2026-12-16 22:15:51\",\"cachUpdateDtm\":\"2026-12-16 22:15:51\",\"preOrderBubbleMsg\":",
+    ":null,\"allianceLoginYn\":null,\"cacheYn\":\"Y\",\"alramYn\":\"N\",\"dispCatNm\":\"식품\",\"imgLbList\":[],\"brdCstTgtPrdList\":null,\"apntDailyDlvPssYn\":\"N\",\"gpPrdYn\":\"N\",\"dlgPrdId\":0,\"expoPattnCd\":null,\"thmimgExpoTpCd\":null,\"prdBrcType\":null,\"prdBrc"
+   ]
+  }
+ ]
+}

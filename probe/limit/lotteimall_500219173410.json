@@ -1,0 +1,28 @@
+{
+ "ch": "lotteimall",
+ "code": "500219173410",
+ "name": "[삼백초추출물 LHF618]♡방송에서만 10+2박스♡닥터파이토 파이토블락 코엔삼백초 12박스(500mg×60정×12박스) ",
+ "when": "2026-12-16 01:00~02:00",
+ "url": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002191734101&hsmoa_userid=&hsmoa_code=moa",
+ "html": {
+  "status": 403,
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002191734101&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 939,
+  "hits": []
+ },
+ "dom": {
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=5002191734101&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 972,
+  "hits": [],
+  "text": []
+ },
+ "json": [
+  {
+   "url": "https://m.lotteimall.com/yrnane-borne-Theremble-scorpion-could-Ioyes-no-c",
+   "bytes": 827361,
+   "hits": [
+    "BwECAQ6AX8CHAQ+AAgECASDAAsCCwIcBAgECATnAwsCCwI+AAgE5wM+AKEDoQPnA/YB9gE+AKEDoQM+AMQBxAG3ATABCASTAsQBHAShAwgEoQP2ARwE9gELAqEDCwKAA/YB9gH3AQsC9wEOAvYB9gE+APcB9wEyBJ4BCwI+APcB9wE6ARwBDgI+APcB9wFDAUMDQwMOAvcB9wELAkMDCwI+APcB9wFqAkEDDgI"
+   ]
+  }
+ ]
+}
