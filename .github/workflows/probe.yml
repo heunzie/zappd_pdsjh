@@ -2,27 +2,32 @@ name: probe (상품 페이지 시험, probe 브랜치 전용)
 on:
   push:
     branches: [probe]
-    paths: ['probe/probe-past.mjs', '.github/workflows/probe.yml']
+    paths: ['scripts/ns-goods.mjs', '.github/workflows/probe.yml']
 permissions:
   contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
-      - run: |
-          npm init -y >/dev/null
-          npm install playwright@1.47.2 --no-audit --no-fund
-          npx playwright install --with-deps chromium
-      - run: node probe/probe-past.mjs
+      - name: NS 구성 붙이기 (data)
         env: { TZ: Asia/Seoul }
+        run: node scripts/ns-goods.mjs attach data
+      - name: 지난 날짜 NS 편성 채우기 + archive NS 방송 구성 (8/16~10/9)
+        env: { TZ: Asia/Seoul }
+        run: node scripts/ns-goods.mjs backfill 2026-08-16 2026-10-09 archive data
+      - name: 정규화 결과표
+        run: |
+          mkdir -p probe/ns
+          NS_GOODS_CACHE=data/ns-goods.json node scripts/ns-goods.mjs check archive > probe/ns/check.tsv
+          wc -l probe/ns/check.tsv
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe/ns
-          git commit -m "probe results" || exit 0
+          git add data/ns-goods.json probe/ns/check.tsv archive data
+          git commit -m "probe: NS 구성 받기 결과" || exit 0
           git push origin HEAD:probe
