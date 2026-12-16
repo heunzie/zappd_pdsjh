@@ -9,6 +9,7 @@ import path from 'node:path';
 const SRC = path.resolve(process.argv[2] || 'data');
 const OUT = path.resolve(process.argv[3] || 'archive');
 const FIELDS = ['ch', 'd', 's', 'e', 'n', 'b', 'c1', 'c2', 'c3', 'p', 'sp', 'u'];
+// nc = NS 상품 구성 (scripts/ns-goods.mjs) — 있는 방송만
 // product links without tracking parameters (keeps product ids)
 const cleanUrl = u => {
   try {
@@ -32,7 +33,7 @@ for (const f of fs.readdirSync(SRC)) {
   if (!doc || !Array.isArray(doc.items)) continue;
   const e = src.get(m[2]) || {tv: null, tc: null};
   e[m[1] ? 'tc' : 'tv'] = doc.items.map(it => Object.fromEntries(FIELDS.map(k => [k, it[k] ?? (k === 'p' || k === 'sp' ? 0 : '')])))
-    .map(it => ({...it, d: it.d || m[2], u: cleanUrl(it.u)}));
+    .map((it, i) => ({...it, d: it.d || m[2], u: cleanUrl(it.u), ...(doc.items[i].nc ? {nc: doc.items[i].nc} : {})}));
   src.set(m[2], e);
 }
 if (!src.size) { console.log('no source data in', SRC); process.exit(1); }
@@ -56,7 +57,7 @@ for (const [mo, days] of byMonth) {
       const fresh = src.get(d)[g];
       if (!fresh) continue;
       const before = items.filter(it => it.d === d && grpOf(it.ch) === g);
-      const sig = a => JSON.stringify(a.map(x => [x.ch, x.s, x.n, x.sp]).sort());
+      const sig = a => JSON.stringify(a.map(x => [x.ch, x.s, x.n, x.sp, x.nc ? JSON.stringify(x.nc) : 0]).sort());
       if (before.length && sig(before) === sig(fresh)) continue;
       items = items.filter(it => !(it.d === d && grpOf(it.ch) === g)).concat(fresh);
       changed++;
@@ -69,7 +70,8 @@ for (const [mo, days] of byMonth) {
   stats[mo] = `${changed} day-groups updated, ${items.length} items`;
 }
 
-// rebuild the index from what is on disk
+// rebuild the index from what is on disk (지난 날짜를 따로 채운 달 파일도 포함)
+for (const f of fs.readdirSync(OUT)) { const m = f.match(/^(\d{4}-\d\d)\.json$/); if (m) months.add(m[1]); }
 const list = [];
 for (const mo of [...months].sort()) {
   const doc = readJson(path.join(OUT, mo + '.json'));

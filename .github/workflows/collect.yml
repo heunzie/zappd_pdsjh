@@ -49,6 +49,14 @@ jobs:
         env:
           TZ: Asia/Seoul
         run: node scripts/collect.mjs
+      - name: NS 상품 구성 (SCM 페이지용)
+        # NS 상품 정보의 본상품구성·특별구성·사은품을 NS 방송에 nc 칸으로 덧붙임 (새 상품만 받음, 실패해도 수집은 그대로)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          TZ: Asia/Seoul
+        run: node scripts/ns-goods.mjs attach data
       - name: Archive for SCM page
         # keeps every collected day (data/ only keeps 60 days) in archive/<month>.json for scm.html
         if: always()

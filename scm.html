@@ -110,6 +110,17 @@ input[type="search"]{flex:1 1 220px;max-width:420px;font-size:14px;padding:7px 1
 .cnt .mono{font-size:13px}
 .none{font-size:12px;color:var(--muted)}
 .pbody{border-top:1px solid var(--line);background:var(--surface-2);padding:8px 12px 12px}
+/* NS 상품 구성 (NS 상품 정보의 본상품구성·특별구성·사은품 + 총 수량·단위당 가격) */
+.pcmp{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:12.5px;margin-top:5px;color:var(--ink)}
+.pcmp .k{font-size:11px;color:var(--muted);font-weight:600;margin-right:2px}
+.pcmp b{font-weight:700}
+.pcmp .add{color:var(--lv-model,#0a7564);font-weight:600}
+.pcmp .per{font-weight:700}
+.pcmp .gift{color:var(--muted)}
+.pcmp .est{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.craw{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px;margin:2px 0 10px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.craw dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.craw dd{margin:0;white-space:pre-line}
 
 table.mt{width:100%;border-collapse:collapse;font-size:12.5px}
 .mt th{text-align:left;font-weight:500;color:var(--muted);font-size:11.5px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -362,13 +373,41 @@ function renderNS() {
 
   const list = nsFiltered();
   const total = all.length, withHit = all.filter(c => visibleMatches(c).length).length;
-  $('#nsSum').innerHTML = `<span>NS 상품 <b>${total}</b>개 중 <b>${withHit}</b>개가 앞뒤 ${st.win}일 안에 경쟁사에서 방송</span><span class="note">상품명이 거의 같은 NS 방송은 한 줄로 묶었습니다. 보험·서비스는 뺐습니다. 가격 차이는 구성(박스 수·사은품)을 맞추지 않은 단순 비교입니다.</span>`;
+  $('#nsSum').innerHTML = `<span>NS 상품 <b>${total}</b>개 중 <b>${withHit}</b>개가 앞뒤 ${st.win}일 안에 경쟁사에서 방송</span><span class="note">상품명이 거의 같은 NS 방송은 한 줄로 묶었습니다. 보험·서비스는 뺐습니다. NS 구성·단위당 가격은 NS 상품 정보(본상품구성·특별구성) 기준이고, 경쟁사와의 가격 차이는 구성을 맞추지 않은 단순 비교입니다.</span>`;
   const dataTo = S.index.to;
-  $('#nsWarn').innerHTML = addDays(st.to, st.win) > dataTo ? `<div class="warnline">${mdw(dataTo)} 이후 경쟁사 편성은 아직 수집 전입니다 (홈쇼핑모아는 앞으로 7일까지만 공개, 먼 날짜일수록 일부만 공개).</div>` : '';
+  const rivalFrom = '2026-10-10';   // 경쟁사 편성은 이날부터 모음 (그 전은 NS 공식 편성으로 NS 방송·구성만 채움)
+  const early = st.from < rivalFrom ? `<div class="warnline">${mdw(rivalFrom)} 이전에는 경쟁사 편성 기록이 없어 NS 방송과 구성만 보입니다. "경쟁사 방송이 있는 상품만"을 끄면 보여요.</div>` : '';
+  $('#nsWarn').innerHTML = early + (addDays(st.to, st.win) > dataTo ? `<div class="warnline">${mdw(dataTo)} 이후 경쟁사 편성은 아직 수집 전입니다 (홈쇼핑모아는 앞으로 7일까지만 공개, 먼 날짜일수록 일부만 공개).</div>` : '');
 
   if (!list.length) { $('#nsList').innerHTML = `<div class="empty"><b>조건에 맞는 NS 상품이 없습니다</b>${st.only ? '"경쟁사 방송이 있는 상품만"을 끄거나 일치 정도를 넓혀 보세요.' : '기간이나 검색어를 바꿔 보세요.'}</div>`; return; }
   const shown = list.slice(0, st.shown);
   $('#nsList').innerHTML = shown.map(c => prodHtml(c)).join('') + (list.length > shown.length ? `<div class="more"><button class="btn" id="nsMore">${list.length - shown.length}개 더 보기</button></div>` : '');
+}
+// NS 상품 구성: 묶인 NS 방송 중 구성 정보가 있는 첫 방송
+const ncOf = c => (c.airs.find(a => a.nc) || {}).nc || null;
+const qtyText = q => q ? `${q.n.toLocaleString('ko-KR')}${q.u}` : '';
+function perUnit(q, p) {
+  if (!q || !p) return '';
+  if (q.u === 'kg' || q.u === 'L') return `${q.u}당 ${won(p / q.n)}`;
+  return `${q.u}당 ${won(p / q.n)}`;
+}
+function ncLine(nc, p) {
+  if (!nc) return '';
+  const q = nc.q, bits = [];
+  if (q) {
+    bits.push(`<span><span class="k">구성</span><b>총 ${qtyText(q)}</b>${q.ns ? ` <span class="add">(본 ${q.nb} + 방송 추가 ${q.ns})</span>` : ''}</span>`);
+    const sz = [q.e ? `${q.e}씩` : '', q.w ? `총 ${q.w >= 1000 ? +(q.w / 1000).toFixed(2) + 'kg' : q.w + 'g'}` : '', q.v ? `총 ${q.v >= 1000 ? +(q.v / 1000).toFixed(2) + 'L' : q.v + 'ml'}` : '', q.m ? `${q.m}개월분` : ''].filter(Boolean).join(', ');
+    if (sz) bits.push(`<span class="quiet">${esc(sz)}</span>`);
+    if (p && !/^(종|p)$/.test(q.u)) bits.push(`<span class="per">${perUnit(q, p)}</span>`);   // 옷 N종·그릇 Np는 개당 가격이 의미 없어 뺌
+    if (q.w && p && q.u !== 'kg') bits.push(`<span class="quiet">kg당 ${won(p / (q.w / 1000))}</span>`);
+    if (q.k === 'guess') bits.push(`<span class="est" title="구성 글에 여러 상품이 섞였거나 단위가 달라 자동 계산이 틀릴 수 있어요. 펼쳐서 원문을 확인하세요.">추정</span>`);
+  } else bits.push(`<span><span class="k">구성</span>${esc(String(nc.b || '').replace(/\s+/g, ' ').slice(0, 60))}</span>`);
+  if (nc.g && nc.g.length) bits.push(`<span class="gift">사은품 ${esc(nc.g.join(', '))}</span>`);
+  return `<div class="pcmp" title="${esc(['본상품구성: ' + (nc.b || '-'), nc.s ? '특별구성: ' + nc.s : '', nc.g ? '사은품: ' + nc.g.join(', ') : ''].filter(Boolean).join('\n'))}">${bits.join('<span class="quiet">·</span>')}</div>`;
+}
+function ncRaw(nc) {
+  if (!nc) return '';
+  return `<dl class="craw"><dt>본상품구성</dt><dd>${esc(nc.b || '-')}</dd>${nc.s ? `<dt>특별구성</dt><dd>${esc(nc.s)}</dd>` : ''}${nc.g ? `<dt>사은품</dt><dd>${esc(nc.g.join(', '))}</dd>` : ''}</dl>`;
 }
 function prodHtml(c) {
   const r = c.rep, st = S.ns;
@@ -380,11 +419,11 @@ function prodHtml(c) {
   return `<div class="prod ${c.vis.length ? 'has' : ''}" data-key="${esc(c.key)}">
     <button class="phead" aria-expanded="${open}">
       <div><div class="pname">${brandKey(r) ? `<span class="br">${esc(r.b)}</span>` : ''}${esc(r.n)}</div>
-        <div class="pmeta">${catHtml(r)}<span class="airs">${airs}</span></div></div>
+        <div class="pmeta">${catHtml(r)}<span class="airs">${airs}</span></div>${ncLine(ncOf(c), price(r))}</div>
       <div class="pside"><span class="price">${ps.length ? ps.map(won).join(' / ') : '가격 미표기'}</span>
         <span class="counts">${counts || '<span class="none">경쟁사 방송 없음</span>'}</span></div>
     </button>
-    ${open && c.vis.length ? `<div class="pbody">${matchTable(c)}</div>` : ''}
+    ${open && (c.vis.length || ncOf(c)) ? `<div class="pbody">${ncRaw(ncOf(c))}${c.vis.length ? matchTable(c) : ''}</div>` : ''}
   </div>`;
 }
 function matchTable(c) {
@@ -469,10 +508,13 @@ $('#dlNs').addEventListener('click', () => {
   for (const c of nsFiltered()) {
     const r = c.rep, nsWhen = c.airs.map(a => `${a.d} ${a.s}${a.ch === 'nsmallplus' ? ' (Shop+)' : ''}`).join(' / ');
     const base = [nsWhen, r.cat, r.grp, r.gsrc === 'dict' ? '' : '추정', brandKey(r) ? r.b : '', r.n, price(r)];
-    if (!c.vis.length) rows.push([...base, '', '', '', '', '', '', '', '']);
-    for (const m of c.vis) rows.push([...base, LEVELS.find(l => l.k === m.lv).label, CH[m.b.ch].name, m.b.d, m.b.s, m.near, m.b.n, price(m.b), m.b.u]);
+    const nc = ncOf(c), q = nc && nc.q, p = price(r);
+    const cmp = nc ? [q ? q.n : '', q ? q.u : '', q ? (q.nb ?? q.n) : '', q ? (q.ns || '') : '', q && p ? Math.round(p / q.n) : '', q && q.w ? q.w : '', q && q.v ? q.v : '', q ? (q.k === 'guess' ? '추정' : '') : '', nc.b || '', nc.s || '', (nc.g || []).join(', ')] : ['', '', '', '', '', '', '', '', '', '', ''];
+    if (!c.vis.length) rows.push([...base, '', '', '', '', '', '', '', '', ...cmp]);
+    for (const m of c.vis) rows.push([...base, LEVELS.find(l => l.k === m.lv).label, CH[m.b.ch].name, m.b.d, m.b.s, m.near, m.b.n, price(m.b), m.b.u, ...cmp]);
   }
-  download(`경쟁사방송_NS${st.from}_${st.to}.csv`, ['NS 방송', '대분류', '상품군', '분류', '브랜드', 'NS 상품명', 'NS 판매가', '일치 정도', '경쟁사', '경쟁사 방송일', '시간', 'NS 기준(일)', '경쟁사 상품명', '경쟁사 판매가', '링크'], rows);
+  download(`경쟁사방송_NS${st.from}_${st.to}.csv`, ['NS 방송', '대분류', '상품군', '분류', '브랜드', 'NS 상품명', 'NS 판매가', '일치 정도', '경쟁사', '경쟁사 방송일', '시간', 'NS 기준(일)', '경쟁사 상품명', '경쟁사 판매가', '링크',
+    'NS 총 수량', 'NS 단위', 'NS 본 수량', 'NS 방송 추가 수량', 'NS 단위당 가격', 'NS 총 무게(g)', 'NS 총 용량(ml)', 'NS 구성 계산', 'NS 본상품구성', 'NS 특별구성', 'NS 사은품'], rows);
 });
 $('#dlS').addEventListener('click', () => {
   const rows = searchData().map(r => [r.d, r.s, r.e, CH[r.ch].name, r.cat, r.grp, r.gsrc === 'dict' ? '' : '추정', brandKey(r) ? r.b : '', r.n, price(r), r.u]);
