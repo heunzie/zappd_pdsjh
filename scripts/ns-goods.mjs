@@ -90,7 +90,8 @@ export function countIn(text, main = true) {
         const inner = plain.filter(x => x.i < last.index && !isMeasure(x.u) && !isPeriod(x.u) && x.n > 1).pop();
         if (inner) return { n: inner.n, u: inner.u, e: specOf(t.slice(0, inner.i)), how: 'mul' };
       }
-      return { n: n1, u: u || guessUnit(t, last.index) || '개', e: specOf(t.slice(0, last.index)), how: 'mul' };
+      const gu = u || guessUnit(t, last.index);
+      return { n: n1, u: gu || '개', e: specOf(t.slice(0, last.index)), how: 'mul', ...(gu ? {} : { dflt: 1 }) };
     }
   }
   const packs = plain.filter(x => !isMeasure(x.u) && !isPeriod(x.u) && x.n > 0 && x.n < 1000);
@@ -127,6 +128,7 @@ const months = t => { const m = clean(t).match(/(?:총\s*)?(\d+)\s*개월\s*분?
 
 // 본상품구성·특별구성·상품명 → q
 export function normalize(b, s, name) {
+  if (/상조|보험|렌탈|상담\s*(?:후|상품|신청)|가입/.test(String(name || '')) || /상조|보험|렌탈/.test(String(b || ''))) return null;   // 서비스 상품은 세지 않음
   const B = countIn(b), hasS = s && !isEmpty(s), other = hasS && /\[\s*상품\s*\d|별도\s*상품/.test(s);
   const S = hasS && !other ? countIn(s, false) : null, N = countIn(name);
   let q = null, src = null;
@@ -140,6 +142,7 @@ export function normalize(b, s, name) {
     if (other) q.k = 'guess';                                                    // 특별구성이 다른 상품
     if (B.how === 'plus' && B.parts && !hasS) { q.nb = B.parts[0]; q.ns = B.n - B.parts[0]; }
     if (!q.u && N && N.u) q.u = N.u;
+    if (B.dflt && N && N.n === B.n && N.u) q.u = N.u;   // '(…) × 12' 단위 없음 → 상품명 '12박스'
     if (N && N.u === q.u && N.n !== q.n) {   // 상품명의 '총 N'·'a+b'와 맞춰 보기
       if (N.how === 'total' || N.how === 'plus') {
         if (!q.ns && N.n > q.n) q.ns = N.n - q.n;
@@ -153,6 +156,12 @@ export function normalize(b, s, name) {
     const mt = measureTotal(b) || measureTotal(name);
     if (mt && mt.w) return { n: mt.w / 1000, u: 'kg', w: mt.w, k: 'ok' };
     if (mt && mt.v) return { n: mt.v / 1000, u: 'L', v: mt.v, k: 'ok' };
+    // 무게·용량 하나만 적힌 상품 ('포기김치 9kg', '골드바 35g')
+    const one = [...clean(b || name).matchAll(/([\d,.]+)\s*(kg|g|ml|L)(?![a-zA-Z])/gi)];
+    if (one.length === 1) { const v = num(one[0][1]), u = one[0][2].toLowerCase();
+      const g = u === 'kg' ? v * 1000 : u === 'g' ? v : 0, ml = u === 'ml' ? v : u === 'l' ? v * 1000 : 0;
+      if (g) return g >= 1000 ? { n: g / 1000, u: 'kg', w: g, k: 'ok' } : { n: g, u: 'g', w: g, k: 'ok' };
+      if (ml) return ml >= 1000 ? { n: ml / 1000, u: 'L', v: ml, k: 'ok' } : { n: ml, u: 'ml', v: ml, k: 'ok' }; }
     return null;
   }
   if (!q.u || !(q.n > 0)) return null;
@@ -221,7 +230,7 @@ const ncOf = (g, name) => {
   const q = normalize(g.b, g.s, name); if (q) nc.q = q;
   return nc;
 };
-const codeOf = it => String(it.c || (String(it.u || '').match(/goods\/(\d{6,10})|target=\/goods\/(\d{6,10})/) || []).slice(1).find(Boolean) || '');
+const codeOf = it => String(it.c || ((() => { try { return decodeURIComponent(String(it.u || '')); } catch { return String(it.u || ''); } })().match(/goods\/(\d{6,10})|target=\/goods\/(\d{6,10})/) || []).slice(1).find(Boolean) || '');
 
 // ---------------------------------------------------------------- NS 공식 편성 (지난 날짜 채우기용)
 async function nsOfficialDay(ch, d) {
@@ -241,7 +250,7 @@ async function nsOfficialDay(ch, d) {
       const c = String(g.goodsCd || g.partNumber || '').trim();
       const p = +g.salePrice || 0, dc = +g.dcPrice || 0;
       rows.push({ ch, d: `${a.slice(0, 4)}-${a.slice(4, 6)}-${a.slice(6, 8)}`, s: `${a.slice(8, 10)}:${a.slice(10, 12)}`, e: `${z.slice(8, 10)}:${z.slice(10, 12)}`,
-        n, b: String(g.brandNm || '').trim(), c1: '', c2: '', c3: '', p, sp: dc && dc < p ? dc : p, u: c ? `https://m.nsmall.com/goods/${c}` : '', c });
+        n, b: String(g.brandNm || '').trim(), c1: /보험|상조|렌탈|여행|상담/.test(n) ? '서비스/금융' : '', c2: /보험/.test(n) ? '보험' : '', c3: '', p, sp: dc && dc < p ? dc : p, u: c ? `https://m.nsmall.com/goods/${c}` : '', c });
     }
     if (rows.length) return rows.filter(r => r.d === d);
   }
