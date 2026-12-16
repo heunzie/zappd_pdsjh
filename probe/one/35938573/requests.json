@@ -1,0 +1,159 @@
+[
+ {
+  "f": "01.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/media/serverTime",
+  "method": "GET",
+  "bytes": 102
+ },
+ {
+  "f": "02.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/store/tplt/gnb-menuList",
+  "method": "GET",
+  "bytes": 15654
+ },
+ {
+  "f": "03.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/store/tplt/storeCmpst/search-keyword?pageNum=1&pageSize=1&useCache=Y",
+  "method": "GET",
+  "bytes": 896
+ },
+ {
+  "f": "04.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/store/tplt/storeCmpst/lnb-pgm?pageNum=1&pageSize=1&useCache=Y",
+  "method": "GET",
+  "bytes": 912
+ },
+ {
+  "f": "05.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/category/lnbMenuList",
+  "method": "GET",
+  "bytes": 27869
+ },
+ {
+  "f": "06.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/media/serverTime",
+  "method": "GET",
+  "bytes": 102
+ },
+ {
+  "f": "07.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/store/tplt/storeCmpst/2348554?pageNum=1&pageSize=10&useCache=Y",
+  "method": "GET",
+  "bytes": 871
+ },
+ {
+  "f": "08.json",
+  "u": "https://gum.criteo.com/sid/json?origin=onetag&v=1&domain=nsmall.com&sn=SafariSyncframe&so=undefined&topUrl=https%3A%2F%2Fm.nsmall.com&pm=2&ceid=32c4f48a-0b45-49ab-a5e9-8c8ae9106371&page_view_id=7ae072f3-80d0-4c2b-a076-4c793b00c553",
+  "method": "GET",
+  "bytes": 443
+ },
+ {
+  "f": "09.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/popup/fixBnnr",
+  "method": "GET",
+  "bytes": 1106
+ },
+ {
+  "f": "10.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/product/info/35938573?deviceChnId=MOBIL",
+  "method": "GET",
+  "bytes": 5100
+ },
+ {
+  "f": "11.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/popup/todayList",
+  "method": "GET",
+  "bytes": 11702
+ },
+ {
+  "f": "12.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/common/code/detail?commCdNm=MALL_AGENT_ORDER&commCdVal=Y",
+  "method": "GET",
+  "bytes": 96
+ },
+ {
+  "f": "13.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/product/buy-layer/35938573",
+  "method": "GET",
+  "bytes": 770
+ },
+ {
+  "f": "14.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/groupcode/goodsList?goodsCd=35938573&useCache=N&previewMode=N",
+  "method": "GET",
+  "bytes": 85
+ },
+ {
+  "f": "15.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/media/schedule/relation/20261216?cnnlNumCd=01&pgmCd=1138988&goodsCd=35938573",
+  "method": "GET",
+  "bytes": 21190
+ },
+ {
+  "f": "16.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/popup/todayPtnList?ptnCd=110",
+  "method": "GET",
+  "bytes": 83
+ },
+ {
+  "f": "17.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/popup/goodsDetailList?ptnCd=110&goodsCd=35938573",
+  "method": "GET",
+  "bytes": 83
+ },
+ {
+  "f": "18.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/discovery/scenario/CAT/001?subType=CAT&sequence=001&currentGoodsCd=35938573&limit=16&categoryCd=1009574411&upperCategoryCd=1009574410",
+  "method": "GET",
+  "bytes": 8990
+ },
+ {
+  "f": "19.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/discovery/scenario/CAT/003?subType=CAT&sequence=003&currentGoodsCd=35938573&limit=16&categoryCd=1009574410&upperCategoryCd=1009574316",
+  "method": "GET",
+  "bytes": 28942
+ },
+ {
+  "f": "20.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/display/popup/rewardEvent",
+  "method": "POST",
+  "post": "{\"goodsCdList\":[35938573]}",
+  "bytes": 79
+ },
+ {
+  "f": "21.json",
+  "u": "https://mapi.nsmall.com/or/api/v1/cust/admission/terms?termCd=CI",
+  "method": "GET",
+  "bytes": 491
+ },
+ {
+  "f": "22.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/review/list?goodsCd=35938573&pageNum=1&pageSize=10&summaryYn=Y&maxImageCnt=30&unitCd=0&orbType=1",
+  "method": "GET",
+  "bytes": 2176
+ },
+ {
+  "f": "23.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/review/writable/35938573",
+  "method": "GET",
+  "bytes": 198
+ },
+ {
+  "f": "24.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/common/code/detail?commCdNm=MCP_FEATURE_FLAG&commCdVal=FO_GIFT_TOOLTIP_YN",
+  "method": "GET",
+  "bytes": 84
+ },
+ {
+  "f": "25.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/common/code/detail?commCdNm=MCP_FEATURE_FLAG&commCdVal=GIFT_TOOLTIP_TITLE",
+  "method": "GET",
+  "bytes": 94
+ },
+ {
+  "f": "26.json",
+  "u": "https://mapi.nsmall.com/md/api/v1/product/info/description/35938573?deviceChnId=MOBIL",
+  "method": "GET",
+  "bytes": 3838
+ }
+]

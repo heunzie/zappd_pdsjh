@@ -1,0 +1,1 @@
+{"data":{"resultCode":"0000","resultMessage":"요청이 정상적으로 처리되었습니다.","resultData":{"writableYn":"N","reasonCode":"NO_ORDER","reasonMessage":"해당 상품에 대한 주문 이력이 없거나 작성 가능 기간이 지났습니다.","noWriteList":null}}}
