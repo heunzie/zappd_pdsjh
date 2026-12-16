@@ -2,7 +2,7 @@ name: probe (상품 페이지 시험, probe 브랜치 전용)
 on:
   push:
     branches: [probe]
-    paths: ['probe/probe-pages.mjs', '.github/workflows/probe.yml']
+    paths: ['probe/probe-ns.mjs', '.github/workflows/probe.yml']
 permissions:
   contents: write
 jobs:
@@ -17,12 +17,12 @@ jobs:
           npm init -y >/dev/null
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - run: node probe/probe-pages.mjs
+      - run: node probe/probe-ns.mjs
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe/out probe/summary.md
+          git add probe/ns
           git commit -m "probe results" || exit 0
           git push origin HEAD:probe
