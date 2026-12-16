@@ -2,7 +2,7 @@ name: probe (상품 페이지 시험, probe 브랜치 전용)
 on:
   push:
     branches: [probe]
-    paths: ['probe/probe-limit.mjs', '.github/workflows/probe.yml']
+    paths: ['probe/probe-one.mjs']
 permissions:
   contents: write
 jobs:
@@ -18,13 +18,13 @@ jobs:
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
       - run: git fetch -q origin main && git checkout origin/main -- data
-      - run: node probe/probe-limit.mjs
+      - run: node probe/probe-one.mjs
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git reset -q
-          git add probe/limit
-          git commit -m "probe: 방송 한정 단서" || exit 0
+          git add probe/one
+          git commit -m "probe: 상품 하나 전체 데이터" || exit 0
           git push origin HEAD:probe
