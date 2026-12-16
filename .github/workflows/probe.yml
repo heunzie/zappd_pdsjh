@@ -2,7 +2,7 @@ name: probe (상품 페이지 시험, probe 브랜치 전용)
 on:
   push:
     branches: [probe]
-    paths: ['probe/probe-ns-api.mjs', '.github/workflows/probe.yml']
+    paths: ['probe/probe-past.mjs', '.github/workflows/probe.yml']
 permissions:
   contents: write
 jobs:
@@ -17,7 +17,7 @@ jobs:
           npm init -y >/dev/null
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - run: node probe/probe-ns-api.mjs
+      - run: node probe/probe-past.mjs
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |
