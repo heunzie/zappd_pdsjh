@@ -1,0 +1,24 @@
+{
+ "ch": "lotteimall",
+ "code": "12908463",
+ "name": "[1세트] 프리미엄 4세대 카매트 전좌석 맞춤 주문제작 / 방송에서만 30일 무료체험 ",
+ "url": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12908463&hsmoa_userid=&hsmoa_code=moa",
+ "fetch": {
+  "status": 200,
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12908463&hsmoa_userid=&hsmoa_code=moa",
+  "bytes": 5426,
+  "snips": [],
+  "full": " ",
+  "apis": []
+ },
+ "render": {
+  "final": "https://m.lotteimall.com/coop/affilGate.lotte?chl_no=171633&chl_dtl_no=2584697&returnUrl=/goods/viewGoodsDetail.lotte?goods_no=12908463&hsmoa_userid=&hsmoa_code=moa",
+  "textLen": 0,
+  "bigImages": 0,
+  "snips": [],
+  "head": "",
+  "full": "",
+  "xhr": [],
+  "xhrCount": 1
+ }
+}
