@@ -1,0 +1,4 @@
+POST https://ams.creativecdn.com/tags/v2?type=json
+{"v":"v0.2.1","sr":"","su":"https://www.skstoa.com/index","th":"MeSM6sgrilXnj8uJEJt6","tags":[{"eventType":"home"},{"eventType":"uid","id":"unknown","expiryDate":"2027-12-18T14:27:00.777Z"},{"eventType":"lid","id":"pF0WRTgmXN1lNMf1SaDI","expiryDate":"2027-12-18T14:27:00.778Z"}]}
+
+[{"url":"https://rt.udmserve.net/udm/fetch.pix?rtbh=vLBGlRaOoanJyyinv7uubWzh3WoSMeSDBurOQmOAFxg","type":"IMG"}]

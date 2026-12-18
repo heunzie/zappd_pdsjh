@@ -1,0 +1,2079 @@
+GET https://www.skstoa.com/index
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>홈 | 행복한 쇼핑 SK 스토아</title>
+    <title>행복한 쇼핑, SK 스토아</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta charset="utf-8">
+<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, width=device-width" id="viewport">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="당신만을 위한 행복한 쇼핑, SK스토아">
+<meta name="keywords" content="SK스토아, SK stoa, 비쇼핑, B쇼핑, T커머스, TV쇼핑, 홈쇼핑, SK홈쇼핑, SK쇼핑, 온라인쇼핑, 패션, 식품, 뷰티, 주방용품, 생활용품, 헬렌카렌, 존슨뉴욕, 혜택온, 혜택ON, 특가하라, 아울렛, T 멤버십, T우주패스, LAB 402, 워커힐김치, 인디코드">
+
+<link rel="shortcut icon" href="https://www.skstoa.com/static/img/favicon_32x32.ico">
+
+<link rel="canonical" href="https://www.skstoa.com/">
+<!--공통-->
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/normalize_jackson.css">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/default.css?v=4">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/common.css?v=260526">
+
+<!--제이쿼리-->
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/system/xzoom.css">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/system/OverlayScrollbars.min.css">
+
+<!--페이지-->
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/00-main.css?v=8">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/01-goods_detail.css?v=260416">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/02-category.css?v=3">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/03-search.css?v=4">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/04-order.css?v=14">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/05-tv_schedule.css?v=3">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/06-member.css?v=12">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/07-tv_shopping.css?v=1">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/08-my_shopping.css?v=18">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/08-my_shopping_renew.css?v=2">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/09-special_shop.css?v=1">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/10-promotion.css?v=8">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/11-event.css?v=5">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/12-cart.css?v=2">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/13-brand_shop.css?v=1">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/14-footer_popup.css?v=1">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/15-cs_center.css?v=1">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/16-main_store.css?v=6">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/96-error.css?v=2">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/foryou_renew.css">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/18-mart.css?v=1">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/21-renewal.css">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/swiper.css?v=1">
+
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/module.css?v=2509">
+<link rel="stylesheet" type="text/css" href="/static/common/assets/css/style/stoaModule.css?v=261118">
+
+
+<script type="text/javascript" src="/static/common/js/jquery-3.7.1.min.js"></script>
+
+<script src="/static/common/assets/js/jquery.bxslider.min.js?v=2509"></script>
+<script src="/static/common/assets/js/xzoom.min.js"></script>
+<script src="/static/common/assets/js/jquery.dotdotdot.min.js?v=2509"></script>
+<script src="/static/common/assets/js/jquery.overlayScrollbars.min.js"></script>
+<script type="text/javascript" src="/static/swiperV4/swiper.min.js"></script>
+<script src="/resources/js/lib/jquery.timers.js?v=2509"></script>
+<script src="/resources/js/lib/lazysizes.min.js"></script>
+<script src="/static/common/assets/js/front.js?v=2509"></script>
+<script src="/static/common/js/jquery.imageMapWeaver.js?v=2509"></script>
+<script src="/static/common/assets/js/module.js?v=2509"></script>
+
+
+<!--[if lt IE 9]>
+<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<script type="text/javascript">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var static_path = 'https://www.skstoa.com';
+var payment_path ='https://www.skstoa.com';
+
+
+</script>
+
+<script>
+
+var FlurryAgent = {
+    logEvent: function(event){}
+}
+</script>
+
+
+<meta property="og:title" content="당신만을 위한 행복한 쇼핑, SK스토아" />
+    <meta property="og:url" content="https://www.skstoa.com/index"/>
+<meta property="og:image" content="https://www.skstoa.com/contents/img/app_800x400.jpg"/>
+<meta property="og:description" content="당신만을 위한 행복한 쇼핑, SK스토아" />
+<meta property="og:site_name" content="SK stoa"/>
+<meta property="fb:app_id" content=""/>
+    
+
+<!-- 20231020 TID로그인 팝업 -->
+<div class="layer_popup" id="commonPopTIdLogin" style="display:none">
+    <div class="layer_popup_content w384">
+        <div class="t_membership">
+            <div class="layer_popup_header">
+                <p class="t_membership__text">T아이디로 로그인하고<br>SKT인증 + T 멤버십 할인까지 한번에 받으세요!</p>
+            </div>
+            <div class="t_membership__list">
+                <ul>
+                    <li>
+                        <i class="ico_coupon_15"><img src="/static/common/assets/images/skt_coupon_15.png" alt="15% 할인쿠폰"></i>
+                        <span>신규회원</span>
+                        <span>15% 할인쿠폰</span>
+                    </li>
+                    <li>
+                        <i class="ico_coupon_10"><img src="/static/common/assets/images/skt_coupon_10.png" alt="10% 할인쿠폰"></i>
+                        <span>첫 구매 감사</span>
+                        <span>10% 할인쿠폰</span>
+                    </li>
+                    <li>
+                        <i class="ico_t_membership"><img src="/static/common/assets/images/t_membership_5.png" alt="5%할인"></i>
+                        <span>T 멤버십</span>
+                        <span>5%할인</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="t_membership__btn">
+                <a href="javascript:commonSktIdConnect()" class="t_membership__id">T ID로 로그인</a>
+                <a href="javascript:goUrl('/member/login?forwardUrl='+encodeURIComponent(window.location.href))" class="t_membership__other">다른 수단으로 로그인</a>
+            </div>
+        </div>
+        <a href="javascript:jQuery('#commonPopTIdLogin').css('display', 'none');" class="layer_popup_close"><span class="blind">팝업 닫기</span></a>
+    </div>
+</div>
+<!-- 20231020 TID로그인 팝업 -->
+
+<!-- 20231020 TID고객인증 팝업 -->
+<div class="layer_popup" id="commonPopIdConnect" style="display: none;">
+    <div class="layer_popup_content w335">
+        <div class="skt_customer">
+            <div class="skt_customer__header">
+                <h2 class="title">SKT 고객인증</h2>
+                <a href="#" class="above_close"><span class="blind"></span></a>
+            </div>
+            <div class="skt_customer__content">
+                <p>SKT 고객님을 위한 특별한 혜택!<br>SKT 고객 인증하고 쿠폰 혜택 받아 보세요.</p>
+                <button onclick="javascript:commonSktAuth()" type="button" class="phone_auth">휴대폰 번호로 인증하기</button>
+                <button onclick="javascript:commonTid()" type="button" class="t_id">T ID로 인증하기</button>
+                <div class="speech_bubble"><span>SKT인증 + T 멤버십 할인까지 한번에!</span></div>
+            </div>
+        </div>
+        <a href="#none" class="layer_popup_close"><span class="blind">닫기</span></a>
+    </div>
+</div>
+<!-- 20231020 TID고객인증 팝업 -->
+
+<script type="text/javascript" src="/resources/js/lib/LAB.js"></script>
+<script type="text/javascript" src="/resources/js/comUtil.js?ver=20251120"></script>
+<script type="text/javascript" src="/resources/messages/ko_KR/message-common.js"></script>
+<script type="text/javascript"  src="/static/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript"  src="/static/common/js/publish/design-ui.js?v=2509"></script>
+<script type="text/javascript" src="/static/common/js/swipe.js?v=35"></script>
+<script type="text/javascript" src="/static/common/js/iscroll-lite.js"></script>
+<script type="text/javascript" src="/static/common/js/jquery.lazy.min.js"></script>
+
+
+
+<script>
+/**
+*
+*  Secure Hash Algorithm (SHA256)
+*
+**/
+
+function SHA256(s){
+    var chrsz   = 8;
+    var hexcase = 0;
+
+    function safe_add (x, y) {
+        var lsw = (x & 0xFFFF) + (y & 0xFFFF);
+        var msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+        return (msw << 16) | (lsw & 0xFFFF);
+    }
+
+    function S (X, n) { return ( X >>> n ) | (X << (32 - n)); }
+    function R (X, n) { return ( X >>> n ); }
+    function Ch(x, y, z) { return ((x & y) ^ ((~x) & z)); }
+    function Maj(x, y, z) { return ((x & y) ^ (x & z) ^ (y & z)); }
+    function Sigma0256(x) { return (S(x, 2) ^ S(x, 13) ^ S(x, 22)); }
+    function Sigma1256(x) { return (S(x, 6) ^ S(x, 11) ^ S(x, 25)); }
+    function Gamma0256(x) { return (S(x, 7) ^ S(x, 18) ^ R(x, 3)); }
+    function Gamma1256(x) { return (S(x, 17) ^ S(x, 19) ^ R(x, 10)); }
+
+    function core_sha256 (m, l) {
+        var K = new Array(0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5, 0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174, 0xE49B69C1, 0xEFBE4786, 0xFC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA, 0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 0x6CA6351, 0x14292967, 0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85, 0xA2BFE8A1, 0xA81A664B, 0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070, 0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3, 0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2);
+        var HASH = new Array(0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19);
+        var W = new Array(64);
+        var a, b, c, d, e, f, g, h, i, j;
+        var T1, T2;
+        m[l >> 5] |= 0x80 << (24 - l % 32);
+        m[((l + 64 >> 9) << 4) + 15] = l;
+        for ( var i = 0; i<m.length; i+=16 ) {
+            a = HASH[0];
+            b = HASH[1];
+            c = HASH[2];
+            d = HASH[3];
+            e = HASH[4];
+            f = HASH[5];
+            g = HASH[6];
+            h = HASH[7];
+
+            for ( var j = 0; j<64; j++) {
+                if (j < 16) W[j] = m[j + i];
+                else W[j] = safe_add(safe_add(safe_add(Gamma1256(W[j - 2]), W[j - 7]), Gamma0256(W[j - 15])), W[j - 16]);
+                T1 = safe_add(safe_add(safe_add(safe_add(h, Sigma1256(e)), Ch(e, f, g)), K[j]), W[j]);
+                T2 = safe_add(Sigma0256(a), Maj(a, b, c));
+
+                h = g;
+                g = f;
+                f = e;
+                e = safe_add(d, T1);
+                d = c;
+                c = b;
+                b = a;
+                a = safe_add(T1, T2);
+            }
+
+            HASH[0] = safe_add(a, HASH[0]);
+            HASH[1] = safe_add(b, HASH[1]);
+            HASH[2] = safe_add(c, HASH[2]);
+            HASH[3] = safe_add(d, HASH[3]);
+            HASH[4] = safe_add(e, HASH[4]);
+            HASH[5] = safe_add(f, HASH[5]);
+            HASH[6] = safe_add(g, HASH[6]);
+            HASH[7] = safe_add(h, HASH[7]);
+        }
+        return HASH;
+    }
+
+    function str2binb (str) {
+        var bin = Array();
+        var mask = (1 << chrsz) - 1;
+
+        for(var i = 0; i < str.length * chrsz; i += chrsz) {
+            bin[i>>5] |= (str.charCodeAt(i / chrsz) & mask) << (24 - i%32);
+        }
+        return bin;
+    }
+
+    function Utf8Encode(string) {
+        string = string.replace(/\r\n/g,"\n");
+        var utftext = "";
+        for (var n = 0; n < string.length; n++) {
+            var c = string.charCodeAt(n);
+            if (c < 128) {
+                utftext += String.fromCharCode(c);
+            }
+
+            else if((c > 127) && (c < 2048)) {
+                utftext += String.fromCharCode((c >> 6) | 192);
+                utftext += String.fromCharCode((c & 63) | 128);
+            }
+            else {
+                utftext += String.fromCharCode((c >> 12) | 224);
+                utftext += String.fromCharCode(((c >> 6) & 63) | 128);
+                utftext += String.fromCharCode((c & 63) | 128);
+            }
+        }
+
+        return utftext;
+    }
+
+    function binb2hex (binarray) {
+        var hex_tab = hexcase ? "0123456789ABCDEF" : "0123456789abcdef";
+        var str = "";
+        for(var i = 0; i < binarray.length * 4; i++) {
+            str += hex_tab.charAt((binarray[i>>2] >> ((3 - i%4)*8+4)) & 0xF) +
+            hex_tab.charAt((binarray[i>>2] >> ((3 - i%4)*8  )) & 0xF);
+        }
+
+        return str;
+    }
+    s = Utf8Encode(s);
+    return binb2hex(core_sha256(str2binb(s), s.length * chrsz));
+}
+
+</script>
+<script type="text/javascript">
+	function appCanvasCommon (_ADID){
+	
+		// Deep link Canvas ID 전달 추가 20181127 yjjang 
+		if(location.search.indexOf("canvas_id=") > -1){
+			var urlParameter = window.location.search.replace("?","").split("&");
+			for (var index in urlParameter) {
+				if((urlParameter[index]).indexOf("canvas_id=") == 0) {
+					var param_canvas_id = urlParameter[index].split("=")[1];
+					if(param_canvas_id != "") canvas.canvasid(param_canvas_id);
+					break;
+				}
+			}
+		}
+		
+		//앱에서 adid 리턴값이 있는 경우 세팅
+		if (_ADID != '' ) {
+		} 
+		
+		// 페이지뷰
+						canvas.page({
+			gender : "",
+			age_group : "",
+			postal_code : "",
+			agreement_for_marketing : ""		});
+				
+		// eCommerce API
+		//상품상세 
+		if(typeof goodsCanvas == 'function'){ 
+			goodsCanvas();
+		//검색
+		} else if (typeof searchCanvas == 'function'){
+			searchCanvas();
+		//주문완료	
+		} else if (typeof orderEndCanvas == 'function'){
+			orderEndCanvas();
+		}
+	}
+</script>
+
+<!-- 이벤트 알림받기 팝업 관련 2024-12-19 -->
+<div class="popup_wrap" style="display: none;">
+    <div id="campaignPopUp" class="popup_event_type">
+        <div class="popup_event__content">
+            <div class="content">
+                <p class="text">
+                </p>
+            </div>
+        </div>
+        <div class="btn_wrap">
+        </div>
+    </div>
+</div>
+<!-- 이벤트 알림받기 팝업 관련 2024-12-19 //-->
+
+<!-- 쿠폰 다운로드 팝업 관련 2025-06-24 -->
+<div class="popup_wrap" style="display: none;">
+    <div id="CouponDownPushPopUp" class="popup_event_type">
+        <div class="popup_event__content">
+            <div class="content">
+                <p class="text"></p>
+            </div>
+        </div>
+        <div class="btn_wrap">
+            <button type="button" class="btn close_btn ga-event" onclick="layerClosePopup(this);">닫기</button>
+            <button type="button" class="btn colorRed push_btn ga-event"></button>
+        </div>
+    </div>
+</div>
+<!-- 쿠폰 다운로드 팝업 관련 2025-06-24 //-->
+
+<script type='text/javascript'>
+
+    /**
+     * 최근 미 구매 고객대상 체크 함수
+     */
+    function monthNonPurDownAjax(promoNo) {
+        // 로그인 여부 확인
+        if ("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            goUrl('https://www.skstoa.com/member/login?forwardUrl=' + window.location.href);
+            // window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+            return;
+        }
+
+        // 주문이력 조회
+        asyncAjax("/mypage/monthNonPurCondition", null, 'json', 'GET')
+                .done(function (data) {
+                    if (data.code == 200) {
+                        if(data.data.orderYn == "N") {
+                            promoCouponDown(promoNo);
+                        }
+                        else {
+                            alert("이벤트 대상자가 아닙니다.");
+                        }
+                    } else {
+                        alert("주문 조회가 정상적으로 되지 않았습니다.\n 잠시 후 다시 시도해 주세요!");
+                    }
+                }).fail(function(jqXHR, textStatus, errorThrown){
+            alert("일시적인 장애로 발급에 실패하였습니다. 다시 시도해 주세요!");
+        });
+    }
+
+    var couponPromoDownMultiBtYn = "0";
+    function couponPromoDownMulti(_couponArray){
+        if( couponPromoDownMultiBtYn == "1" ) return false;
+
+        if("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+            return;
+        }
+
+        couponPromoDownMultiBtYn = "1";
+
+        if(!isApp()){
+            alert("앱에서 참여가 가능합니다.");
+            couponPromoDownMultiBtYn = 0;
+            return false;
+        }
+
+        var appType = ""
+        if(!isApp()) {
+            appType = "0";
+        } else {
+            if(isIOS()){
+                appType = "2";
+            }else{
+                appType = "1";
+            }
+        }
+
+        var param = new Object();
+        param['promoNoList'] = _couponArray;
+        param['appType'] = appType;
+
+        var msg;
+        asyncAjax("/event/promotion-coupon-down-multi", param, 'json', 'POST')
+                .done(function(data, textStatus, jqXHR){
+                    couponPromoDownMultiBtYn = "0";
+                    if(data.code == "200"){
+                        alert("다운로드 완료! \n행복한 쇼핑하세요!");
+                    }
+                    else if(data.code == "409" && data.message) {
+                        alert(data.message);
+                    }
+                    else if(data.code == "409" && data.message) {
+                        alert(data.message);
+                    }
+                    else if(data.code == "405"){
+                        alert("이미 다운로드 받았습니다.");
+                    }else{
+                        alert("쿠폰이 발급되지 않았습니다. 발급 조건은 이벤트 상세 내용을 확인해주세요.");
+                    }
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    alert("일시적인 장애로 발급에 실패하였습니다. 다시 시도해 주세요!");
+                    couponPromoDownMultiBtYn = "0";
+                    if (isApp()) {
+                        if( textStatus == "timeout" ) {
+                            try {
+                                //window.skstoaapp.appClose();
+                            }catch(e){}
+                        }
+                    }
+                });
+    }
+
+    var sktCheckYn = "0";
+    var sktMembCheckYn = "0";
+    var couponDownBtYn = "0";
+    function promoCouponDown(promoNo){
+
+        if(couponDownBtYn == "1") {
+            return false;
+        }
+
+        var param = new Object();
+        param['promoNo'] = promoNo;
+
+        couponDownBtYn = "1";
+
+        promoCouponDownAjax(param);
+    }
+
+    function promoCouponDownAjax (param) {
+        var promotionNumber = param.promoNo;
+        const searchParams = new URLSearchParams(window.location.search);
+        var mediaCode = searchParams.get("mediaCode");
+        if(mediaCode == undefined || mediaCode == "") {
+            mediaCode = "EC01";
+        }
+
+        commonAjax("/event/promotion-coupon-down", param, 'json', 'POST')
+                .done(function(data, textStatus, jqXHR){
+                    couponDownBtYn = "0";
+                    if(data.code == "200") {
+                        //광고매체 조건 만족
+                        if(data.counponMeiaCode == "" || data.counponMeiaCode.trim().split(",").includes(mediaCode)) {
+                            alert(data.message);
+                        }
+                        //광고매체 조건 불만족
+                        else {
+                            alert(data.message + "\n *현재 접속한 매체에서는 사용이 불가하오니, \n 이벤트 페이지에서 사용조건을 확인해 주세요.");
+                        }
+                    }else if(data.code == "401") {
+                        alert("로그인 페이지로 이동합니다.");
+                        goUrl('https://www.skstoa.com/member/login?forwardUrl='+window.location.href);
+                    }else if(data.code == "407"){
+                        if(confirm(data.message)) {
+                            var form = document.createElement("form");
+                            var field = document.createElement("input");
+                            var fowardUrl = window.location.pathname;
+
+                            form.setAttribute("id", "authForm");
+                            form.setAttribute("method", "POST");
+
+                            field.setAttribute("type", "hidden");
+                            field.setAttribute("name", "type");
+                            field.setAttribute("value", "promo-coupon-down");
+                            form.appendChild(field);
+
+                            field = document.createElement("input");
+                            field.setAttribute("type", "hidden");
+                            field.setAttribute("name", "promoNo");
+                            field.setAttribute("value", promoNo);
+                            form.appendChild(field);
+
+                            field = document.createElement("input");
+                            field.setAttribute("type", "hidden");
+                            field.setAttribute("name", "fowardUrl");
+                            field.setAttribute("value", fowardUrl);
+                            form.appendChild(field);
+
+                            document.body.appendChild(form);
+                            auth_hp('authForm');
+                            return;
+                        }
+                    }else if(data.code == "409" && data.message) {
+                        alert(data.message);
+                    }
+                    else if(data.code == "412") {
+                        jQuery('#CouponDownPushPopUp .text').html(data.message);
+                        jQuery('#CouponDownPushPopUp .btn.push_btn').html('앱에서 혜택받기');
+                        jQuery('#CouponDownPushPopUp .btn.push_btn').attr('onClick','goUrl(`https://www.skstoa.com/plan/event/detail/2019071930`);');
+
+                        //GA
+                        jQuery('#CouponDownPushPopUp .btn.push_btn').attr('ga-category','쿠폰다운로드');
+                        jQuery('#CouponDownPushPopUp .btn.push_btn').attr('ga-action','앱쿠폰 팝업');
+                        jQuery('#CouponDownPushPopUp .btn.push_btn').attr('ga-label','앱에서 혜택 받기');
+                        jQuery('#CouponDownPushPopUp .btn.close_btn').attr('ga-category','쿠폰다운로드');
+                        jQuery('#CouponDownPushPopUp .btn.close_btn').attr('ga-action','앱쿠폰 팝업');
+                        jQuery('#CouponDownPushPopUp .btn.close_btn').attr('ga-label','닫기');
+                        layerOpen('CouponDownPushPopUp');
+                    }else if(data.code == "402") {
+                        jQuery("#pop08").css("display","none");
+                        jQuery("#commonPopTIdLogin").css('display', 'block');
+                        layerPopupHeight = jQuery("#commonPopTIdLogin > .layer_popup_content").outerHeight() || 0;
+                        $('.layer_popup_content').css({
+                            'margin-top' : -(layerPopupHeight/2)
+                        });
+                        return false;
+                    }else if(data.code == "507") {
+                        if(data.sktAuthYn == "1"){
+                            alert('고객님, SKT회원을 위한 전용 쿠폰 입니다. 감사합니다.');
+                            return false;
+                        }else{
+                            //T맴버쉽 등록고객 체크&유효성 검증
+                            if(sktMembCheckYn == "0"){
+                                asyncJsonAjax("/member/tMemberShipUseCheck", null, 'json', 'POST')
+                                        .done(function(data, textStatus, jqXHR){
+                                            if(data.tmembShipCheck =="0"){
+                                                sktCheckYn = "1";
+                                                var forwardUrl = "action=sktCouponDown@@forwardUrl="+window.location.href+"@@sktCouponPromo="+promoNo+"@@sktCouponGoods="+"";
+                                                var param = {};
+                                                param['forwardUrl'] = forwardUrl;
+
+                                                asyncAjax("/member/tid/clientSecretEncrypt", param, 'json', 'GET', false)
+                                                        .done(function(data, textStatus, jqXHR){
+                                                            if(comUtil.isNotEmpty(data.clientSecret)){
+                                                                if(data.loginId == "" || data.loginId == undefined){
+                                                                    jQuery("#commonPopIdConnect").css('display', 'block');
+                                                                    layerPopupHeight = jQuery("#commonPopIdConnect > .layer_popup_content").outerHeight() || 0;
+                                                                    return false;
+                                                                }else{
+                                                                    var tIdDomain = data.tIdDomain;
+
+                                                                    window.location.href = tIdDomain;
+                                                                    return false;
+                                                                }
+                                                            }else{
+                                                                alert("시스템 오류가 발생하였습니다.");
+                                                                return false;
+                                                            }
+                                                        })
+                                                        .fail(function(jqXHR, textStatus, errorThrown){
+                                                            alert(getMessage("MSG_COMMON_FAIL"));
+                                                        });
+                                            }else if(data.tmembGbCheck == "0"){
+                                                alert('고객님, SKT회원을 위한 전용 쿠폰 입니다. 감사합니다.');
+                                                sktCheckYn = "1";
+                                                sktMembCheckYn = "1";
+                                                return false;
+                                            }
+                                            else {
+                                                promoCouponDown(promotionNumber);
+                                            }
+                                        })
+                                        .fail(function(jqXHR, textStatus, errorThrown){
+                                            alert(getMessage("MSG_COMMON_FAIL"));
+                                        });
+                            }else{
+                                alert('고객님, SKT회원을 위한 전용 쿠폰 입니다. 감사합니다.');
+                                return false;
+                            }
+                        }
+                    }else{
+                        alert(data.message);
+                    }
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    alert("일시적인 장애로 발급에 실패하였습니다. 다시 시도해 주세요!");
+                    couponDownBtYn = "0";
+                    if (isApp()) {
+                        if( textStatus == "timeout" ) {
+                            try {
+                                //window.skstoaapp.appClose();
+                            }catch(e){}
+                        }
+                    }
+                });
+    }
+
+    // 마이페이지내 쿠폰 발급 302 리턴에 대한 광주은행 전용 함수
+    function saveCouponPrintNoByGwangjuInMyPage(couponPrintNo){
+
+        if("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            goUrl('https://www.skstoa.com/member/login?forwardUrl='+window.location.href);  // TODO-241014  psk
+            return;
+        }
+
+        var appType = ""
+        if(!isApp()) {
+            appType = "0";
+        } else {
+            if(isIOS()){
+                appType = "2";
+            }else{
+                appType = "1";
+            }
+        }
+
+                        couponPrintNo = couponPrintNo.toUpperCase();
+
+        var form = {};
+        form['couponPrintNo'] 	= couponPrintNo;
+        form['custNo'] 			= "";
+        form['membGb'] 			= "";
+        form['appType'] 		= appType;
+
+        commonAjax("/mypage/multi-coupon-down-round", form, 'json', 'POST')
+                .done(function(data, textStatus, jqXHR){
+                    if(data.code === "200"){
+                        if (confirm('쿠폰 등록이 완료되었습니다.\n[마이페이지 > 쿠폰함]으로 이동하시겠습니까?')) {
+                            goUrl('/mypage/coupon')
+                            return false;
+                        }
+                    }else if(data.code === "401"){
+                        alert("세션이 만료되었습니다. \n로그인 페이지로 이동합니다.");
+                        goUrl('https://www.skstoa.com/member/login?forwardUrl='+window.location.href);
+                    }else if(data.code === "403"){
+                        alert("쿠폰 번호가 유효하지 않습니다.\n쿠폰 번호를 확인해주세요.");
+                    }else if(data.code === "404"){
+                        alert(data.message);
+                    }else if(data.code === "405"){
+                        alert("이미 사용된 쿠폰입니다.\n쿠폰 번호를 확인해주세요.");
+                    }else if(data.code === "406"){
+                        alert("쿠폰 등록 기간이 종료되어 쿠폰이 발급되지 않았습니다.\n등록 가능 기간을 확인해주세요!");
+                    }else if(data.code === "407"){
+                        alert("이미 등록된 쿠폰입니다.");
+                    }else if(data.code === "412"){
+                        alert("쿠폰 등록이 불가합니다.\n등록 가능 기간을 확인해주세요!");
+                    }else if(data.code === "420"){
+                        if (confirm('아이디당 발급 가능한 쿠폰 개수를 초과하여 쿠폰이 추가 발급되지 않습니다.\n발급된 쿠폰을 확인하시겠습니까?')) {
+                            goUrl('/mypage/coupon');
+                            return false;
+                        }
+                    }else if(data.code === "421"){
+                        alert("죄송합니다. 현재 쿠폰이 모두 소진되어 쿠폰 발급이 불가합니다.\n다음 이벤트를 기대해주세요!");
+                    }else if(data.code === "422"){
+                        alert("등록 가능한 시간이 아닙니다.");
+                    }else if(data.code === "418"){
+                        alert("본 행사 이벤트는 신규가입 고객 대상입니다.");
+                    }else if(data.code === "423"){
+                        alert("쿠폰번호 입력 10회 실패로 1분 간 쿠폰 등록이 불가합니다. 1분 뒤 다시 시도해주세요.");
+                    }else if(data.code === "424"){
+                        alert("광주은행 프로모션 쿠폰만 가능 합니다.");
+                    }else{
+                        alert("쿠폰 번호가 유효하지 않습니다.\n쿠폰 번호를 확인해주세요.");
+                    }
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    alert("쿠폰번호가 올바르지 않습니다. \n다시 확인 후 등록해주세요.");
+                });
+    }
+
+    var couponGwangjuCheck = 0;
+    function saveCouponPrintNoByGwangju(gwangjuId){
+
+        if("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            goUrl('https://www.skstoa.com/member/login?forwardUrl='+window.location.href);  // TODO-241014  psk
+            return;
+        }
+
+        let couponPrintNo = jQuery("input#"+ gwangjuId).val();
+        if( comUtil.isEmpty(couponPrintNo)){
+            alert("쿠폰번호를 입력하세요.");
+            return;
+        }
+        //중복 등록 제거
+        if(couponGwangjuCheck == 1){
+            return;
+        }
+        couponGwangjuCheck = 1;
+        var appType = "0"; // PC는 0으로 고정
+
+                        couponPrintNo = couponPrintNo.toUpperCase();
+
+        var form = {};
+        form['couponPrintNo'] 	= couponPrintNo;
+        form['custNo'] 			= "";
+        form['membGb'] 			= "";
+        form['appType'] 		= appType;
+        asyncAjax("/mypage/multi-coupon-down-round", form, 'json', 'POST')
+                .done(function(data, textStatus, jqXHR){
+                    console.log("GwangjuResponse : " + JSON.stringify(data));
+                    if(data.code == "200"){
+                        // data.couponSaveamtYn 적립금 여부
+                        if (confirm('쿠폰 등록이 완료되었습니다.\n[마이페이지 > 쿠폰함]으로 이동하시겠습니까?')) {
+                            couponGwangjuCheck = 0;
+                            goUrl('/mypage/coupon');  // TODO-241014  psk
+                            //window.location.href="/mypage/coupon";
+                            return false;
+                        }
+                    }else if(data.code == "401"){
+                        alert("세션이 만료되었습니다. \n로그인 페이지로 이동합니다.");
+                        goUrl('https://www.skstoa.com/member/login?forwardUrl='+window.location.href);  // TODO-241014  psk
+                        // window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+                    }else if(data.code == "403"){
+                        alert("쿠폰 번호가 유효하지 않습니다.\n쿠폰 번호를 확인해주세요.");
+                    }else if(data.code == "404"){
+                        alert(data.message);
+                    }else if(data.code == "405"){
+                        alert("이미 사용된 쿠폰입니다.\n쿠폰 번호를 확인해주세요.");
+                    }else if(data.code == "406"){
+                        alert("쿠폰 등록 기간이 종료되어 쿠폰이 발급되지 않았습니다.\n등록 가능 기간을 확인해주세요!");
+                    }else if(data.code == "407"){
+                        alert("이미 등록된 쿠폰입니다.");
+                    }else if(data.code == "412"){
+                        alert("쿠폰 등록이 불가합니다.\n등록 가능 기간을 확인해주세요!");
+                    }else if(data.code == "420"){
+                        if (confirm('아이디당 발급 가능한 쿠폰 개수를 초과하여 쿠폰이 추가 발급되지 않습니다.\n발급된 쿠폰을 확인하시겠습니까?')) {
+                            couponGwangjuCheck = 0;
+                            goUrl('/mypage/coupon');  // TODO-241014  psk
+                            //window.location.href="/mypage/coupon";
+                            return false;
+                        }
+                    }else if(data.code == "421"){
+                        alert("죄송합니다. 현재 쿠폰이 모두 소진되어 쿠폰 발급이 불가합니다.\n다음 이벤트를 기대해주세요!");
+                    }else if(data.code == "422"){
+                        alert("등록 가능한 시간이 아닙니다.");
+                    }else if(data.code == "418"){
+                        alert("본 행사 이벤트는 신규가입 고객 대상입니다.");
+                    }else if(data.code == "423"){
+                        alert("쿠폰번호 입력 10회 실패로 1분 간 쿠폰 등록이 불가합니다. 1분 뒤 다시 시도해주세요.");
+                    }else if(data.code == "424"){
+                        alert("광주은행 프로모션 쿠폰만 가능 합니다.");
+                    }else{
+                        alert("쿠폰 번호가 유효하지 않습니다.\n쿠폰 번호를 확인해주세요.");
+                    }
+                    couponGwangjuCheck = 0;
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    alert("쿠폰번호가 올바르지 않습니다. \n다시 확인 후 등록해주세요.");
+                    couponGwangjuCheck = 0;
+                });
+    }
+
+    // 쇼핑지원금 숄더아웃 여부 체크
+    function shoppingUsedCouponCheck(promoNo){
+        var returnValue = '';
+        var param = {};
+        param['promoNo'] = promoNo;
+        asyncAjax("/event/shopping/usedCouponCheck", param, 'json', 'GET', false)
+                .done(function(data, textStatus, jqXHR){
+                    // var supportBox = document.getElementById('supportBox');
+                    // supportBox.classList.add('on');
+                    if(comUtil.isNotEmpty(data.usedCpnYn)) {
+                        // 반복쿠폰 다운로드, 사용수량 마감
+                        returnValue = data.usedCpnYn;
+                    }
+                    else {
+                        returnValue = "-1";
+                    }
+
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    // alert("시스템 오류가 발생하였습니다.");
+                });
+        return returnValue
+    }
+
+
+    function eventReqByEventNo(eventNo) {
+        eventReqByEventNoInternal(eventNo, false);
+    }
+
+    function eventReqByEventNoWithDetail(eventNo) {
+        eventReqByEventNoInternal(eventNo, true);
+    }
+
+    var doubleClickCheck = 0;
+    function eventReqByEventNoInternal(eventNo, includeConditionDetail) {
+        doubleClickCheck = 1;
+
+        if(eventNo == undefined || eventNo == "") {
+            alert('현재 이벤트 신청이 불가합니다. \n 잠시만 기다려주세요!');
+        }
+
+        var param = {};
+        param['eventNo'] = eventNo;
+
+        if(doubleClickCheck == 0){
+            return false;
+        }
+
+        if("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+            return;
+        }
+
+        if(!isApp()) {
+            param['appYn'] = "0";
+        } else {
+            param['appYn'] = "1";
+        }
+
+        var requestUrl = includeConditionDetail
+                         ? "/plan/event/eventReqWithDetail"
+                         : "/plan/event/eventReq";
+
+        asyncAjax(requestUrl, param, 'json', 'POST')
+                .done(function(data, textStatus, jqXHR){
+                    if(data.code == "508"){
+                        alert("모바일앱에서 신청 가능합니다.");
+                        window.location.href="https://www.skstoa.com/plan/event/detail/2019071930";
+                    }else if(data.code == "511"){
+                        doubleClickCheck = 0;
+                        alert("신청인원이 마감되었습니다.");
+                    }else if(data.code == "513"){
+                        alert("해당 이벤트는 본인인증이 완료된 회원만 신청 가능합니다.\n본인인증을 진행하시겠습니까?");
+                        if(confirm('최초 1회 휴대폰 본인인증을 시행하며 \n인증 정보는 SK스토아 회원정보에 저장됩니다.\n\n본인인증 완료 후 신규가입쿠폰이 자동 다운로드됩니다.')){
+                            authVerify();
+                        }
+                    }else if(data.code == "512"){
+                        doubleClickCheck = 0;
+                            if (includeConditionDetail) {
+                                alert(data.message || "신청 조건을 만족하지 못하였습니다.");
+                            } else {
+                                alert("신청 조건을 만족하지 못하였습니다.\n(*신청 조건은 하단의 유의사항을 참고하세요)");
+                            }
+                    }else if(data.code == "514"){
+                        doubleClickCheck = 0;
+                        alert(data.message);
+                    }else if(data.status == "00"){
+                        doubleClickCheck = 0;
+                        alert("신청되었습니다.");
+                    }else if(data.status == "30"){
+                        doubleClickCheck = 0;
+                        alert("이미 참여한 이벤트입니다.");
+                    }else if(data.status == "99"){
+                        doubleClickCheck = 0;
+                        alert("신청 기간이 아닙니다.");
+                    }
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    alert("잠시 후에 다시 이용해주세요.");
+                    if (isApp()) {
+                        if( textStatus == "timeout" ) {
+                            try {
+                                //window.skstoaapp.appClose();
+                            }catch(e){}
+                        }
+                    }
+                });
+    }
+
+    // 행사대상금액보기
+    function viewMyEventDetail(eventNo) {
+
+        var param = {};
+        param['eventNo'] = eventNo;
+
+        if("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+            return;
+        }
+
+        commonAjax("/mypage/checkMyEventDetail", param, 'json', 'POST')
+                .done(function(data, textStatus, jqXHR) {
+                    if(data.result == "200") {
+                        window.location.href = "/mypage/myEventDetail/" + eventNo;
+                        return;
+                    } if(data.result == "401") {
+                        if(confirm('로그인이 필요합니다. 로그인 화면으로 이동하시겠습니까?')) {
+                            window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+                        }
+                    } else if(data.result == "402") {
+                        alert("해당 이벤트 신청 내역이 없습니다.");
+                    } else if(data.result == "403") {
+                        alert("이벤트에 해당하는 주문 내역이 없습니다.");
+                    } else if(data.result == "404") {
+                        alert("이벤트 정보를 찾을 수 없습니다.");
+                    }
+                })
+                .fail(function(jqXHR, textStatus, errorThrown) {
+                    alert("잠시 후에 다시 이용해주세요.");
+                    if (isApp()) {
+                        if( textStatus == "timeout" ) {
+                            try {
+                                //window.skstoaapp.appClose();
+                            }catch(e){}
+                        }
+                    }
+                });
+    };
+
+    function selectEventCampaign(campaignNo, campaignType){
+        var param = new Object();
+        param['campaignNo'] = campaignNo;
+        param['campaignType'] = campaignType;
+        let result = {};
+        result["loginYn"] = "Y";
+        asyncAjax("/event/selectEventCampaign", param, 'json', 'GET')
+                .done(function(data, textStatus, jqXHR){
+                    if(data.code == "200") {
+                        result["agreeYn"] = data.agreeYn;
+                        if(data.campaignName) {
+                            result["campaignName"] = data.campaignName;
+                        }
+                        else {
+                            result["campaignName"] = "해당 이벤트";
+                        }
+                    }
+                    else if(data.code == "401") {
+                        result["loginYn"] = "N";
+                    }
+                    else {
+                        result["agreeYn"] = "0";
+                        result["campaignName"] = "해당 이벤트";
+                    }
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    result["agreeYn"] = "0";
+                    result["campaignName"] = "해당 이벤트";
+                });
+        return result;
+    }
+
+    function alertEventCampaign(campaignNo, campaignType, agreeYn, callbackFunc) {
+
+        var campaignData = selectEventCampaign(campaignNo, campaignType);
+
+        if(campaignData.loginYn == "N") {
+            alert("로그인 페이지로 이동합니다.");
+            window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+            return;
+        }
+        else {
+            //알림 중지
+            if(campaignData.agreeYn == "1" && agreeYn == "0") {
+                $("#campaignPopUp > .popup_event__content > .content .text").html(campaignData.campaignName + ' 알림을 그만 받으시겠습니까?');
+                $("#campaignPopUp > .btn_wrap").html('<button type="button" class="btn" onclick="layerCampaignClosePopup(this);">닫기</button><button type="button" class="btn" onclick="insertEventCampaign(`'+campaignNo+'`,`'+campaignType+'`,`'+agreeYn+'`,`'+campaignData.campaignName+'` ,`'+callbackFunc+'`)">그만 받기</button>');
+            }
+            else {
+                $("#campaignPopUp > .popup_event__content > .content .text").html(campaignData.campaignName + ' 알림은 앱 푸시로 보내드리고 있어요. \n앱에서 알림신청하고 고객님들 위한 혜택을 놓치지 마세요!');
+                $("#campaignPopUp > .btn_wrap").html('<button type="button" class="btn" onclick="layerCampaignClosePopup(this);">닫기</button><button type="button" class="btn" onclick="goUrl(`https://www.skstoa.com/plan/event/detail/2019071930`)">앱에서 확인하기</button>');
+            }
+        }
+        layerCampaignOpen('campaignPopUp');
+    }
+
+    function insertEventCampaign(campaignNo, campaignType, agreeYn, campaignName, callbackFunc) {
+
+        var param = new Object();
+        param['campaignNo'] = campaignNo;
+        param['campaignType'] = campaignType;
+        param['agreeYn'] = agreeYn;
+        var result = "";
+
+        commonAjax("/event/insertEventCampaign", param, 'json', 'POST')
+                .done(function(data, textStatus, jqXHR){
+                    if(data.code == "200"){
+                        //신청 완료
+                        if(agreeYn == "1") {
+                            alert(campaignName + " 알림 신청이\n완료되었습니다.");
+                            layerCampaignClosePopup("#campaignPopUp");
+                        }
+                        //신청 취소
+                        else {
+                            alert(campaignName + " 알림 취소가\n완료되었습니다.");
+                            layerCampaignClosePopup("#campaignPopUp");
+                        }
+                        if(callbackFunc) {
+                            eval(callbackFunc + "()");
+                        }
+                    }else if(data.code == "401"){
+                        window.location.href="https://www.skstoa.com/member/login?forwardUrl="+window.location.href;
+                        return;
+                    }
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    alert("잠시 후에 다시 이용해주세요.");
+                    if (isApp()) {
+                        if( textStatus == "timeout" ) {
+                            try {
+                                //window.skstoaapp.appClose();
+                            }catch(e){}
+                        }
+                    }
+                });
+        return result;
+    }
+
+    function layerCampaignOpen(el) {
+        const layerId = $("#" + el );
+        layerId.closest('.popup_wrap').show();
+        layerId.closest('.popup_wrap').css({'z-index' : 20002});
+    }
+
+    function layerCampaignClosePopup(el) {
+        $(el).closest('.popup_wrap').hide();
+    }
+
+    function getEventOrderDateCnt(eventPromoNo) {
+        if (eventPromoNo == null || String(eventPromoNo).trim() === '') {
+            alert('이벤트 프로모션 번호가 없습니다.');
+            return $.Deferred().resolve(null).promise();
+        }
+
+        var param = {
+            eventPromoNo: eventPromoNo
+        };
+
+        return commonAjax("/event/getEventOrderDateCnt", param, 'json', 'POST')
+                .then(function (data) {
+                    if (data.code == "200") {
+                        return data.orderDateCnt;
+                    }
+                    return null;
+                }, function (jqXHR, textStatus, errorThrown) {
+                    if (isApp()) {
+                        if (textStatus == "timeout") {
+                            try {
+                                //window.skstoaapp.appClose();
+                            } catch (e) {}
+                        }
+                    }
+
+                    return null;
+                });
+    }
+
+    //출석체크를 활용한 룰렛 이벤트 함수 (Promise 반환형)
+    //
+    //  성공 resolve({
+    //      reason    : 'SUCCESS',
+    //      seq       : '001',        // BENEFIT_SEQ — 룰렛이 멈출 칸
+    //      img       : '...' | null, // 당첨 이미지 (미등록이면 null)
+    //      msg       : '...',        // 서버 메시지 (표시는 호출부 판단)
+    //      showPopup : fn | null,    // 이미지가 있을 때만 함수, 없으면 null
+    //      raw       : data
+    //  })
+    //
+    //  실패 reject({ reason, msg })
+    //      reason: 'ALREADY' | 'NEED_LOGIN' | 'NO_LOGIN' | 'DENIED' | 'NO_SEQ' | 'FAIL' | 'SYSTEM'
+    //
+    //  ※ 이미지가 없어도(NO_IMG) 당첨은 이미 확정된 상태이므로 성공으로 넘깁니다.
+    //     이걸 실패로 처리하면 "적립은 됐는데 룰렛은 실패" 가 됩니다.
+    //  ※ alert / e_popup 은 호출부에서 처리합니다.
+    //     룰렛이 도는 중 alert 은 메인 스레드를 막아 화면을 얼립니다.
+    function rouletteAttend(attendCode){
+
+        var dfd = jQuery.Deferred();
+
+        if("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            goUrl('https://www.skstoa.com/member/login?forwardUrl='+window.location.href);
+            return dfd.reject({ reason:"NO_LOGIN" }).promise();
+        }
+
+        commonAjax("/event/rouletteAttend?attendCode="+attendCode, '', 'json', 'GET')
+                .done(function(data, textStatus, jqXHR){
+
+                    if(data.code == "200"){
+
+                        if(data.status == "SUCCESS") {
+
+                            if(data.benefitSeq != null && data.benefitSeq != ""){
+
+                                var hasImg = (data.benefitImg != null && data.benefitImg != "");
+
+                                dfd.resolve({
+                                    reason : "SUCCESS",
+                                    seq    : String(data.benefitSeq),   // 문자열 고정 (숫자로 오면 칸이 밀립니다)
+                                    img    : hasImg ? data.benefitImg : null,
+                                    msg    : data.msg,
+                                    raw    : data,
+                                    // 룰렛이 멈춘 뒤에 호출하도록 함수만 넘김. 이미지 없으면 null
+                                    showPopup : hasImg ? function(){
+                                        jQuery(".e_popup").find("img")
+                                                .attr("src", "https://imagecdn.skstoa.com" + data.benefitImg);
+                                        e_popup('', '#e_popup');
+                                    } : null
+                                });
+
+                            } else {
+                                dfd.reject({ reason:"NO_SEQ", msg:"다시 시도해주세요." });
+                            }
+                        }
+                        else if(data.status == "ALREADY") {
+                            dfd.reject({ reason:"ALREADY", msg:"오늘은 이벤트 참여를 완료하였습니다." });
+                        }
+                        else {
+                            dfd.reject({ reason:"FAIL", msg:"잠시 후 다시 시도해주세요." });
+                        }
+
+                    } else if(data.code == "402" || data.code == "403"){
+                        dfd.reject({ reason:"DENIED", msg:data.message });
+
+                    } else if(data.code == "401"){
+                        dfd.reject({ reason:"NEED_LOGIN" });
+
+                    } else {
+                        dfd.reject({ reason:"FAIL", msg:"잠시 후 다시 시도해주세요." });
+                    }
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    dfd.reject({ reason:"SYSTEM", msg:"시스템 오류가 발생하였습니다." });
+                });
+
+        return dfd.promise();
+    }
+
+    function rouletteAttendHistory(attendCode){
+
+        var dfd = jQuery.Deferred();
+
+        if("" == "") {
+            alert("로그인 페이지로 이동합니다.");
+            goUrl('https://www.skstoa.com/member/login?forwardUrl='+window.location.href);
+            return dfd.reject({ reason:"NO_LOGIN" }).promise();
+        }
+
+        commonAjax("/event/rouletteAttendHistory?attendCode="+attendCode, '', 'json', 'GET')
+                .done(function(data, textStatus, jqXHR){
+                    if(data.code == "200"){
+                        dfd.resolve({ reason:"SUCCESS", msg:data.message, data:data.data});
+                    } else if(data.code == "402" || data.code == "403"){
+                        dfd.reject({ reason:"DENIED", msg:data.message });
+                    } else if(data.code == "401"){
+                        dfd.reject({ reason:"NEED_LOGIN", msg:data.message });
+                    } else {
+                        dfd.reject({ reason:"FAIL", msg:"잠시 후 다시 시도해주세요." });
+                    }
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    dfd.reject({ reason:"SYSTEM", msg:"시스템 오류가 발생하였습니다." });
+                });
+
+        return dfd.promise();
+    }
+
+</script><script type="text/javascript">
+
+jQuery(function() { 
+	
+    var timer  = $('.time').eq(1);
+    if(timer != undefined) {
+        var endDate = new Date(timer.attr('endDate'));
+        var curDate = new Date();
+        var leftTime = (endDate - curDate) / 1000;
+        timer.attr('leftTime', leftTime);
+    }
+
+    jQuery('#setting').hide();
+    jQuery('.settingWrap > li').addClass('web');
+    jQuery('.footer_actionbar').addClass('web');
+
+    // 액션바 정보 불러오기
+    selectActionData(1, true);
+    
+    // 장바구니 팝업
+    jQuery('.h_cart_btn').on('click', function(e) {
+        var path = location.pathname+location.hash;
+        if("" == "") {
+           checkLogin(path);
+           return;
+        }
+        goUrl('https://www.skstoa.com/cart/cartdblist');
+        
+    });
+
+    $("[class^='bxslider']").css("visibility", "visible");
+    
+	
+	var sslUrl = document.URL
+	if ((window.location.protocol == "http:" && window.location.host == "stage-pc.skstoa.com") || (window.location.protocol == "http:" && window.location.host == "www.skstoa.com") || (window.location.protocol == "http:" && window.location.host == "stage2-pc.skstoa.com")) {
+		var urlPath = window.location.pathname;
+		if(urlPath.indexOf("/mypage") > -1 || urlPath.indexOf("/member") > -1 || urlPath.indexOf("/customer") > -1 || urlPath.indexOf("/category/goods-list") > -1 || urlPath.indexOf("/shoppingLive") > -1) {
+			sslUrl = sslUrl.replace("http:", "https:");
+			location.replace(sslUrl);
+		}
+	}else{
+		if(window.location.host == "skstoa.com"){
+			var urlPath = window.location.pathname;
+			if(urlPath.indexOf("/mypage") > -1 || urlPath.indexOf("/member") > -1 || urlPath.indexOf("/customer") > -1 || urlPath.indexOf("/category/goods-list") > -1 || urlPath.indexOf("/shoppingLive") > -1) {
+				sslUrl = sslUrl.replace("http:", "https:");
+			}
+			sslUrl = sslUrl.replace("skstoa.com", "www.skstoa.com");
+			location.replace(sslUrl);
+		}
+	}
+});
+
+
+
+function closeBanner(){
+    var urlPath = window.location.pathname + window.location.search;
+    if(jQuery('#top_ad_area').css('display') == "block"){
+        jQuery("#top_ad_area").css('display','none');
+    }
+    setCookieBanner("app_banner","done",1);
+}
+
+function setCookieBanner(c_name,value,exdays) {
+    var exdate=new Date();
+    exdate.setDate(exdate.getDate() + exdays);
+    var c_value=escape(value) + ((exdays==null) ? "" : "; path=/;");
+    document.cookie=c_name + "=" + c_value;
+}
+//쿠키 조회
+function getCookieBanner(c_name) {
+    var i,x,y,cookies=document.cookie.split(";");
+    for (i=0;i<cookies.length;i++) {
+        x=cookies[i].substr(0,cookies[i].indexOf("="));
+        y=cookies[i].substr(cookies[i].indexOf("=")+1);
+        x=x.replace(/^\s+|\s+$/g,"");
+        if (x==c_name) {
+            return unescape(y);
+        }
+    }
+}
+function retrieveTopBanner(){
+    var chk = 0;
+    // 홈쇼핑모아 인입 시 앱다운로드 배너 미노출 처리 20181017 yjjang
+    if(jQuery('#top_ad_area').find('img').length > 0 || "" == "EP01" || "" == "EP03"){
+        return false;
+    }
+     commonAjax("/display/category-banner/90000008", '', "json", "GET")
+     .done(function(data, textStatus, jqXHR){
+          if(data.code ="200"){
+              if(data.areaBanner.banner_7100039 != undefined){
+                var html = makeTopBannerList(data.areaBanner.banner_7100039);
+                var text = html.join('');
+                jQuery("#top_ad_area").append(text);
+                chk = 1;
+                // if(isApp()) {
+                //  jQuery("#top_ad_area").css('display','none');
+                // } else {
+                    var cookie = getCookieBanner("app_banner");
+                    var urlPath = window.location.pathname + window.location.search;
+                    if(urlPath.indexOf('/easy-') > -1) {
+                    }
+                    if(cookie != "done") {
+                        jQuery("#top_ad_area").css('display','block');
+                    } else {
+                        jQuery("#top_ad_area").css('display','none');
+                    }
+                //}
+              }
+          }
+        });
+    return chk;
+}
+
+function makeTopBannerList(data) {
+    var html = [];
+    var a = jQuery(window).width();
+    if( data != undefined){
+        jQuery.each(data, function(idx, obj){
+            if(obj.linkUrl == null){
+                obj.linkUrl = "javascript:;"
+            }
+            html.push("<a href=\"javascript: clickBannerForPa('"+obj.linkUrl+"')\"><img src=\""+obj.imagePath+"\" alt=\"\"></a>");
+            html.push("<a href=\"javascript:;\" class=\"close\" onclick=\"javascript: closeBanner();\"></a>");
+        });
+    }
+    return html;
+}
+
+function clickBannerForPa(link){
+    
+    try{
+        _paq.push(['trackEvent', 'click', 'top_banner']);
+    }catch(e){}
+    
+    location.href = link;
+}
+
+// 2016-04-08 input box 클릭 시 placeholder 글씨 안보이게 변경
+jQuery('.placeholder_focus').focus(function() {
+    $(this).data('placeholder', $(this).attr('placeholder')).attr('placeholder','');
+    }).blur(function() {
+    $(this).attr('placeholder', $(this).data('placeholder'));
+});
+
+function searchGoUrl() {
+    if(isIOSWeb()) {
+        ui_search.hideSearchBar();
+    }
+}
+
+function ctgrGoUrl() {
+    jQuery('.btn_menu_category_close').click();
+}
+
+function historyGoUrl() {
+    jQuery('.btn_history_close').click();
+}
+
+function isIOSWeb(){
+    var mobileKeyWords = new Array('iPhone', 'iPod','iPad');
+    var iosYn = 0;
+    for (var i = 0 ; i < mobileKeyWords.length ; i++){
+        //모바일 디바이스로 접속일때
+        if (navigator.userAgent.match(mobileKeyWords[i]) != null){
+            iosYn = 1;
+        }
+    }
+    return iosYn;
+}
+
+function showAppPop() {
+    jQuery('#appNotice').show();
+}
+
+function policyWindowClose() {
+    //if(isApp()) {
+    //    window.history.back();
+    //} else {
+        windowClose();
+    //}
+}
+
+function isNullOrBlack(str){
+    if(str == null || str == ""){
+        return undefined;
+    }
+    
+    return str;
+}
+
+var __actionDataInFlight = null;
+var __actionDataCache = null;
+var __actionDataGtmPushed = false;
+var __actionDataGtmPending = false;
+var __actionDataSeq = 0;
+
+function applyActionData(data, gtmFlag) {
+    if (!data) {
+        return;
+    }
+    if(!("" == "")) {
+        if(data.code == "200") {
+            if(((gtmFlag != undefined && gtmFlag == '1') || __actionDataGtmPending) && !__actionDataGtmPushed){
+                __actionDataGtmPushed = true;
+                __actionDataGtmPending = false;
+                var custDetail = data.custDetail;
+                if(custDetail != null){
+                    window.dataLayer = window.dataLayer || [];
+                    dataLayer.push({
+                        'event' : 'loginComplete',
+                        'dimension4': isNullOrBlack(data.loginSort), // 로그인 유형
+                        'dimension6': isNullOrBlack(custDetail.sex), // 성별
+                        'dimension7': isNullOrBlack(custDetail.ageS), // 회원 나이+성별
+                        'dimension8': isNullOrBlack(custDetail.membGb), // 회원 등급
+                        'dimension10': isNullOrBlack(custDetail.smsYn), // 마케팅 수신동의
+                        'dimension11': isNullOrBlack(custDetail.custFavorYn), // 고객 혜택을 위한 개인정보 수집 이용동의
+                        'dimension12': isNullOrBlack(custDetail.firstOrderDate), // 최초 구매일
+                        'dimension13': isNullOrBlack(custDetail.snsTypeGb), // 회원가입 유형
+                        'dimension14': isNullOrBlack(custDetail.emYn), // 구성원 유무
+                        'dimension16': isNullOrBlack(custDetail.joinDate), // 회원가입일
+                        'dimension17': isNullOrBlack(custDetail.lastOrderDate), // 최근구매일
+                        'dimension18': isNullOrBlack(custDetail.preferCategory), // 고객 선호 카테고리 (가장 많이 구매한 상품의 카테고리)
+                        'user_loginType': isNullOrBlack(data.loginSort)
+                    });
+                }
+            }
+
+            jQuery("#usable_saveamt1").html(comUtil.setComma(data.USABLE_SAVEAMT));
+            jQuery("#coupon_cnt1").html(comUtil.setComma(data.COUPON_CNT));
+            jQuery("#order_total").html(comUtil.setComma(data.ORDER_TOTAL));
+            jQuery("#expire_usable_saveamt").html(comUtil.setComma(data.EXPIRE_USABLE_SAVEAMT));
+            jQuery("#expire_coupon_cnt").html(comUtil.setComma(data.EXPIRE_COUPON_CNT));
+            jQuery("#order_flag80").html(comUtil.setComma(data.ORDER_FLAG80));
+            if(Number(data.CART_DB_CNT) > 0){
+                jQuery("#popupBasketCnt").html(comUtil.setComma(Number(data.CART_DB_CNT)));
+                jQuery("#popupBasketCnt").show();
+                jQuery("#cartCnt").show();
+                jQuery("#cartCnt").html(comUtil.setComma(Number(data.CART_DB_CNT)));
+            } else {
+                jQuery("#popupBasketCnt").hide();
+                jQuery("#cartCnt").hide();
+            }
+            if(data.ORDER_TOTAL && Number(data.ORDER_TOTAL) > 0){
+                jQuery("#action_order").html(comUtil.setComma(data.ORDER_TOTAL));
+                jQuery("#action_order").show();
+            } else {
+                jQuery("#action_order").hide();
+            }
+            if(data.PUSH_STATUS != "" && data.PUSH_STATUS == 0) {
+                jQuery("#action_push_status").addClass('new');
+            }
+
+            if(Number(data.WISH_CNT) > 0) {
+                jQuery("#wishCnt").show();
+                jQuery("#wishCnt").html(comUtil.setComma(Number(data.WISH_CNT)));
+            } else {
+                jQuery("#wishCnt").hide();
+            }
+        } else if(data.code == "401") {
+            $(".action_cnt").hide();
+        }
+    } else {
+        $(".action_cnt").hide();
+        if(data.code == "200") {
+            if(Number(data.cartCnt) > 0){
+                jQuery("#popupBasketCnt").html(comUtil.setComma(Number(data.cartCnt)));
+                jQuery("#popupBasketCnt").show();
+                jQuery("#cartCnt").show();
+                jQuery("#cartCnt").html(comUtil.setComma(Number(data.cartCnt)));
+            } else {
+                jQuery("#popupBasketCnt").hide();
+                jQuery("#cartCnt").hide();
+            }
+        }
+    }
+}
+
+function selectActionData(gtmFlag, reuseCached) {
+    var isLoggedIn = !("" == "");
+    if (gtmFlag != undefined && gtmFlag == '1' && !__actionDataGtmPushed) {
+        __actionDataGtmPending = true;
+    }
+    if (reuseCached === true) {
+        if (__actionDataCache !== null) {
+            applyActionData(__actionDataCache, gtmFlag);
+            return;
+        }
+        if (__actionDataInFlight !== null) {
+            var joinSeq = __actionDataSeq;
+            __actionDataInFlight.done(function(data) {
+                if (joinSeq !== __actionDataSeq) {
+                    return;
+                }
+                applyActionData(data, gtmFlag);
+            });
+            return;
+        }
+    } else {
+        __actionDataCache = null;
+        __actionDataInFlight = null;
+    }
+
+    if (!isLoggedIn) {
+        $(".action_cnt").hide();
+    }
+    var reqSeq = ++__actionDataSeq;
+    var targetUrl = isLoggedIn ? "/member/menu-info" : "/cart/nonmember-cart-count";
+    var req = commonAjax(targetUrl, null, "json", "GET", false);
+    __actionDataInFlight = req;
+    req.done(function(data, textStatus, jqXHR) {
+        if (reqSeq !== __actionDataSeq) {
+            return;
+        }
+        if (data && data.code == "200") {
+            __actionDataCache = data;
+        }
+        applyActionData(data, gtmFlag);
+    }).always(function() {
+        if (__actionDataInFlight === req) {
+            __actionDataInFlight = null;
+        }
+    });
+}
+
+
+
+// DEBUG 여부를 확인하기 위한 설정.
+var _debug = true;
+//window.addEventListener('load', function(){window.scrollTo(0,1);});
+
+var version = new Date().getTime() / 1000;
+
+var ie = (function(){
+    var undef, 
+    v = 3,
+    div = document.createElement('div'),
+    all = div.getElementsByTagName('i');
+    while(
+        div.innerHTML = '<!--[if gt IE ' + (++v) + ']><i></i><![endif]-->',
+        all[0]
+    ); 
+    return v > 4 ? v : undef;
+}());
+
+$LAB
+.queueScript("/resources/js/mypage/jquery.number.min.js")
+.queueScript("/resources/js/comUtil.js?"+version)
+
+
+var commonAjax = function(target_url, target_data, target_dataType, target_method, globalAttr) {
+    
+    if(globalAttr != false){
+        globalAttr = true ;
+    }
+    
+    return jQuery.ajax({
+        url : target_url,
+        type : target_method,
+        data : target_data,
+        dataType : target_dataType,
+        timeout : 10000,
+        global : globalAttr
+    });
+};
+
+var commonAjaxByTimeout = function(target_url, target_data, target_dataType, target_method, timeout) {
+    return jQuery.ajax({
+        url : target_url,
+        type : target_method,
+        data : target_data,
+        dataType : target_dataType,
+        timeout : timeout || 10000,
+        beforeSend: function(xhr) {
+            if(jQuery("#loading-kakao").length > 0){
+                jQuery("#loading-kakao").show();
+            }
+        }
+    });
+};
+
+var commonJsonAjax = function(target_url, target_data, target_dataType, target_method, globalAttr) {
+
+    if(globalAttr != false){
+        globalAttr = true ;
+    }
+
+        return jQuery.ajax({
+            url : target_url,
+            type : target_method,
+            cache:false,
+            timeout : 10000, 
+            contentType : "application/json;charset=UTF-8",
+            dataType : target_dataType,
+            data: JSON.stringify(target_data),
+            global : globalAttr
+        });
+
+};
+
+var asyncAjax = function(target_url, target_data, target_dataType, target_method, globalAttr) {
+    
+    if(globalAttr != false){
+        globalAttr = true ;
+    }
+    
+    return jQuery.ajax({
+        url : target_url,
+        type : target_method,
+        data : target_data,
+        async: false,
+        dataType : target_dataType,
+        cache:false,
+        timeout : 30000, 
+        contentType : "application/x-www-form-urlencoded;charset=UTF-8",
+        global : globalAttr
+    });
+}
+
+var asyncJsonAjax = function(target_url, target_data, target_dataType, target_method, globalAttr) {
+    
+    if(globalAttr != false){
+        globalAttr = true ;
+    }
+    
+
+    return jQuery.ajax({
+        url : target_url,
+        type : target_method,
+        cache:false,
+        timeout : 20000, 
+        contentType : "application/json;charset=UTF-8",
+        dataType : target_dataType,
+        data: JSON.stringify(target_data),
+        async: false,
+        global : globalAttr
+    });
+}
+
+// 로그인을 체크한다.
+function checkLogin(forwardUrl) {
+    if (confirm('로그인 후 이용 가능합니다.\n로그인페이지로 이동하시겠습니까?')) {
+        if (comUtil.isEmpty(forwardUrl)) {
+            window.location.href = 'https://www.skstoa.com/member/login';
+        }
+        else {
+            window.location.href = 'https://www.skstoa.com/member/login?forwardUrl=' + encodeURIComponent(forwardUrl);
+        }
+    }
+}
+
+// 로그인을 체크한다.
+function login() {
+    window.location.replace('https://www.skstoa.com/member/login');
+    //window.location.replace("/html/index.html#!/login");
+}
+
+// function logout() {
+//    if (confirm('로그아웃 하시겠습니까?')) {
+//        ctgrGoUrl();
+//        window.location.replace("/member/logout");
+//    }
+// }
+
+function goCustMain() {
+    window.location.href = "https://www.skstoa.com/customer/main";
+}
+
+
+function goTop(){
+    window.scrollTo(0,1);
+}
+
+function isIOS(){
+    return /iP(hone|od|ad)/.test(navigator.userAgent);
+}
+function isAndroid(){
+    return /(Android)/.test(navigator.userAgent);
+}
+
+function goAppUpdate(){
+    /*
+    if( isApp() ) {
+        if( isIOS() ){
+            location.href = "https://itunes.apple.com/kr/app/b%EC%87%BC%ED%95%91-b-shopping/id1129146609?l=en&mt=8";
+        } else { 
+            location.href = "market://details?id=sk.com.shopping";
+        }
+    }
+    */
+}
+
+
+
+function isOldApp(){
+    return /(bshoppingapp)/.test(navigator.userAgent);
+}
+
+function goOldAppUpdate(){
+    if( isOldApp() ) {
+        if( isIOS() ){
+            location.href = "https://itunes.apple.com/kr/app/b%EC%87%BC%ED%95%91-b-shopping/id1129146609?l=en&mt=8";
+        } else { 
+            location.href = "market://details?id=sk.com.shopping";
+        }
+    }
+}
+
+
+function playVideo(_url, playerIdx, goodsCode, goodsName, live, size){
+    var movieUrl = _url;
+    
+    if(!confirm('실시간 방송을 시청하시려면, 3G/4G/5G 환경에서는 사용자 요금에 따라 요금이 부가될 수 있습니다. 시청하시겠습니까?')){
+        return false;
+    }
+    if(_url != ""){
+
+           window.location = movieUrl;
+        //}
+    }else{
+        alert('동영상이 존재하지 않습니다.');
+    }
+}
+
+function setupVideo(type, playerIdx) 
+{
+    var r = 1;
+    var heightP = 0;
+    
+    // 임시
+    //if (isIOS() && !isApp()) return;
+    
+    if (!isIOS()) {
+        r = window.devicePixelRatio;
+    }
+    
+    if(type == "view"){
+      if(isIOS()) {
+          heightP = 87;
+      } else {
+          heightP = 82;
+      }
+        
+    }
+    
+    var setupParams = {
+        "default" : {
+            "pmode" : {
+                "x" :  "p",
+                "y" :  "p",
+                "w" :  "p",
+                "h" :  "p"
+            },
+            "position" : {
+                "x" :  "0",
+                "y" :  "0",
+                "w" :  "1.0",
+                "h" :  "0"
+            },
+            "limit" : {
+                "l" :  "0",
+                "r" :  "1.0",
+                "t" :  "0",
+                "b" :  "1.0"
+            },
+            "mmode" : "true",
+            "dmode" : "zoom",
+            "menu" : {
+                "top" : "true",
+                "middle" : "false",
+                "bottom" : "true",
+                "custom" : "false"
+            }
+        },
+        "zoom" : {
+            "pmode" : {
+                "x" :  "r",
+                "y" :  "r",
+                "w" :  "r",
+                "h" :  "r"
+            },
+            "position" : {
+                "x" :  "0.05",
+                "y" :  "0.12",
+                "w" :  "0.4",
+                "h" :  "0"
+            },
+            "rarea" : {
+                "l" :  "0",
+                "r" :  "1.0",
+                "t" :  "0",
+                "b" :  "0.5"
+            },
+            "mmode" : "false",
+            "dmode" : "zoom",
+            "dtype" : "down",
+            "menu" : {
+                "top" : "true",
+                "middle" : "true",
+                "bottom" : "true",
+                "custom" : "true"
+            }
+        },
+        "full" : {
+            "status" : "true",
+            "mmode" : "true",
+            "menu" : {
+                "top" : "false",
+                "middle" : "true",
+                "bottom" : "true",
+                "custom" : "true"
+            }
+        },
+        "scroll" : {
+            "attach" : "true",
+            "limit" : {
+                "l" :  "0",
+                "r" :  "1.0",
+                "t" :  "0",
+                "b" :  "1.0"
+            },
+           "position" : {
+               "x" :  "0",
+               "y" :  String(Math.floor((jQuery('#tvPlayer'+playerIdx).offset().top + heightP) * r))
+           }
+        }
+    };
+    
+    window.location = "netplay://setupVideo?q=" + JSON.stringify(setupParams);
+}
+
+function sendPlayerViewStatus(status)
+{
+    var deem = jQuery('.deem_white');
+    
+    if(deem.length > 0){
+        if(status == "zoom" || status == "hide"){
+            deem.hide();
+        }
+        else{
+            deem.show();
+        }
+    }
+}
+
+// 페이지 App ActionBar 기본 노출 여부
+function appActionVarDisplayYn(){
+    var checkUrlWords = new Array('/display/goods/', '/order/purchase/','/mypage/myPage','/member/login','/member/nm-order/exist-member','/member/find-id','/member/find-pw','/member/chagne-pw-regular','/member/nm-order','/member/join','/common/terms?win=pop','/common/policy/1','/common/policy/2','/common/policy/3');
+    var defaultDisplayYn = 1;
+    var urlPath = window.location.pathname + window.location.search;
+    for (var i = 0 ; i < checkUrlWords.length ; i++){
+        if (urlPath.match(checkUrlWords[i]) != null){
+            defaultDisplayYn = 0;
+        }
+    }
+    return defaultDisplayYn;
+}
+// App 동영상 닫기
+function appCloseVideo(){
+    /*
+    if (isApp()) { 
+        try{
+            if(isIOS()){
+                location.href = "skstoaapp://closeVideo";
+            }else{
+                window.skstoaapp.closeVideo();
+            }
+        }catch(e){}
+    }
+    */
+}
+
+// 상품 찜하기
+function goWish(goodsCode, ele) {
+    
+    //var path = location.pathname + location.search;
+    var path = encodeURIComponent(window.location.href.split(window.location.host)[1]);
+    var urlPath = window.location.pathname;
+    if("" == "") {
+        checkLogin(path);
+        return;
+    }
+
+    // 이미 찜한 경우 - 찜삭제
+    if(jQuery(ele).hasClass('on')) {
+        var param = {};
+        param['goodsCode'] = goodsCode;
+    
+        asyncAjax("/mypage/wish-delete", param, 'json', 'POST',false)
+        .done(function(data, textStatus, jqXHR){
+            if("200" == data.code) {
+                jQuery('.list_' + goodsCode).removeClass('on');
+				if(jQuery(ele).hasClass('ga-event')){
+                	jQuery(ele).attr('ga-action', '관심상품>찜하기');
+				}
+                // 검색엔진 사용시 변경된 찜상품확인을 위함
+                if(urlPath.indexOf('/category/goods-list') > -1 || urlPath.indexOf('/display/brand') > -1 
+                    || urlPath.indexOf('goods-search/page/search') > -1 || urlPath.indexOf('/cart/cartdblist') > -1 
+                    || urlPath.indexOf("/display/goods/") > -1 || urlPath.indexOf("/mypage/coupon") > -1 )  {
+                    goodsWishList = data.user.goodsWishList;
+                }
+                
+                selectActionData();
+            } else {
+                if("401" == data.code) {
+                    checkLogin(path);
+                } else {
+                    alert(data.message);
+                    if("410" == data.code) {
+                        jQuery('.list_' + goodsCode).removeClass('on');
+						if(jQuery(ele).hasClass('ga-event')){
+                        	jQuery(ele).attr('ga-action', '관심상품>찜하기');
+						}
+                        // 검색엔진 사용시 변경된 찜상품확인을 위함
+                        if(urlPath.indexOf('/category/goods-list') > -1 || urlPath.indexOf('/display/brand') > -1 
+                            || urlPath.indexOf('goods-search/page/search') > -1 || urlPath.indexOf('/cart/cartdblist') > -1
+                            || urlPath.indexOf("/display/goods/") > -1  || urlPath.indexOf("/mypage/coupon") > -1 ) {
+                            goodsWishList = data.user.goodsWishList;
+                        }
+                    }
+                }
+            }
+        })
+        .fail(function(jqXHR, textStatus, errorThrown){
+            alert("시스템 오류가 발생하였습니다.");
+            /*
+            if (isApp()) {
+                if( textStatus == "timeout" ) {
+                    try {
+                        if(isIOS()){
+                            //location.href = "skstoaapp://appClose";
+                        }else{
+                            //window.skstoaapp.appClose();
+                        }
+                    }catch(e){}
+                }
+            }
+            */
+        });
+    } else {
+        var jsonArray = new Array();
+        var sub = new Object();
+        var lid = "001";
+
+        sub['goodsCode'] = goodsCode;
+        sub['goodsdtCode'] = lid;
+        jsonArray[0] = sub;
+        
+        asyncJsonAjax("/mypage/wish-insert", jsonArray, 'json', 'POST', false)
+        .done(function(data, textStatus, jqXHR){
+            if("0" == data.code) {
+
+                jQuery('.list_' + goodsCode).addClass('on');
+				if(jQuery(ele).hasClass('ga-event')){
+                	jQuery(ele).attr('ga-action', '관심상품>찜해제');
+				}
+                // 검색엔진 사용시 변경된 찜상품확인을 위함
+                if(urlPath.indexOf('/category/goods-list') > -1 || urlPath.indexOf('/display/brand') > -1 
+                    || urlPath.indexOf('goods-search/page/search') > -1 || urlPath.indexOf('/cart/cartdblist') > -1
+                    || urlPath.indexOf("/display/goods/") > -1 || urlPath.indexOf("/mypage/coupon") > -1 ) {
+                    goodsWishList = data.user.goodsWishList;
+                }
+                
+                selectActionData();
+            } else {
+                if("999999" == data.code) {
+                    checkLogin(path);
+                } else {
+                    alert(data.message);
+                }
+            }
+        })
+        .fail(function(jqXHR, textStatus, errorThrown){
+            alert("시스템 오류가 발생하였습니다.");
+        });
+    }
+}
+
+// 브랜드 찜하기
+function goBrandWish(brandCode, ele) {
+    var path = location.pathname + location.search;
+    if("" == "") {
+        checkLogin(path);
+        return;
+    }
+    
+    if(brandCode == "999999") {
+        alert("[기타] 브랜드는 찜하실 수 없습니다.");
+        return;
+    }
+    
+    var param = {};
+    param['brandCode'] = brandCode;
+    
+    // 이미 찜한 경우 - 찜삭제
+    if(jQuery(ele).hasClass('on')) {
+        commonAjax("/mypage/brand-wish-delete", param, 'json', 'POST')
+        .done(function(data, textStatus, jqXHR){
+            if("200" == data.code) {
+                jQuery('.brand_' + brandCode).removeClass('on'); 
+
+            } else {
+                if("401" == data.code) {
+                    checkLogin(path);
+                } else {
+                    alert(data.message);
+                }
+            }
+        })
+        .fail(function(jqXHR, textStatus, errorThrown){
+            alert("시스템 오류가 발생하였습니다.");
+        });
+    } else {
+        commonAjax("/mypage/brand-wish-insert", param, 'json', 'POST')
+        .done(function(data, textStatus, jqXHR){
+            if("200" == data.code) {
+                jQuery('.brand_' + brandCode).addClass('on');
+
+            } else {
+                if("401" == data.code) {
+                    checkLogin(path);
+                } else {
+                    alert(data.message);
+                }
+            }
+        })
+        .fail(function(jqXHR, textStatus, errorThrown){
+            alert("시스템 오류가 발생하였습니다.");
+        });
+    }
+    
+    // 마이페이지 브랜드 찜 개수
+    setTimeout(
+    function(){
+        if(document.URL.indexOf("mypage/brandWishlist") > -1 ){
+            commonAjax("/mypage/myBrandWishCnt", '', 'json', 'GET')
+            .done(function(data, textStatus, jqXHR){
+                if("200" == data.code) {
+                    jQuery("#wishTab > li").eq(1).find("em").text("("+data.brandWishCnt+")");
+                } else {
+                    if("401" == data.code) {
+                        checkLogin(path);
+                    } else {
+                        alert(data.message);
+                    }
+                }
+            })
+            .fail(function(jqXHR, textStatus, errorThrown){
+                alert("시스템 오류가 발생하였습니다.");
+            });
+        }
+    },500);
+}
+
+jQuery(function() {
+    jQuery('.historyview').click(function(){
+        shopHistory.initHistory();
+    });
+});
+
+var shopHistory = {
+    // 페이징용 변수
+    paging : {
+        totalCount : 0,
+        currentPage : 1,
+        rowsPerPage : 30,
+        ajaxLoding : false,
+        isMoreData : false
+    },
+    initHistory : function() {
+        shopHistory.paging.totalCount = 0;
+        shopHistory.paging.currentPage = 1;
+        shopHistory.paging.rowsPerPage = 30;
+        shopHistory.paging.ajaxLoding = false;
+        shopHistory.paging.isMoreData = false;
+        
+        jQuery('#historyList').empty().hide();
+        jQuery('#historyList').html('<li>쇼핑History는 일주일간 보관됩니다.<a href="javascript:shopHistory.deleteHistory();" class="delete_all">전체 삭제</a></li>');
+        jQuery('#ShoppingHistory').find('.no_history').show();
+        
+        shopHistory.retrieveHistory();
+        // 쇼핑

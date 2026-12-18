@@ -1,0 +1,4 @@
+GET https://www.hmall.com/api/hf/dp/v1/order/baskt-count?basktKey=
+
+
+{"respCode":"hm.clt.00061","successYn":"Y","respData":0,"respMsg":"정상적으로 처리되었습니다."}

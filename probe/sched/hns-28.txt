@@ -1,0 +1,4 @@
+GET https://gum.criteo.com/sid/json?origin=onetag&domain=hnsmall.com&sn=ChromeSyncframe&so=undefined&topUrl=www.hnsmall.com&ceid=8e78bd7a-ae43-4ef2-ae9b-c4e197facc4a&page_view_id=4c150d66-19ef-4afa-9e99-06ab74215d0d
+
+
+{"sid":null,"removeSid":false,"bundle":"-naau19ydVVsU1NEYmI4SEdsdFAwZGgzVzU0dyUyRnhvQk96SjBnTWJ0UHo4U3pBRjh3aUNMbXpGYnBIck9pZGlDeWhKSXhRZnUwakFiYUZGdm45ZnlWJTJGSlo5WE1Dd092ZURHcjVkOXNGRTFJaDU0R0VFT25sN3ZhdlNvcGtwanI1a01Zb2NNREFJeWMxbmI2Y0ExSHpKblFiMXB3JTNEJTNE","info":"UFhaPV9ydVVsU1NEYmI4SEdsdFAwZGgzVzU0dyUyRnhvQk96SjBnTWJ0UHo4U3pBRjh3aUNMbXpGYnBIck9pZGlDeWhKSXhPMGtIWnFleGhOQ09zMU1YSkUzJTJCQVElM0QlM0Q","optout":false}

@@ -1,0 +1,1702 @@
+GET https://www.skstoa.com/mdl/mShop/2402018?&mdulShopGb=03&displayDate=&mPreviewYn=1
+
+
+
+		        										                		<div class="stoaModule" >
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_054_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="054"
+										 grpSeq="01"
+										 mdulCd="A-Z999-C032-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="40"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="메인팝업"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_054_01" >
+	    					    													
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<div class="popup_module" style="display: none;">
+    <div class="popup_module__img">
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                                    <div class="swiper-slide ga-promo">
+                        <input type="hidden" class="ga-promo-data" p-id="2402018_054_01_3993" p-name="홈메인_메인팝업" p-creative="TV MD추천3DAYS(12/18-19)_1번" p-position="1" />
+                        <a  href="javascript:goUrl('\/plan\/planshop\/detail\/2026103565')" class="ga-promo-click" >
+                            <img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201805401399330_ec.jpg" alt="TV MD추천3DAYS(12/18-19)_1번" onerror='this.src="/resources/img/empty/image_L.jpg"'/>
+                        </a>
+                    </div>
+                                    <div class="swiper-slide ga-promo">
+                        <input type="hidden" class="ga-promo-data" p-id="2402018_054_01_4069" p-name="홈메인_메인팝업" p-creative="네스프레소(12/18)_2번" p-position="2" />
+                        <a  href="javascript:goUrl('\/plan\/planshop\/detail\/2023017162')" class="ga-promo-click" >
+                            <img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201805401406969_ec.jpg" alt="네스프레소(12/18)_2번" onerror='this.src="/resources/img/empty/image_L.jpg"'/>
+                        </a>
+                    </div>
+                                    <div class="swiper-slide ga-promo">
+                        <input type="hidden" class="ga-promo-data" p-id="2402018_054_01_4231" p-name="홈메인_메인팝업" p-creative="슈퍼픽(12/18)_3번" p-position="3" />
+                        <a  href="javascript:goUrl('\/display\/goods\/65716694')" class="ga-promo-click" >
+                            <img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201805401423141_ec.jpg" alt="슈퍼픽(12/18)_3번" onerror='this.src="/resources/img/empty/image_L.jpg"'/>
+                        </a>
+                    </div>
+                            </div>
+            <div class="swiper-button-next">
+                <div class="swiper-pagination"></div>
+            </div>
+            <div class="swiper-button-prev">
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+        <div class="popup_module_btn bottom">
+            <a href="#" class="btn_today_new" onclick="notViewToday(this);">오늘 하루 보지 않기</a>
+            <a href="#" class="btn_close_new" onclick="popupClose(this);">닫기</a>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    new Swiper(".popup_module__img .swiper",{
+        loopedSlides: 3,
+        loop: true,
+        pagination: {
+            el: ".swiper-pagination",
+            type: "custom",
+            renderCustom: function(swiper, current, total) {
+                return '<span class="current">' + current +  '</span> / <span class="total">' + total + '</span>';
+            }
+        },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+        on: {
+            init: function () {
+                const sw = this;
+                // 초기화 직후 비동기적으로 loop 재생성
+                setTimeout(function() {
+                    if (sw.loopDestroy && sw.loopCreate) {
+                        sw.loopDestroy();
+                        sw.loopCreate();
+                    }
+                    sw.update(true);
+
+                    // 🔑 초기 pagination 강제 업데이트
+                    if (sw.params.pagination && sw.params.pagination.renderCustom) {
+                        var current = 1;
+                        var total = sw.slides.length - sw.loopedSlides * 2;
+                        var html = sw.params.pagination.renderCustom(sw, current, total);
+                        var el = sw.pagination.el;
+                        if (el){
+                            el.innerHTML = html;
+                        }
+                        sw.pagination.update();
+                    }
+                }, 0);
+            }
+        }
+    });
+
+    function popupClose(e) {
+        $(e).closest('.popup_module').fadeOut();
+    }
+    function notViewToday(e) {
+        setCookie("mainPopClose", "done" , 1 );
+        $(e).closest('.popup_module').fadeOut();
+    }
+    var cookieData = document.cookie;
+    if ( cookieData.indexOf("mainPopClose=done") < 0 ){
+        $(".popup_module").show();
+    }
+</script>
+											</div>
+             		<!--//contents-->
+					
+														            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_054_02"
+										 mdulShopCd="2402018"
+										 mdulSeq="054"
+										 grpSeq="02"
+										 mdulCd="A-Z999-C032-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="40"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="메인팝업"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_054_02" >
+	    					    																								</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" >
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_079_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="079"
+										 grpSeq="01"
+										 mdulCd="A-Z999-A031-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="60"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="메인빅배너_2026"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_079_01" >
+	    					    														<div class="skstoa_top_banner">
+		<div class="skstoa_big_banner">
+			<div class="swiper-wrapper">
+														<div class="swiper-slide">    					<a  href="/plan/planshop/detail/2026123707" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_3328" p-name="홈메인_메인빅배너_2026" p-creative="1번_TV크리스마스선물" p-position="1" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901332882_ec.jpg" alt="1번_TV크리스마스선물" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/planshop/detail/2026123711" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_2173" p-name="홈메인_메인빅배너_2026" p-creative="2번_삼립호빵" p-position="2" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901217393_ec.jpg" alt="2번_삼립호빵" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>														<div class="swiper-slide">    					<a  href="/plan/planshop/detail/2026103565" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_1450" p-name="홈메인_메인빅배너_2026" p-creative="3번_TV초특가ITEM" p-position="3" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901145059_ec.jpg" alt="3번_TV초특가ITEM" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/planshop/detail/2021094503" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_3782" p-name="홈메인_메인빅배너_2026" p-creative="4번_더마비" p-position="4" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901378251_ec.jpg" alt="4번_더마비" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>														<div class="swiper-slide">    					<a  href="/mdl/mShop/2510005" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_2322" p-name="홈메인_메인빅배너_2026" p-creative="5번_슈퍼프라이스(목~일)" p-position="5" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901232261_ec.jpg" alt="5번_슈퍼프라이스(목~일)" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/event/detail/2026123712" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_2084" p-name="홈메인_메인빅배너_2026" p-creative="5번_월-일 홀리데이" p-position="6" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901208449_ec.jpg" alt="5번_월-일 홀리데이" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>														<div class="swiper-slide">    					<a  href="/plan/planshop/detail/2023017162" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_2030" p-name="홈메인_메인빅배너_2026" p-creative="6번_수-일 네스프레소" p-position="7" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901203053_ec.jpg" alt="6번_수-일 네스프레소" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/planshop/detail/2023088431" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_0994" p-name="홈메인_메인빅배너_2026" p-creative="7번_농협안심" p-position="8" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901099449_ec.jpg" alt="7번_농협안심" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>														<div class="swiper-slide">    					<a  href="/plan/planshop/detail/2020042736" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_1995" p-name="홈메인_메인빅배너_2026" p-creative="8번_내츄럴플러스" p-position="9" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901199586_ec.jpg" alt="8번_내츄럴플러스" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/planshop/detail/2026123705" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_1457" p-name="홈메인_메인빅배너_2026" p-creative="9번_보아르" p-position="10" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901145715_ec.jpg" alt="9번_보아르" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>														<div class="swiper-slide">    					<a  href="/plan/planshop/detail/2026113642" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_1369" p-name="홈메인_메인빅배너_2026" p-creative="10번_이너홈" p-position="11" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901136913_ec.jpg" alt="10번_이너홈" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/planshop/detail/2023118995" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_1946" p-name="홈메인_메인빅배너_2026" p-creative="11번_매일유업" p-position="12" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901194624_ec.jpg" alt="11번_매일유업" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>														<div class="swiper-slide">    					<a  href="/plan/planshop/detail/2023068103" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_3788" p-name="홈메인_메인빅배너_2026" p-creative="12번_피죤/액츠" p-position="13" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901378850_ec.jpg" alt="12번_피죤/액츠" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/planshop/detail/2026113598" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_0004" p-name="홈메인_메인빅배너_2026" p-creative="13번_다이와" p-position="14" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901000482_ec.jpg" alt="13번_다이와" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>														<div class="swiper-slide">    					<a  href="/plan/planshop/detail/2026123720" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_2090" p-name="홈메인_메인빅배너_2026" p-creative="14번_가구연말어워드" p-position="15" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901209050_ec.jpg" alt="14번_가구연말어워드" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+																			    					<a  href="/plan/planshop/detail/2023037498" class="ga-promo ga-promo-click" >
+							<input type="hidden" class="ga-promo-data" p-id="2402018_079_01_1840" p-name="홈메인_메인빅배너_2026" p-creative="15번_월-일 아울렛" p-position="16" />
+        					<img src="//imagecdn.skstoa.com/mdulBnr/2402018/240201807901184031_ec.jpg" alt="15번_월-일 아울렛" onerror='this.src="/resources/img/empty/image_W.jpg"'/>
+        				</a>
+					</div>							</div>
+			<div class="swiper-button-next"></div>
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-area">
+				<div class="swiper_data_box">
+					<div class="pagination_bullet"></div>
+					<div class="counter">
+						<span class="num"></span>/<span class="total"></span>
+					</div>
+					<button type="button" class="swiper_control_button play">
+						<span class="hidden">슬라이드 정지</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+    <script>
+    	const topBoigBanner = function() {
+    		if($(".skstoa_big_banner").length) {
+    			$(".skstoa_big_banner").each(function(i,e) {
+    				let	$this = $(this);
+    
+    				var swiper = new Swiper($this , {
+    					slidesPerView: 'auto',
+    					slidesPerGroup: 1,
+    					spaceBetween: 24,
+    					loop: true,
+    					autoplay: {
+    						delay: 5000,
+    						disableOnInteraction: false,
+    					},
+    					pagination: {
+    						el: ".pagination_bullet",
+    						type: 'bullets',
+    						clickable: false,
+    					},
+    					navigation: {
+    						nextEl: $this.find(".swiper-button-next"),
+    						prevEl: $this.find(".swiper-button-prev"),
+    					},
+    				});
+    
+    				let slideLanghtTotal = $('.swiper-pagination-bullet').length;
+    				$('.counter .total').text(slideLanghtTotal);
+    
+    				function indexNum() {
+    					let slideIndex = $('.swiper-pagination-bullet-active').index() + 1;
+    					$('.counter .num').text(slideIndex);
+    				}
+    
+    				indexNum();
+    				swiper.on('slideChange', function () {
+    					indexNum();
+    				});
+    				
+    				control = $this.find('.swiper_control_button');
+    				control.click(function() {
+    					if(control.hasClass('play')) {
+    						control.removeClass('play');
+    						control.addClass('pause');
+    						swiper.autoplay.stop();
+    					} else {
+    						control.removeClass('pause');
+    						control.addClass('play');
+    						swiper.autoplay.start();
+    					}
+    				})
+    			});
+    		}
+    	}
+    	$(document).ready(function() {
+    		topBoigBanner && topBoigBanner();
+    	});
+    </script>
+											</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" >
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_052_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="052"
+										 grpSeq="01"
+										 mdulCd="A-Z999-F000-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="-수정금지- style변경용"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_052_01" >
+	    					    																<div class="ga-promo ga-promo-click stoaModule__area" data-gtm-event-click="true">
+			<input type="hidden" class="ga-promo-data" p-id="2402018_052_01_0001" p-name="홈메인_-수정금지- style변경용" p-creative="css" p-position="1" />
+			<style type="text/css">.skstoa_big_banner .swiper-wrapper div a img {margin-top:-130px;}
+#header .header_bottom .center ul li img {height: 34px;}
+.skstoa_top_banner .swiper-slide {  height: 388px;}
+</style>
+
+		</div>
+												</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" >
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_067_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="067"
+										 grpSeq="01"
+										 mdulCd="Z-Z999-I103-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="TV쇼핑온에어_2026"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="Z"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_067_01" >
+	    					    														<div class="module products_list_area js_products_list_area wide_type" data-row="3" data-swiper="false">
+		<div class="swiper_products_list_area">
+			<div class="swiper swiper_products_list js_swiper_products_list">
+				<div class="swiper-wrapper">
+                	            			<div class="swiper-slide ga-prd">
+							<input type="hidden" class="ga-prd-data" p-list="홈메인_TV쇼핑온에어_2026>메인상품" p-id="71444106" p-price="49900.0" p-name="[최신상]발열 목도리 1세트" p-category="" p-brand="슈틸루스터" p-position="1">
+            				<div class="title_wrap">
+                				            						<strong>이전방송</strong>
+            					            					            						<span class="time">21:31</span>
+            						<button type="button" class="btn_alarm " onclick="broadAlarmSetting('71444106', '[\uCD5C\uC2E0\uC0C1]\uBC1C\uC5F4 \uBAA9\uB3C4\uB9AC 1\uC138\uD2B8','\uC288\uD2F8\uB8E8\uC2A4\uD130','https://imagecdn.skstoa.com\/goods\/106\/71444106_h.jpg');"><span class="blind">알람</span></button>
+            					            				</div>
+            				
+							<div class="products_box ">
+																<div class="products_img_box">
+		<a href="/display/goods/71444106?prdListCode=홈메인_TV쇼핑온에어_2026" class="products_img_link ga-prd-click">
+											<img src="/resources/img/empty/lazyload_W.jpg" class="products_img js_products_img lazyload"
+													data-src="https://imagecdn.skstoa.com/goods/106/71444106_info8.jpg"
+											 alt="[최신상]발열 목도리 1세트" onerror='this.src="/resources/img/empty/image_W.jpg"'>
+									<div class="products_img_badge_box">
+								</div>
+	</a>
+		<a href="javascript:;" class="products_like js_products_like  list_71444106 ga-event" ga-category="PC_Web_홈메인" ga-action="TV쇼핑온에어_2026_찜" ga-label="71444106_[최신상]발열 목도리 1세트"
+	   onclick="goWish('71444106', this)">
+		<span class="hidden">좋아요</span>
+	</a>
+		<a href="/display/goods/71444106?prdListCode=홈메인_TV쇼핑온에어_2026" class="products_new_tab ga-prd-click" target="_blank">
+		<span class="text">새창으로 열기</span>
+	</a>
+	</div>								<a href="/display/goods/71444106?prdListCode=홈메인_TV쇼핑온에어_2026>메인상품" class="products_info_link ga-prd-click">
+									<span class="products_event">
+	</span>
+<div class="products_require_info">
+	<h5 class="products_title">
+					<strong class="module_red_text">TV쇼핑</strong>
+				            			[최신상]발열 목도리 1세트
+			</h5>
+	<div class="products_price_area">
+		<div class="products_price_inner">
+			    			    				<div class="products_price_box ">
+    											    					<span class="price_after">
+    						49,900
+    						<em class="won">원</em>
+    					</span>
+						    					    					    				</div>
+    								</div>
+	</div>
+</div>									<div class="products_badge_box">
+	
+	
+	
+			
+		
+				
+				
+		
+		
+					<span class="products_badge basics free">무료배송</span>
+					
+																																
+		
+		
+									<span class="products_badge basics tmembers">T 멤버십</span>
+					
+		
+		
+			</div>
+
+
+									</a>
+							</div>
+            			</div>
+                	            			<div class="swiper-slide ga-prd">
+							<input type="hidden" class="ga-prd-data" p-list="홈메인_TV쇼핑온에어_2026>메인상품" p-id="64722572" p-price="0.0" p-name="무배당 새로담는 간편건강보험 (신세계상품권)" p-category="" p-brand="라이나생명" p-position="2">
+            				<div class="title_wrap">
+                				            						<strong class="onair_title">ON AIR<span class="liveItem"><i></i></span></strong>
+									<span class="time" data-timer="2026/12/18 23:31:00"></span>
+									
+            					            					            				</div>
+            				
+							<div class="products_box ">
+																<div class="products_img_box">
+		<a href="/display/goods/64722572?prdListCode=홈메인_TV쇼핑온에어_2026" class="products_img_link ga-prd-click">
+											<img src="/resources/img/empty/lazyload_W.jpg" class="products_img js_products_img lazyload"
+													data-src="https://imagecdn.skstoa.com/goods/572/64722572_info8.jpg"
+											 alt="무배당 새로담는 간편건강보험 (신세계상품권)" onerror='this.src="/resources/img/empty/image_W.jpg"'>
+									<div class="products_img_badge_box">
+								</div>
+	</a>
+		<a href="javascript:;" class="products_like js_products_like  list_64722572 ga-event" ga-category="PC_Web_홈메인" ga-action="TV쇼핑온에어_2026_찜" ga-label="64722572_무배당 새로담는 간편건강보험 (신세계상품권)"
+	   onclick="goWish('64722572', this)">
+		<span class="hidden">좋아요</span>
+	</a>
+		<a href="/display/goods/64722572?prdListCode=홈메인_TV쇼핑온에어_2026" class="products_new_tab ga-prd-click" target="_blank">
+		<span class="text">새창으로 열기</span>
+	</a>
+	</div>								<a href="/display/goods/64722572?prdListCode=홈메인_TV쇼핑온에어_2026>메인상품" class="products_info_link ga-prd-click">
+									<span class="products_event">
+	</span>
+<div class="products_require_info">
+	<h5 class="products_title">
+					<strong class="module_red_text">TV쇼핑</strong>
+				            			무배당 새로담는 간편건강보험 (신세계상품권)
+			</h5>
+	<div class="products_price_area">
+		<div class="products_price_inner">
+			    			    				    					<span class="products_text">상담전용상품</span>
+    				    								</div>
+	</div>
+</div>									<div class="products_badge_box">
+	
+	
+	
+	</div>
+
+
+								</a>
+							</div>
+            			</div>
+                	            			<div class="swiper-slide ga-prd">
+							<input type="hidden" class="ga-prd-data" p-list="홈메인_TV쇼핑온에어_2026>메인상품" p-id="71668383" p-price="0.0" p-name="[무료체험 7일] ★아메리카노+배민상품권4만원★ 압도적 중등 1위, 엠베스트" p-category="출산^유아동/도서^장난감^교육" p-brand="엠베스트" p-position="3">
+            				<div class="title_wrap">
+                				            						<strong>다음방송</strong>
+            					            					            						<span class="time">23:31</span>
+            						<button type="button" class="btn_alarm " onclick="broadAlarmSetting('71668383', '[\uBB34\uB8CC\uCCB4\uD5D8 7\uC77C] \u2605\uC544\uBA54\uB9AC\uCE74\uB178+\uBC30\uBBFC\uC0C1\uD488\uAD8C4\uB9CC\uC6D0\u2605 \uC555\uB3C4\uC801 \uC911\uB4F1 1\uC704, \uC5E0\uBCA0\uC2A4\uD2B8','\uC5E0\uBCA0\uC2A4\uD2B8','https://imagecdn.skstoa.com\/goods\/383\/71668383_h.jpg');"><span class="blind">알람</span></button>
+            					            				</div>
+            				
+							<div class="products_box ">
+																<div class="products_img_box">
+		<a href="/display/goods/71668383?prdListCode=홈메인_TV쇼핑온에어_2026" class="products_img_link ga-prd-click">
+											<img src="/resources/img/empty/lazyload_W.jpg" class="products_img js_products_img lazyload"
+													data-src="https://imagecdn.skstoa.com/goods/383/71668383_info8.jpg"
+											 alt="[무료체험 7일] ★아메리카노+배민상품권4만원★ 압도적 중등 1위, 엠베스트" onerror='this.src="/resources/img/empty/image_W.jpg"'>
+									<div class="products_img_badge_box">
+								</div>
+	</a>
+		<a href="javascript:;" class="products_like js_products_like  list_71668383 ga-event" ga-category="PC_Web_홈메인" ga-action="TV쇼핑온에어_2026_찜" ga-label="71668383_[무료체험 7일] ★아메리카노+배민상품권4만원★ 압도적 중등 1위, 엠베스트"
+	   onclick="goWish('71668383', this)">
+		<span class="hidden">좋아요</span>
+	</a>
+		<a href="/display/goods/71668383?prdListCode=홈메인_TV쇼핑온에어_2026" class="products_new_tab ga-prd-click" target="_blank">
+		<span class="text">새창으로 열기</span>
+	</a>
+	</div>								<a href="/display/goods/71668383?prdListCode=홈메인_TV쇼핑온에어_2026>메인상품" class="products_info_link ga-prd-click">
+									<span class="products_event">
+	</span>
+<div class="products_require_info">
+	<h5 class="products_title">
+					<strong class="module_red_text">TV쇼핑</strong>
+				            			[무료체험 7일] ★아메리카노+배민상품권4만원★ 압도적 중등 1위, 엠베스트
+			</h5>
+	<div class="products_price_area">
+		<div class="products_price_inner">
+			    			    				    					<span class="products_text">상담전용상품</span>
+    				    								</div>
+	</div>
+</div>									<div class="products_badge_box">
+	
+	
+	
+	</div>
+
+
+								</a>
+							</div>
+            			</div>
+                					</div>
+			</div>
+		</div>
+	</div>
+											</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" >
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_127_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="127"
+										 grpSeq="01"
+										 mdulCd="B-Z999-Z999-B014-P"
+										 gdTypeCd="B"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="2"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ TV 노출지원(딜)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_127_01" >
+	    					    														 											</div>
+             		<!--//contents-->
+					
+														            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_127_02"
+										 mdulShopCd="2402018"
+										 mdulSeq="127"
+										 grpSeq="02"
+										 mdulCd="B-Z999-Z999-B014-P"
+										 gdTypeCd="B"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="2"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ TV 노출지원(딜)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_127_02" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+														            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_127_03"
+										 mdulShopCd="2402018"
+										 mdulSeq="127"
+										 grpSeq="03"
+										 mdulCd="B-Z999-Z999-B014-P"
+										 gdTypeCd="B"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="2"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ TV 노출지원(딜)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_127_03" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_126_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="126"
+										 grpSeq="01"
+										 mdulCd="B-Z999-Z999-A002-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="4"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ TV 노출 지원 (상품)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_126_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_139_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="139"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 노출지원 랜딩배너"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_139_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    									<div class="module title_box" data-title-direction="" data-title-center="" data-border="">
+            					<div class="module_title_text_box">
+            						<h3 class="module_title">오늘의 혜택 &amp; 추천 매장 바로가기</h3>
+            					</div>
+							</div>
+        					    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_050_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="050"
+										 grpSeq="01"
+										 mdulCd="A-Z999-E030-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="30"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="NEW 혜택아이콘"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_050_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_001_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="001"
+										 grpSeq="01"
+										 mdulCd="C-Z999-D011-A003-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="5"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="특가하라"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_001_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_002_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="002"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="특가하라더보기"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_002_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_003_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="003"
+										 grpSeq="01"
+										 mdulCd="C-Z999-D011-B002-P"
+										 gdTypeCd="B"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="4"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="오늘특가"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_003_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+														            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_003_03"
+										 mdulShopCd="2402018"
+										 mdulSeq="003"
+										 grpSeq="03"
+										 mdulCd="C-Z999-D011-B002-P"
+										 gdTypeCd="B"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="4"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="오늘특가"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_003_03" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+														            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_003_02"
+										 mdulShopCd="2402018"
+										 mdulSeq="003"
+										 grpSeq="02"
+										 mdulCd="C-Z999-D011-B002-P"
+										 gdTypeCd="B"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="4"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="오늘특가"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_003_02" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_004_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="004"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="오늘특가더보기"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_004_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                										<div class="emptySpace " style="--spaceValue: 10px"></div>
+							                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_120_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="120"
+										 grpSeq="01"
+										 mdulCd="A-Z999-J000-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="긴급 노출 지원 구좌 (배너)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_120_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							<div class="emptySpace " style="--spaceValue: 10px"></div>
+										</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_119_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="119"
+										 grpSeq="01"
+										 mdulCd="D-B000-D023-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="1"
+										 bnrCnt="15"
+										 gdCnt="24"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="특집 편성 영역 (카테고리형)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="D"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_119_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    									<div class="module title_box" data-title-direction="" data-title-center="" data-border="">
+            					<div class="module_title_text_box">
+            						<h3 class="module_title">카드결제 혜택</h3>
+            					</div>
+							</div>
+        					    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_073_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="073"
+										 grpSeq="01"
+										 mdulCd="Z-Z999-M035-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="신규 UI 카드배너"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="Z"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_073_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							<div class="emptySpace " style="--spaceValue: 10px"></div>
+										</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_025_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="025"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D011-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="오늘의 쇼핑 추천 타이틀"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_025_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                										<div class="emptySpace " style="--spaceValue: 10px"></div>
+							                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_028_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="028"
+										 grpSeq="01"
+										 mdulCd="C-Z999-B000-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="6"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="테마적립 영역 1"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_028_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_029_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="029"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 더보기 배너 1"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_029_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_032_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="032"
+										 grpSeq="01"
+										 mdulCd="C-Z999-B000-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="6"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="테마적립 영역 2"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_032_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_033_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="033"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 더보기 배너 2"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_033_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_030_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="030"
+										 grpSeq="01"
+										 mdulCd="C-Z999-B000-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="6"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="테마적립 영역 3"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_030_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_031_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="031"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 더보기 배너 3"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_031_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_070_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="070"
+										 grpSeq="01"
+										 mdulCd="D-B000-D023-A003-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="4"
+										 bnrCnt="10"
+										 gdCnt="5"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="긴급 편성 영역 (키워드쇼핑)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="D"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_070_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							<div class="emptySpace " style="--spaceValue: 5px"></div>
+										</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_026_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="026"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D011-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="차별화 영역 타이틀"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_026_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_055_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="055"
+										 grpSeq="01"
+										 mdulCd="A-Z999-J000-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="차별화 영역 (영상 1)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_055_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							<div class="emptySpace " style="--spaceValue: 10px"></div>
+										</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_056_02"
+										 mdulShopCd="2402018"
+										 mdulSeq="056"
+										 grpSeq="02"
+										 mdulCd="B-Z999-Z999-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="30"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 상품 (영상 1)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_056_02" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+														            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_056_03"
+										 mdulShopCd="2402018"
+										 mdulSeq="056"
+										 grpSeq="03"
+										 mdulCd="B-Z999-Z999-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="30"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 상품 (영상 1)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_056_03" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							<div class="emptySpace " style="--spaceValue: 10px"></div>
+										</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_057_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="057"
+										 grpSeq="01"
+										 mdulCd="A-Z999-J000-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="차별화 영역 (영상 2)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_057_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							<div class="emptySpace " style="--spaceValue: 10px"></div>
+										</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_058_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="058"
+										 grpSeq="01"
+										 mdulCd="B-Z999-Z999-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="30"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 상품 (영상 2)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_058_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+														            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_058_02"
+										 mdulShopCd="2402018"
+										 mdulSeq="058"
+										 grpSeq="02"
+										 mdulCd="B-Z999-Z999-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="0"
+										 gdCnt="30"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 상품 (영상 2)"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="B"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_058_02" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							<div class="emptySpace " style="--spaceValue: 10px"></div>
+										</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_027_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="027"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D011-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="브랜드 영역 타이틀"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_027_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_017_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="017"
+										 grpSeq="01"
+										 mdulCd="C-Z999-B000-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="20"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="브랜드 영역 1"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_017_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_018_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="018"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 더보기 배너 B1"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_018_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_020_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="020"
+										 grpSeq="01"
+										 mdulCd="C-Z999-B000-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="20"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="브랜드 영역 2"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_020_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_021_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="021"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 더보기 배너 B2"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_021_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_046_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="046"
+										 grpSeq="01"
+										 mdulCd="C-Z999-B000-A012-P"
+										 gdTypeCd="A"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="20"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="브랜드 영역 3"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="C"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_046_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_047_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="047"
+										 grpSeq="01"
+										 mdulCd="A-Z999-D010-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="└ 더보기 배너 B3"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_047_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        										                		<div class="stoaModule" style="display:none;">
+                			                    		    				            		<!--contents-->
+					<input type="hidden" id="mdulInfo_2402018_134_01"
+										 mdulShopCd="2402018"
+										 mdulSeq="134"
+										 grpSeq="01"
+										 mdulCd="A-Z999-J000-Z999-P"
+										 gdTypeCd="Z"
+										 upperBnrCnt="0"
+										 bnrCnt="1"
+										 gdCnt="0"
+										 mdulShopNm="홈메인"
+										 mdulMngNm="노출지원배너_PC전용"
+										 gdMoreUseYn="0"
+										 scrollPageYn="0"
+										 onairPchsYn="0"
+										 gdBgClr=""
+										 allTabYn="0"
+										 mdulTypeCd="A"
+										 gdMdulTxtUseYn="0"
+										 >
+    				<div class="stoaModule__item" id="mdul_2402018_134_01" style="display:none;">
+	    									</div>
+             		<!--//contents-->
+					
+																							</div>
+				        			    <form name="searchArea" id="searchArea">
+        <input type="hidden" id="entpCode" value=""  />
+        <input type="hidden" id="shipCostCode" value=""  />
+        <input type="hidden" id="orderType" name="orderType" value="4">
+        <input type="hidden" id="categoryCode" name="categoryCode" value="">
+        <input type="hidden" id="freeDelivery" name="freeDelivery" value="">
+        <input type="hidden" id="cateGoryYn" name="cateGoryYn" value="">
+        <input type="hidden" id="brandCode" name="brandCode" value="">
+        <input type="hidden" id="goodsCode" name="goodsCode" value="">
+        <input type="hidden" id="goodsName" name="goodsName" value="">
+        <input type="hidden" id="brandCheck" name="brandCheck" value="">
+        <input type="hidden" id="categoryType" name="categoryType" value="">
+        <input type="hidden" id="viewType" name="viewType" value="2">
+        <input type="hidden" id="minFirstPrice" name="minFirstPrice" value="">
+        <input type="hidden" id="maxFirstPrice" name="maxFirstPrice" value="">
+        <input type="hidden" id="minLastPrice" name="minLastPrice" value="">
+        <input type="hidden" id="maxLastPrice" name="maxLastPrice" value="">
+        <input type="hidden" id="currentPage" name="currentPage" value=""/>
+        <input type="hidden" id="tvCurrentPage" name="tvCurrentPage" value=""/>
+        <input type="hidden" id="priceSecMin" name="priceSecMin" value=""/>
+        <input type="hidden" id="priceSecMiddle" name="priceSecMiddle" value=""/>
+        <input type="hidden" id="priceSecMax" name="priceSecMax" value=""/>
+        <input type="hidden" id="keyword" name="keyword" value="">
+        <input type="hidden" id="eventNo" name="eventNo" value=""/>
+        <input type="hidden" id="promoNo" name="promoNo" value=""/>
+        <input type="hidden" id="bundleGubun" name="bundleGubun" value=""/>
+    </form>
+    <!-- 데상 상품 보기 -->
+    <div class="popup type_product" id="bundleTarget1" style="display: none;">
+        <form>
+            <header class="clearfix">
+                <p class="title" id="p_title"> 상품 보기</p>
+                <button class="x closePopNew" type="button" onclick="javascript:newInitializeBundle('close');"><img src="/static/common/assets/images/x_15.png" alt="팝업 닫기"></button>
+            </header>
+            <section class="outer_sec" style="max-height:575.2px; max-height:80vh">
+                <div class="inner_sec">
+                    <div class="group_thrifty" id="group_thrifty">
+                    </div><!-- // group_thrifty -->
+                    <div class="group_search">
+                        <!--
+                            [D] 메뉴가 활성화됐을 때는 aria-expanded의 값을 true로 해주시고 비활성화됐을 때는 aria-expanded의 값을 false로 해주세요.
+                            aria-controls 속성의 값은 접히는 콘테츠의 id 속성의 값을 넣어주세요.
+                        -->
+                        <a href="javascript:;" class="btn_fold disappear" data-include=".group_tab" role="button" aria-controls="foldingContent" aria-expanded="false" id="findBundle"><span id="span_find">상품 찾기</span><span class="ico_comm"></span></a>
+                        <div class="box_field on" id="foldingContent">
+                            <div class="inner_field">
+							<span class="field_comm">
+								<input type="text" class="tf_search" id="searchInput" onkeypress="return enterProductSearch(event)" placeholder="상품을 검색해보세요.">
+							</span><!-- // field_comm -->
+
+                                <a href="javascript:;" class="btn_search" onclick="javascript:clickProductSearch();">검색</a>
+                            </div><!-- // inner_field -->
+                        </div><!-- // box_field -->
+                    </div><!-- // group_search -->
+                    <div class="group_tab disappear" id="group_tab">
+                        <!--
+                            [D] 탭 메뉴가 활성화됐을 때는 aria-selected의 값을 true로 해주시고 비활성화됐을 때는 aria-selected의 값을 false로 해주세요.
+                            data-panel의 값은 탭 콘텐츠 영역의 class 속성 값을 넣어주세요.
+                        -->
+                        <ul class="box_tab tab_fold" role="tablist">
+                            <li class="on" id="categoryTabLi"><a href="javascript:;" class="link_tab" onclick="javascript:tabCategoryList();" data-panel=".tab_panel1" role="tab" id="categoryTab" aria-selected="true">카테고리<span class="ico_comm"></span></a></li>
+                            <li id="brandTabLi"><a href="javascript:;" class="link_tab" data-panel=".tab_panel2" role="tab" id="brandTab" aria-selected="false">브랜드<span class="ico_comm"></span></a></li>
+                        </ul>
+                        <!--
+                            [D] 탭 메뉴가 활성화됐을 때는 aria-expanded 값을 true로 해주시고 비활성화됐을 때는 aria-expanded 값을 false로 해주세요.
+                        -->
+                        <div class="tab_panel1 on" id="tab1_1" aria-expanded="true">
+                            <div class="group_choice">
+                                <ul class="list_choice" id="middleCardCategory">
+                                </ul>
+                                <div class="group_paging">
+                                    <a href="javascript:;" class="link_reset" onclick="javascript:newInitializeBundle();"><span class="ico_comm"></span>초기화</a>
+                                </div><!-- // group_paging -->
+                            </div><!-- // group_choice -->
+                        </div><!-- // js_conts -->
+
+                        <!--
+                            [D] 탭 메뉴가 활성화됐을 때는 aria-expanded 값을 true로 해주시고 비활성화됐을 때는 aria-expanded 값을 false로 해주세요.
+                        -->
+                        <div class="tab_panel2"  id="tab1_2" aria-expanded="false">
+                            <div class="group_choice">
+                                <ul class="list_choice" id="middleCardBrand">
+                                </ul>
+
+                                <div class="group_paging">
+                                    <a href="javascript:;" class="link_reset" onclick="javascript:newInitializeBundle();"><span class="ico_comm"></span>초기화</a>
+                                </div><!-- // group_paging -->
+                            </div><!-- // group_choice -->
+                        </div><!-- // js_conts -->
+                    </div><!-- // group_tab -->
+
+                    <div class="group_sort" id="group_sort">
+                        <div class="list_upper clearfix">
+                            <span class="txt_result" id="txt_result"></span>
+
+                            <div class="inner_sort">
+                                <span class="chkbox js_on" id="freeDeliveryId" onclick="javascript:freeDeliveryChk();">무료배송</span>
+
+                                <div class="r_area">
+                                    <select id="viewCount" onchange="orderTypeChange()">
+                                        <option value="4"  id="popularity" >인기순</option>
+                                        <option value="1" >최신순</option>
+                                        <option value="2" >낮은가격순</option>
+                                        <option value="3" >높은가격순</option>
+                                        <option value="5" >상품평많은순</option>
+                                    </select>
+                                </div>
+                                <!-- // 2019-11-11 쿠폰 조회 관련 종료 -->
+                            </div><!-- // inner_sort -->
+                        </div><!-- // list_upper -->
+
+                        <div class="group_product">
+                            <div class="goods_boxes list" id="goodsBoxList">
+                            </div>
+
+                            <div class="pager" id="goodsPager">
+                            </div>
+                        </div><!-- // group_product -->
+                    </div><!-- // group_sort -->
+
+                    <div class="group_result" id="group_result" style="display:none">
+                        <div class="outer_cell">
+                            <div class="inner_cell">
+                                <p class="txt_comm"><em class="emph_comm" id="searchKeyword"></em>(으)로 검색된 상품이 없습니다.</p>
+
+                                <div class="area_btn">
+                                    <a href="javascript:;" class="btn_comm" id="allGoodsView" onclick="javascript:newInitializeBundle();">전체상품보기</a>
+                                </div><!-- // area_btn -->
+                            </div><!-- // inner_cell -->
+                        </div><!-- // outer_cell -->
+                    </div>
+
+                </div><!-- // inner_sec -->
+            </section>
+        </form>
+    </div>
+    <!-- //데상 상품 보기 -->

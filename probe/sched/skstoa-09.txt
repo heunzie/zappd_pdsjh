@@ -1,0 +1,154 @@
+GET https://www.skstoa.com/templateFooter
+
+
+<script type="text/javascript">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var static_path = 'https://www.skstoa.com';
+var payment_path ='https://www.skstoa.com';
+
+
+</script>
+<div class="footer_top">
+    <div class="w1260 clearfix">
+        <ul class="policy">
+            <li><a href="http://corp.skstoa.com/pcweb/index" target="_blank">회사소개</a></li>
+            <li><a href="https://www.skstoa.com/common/terms">이용약관</a></li>
+            <li><a href="https://www.skstoa.com/common/policy"><strong>개인정보처리방침</strong></a></li>
+            <li><a href="https://www.skstoa.com/common/youth-protection">청소년보호정책</a></li>
+            <li><a href="https://www.skstoa.com/common/creditKb">국민은행구매안전서비스</a></li>
+            <li><a href="https://partner.skstoa.com/entpinfo/login" target="_blank">입점신청</a></li>
+            <li><a href="https://www.skstoa.com/member/em-confirm">SK구성원 인증</a></li>
+            <li><a href="https://openapi.skstoa.com/openapi/index" target="_blank">OPENAPI 센터</a></li>
+			<li><a href="https://www.skstoa.com/customer/main">고객센터</a></li>
+        </ul>
+        <div class="right">
+            <button class="btn js_open_sites" type="button">관계사사이트</button>
+            <div class="footer_sites js_footer_sites">
+                <ul>
+                                        <li><a target="_blank" href="http://www.skinnovation.com " onclick="window.open(this.href); return false;">SK 이노베이션 </a></li>
+                                        <li><a target="_blank" href="https://www.sktelecom.com" onclick="window.open(this.href); return false;">SK 텔레콤     </a></li>
+                                        <li><a target="_blank" href="http://www.skens.com" onclick="window.open(this.href); return false;">SK E&amp;S        </a></li>
+                                        <li><a target="_blank" href="http://www.skhynix.com" onclick="window.open(this.href); return false;">SK 하이닉스   </a></li>
+                                        <li><a target="_blank" href="https://www.skchemicals.com" onclick="window.open(this.href); return false;">SK 케미칼     </a></li>
+                                        <li><a target="_blank" href="https://www.sknetworks.co.kr" onclick="window.open(this.href); return false;">SK 네트웍스   </a></li>
+                                        <li><a target="_blank" href="http://www.skc.kr" onclick="window.open(this.href); return false;">SKC           </a></li>
+                                        <li><a target="_blank" href="http://www.skenergy.com" onclick="window.open(this.href); return false;">SK 에너지     </a></li>
+                                        <li><a target="_blank" href="http://www.skglobalchemical.com" onclick="window.open(this.href); return false;">SK 종합화학   </a></li>
+                                        <li><a target="_blank" href="http://www.sklubricants.com" onclick="window.open(this.href); return false;">SK 루브리컨츠 </a></li>
+                                        <li><a target="_blank" href="http://www.skec.co.kr" onclick="window.open(this.href); return false;">SK 건설       </a></li>
+                                        <li><a target="_blank" href="http://www.skgas.co.kr" onclick="window.open(this.href); return false;">SK 가스       </a></li>
+                                        <li><a target="_blank" href="http://www.skbroadband.com" onclick="window.open(this.href); return false;">SK 브로드밴드 </a></li>
+                                        <li><a target="_blank" href="http://www.sk-materials.com" onclick="window.open(this.href); return false;">SK 머티리얼즈 </a></li>
+                                        <li><a target="_blank" href="https://sk.co.kr" onclick="window.open(this.href); return false;">SK 주식회사   </a></li>
+                                        <li><a target="_blank" href="http://www.skbnt.com.sg" onclick="window.open(this.href); return false;">SK B&amp;T</a></li>
+                                        <li><a target="_blank" href="http://www.skchtm.com" onclick="window.open(this.href); return false;">SKC HT&amp;M</a></li>
+                                        <li><a target="_blank" href="http://www.skcsolmics.com" onclick="window.open(this.href); return false;">SKC솔믹스</a></li>
+                                        <li><a target="_blank" href="https://www.sknservice.com " onclick="window.open(this.href); return false;">SK네트웍스서비스</a></li>
+                                        <li><a target="_blank" href="https://www.skdiscovery.com " onclick="window.open(this.href); return false;">SK디스커버리</a></li>
+                                        <li><a target="_blank" href="http://www.skdnd.com " onclick="window.open(this.href); return false;">SK디앤디</a></li>
+                                        <li><a target="_blank" href="http://company.skmagic.com" onclick="window.open(this.href); return false;">SK매직</a></li>
+                                        <li><a target="_blank" href="http://www.skme.co.kr " onclick="window.open(this.href); return false;">SK모바일에너지</a></li>
+                                        <li><a target="_blank" href="http://www.skbioland.com " onclick="window.open(this.href); return false;">SK바이오랜드</a></li>
+                                        <li><a target="_blank" href="http://www.skbiotek.com" onclick="window.open(this.href); return false;">SK바이오텍</a></li>
+                                        <li><a target="_blank" href="http://www.skbp.com" onclick="window.open(this.href); return false;">SK바이오팜</a></li>
+                                        <li><a target="_blank" href="http://corp.skstoa.com" onclick="window.open(this.href); return false;">SK스토아</a></li>
+                                        <li><a target="_blank" href="http://www.sksiltron.com " onclick="window.open(this.href); return false;">SK실트론</a></li>
+                                        <li><a target="_blank" href="http://www.skadvanced.com" onclick="window.open(this.href); return false;">SK어드밴스드</a></li>
+                                        <li><a target="_blank" href="http://www.skmnservice.com " onclick="window.open(this.href); return false;">SK엠앤서비스</a></li>
+                                        <li><a target="_blank" href="http://www.skincheonpetrochem.com " onclick="window.open(this.href); return false;">SK인천석유화학</a></li>
+                                        <li><a target="_blank" href="http://www.skinfosec.com " onclick="window.open(this.href); return false;">SK인포섹</a></li>
+                                        <li><a target="_blank" href="http://www.skforest.com " onclick="window.open(this.href); return false;">SK임업</a></li>
+                                        <li><a target="_blank" href="https://cc.sk.co.kr " onclick="window.open(this.href); return false;">SK주식회사 C&amp;C</a></li>
+                                        <li><a target="_blank" href="https://www.sks.co.kr " onclick="window.open(this.href); return false;">SK증권</a></li>
+                                        <li><a target="_blank" href="http://www.skcomms.co.kr" onclick="window.open(this.href); return false;">SK커뮤니케이션즈</a></li>
+                                        <li><a target="_blank" href="http://www.sktelesys.com" onclick="window.open(this.href); return false;">SK텔레시스</a></li>
+                                        <li><a target="_blank" href="https://www.sktelink.com " onclick="window.open(this.href); return false;">SK텔링크</a></li>
+                                        <li><a target="_blank" href="http://www.skinnovation.com/company/trading.asp" onclick="window.open(this.href); return false;">SK트레이딩인터내셔널</a></li>
+                                        <li><a target="_blank" href="https://www.skplanet.com " onclick="window.open(this.href); return false;">SK플래닛</a></li>
+                                        <li><a target="_blank" href="https://www.thepinx.co.kr " onclick="window.open(this.href); return false;">SK핀크스</a></li>
+                                        <li><a target="_blank" href="http://www.skshipping.co.kr" onclick="window.open(this.href); return false;">SK해운</a></li>
+                                        <li><a target="_blank" href="https://www.homenservice.com" onclick="window.open(this.href); return false;">SK홈앤서비스</a></li>
+                                        <li><a target="_blank" href="https://www.skons.co.kr " onclick="window.open(this.href); return false;">네트웍오앤에스</a></li>
+                                        <li><a target="_blank" href="http://www.walkerhill.com " onclick="window.open(this.href); return false;">워커힐</a></li>
+                                        <li><a target="_blank" href="http://www.skhappiness.org " onclick="window.open(this.href); return false;">행복나눔재단</a></li>
+                                        <li><a target="_blank" href="http://www.happynarae.com " onclick="window.open(this.href); return false;">행복나래</a></li>
+                                        <li><a target="_blank" href="https://www.11stcorp.com" onclick="window.open(this.href); return false;">11번가</a></li>
+                                        <li><a target="_blank" href="https://www.adtcaps.co.kr/index.asp" onclick="window.open(this.href); return false;">ADT 캡스</a></li>
+                                        <li><a target="_blank" href="http://www.fsklns.com" onclick="window.open(this.href); return false;">FSK L&amp;S</a></li>
+                                        <li><a target="_blank" href="https://www.incross.com/" onclick="window.open(this.href); return false;">인크로스</a></li>
+                                    </ul>
+                <button type="button" class="tit js_close_sites">관계사사이트</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer_bottom">
+    <div class="w1260 clearfix">
+        <div class="logo">
+            <a href="https://www.skstoa.com/index"><img src="/static/common/assets/images/footer_logo.jpg" alt="SK 스토아 로고"></a>
+        </div>
+        <div class="cont">
+            <p class="layer1">에스케이스토아 주식회사</p>
+            <p class="layer2">대표이사 : 양맹석<span>|</span>주소 : 서울특별시 마포구 월드컵북로 402 (상암동 1601, KGIT센터)<span>|</span>사업자등록번호 : 492-87-00855<a href="javascript: openBizCommPop();">[사업자 정보 확인]</a><br>통신판매업 신고 : 2017-서울마포-2280<span>|</span>개인정보보호책임자 : 최우석<span>|</span>청소년보호책임자 : 나윤희</p>
+            <p class="layer3"><strong>고객센터 1566-0106(유료), 146616(무료)</strong>&nbsp;<a class="email" href="mailto:customercscenter@skstoa.com">customercscenter@skstoa.com</a><span>|</span>운영시간 :&nbsp;&nbsp;평일 09시~18시, 주말/공휴일 휴무<span>|</span>호스팅서비스 사업자 : ㈜ SK브로드밴드</p><!-- //푸터 및 고객센터 전화번호 수정 -->
+            <!-- 260327_21924 추가 -->
+            <p class="footer_text">SK스토아 내 판매 상품 중 일부는 개별 판매자의 상품이 포함되어 있으며, 이 경우 SK스토아는 통신판매의 당사자가 아니므로 해당 상품, 거래 정보 및 거래에 대하여는 개별 판<br>매자에게 책임이 있습니다.</p>
+            <!-- //260327_21924 추가 -->
+            <p class="layer4">Copyright Ⓒ SK stoa Co. Ltd. All rights Reserved.</p>
+			<!-- 210513_6332 -->
+            <div class="award_area">
+              <ul>
+                <li class="link_skstoa"><a href="http://www.skstoa.com/customer/notice/detail?board_no=1706" target="_blank"><span>위해상품차단<br>시스템 운영매장</span></a></li>
+                <li class="link_safetykorea"><a href="https://www.safetykorea.kr/" target="_blank"><span>산업통상지원부<br>국가기술표준원</span></a></li>
+                <li class="link_kotca"><a href="http://www.kotca.org/gnuboard4/sub0101.php" target="_blank"><span>한국데이터<br>홈쇼핑협회</span></a></li>
+                <li class="link_ncsi"><a href="https://www.ncsi.or.kr/score/ncsi_score.asp" target="_blank"><span>국가고객<br>만족도(NCSI)</span></a></li>
+                <li class="link_notice"><a href="http://www.skstoa.com/customer/notice/detail?board_no=1950" target="_blank"><span>인증범위 및<br>유효기간 보기</span></a></li>
+              </ul>
+            </div>
+            <!-- //210513_6332 -->
+		</div>
+        <div class="sns">
+            <a href="https://www.facebook.com/SKstoaofficial" target="_blank"><img src="/static/common/assets/images/facebook.jpg" alt="페이스북"></a>
+   			<a href="https://www.instagram.com/sk_stoa/" target="_blank"><img src="/static/common/assets/images/foot_insta.jpg" alt="인스타그램"></a><!--20200706 인스타그램 추가-->
+		</div>
+    </div>
+</div>
+<script>
+$(function(){
+	$('.js_open_sites').on('click', function () {
+	    $('.js_footer_sites').show();
+	});
+	$('.js_close_sites').on('click', function () {
+	    $('.js_footer_sites').hide();
+	});
+});
+function openBizCommPop() {
+    var url = "http://www.ftc.go.kr/bizCommPop.do?wrkr_no=4928700855";
+    window.open(url, "bizCommPop", "width=750, height=700;");
+}
+</script>

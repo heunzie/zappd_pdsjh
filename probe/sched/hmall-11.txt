@@ -1,0 +1,4 @@
+GET https://www.hmall.com/md/api/cache?url=/api/hf/dp/v1/main-home/hmall-logo&deviceInfo=pc
+
+
+{"respCode":"dp.clt.00001","successYn":"Y","respData":{"respCode":"dp.clt.00001","respType":"","viewName":null,"alertMessage":null,"exceptionCode":null,"url":null,"hmallLogoList":[]},"respMsg":"성공","dataTime":"2026. 12. 18. 23시 24분 44초","__cache_metadata":{"status":"HIT_FRESH"}}

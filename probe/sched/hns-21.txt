@@ -1,0 +1,4 @@
+GET https://botmanager.stclab.com/api/v1/macro/detect?tenantId=TN261016-DDD2F7EA&domainName=www.hnsmall.com&loginId=&sessionId=mxt2zv39-adljmgj40yvndqdce6en4&pageUrl=%2Findex.do&queryString=&devTool=&agentTag=BM-browser-agent-1.8.0&userBehavior=&hreferrer=&atn=Selenium%2Fwebdriver&scr=I%2CF%2CH
+
+
+{"code":"000","blockType":0,"detectionType":0,"secondVerifyType":0,"message":"","actionType":0,"clickRate":{"enabled":false,"windowMs":3000,"threshold":50}}

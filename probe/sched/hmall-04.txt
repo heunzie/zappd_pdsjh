@@ -1,0 +1,4 @@
+POST https://stats.g.doubleclick.net/j/collect?t=dc&aip=1&_r=3&v=1&_v=j102&tid=UA-143427251-1&cid=560405612.1797603958&jid=976854067&gjid=1176834143&_gid=745046692.1797603958&_u=aGDAgEIJAAAAAGAPIAC~&z=260482791
+
+
+1

@@ -1,0 +1,1977 @@
+GET https://www.hnsmall.com/index.do
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+		<title>HOME &amp; SHOPPING</title>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" /> <meta http-equiv="Content-Type"    content="text/html; charset=utf-8" />
+<meta name="description" content="앱에서 할인 및 적립, TV쇼핑, &클럽 최대 10% 추가혜택까지, 구스샵(중소기업 우수상품), 이벤트 안내"/>
+<link rel="SHORTCUT ICON" href="//image.hnsmall.com/images/img2014/common/home.ico" />
+<meta name="facebook-domain-verification" content="4pvr38xbrex74f754sckmh3bp768w3" />
+
+<meta property="og:title" 		content="홈앤쇼핑"  />
+<meta property="og:description" content="쇼핑에 적립을 더한다!"  />
+<meta property="og:image" 		content="https://image.hnsmall.com/images/img2014/etc/hns_square.png" />
+
+<style>
+
+
+
+
+
+
+
+			
+	 
+			
+
+
+
+ 
+</style>
+ 
+
+
+
+
+<script type='text/javascript'>
+window.hns_ga_var = {
+	appFlag : (navigator.userAgent.match(/hnsapp/i) != null),
+	isNotBlank : function(string){
+		if (string == null || string == undefined) { return false; }
+		if (string.replace(/^\s+|\s+$/g, "").length == 0) { return false; }
+		return true;
+	},
+	setCookieDayNoDomain : function (name,value,exdays) {
+	    var exdate=new Date();
+	    exdate.setDate(exdate.getDate() + exdays);
+	    var c_value=escape(value) + ((exdays==null) ? "; path=/" : "; path=/; expires="+exdate.toUTCString());
+	    document.cookie=name + "=" + c_value;
+	},
+	getParameterByName : function(name, url) {
+	    if (!url) url = window.location.href;
+	    name = name.replace(/[\[\]]/g, '\\$&');
+
+	    var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+	        results = regex.exec(url);
+
+	    if (!results) return null;
+	    if (!results[2]) return '';
+
+	    return decodeURIComponent(results[2].replace(/\+/g, ' '));
+	},
+	pv_data : {},
+	ga4_pv_data : {},
+
+	/* ga 이벤트 처리를 위해서 pv 실행이 필요한 page url (iframe용) */
+	pvFilterPage:{
+		'/display/goodsQuickView.do':true
+	   ,'/order/orderAllCancelCheck.do':true
+	}
+};
+
+if(window.parent && window.parent != this && hns_ga_var.pvFilterPage[this.location.pathname] != true){
+	}
+else{
+	var Dimension1 = "";
+	var Dimension3 = "N";
+	var Dimension4 = "";
+	var Dimension6 = "";
+	var Dimension7 = "";
+	var Dimension8 = "";
+	var Dimension9 = "";
+	var Dimension16 = "PC/Web";
+	var Dimension17 = "";
+	var Dimension18 = "";
+	var Dimension19 = "";
+		var Dimension22 = "";
+	var Dimension23 = "";
+	var Dimension24 = "";
+	var Dimension28 = "";
+
+
+		var categoryCode;
+	var areaCode;
+	var bannerCode;
+	var membershipLevel = "";
+
+	try {
+		var q = window.location.search.substring(1);
+		try {
+			var a = decodeURIComponent(q.split("trackingarea=")[1].split("&")[0]);
+		} catch(e) {
+					}
+		if (hns_ga_var.isNotBlank(a)) {
+			var s = a.split("^");
+			if (hns_ga_var.isNotBlank(s[0])) {
+				switch (s.length) {
+					case 1 : categoryCode = s[0];
+							 areaCode = "";
+							 bannerCode = "";
+							 break;
+					case 2 : categoryCode = s[0];
+							 areaCode = s[1];
+		 					 bannerCode = "";
+							 break;
+					case 3 : categoryCode = s[0];
+							 areaCode = s[1];
+							 bannerCode = s[2];
+							 break;
+					default : categoryCode = "";
+							  areaCode = "";
+							  bannerCode = "";
+							  break;
+				}
+			}
+		}
+	} catch(e) { console.log(e); }
+
+
+	if (hns_ga_var.appFlag) {
+			}
+	else {
+		// Google Analytics
+	    (function(i, s, o, g, r, a, m) {
+	    	i['GoogleAnalyticsObject'] = r;
+	    	i[r] = i[r] || function() {
+	    		(i[r].q = i[r].q || []).push(arguments)
+	    	}, i[r].l = 1 * new Date();
+	    	a = s.createElement(o),
+	    	m = s.getElementsByTagName(o)[0];
+	    	a.async = 1;
+	    	a.src = g;
+	    	m.parentNode.insertBefore(a, m);
+	    })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+
+	  	try {
+			Dimension1 = ga.getAll()[0].get('clientId');
+		}
+		catch(e) {
+					}
+			    ga('create', 'UA-49392912-4', 'auto');  	    	    
+		if (hns_ga_var.isNotBlank(Dimension8)) { ga('set', 'userId', Dimension8); }
+
+		if (hns_ga_var.isNotBlank(Dimension1)) { ga('set', 'dimension1', Dimension1); }
+		if (hns_ga_var.isNotBlank(Dimension3)) { ga('set', 'dimension3', Dimension3); }
+		if (hns_ga_var.isNotBlank(Dimension4)) { ga('set', 'dimension4', Dimension4); }
+		if (hns_ga_var.isNotBlank(Dimension6)) { ga('set', 'dimension6', Dimension6); }
+		if (hns_ga_var.isNotBlank(Dimension7)) { ga('set', 'dimension7', Dimension7); }
+		if (hns_ga_var.isNotBlank(Dimension8)) { ga('set', 'dimension8', Dimension8); }
+		if (hns_ga_var.isNotBlank(Dimension9)) { ga('set', 'dimension9', Dimension9); }
+		if (hns_ga_var.isNotBlank(Dimension16)) { ga('set', 'dimension16', Dimension16); }
+		if (hns_ga_var.isNotBlank(Dimension17)) { ga('set', 'dimension17', Dimension17); }
+		if (hns_ga_var.isNotBlank(Dimension18)) { ga('set', 'dimension18', Dimension18); }
+		if (hns_ga_var.isNotBlank(Dimension19)) { ga('set', 'dimension19', Dimension19); }
+				if (hns_ga_var.isNotBlank(Dimension22)) { ga('set', 'dimension22', Dimension22); }
+		if (hns_ga_var.isNotBlank(Dimension23)) { ga('set', 'dimension23', Dimension23); }
+		if (hns_ga_var.isNotBlank(Dimension24)) { ga('set', 'dimension24', Dimension24); }
+		if (hns_ga_var.isNotBlank(Dimension28)) { ga('set', 'dimension28', Dimension28); }
+
+			}
+	// custom dimension setting
+	if (!hns_ga_var.isNotBlank(Dimension1)) { Dimension1 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension3)) { Dimension3 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension4)) { Dimension4 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension6)) { Dimension6 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension7)) { Dimension7 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension8)) { Dimension8 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension9)) { Dimension9 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension16)) { Dimension16 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension17)) { Dimension17 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension18)) { Dimension18 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension19)) { Dimension19 = undefined; }
+		if (!hns_ga_var.isNotBlank(Dimension22)) { Dimension22 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension23)) { Dimension23 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension24)) { Dimension24 = undefined; }
+	if (!hns_ga_var.isNotBlank(Dimension28)) { Dimension28 = undefined; }
+
+		if (!hns_ga_var.isNotBlank(categoryCode)) 	 { categoryCode = undefined; }
+	if (!hns_ga_var.isNotBlank(areaCode)) 	 	 { areaCode = undefined; }
+	if (!hns_ga_var.isNotBlank(bannerCode)) 	 { bannerCode = undefined; }
+	if (!hns_ga_var.isNotBlank(membershipLevel)) { membershipLevel = undefined; }
+
+	window.dataLayer = window.dataLayer || [];
+
+	hns_ga_var.pv_data = {
+		'dimension1' : Dimension1,
+		'dimension3' : Dimension3,
+		'dimension4' : Dimension4,
+		'dimension6' : Dimension6,
+		'dimension7' : Dimension7,
+		'dimension8' : Dimension8,
+		'dimension9' : Dimension9,
+		'dimension16' : Dimension16,
+		'dimension17' : Dimension17,
+		'dimension18' : Dimension18,
+		'dimension19' : Dimension19,
+				'dimension22' : Dimension22,
+		'dimension23' : Dimension23,
+		'dimension24' : Dimension24,
+		'dimension28' : Dimension28,
+
+	};
+
+	dataLayer.push(hns_ga_var.pv_data);
+
+
+		hns_ga_var.ga4_pv_data = {
+		'custCid' 				: Dimension1,
+		'custLoginYN' 			: Dimension3,
+		'custLoginType' 		: Dimension4,
+		'custGender' 			: Dimension6,
+		'channelCode' 			: Dimension7,
+		'custNo' 				: Dimension8,
+		'custAge' 				: Dimension9,
+		'agent' 				: Dimension16,
+		'adIdentifier'  		: Dimension19,
+		'searchInternalKeyword' : Dimension22,
+		'searchResults' 		: Dimension23,
+		'searchType' 			: Dimension24,
+		'membershipType' 		: Dimension28,
+		'categoryCode'    		: categoryCode,
+		'areaCode'	      		: areaCode,
+		'bannerCode'   	  		: bannerCode,
+		'membershipLevel' 		: membershipLevel
+	};
+
+	dataLayer.push(hns_ga_var.ga4_pv_data);
+
+
+  	
+  	// Google Tag Manager
+  	(function(w, d, s, l, i) {
+  		w[l] = w[l] || [];
+  		w[l].push({
+  			'gtm.start': new Date().getTime(),
+  			event: 'gtm.js'
+  		});
+    	var f = d.getElementsByTagName(s)[0],
+      		j = d.createElement(s),
+      		dl = l != 'dataLayer' ? '&l=' + l : '';
+    		j.async = true;
+    		j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    		f.parentNode.insertBefore(j, f);
+  	})(window, document, 'script', 'dataLayer', 'GTM-WKD8898');
+  	// End Google Tag Manager
+
+  	window.onload = function() {
+  		    			try{
+		    var insertTag = document.createElement('noscript');
+		    var childTag = document.createElement('iframe');
+		    var targetTag = document.getElementsByTagName('body')[0];
+
+		    childTag.id = 'IFrameN7M936';
+		    childTag.src = '//www.googletagmanager.com/ns.html?id=GTM-WKD8898';
+		    childTag.height = '0';
+		    childTag.width = '0';
+		    childTag.style = 'display:none;visibility:hidden';
+
+		    insertTag.appendChild(childTag);
+		    targetTag.insertBefore(insertTag, targetTag.childNodes[0]);
+	    }catch(e){
+	    	console.log(e);
+	    }
+	};
+
+  	}
+</script>
+<link rel="stylesheet" type="text/css" href="https://image.hnsmall.com/common2014/202612170001/css/common.css?202612170001" />
+<link rel="stylesheet" type="text/css" href="https://image.hnsmall.com/common2014/202612170001/css/contents.css?202612170001" />
+<link rel="stylesheet" type="text/css" href="https://image.hnsmall.com/common2014/202612170001/css/member.css?202612170001" />
+<link rel="stylesheet" type="text/css" href="https://image.hnsmall.com/common2014/202612170001/css/ark.css?202612170001" media="screen" />
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/beta.fix.js?202612170001"></script>
+
+
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/calendar.js"></script>
+
+
+
+ 
+
+<script>
+  (function (cfg) {
+    cfg.tenantId = 'TN261016-DDD2F7EA';
+    cfg.domainName = 'www.hnsmall.com';
+    cfg.customId = "";     cfg.serverUrl = 'https://botmanager.stclab.com/api/v1/macro';
+    cfg.detectOnLoad = false;
+  })(window['BotManager-config'] || (window['BotManager-config'] = {}));
+</script>
+<script src="https://cdn-botmanager.stclab.com/agents/client/javascript/botmanager-browser-agent.js" async></script>
+
+</head>
+<body>
+	
+	<div id="wrap"><!-- 홈메인 -->
+				
+
+<form id="loginfm" name="loginfm" method="post">
+    <input type="hidden" name="forwardUrl" />
+    <input type="hidden" name="fromPage" />
+    <input type="hidden" name="sessionPopType" />
+</form>
+
+<div id="headerWrapper" class="blue_rbd ci_refining">
+        <div id="header">
+                <div class="headerCenter">
+			<h1>
+				<a href="https://www.hnsmall.com/index">
+					<img src="https://image.hnsmall.com/images/img2014/common/ci_refining/ico_logo_main.png" alt="hnsmall" />
+				</a>
+			</h1>
+                        <div class="searchZone">
+                                <div class="search-area js-top-search-area">                                        <form id="srchtopfm" name="srchtopfm" action="https://www.hnsmall.com/search/search.do" method="get">
+                        <div class="search">
+                            <input type="text" name="query_top" class="search-text js-search-text" id="query_top" value="" autocomplete="off" onkeypress="if(event.keyCode == 13){ goTopSearch(); event.preventDefault();}" />
+                            <input type="hidden" name="search_type" value="직접 입력"/>                             <button type="button" class="del-btn js-search-text-del">삭제</button>
+                                                        <a href="javascript:;" class="search-btn" id="tcampaign" onclick="goTopSearch();">검색</a>
+                        </div>
+                    </form>
+                    
+                                        <div class="search-box keyword-default v2">                        <div class="keyword-list last-keyword">
+                            <strong class="tit">최근 검색어</strong>
+                            <ul class="list" id="top_area_mykeyword">
+                            </ul>
+                            <p class="no-data js-recent-sear-none" style="display: none;">최근 검색어가 없습니다.</p>
+                        </div>
+                                                <div class="keyword-list hit-keyword">
+                            <strong class="tit">인기 검색어</strong>
+                        </div>
+                    </div>
+                    
+                                        <div class="search-box keyword-match js-keyword-match" id="ark_top">                    </div>
+                                    </div>
+                            </div>
+            
+                        <div class="bannerZone">
+            	            </div>
+            
+                        <div class="utilZone">
+                <ul>
+                                    <li class="myShop"><a href="javascript:;" onclick="toplogin('/mypage/myMain.do')">나의쇼핑</a></li>
+                    <li class="cart"><a href="javascript:;" onclick="toplogin('/order/cart.do')">장바구니</a></li>
+                    <li class="order"><a href="javascript:;" onclick="toplogin('/mypage/myOrderList.do')">주문/배송</a></li>
+                                </ul>
+            </div>
+                    </div>
+            </div>
+    
+        <div class="gnb-wrap" data-sticky-top-margin="0">
+        <div class="gnb-fixed">
+            <div class="gnb-inner">
+                <div class="gnb-cate-menu">
+                    <a href="#gnb-cate-layer" class="btn-cate" rel="nosublink">카테고리 보기</a>
+                </div>
+                <div class="menu-wrap">
+                    <div class="menu-list-wrap" data-option="gnb-menu">
+                        <ul class="menu-list swiper-wrapper" id="gnbWrapper">
+                            
+                        </ul>
+                    </div>
+                    <div class="navi">
+                        <a href="#" class="btn-prev">이전</a>
+                        <a href="#" class="btn-next">다음</a>
+                    </div>
+                </div><!--menu-wrap-->
+                <ul class="util">
+                                        	<li><a href="javascript:;" onclick="logPage('trackingarea=60000016^8000875^1064750', '');toplogin('/index.do')">로그인</a></li>
+                                        <li><a href="https://www.hnsmall.com/contents/contentsMain.do">고객센터</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+            <div class="dimmed-cate-layer"><!--dimmed--></div>
+<div class="cate-layer v2" id="gnb-cate-layer">
+	<div class="cate-layer-left">
+		<div class="my-info-wrap">
+						<a href="javascript:;" onclick="toplogin('/index.do')" class="my-info"><i class="lock"></i><span class="name">로그인</span></a>
+						<button type="button" class="btn-close">닫기</button>
+		</div>
+
+		<div class="scroll-box">
+			<!--1뎁스-->
+			<div class="cate-dep1-wrap">
+				<div class="tit-box">
+					<strong class="title">카테고리</strong>
+				</div>
+				<ul class="cate-dep1-list">
+									</ul>
+			</div>
+
+			<!--브랜드스토어-->
+			<div class="brand-wrap">
+				<div class="tit-box">
+					<strong class="title">브랜드스토어</strong>
+					<div class="btn-more">
+						<a href="https://www.hnsmall.com/display/brandShop">브랜드 더보기</a>
+					</div>
+				</div>
+				<div class="search">
+					<input type="text" placeholder="브랜드를 검색하세요." onkeypress="if(event.keyCode == 13){search_brand();}">
+					<a href="javascript://" class="search-btn" onclick="search_brand();">검색</a>
+				</div>
+				<ul class="brand-lists">
+									</ul>
+			</div>
+		</div>
+		<!--//scroll-box-->
+
+		<!--배너-->
+		<div class="lnbBottom banner">
+					</div>
+	</div>
+	<div class="cate-layer-right cate-dep2-wrap">
+		<!--2뎁스 1뎁스 순서대로 나열-->
+			</div>
+</div>    </div>
+
+<div class="rightWingBanner blue_rbd ci_refining">
+    <div class="sky-scraper">
+                        <div class="viewProd">
+            <a href="javascript:;" class="btn-history">
+                <strong>최근본상품</strong>
+                <span class="totalNum">0</span>
+            </a>
+            <div class='npContainer'>
+            	            </div>
+        </div>
+                <div class="app-down">
+            <a href="#hns_app_sms_popup" class="sky-app" onclick="commonAppSms.appPopupShow($('.hns_app_sms_popup'));return false;">
+                <i class="ico-app"></i>
+                <span>앱 다운로드</span>
+            </a>
+        </div>
+                <p class="wingGotop">
+            <a href="javascript:;" class="btn-top">맨 위로 <i class="icon arr-ty2"></i></a>
+        </p>
+    </div>
+        <div class="layerPop3 history-layer" id="recently_goods_view" style="display:none;" >
+		</div>
+
+</div>
+<div class="deem"></div>
+<div class="layerPop2 appDownPop hns_app_sms_popup blue_rbd" style="width:430px;position:absolute;z-index:25001;display: none;">
+    <div class="headerPop">
+        <h2>홈&쇼핑 앱 다운로드</h2>
+        <a class="button btnPopClose">닫기</a>
+    </div>
+    <div class="layerCont">
+        <dl>
+            <dt>문자수신번호</dt>
+            <dd class="hns_app_sms"></dd>
+        </dl>
+        <ul class="buList10">
+            <li>회원정보에 입력된 휴대폰 번호로 앱 다운로드 링크를 보내드립니다.</li>
+            <li>문자 발송은 무료이며, 개인정보는 저장되지 않습니다.</li>
+            <li>앱 설치가 어려우시면 1666-1111로 연락해주세요.</li>
+        </ul>
+        <div class="btnBox">
+            <a href="javascript:;" class="btnRed btnSend" onclick="commonAppSms.appInstall();">전송하기</a>
+        </div>
+    </div>
+</div>
+
+<iframe src="" name="process_iframe" style="display:none;" frameborder="0" scrolling="no" width="0" height="0" ></iframe>
+
+<script type="text/javascript">
+var hnsTop = { nowPageUrl : "/index.do", securePath : "https://www.hnsmall.com", cust : { userY : "", phoneNum : "" } }
+</script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/common/common.appSms.js?202612170001"></script>
+
+<script type="text/javascript">
+		var gnbInfoJson = {"gnbList":[{"gnbFlagType":"N","path":"https:\/\/www.hnsmall.com\/display\/tvschedule","pos":0,"subtitle":"","title":"편성표","isImageTab":false,"imageTabUrl":""},{"gnbFlagType":"N","path":"https:\/\/www.hnsmall.com\/display\/tvhome","pos":1,"subtitle":"","title":"TV","isImageTab":false,"imageTabUrl":""},{"gnbFlagType":"N","path":"https:\/\/www.hnsmall.com\/index","pos":2,"subtitle":"","title":"홈","isImageTab":false,"imageTabUrl":""},{"gnbFlagType":"N","path":"https:\/\/www.hnsmall.com\/display\/todaypick","pos":3,"subtitle":"","title":"특가","isImageTab":false,"imageTabUrl":""},{"gnbFlagType":"N","path":"https:\/\/www.hnsmall.com\/display\/food","pos":4,"subtitle":"","title":"식품","isImageTab":false,"imageTabUrl":""},{"gnbFlagType":"N","path":"https:\/\/www.hnsmall.com\/display\/partnerdeal","pos":5,"subtitle":"","title":"파트너딜","isImageTab":false,"imageTabUrl":""}]};
+
+        var doubleSubmitFlag = false;
+        window.name = "thisPage";
+
+    jQuery(document).ready(function(){
+    	layoutUI.wingBanner();
+
+                genArea.genCacheView('60000056','8005397','.cate-dep1-list', cateList);
+        genArea.genCacheView('60000056','8005399','.brand-lists');
+        genArea.genCacheView('60000056','8005400','.lnbBottom');
+
+        		genArea.genCacheView('60000056','8005352','.bannerZone');
+
+                getHeaderSearch();    //ui.jquery.search.js
+
+                genArea.genCacheView('60000021','8003006','.leftWingBanner');
+                
+        window.onpageshow = function(event) {
+            if(doubleSubmitFlag) doubleSubmitFlag=false;
+        }
+    });
+    function cateList(){
+    	genArea.genCacheView('60000056','8005398','.cate-dep2-wrap', cateHover);
+    }
+    function cateHover(){
+        layoutUI.cateHover();
+    }
+    function callSearchPlanBanner(){
+        var ranNum = Math.floor(Math.random()*bannerCnt);
+
+        searchArea = searchArr[ranNum];
+
+        var searchValue = searchArea[0];
+        var searchUrl  = searchArea[1];
+        jQuery('#query_top').val(searchValue);
+        jQuery('#tcampaign').attr("href",searchUrl);
+    }
+
+    window.name = "thisPage"; 
+    function toplogin(forwardUrl, page){
+    		    if ( page == undefined || page == "" ){
+	        jQuery('#loginfm input[name=fromPage]').val("");
+	    }else{
+	        jQuery('#loginfm input[name=fromPage]').val(page);
+	    }
+
+                popup('', 'login_popup', 460, 700);
+        jQuery("#loginfm").attr('target', 'login_popup');
+        jQuery("#loginfm").attr('action', 'https://www.hnsmall.com/customer/loginp.do');
+        
+        jQuery('input[name="forwardUrl"]').val(forwardUrl);
+
+        var parentUrl = window.location.href;
+
+                if(parentUrl.indexOf("login.do") > -1 || parentUrl.indexOf("pageFindId.do") > -1 || parentUrl.indexOf("simpleFindId.do") > -1
+        || parentUrl.indexOf("join.do") > -1 || parentUrl.indexOf("extJoin.do") > -1 || parentUrl.indexOf("hpJoin.do") > -1 || parentUrl.indexOf("pageFindPw.do") > -1
+        || parentUrl.indexOf("passJoin.do") > -1 || parentUrl.indexOf("contents/tvquick.do") > -1 || parentUrl.indexOf("display/broadAlarm.do") > -1 || parentUrl.indexOf("customer/joinIntro.do") > -1) {
+            jQuery('input[name="sessionPopType"]').val("no");
+            jQuery('input[name="forwardUrl"]').val("/index.do");
+        }
+
+		if( parentUrl.indexOf("/display/goods.do?") > -1 ){
+			jQuery('#loginfm input[name=fromPage]').val("goods");
+		}
+
+        jQuery("#loginfm").submit();
+    }
+
+	    $(document).on('click', '.gnb-wrap .menu-list a', function(e){
+    	e.preventDefault();
+    	var url = e.currentTarget.href;
+
+		    	gaPushData('GA4', { event : "click_header", event_category : "WEB_header", event_action : "click", event_label : e.currentTarget.innerText, name : e.currentTarget.innerText, link_url : decodeURIComponent(url) });
+
+	    window.location.href = url;
+    });
+
+		$(document).on('click', '#btnDelete', function(){
+
+		var wrap = $('.history-layer .swiper_st');
+		var slide = findElementInEvent(this, '.swiper-slide');
+		var realIndex = $(slide).attr('data-swiper-slide-index');
+
+		function findElementInEvent(e, selector) {
+            var el = $(e.target);
+            if (!el.is(selector)) {
+                if (typeof selector === 'string') {
+                    el = el.parents(selector);
+                }
+                else if (selector.nodeType) {
+                    var found;
+                    el.parents().each(function (index, _el) {
+                        if (_el === selector) found = selector;
+                    });
+                    if (!found) return undefined;
+                    else return selector;
+                }
+            }
+            if (el.length === 0) {
+                return undefined;
+            }
+            return el[0];
+        }
+
+		function shiftList() { 			var currPageIdx = wrap.data('swiperObj').realIndex;
+			var ul = wrap.find('.list-box');
+
+			ul.each(function (i) {
+				if(i < currPageIdx) return;
+				var nextLi = $(this).next().find('li');
+				if(nextLi.length){
+					nextLi.eq(0).appendTo(this);
+				}
+			});
+			if(!ul.last().find('li').length){
+				ul.last().remove();
+				//최근 본 상품 더이상 없으면
+				if(ul.length === 1){
+					wrap.find('.indicator').hide();
+					$('.history-layer .no-result').show();
+				}
+			}
+		}
+
+		var goodsCode = $(this).closest('li').attr('goodscode');
+		deleteRecentlyGoodsList(goodsCode); 
+		$(this).closest('li').remove(); 
+		shiftList(); 		wrap.data('swiperObj').update(); 
+	});
+
+
+        function deleteRecentlyGoodsList(goodsCode) {
+	    deleteRecentlyGoods(goodsCode);
+
+		jQuery('.npContainer li[goodscode="'+goodsCode+'"]').remove(); //윙배너 최근 본 상품 리스트 제거
+
+	    var len = jQuery('.npContainer').find('ul').find('li').length,
+	        emtyLen = jQuery('.npContainer').find('ul').find('.js-emty').length;
+
+
+		$('.totCnt').text("(" + (len - emtyLen) + ")"); // 레이어 팝업 최근본상품 개수
+	    $('.npContainer').parent('.viewProd').find('.totalNum').text((len - emtyLen));
+
+
+	    if((len - emtyLen)%2 == 1) {
+	        jQuery('.npContainer').find('ul').append('<li class='+"js-emty"+' style='+"background:#fff; width:60px;"+'></li>');
+	    } else if(len - emtyLen == 0) {
+	    	jQuery('.npContainer').find('ul').append('<li class='+"js-emty"+' style='+"background:#fff; width:60px;"+'></li>');
+	    } else {
+	        jQuery('.npContainer').find('ul').find('.js-emty').remove();
+	    }
+	}
+
+        function deleteRecentlyGoods(goodsCode) {
+        var recentGoodsArr = getCookie('goodsCookie').split(":")
+              , saveRecentGoods = '';
+        for (var index in recentGoodsArr) {
+            if (goodsCode != recentGoodsArr[index].split("$$")[0]) {
+                if (saveRecentGoods.length > 0) {
+                    saveRecentGoods += ':' + recentGoodsArr[index];
+                }
+                else {
+                    saveRecentGoods += recentGoodsArr[index];
+                }
+            }
+        }
+        deleteCookie('goodsCookie');
+        setCookieforDelete('goodsCookie', saveRecentGoods, 30);
+    }
+
+        function logPage(log, url) {
+        jQuery.ajax( {
+            url: '/sample/tracking.do?' + log,
+            async: false
+        });
+
+        if (url != '' && url != undefined) {
+
+            // 현재는 비사용 처리 by JongHune.
+            // if ( hnsCommon.utils.ssl.go( url ) == true ) { return; }
+
+            location.href = url;
+
+        }
+    }
+</script>
+
+<script>
+		function recentlyGoodsView(){
+		jQuery.ajax({
+			url:'/display/recentlygoodsview.do',
+			type: "get",
+			async: false,
+			data:{},
+			dataType:'html',
+			success:function(response) {
+				$('#recently_goods_view').html(response.trim());
+				$('#recently_goods_view').show();
+
+				if($('.totCnt').attr("recentlyCount") > 0 ){
+					if(!$('.history-layer .swiper_st').data('swiperObj')){
+						commonUI.swiper($('.history-layer .swiper_st'));
+					}else{
+						$('.history-layer .swiper_st').data('swiperObj').update();//swiper update
+					}
+					//슬라이드간 간격 (여백)
+					var swiperWingBnr = $('.rightWingBanner .swiper_st').data('swiperObj');
+					if(swiperWingBnr.params){
+						swiperWingBnr.params.spaceBetween = 10;
+					}
+				}
+			},
+			error:function(result) {
+				alert("일시적인 장애가 발생했습니다. 잠시후에 다시 요청 하시기 바랍니다.");
+			}
+		});
+	}
+
+		$('.btn-history').on('click', function(){
+		if($('#recently_goods_view').css('display') == "none"){
+			recentlyGoodsView();
+		}else{
+			$('#recently_goods_view').hide();
+		}
+	});
+
+
+		function closeHistoryPopup() {
+		$('#recently_goods_view').hide();
+	}
+		$(".wingGotop .btn-top").on('click', function (e) {
+		e.preventDefault();
+		$('html, body').stop().animate({scrollTop: 0}, 100);
+	});
+
+	function search_brand(){ // 브랜드 검색
+		var searchTxt = $('.cate-layer .brand-wrap .search').find('input').val();
+		location.href=encodeURI("https://www.hnsmall.com/display/brandShop?searchKeyword="+encodeURI(searchTxt));
+	}
+
+</script>
+
+		        <div class="home-banner-pop">
+        	
+        	        				        </div>
+        
+				<!-- mainContainer -->
+		<div id="mainContainer">
+			<div class="main-home-container blue_rbd ci_refining">
+								<div class="main-tvlive-wrap" style="display:none;">
+					<div class="main-content">
+						<div class="tv-live">
+													</div>
+
+						<div class="tvLiveBanner">
+													</div>
+					</div>
+				</div>
+
+								<div class="main-card-wrap">
+									</div>
+
+								<div class="main-promotion-wrap">
+									</div>
+
+								<div class="main-timesale-wrap">
+									</div>
+
+													<div class="main-recommend-wrap">
+						<div class="main-content">
+							<div class="tit-area">
+																	<h2>고객님만을 위한 열열한 추천상품</h2>
+									<p class="sub-txt" style="cursor: pointer;" onclick="toplogin('/index.do')">로그인하시면, 맞춤 상품을 추천해드려요</p>
+															</div>
+							<ul class="goods-list-wrap col3">
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86005536', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/536/86005536_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86005536');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86005536', '60000057^8005358^1304351')">
+													[고객감사특가][꼼빠니아] 26FW 다이아몬드 퀼팅 자켓 1종
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>49,900</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('19203661', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/661/19203661_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('19203661');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('19203661', '60000057^8005358^1304351')">
+													★품질보장★ 반건조 황금빛 박대 왕특大 10미(35~37cm)
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>38,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>15%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('34931103', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/103/34931103_wide.png" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('34931103');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('34931103', '60000057^8005358^1304351')">
+													리베로 컴포트 밴드형 4단계 56입 x 4팩
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>88,050</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>8%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('88010901', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/901/88010901_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('88010901');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('88010901', '60000057^8005358^1304351')">
+													경북 아람뜰 부사 사과 4kg (특등급/중대과, 14~18과)
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>29,900</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('16625527', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/527/16625527_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('16625527');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('16625527', '60000057^8005358^1304351')">
+													[프레시미트] 삼겹살 1.5kg (벌집삼겹살 300g 2개+옛날삼겹살300g 2개+벌집삼겹살300g한팩 추가증정)
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>22,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>23%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('79242611', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/611/79242611_g.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('79242611');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('79242611', '60000057^8005358^1304351')">
+													[5년무상AS]플럭스 245L 1등급 베이지 냉장고 PLX-RF245BG [245L,베이지]
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>296,800</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>10%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86105665', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/665/86105665_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86105665');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86105665', '60000057^8005358^1304351')">
+													[조이너스]26FW 큐빅 모크넥 니트풀오버 2종
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>49,900</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('13763824', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/824/13763824_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('13763824');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('13763824', '60000057^8005358^1304351')">
+													★상하의 3세트★[BFL] 남녀 기모내의 상하3세트(총6종) 택1
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>27,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>53%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('34931104', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/104/34931104_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('34931104');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('34931104', '60000057^8005358^1304351')">
+													리베로 컴포트 밴드형 3단계 43입 x 3팩
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>49,780</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>8%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86004218', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/218/86004218_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86004218');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86004218', '60000057^8005358^1304351')">
+													[데미안(DEMIAN)] 26FW 소프트 웜 르네 하이넥 텐션 니트 4종
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>69,900</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('81817736', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/736/81817736_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('81817736');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('81817736', '60000057^8005358^1304351')">
+													[김소형헤밀레](특별가) 등 지압 스트레칭 패드 1개(쇼핑백 1매 추가)
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>46,000</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																					<div class="benefit">
+														<p class="flag-wrap">
+															<i class="flag-plus-5">5%적립</i>
+														</p>
+													</div>
+																							</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86092241', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/241/86092241_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86092241');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86092241', '60000057^8005358^1304351')">
+													[청오대] 양념 안창살 300g x 2팩+양념 토시살 300g x 2팩
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>26,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>33%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86145112', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/112/86145112_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86145112');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86145112', '60000057^8005358^1304351')">
+													[데미안(DEMIAN)] 26FW 아뜰리에 라무르 패턴 플리스 패딩 점퍼 1종
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>55,000</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('85752469', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/469/85752469_g.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('85752469');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('85752469', '60000057^8005358^1304351')">
+													■조선호텔 특제육수 포기김치 8kg
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>77,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>7%</span></p>
+																											</div>
+																																					<div class="benefit">
+														<p class="flag-wrap">
+															<i class="flag-plus-5">5%적립</i>
+														</p>
+													</div>
+																							</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('13572149', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/149/13572149_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('13572149');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('13572149', '60000057^8005358^1304351')">
+													★무료배송+상하세트★[BFL] 남여 초극세사 기모내의 상하세트 5종 택1
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>9,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>23%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86523893', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/893/86523893_wide.png" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86523893');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86523893', '60000057^8005358^1304351')">
+													[조이너스]26FW 니트 베스트 2종
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>49,900</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('29010066', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/066/29010066_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('29010066');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('29010066', '60000057^8005358^1304351')">
+													[마녀바스켓]부산깡통시장 어육80%  꼬치어묵  외 특가 모음전
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>22,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>17%</span></p>
+																											</div>
+																																					<div class="benefit">
+														<p class="flag-wrap">
+															<i class="flag-plus-5">5%적립</i>
+														</p>
+													</div>
+																							</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('34931102', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/102/34931102_wide.png" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('34931102');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('34931102', '60000057^8005358^1304351')">
+													리베로 컴포트 밴드형 5단계 48입 x 4팩
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>82,070</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>8%</span></p>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86370986', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/986/86370986_wide.png" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86370986');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86370986', '60000057^8005358^1304351')">
+													[덜플레임] 26FW 코듀로이 카라 퀼팅 자켓
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>44,000</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('12682390', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/390/12682390_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('12682390');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('12682390', '60000057^8005358^1304351')">
+													[+락토핏 골드 30포] ALL NEW 락토핏 골드(50포) 3통
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>41,000</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																					<div class="benefit">
+														<p class="flag-wrap">
+															<i class="flag-plus-5">5%적립</i>
+														</p>
+													</div>
+																							</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('48473670', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/670/48473670_g.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('48473670');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('48473670', '60000057^8005358^1304351')">
+													짱구는못말려 빅 페이스 스티커 팬시 다이어리 꾸미기
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>1,350</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('88185859', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/859/88185859_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('88185859');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('88185859', '60000057^8005358^1304351')">
+													[마르셀마롱지우] 플랫카라 물방울 데일리 퀼팅 패딩 2종 (자켓 1종 + 베스트 1종)
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>59,900</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('21560490', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/490/21560490_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('21560490');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('21560490', '60000057^8005358^1304351')">
+													[베베숲]프리미어 물티슈 70매 캡 20팩 ★고객만족 평가 99점★
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>40,400</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																					<div class="benefit">
+														<p class="flag-wrap">
+															<i class="flag-plus-5">5%적립</i>
+														</p>
+													</div>
+																							</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('59509446', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/446/59509446_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('59509446');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('59509446', '60000057^8005358^1304351')">
+													센소다인 오리지날 플러스 민감성 치약 100g x3개
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>37,510</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('86720818', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/818/86720818_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('86720818');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('86720818', '60000057^8005358^1304351')">
+													[꼼빠니아] 26FW 신클라우드 경량 자켓+후드베스트 2종
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>69,900</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																			</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('74079510', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/510/74079510_wide.jpg" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('74079510');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('74079510', '60000057^8005358^1304351')">
+													[본죽] 소고기 장조림 130g 10팩
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>쇼핑특별가</dt>
+																														<dd><strong>32,900</strong><em>원</em></dd>
+														</dl>
+																													<p class="rate"><span>25%</span></p>
+																											</div>
+																																					<div class="benefit">
+														<p class="flag-wrap">
+															<i class="flag-plus-5">5%적립</i>
+														</p>
+													</div>
+																							</div>
+										</div>
+									</li>
+																															                    					                    					                
+																											
+																		
+									 
+									
+									<li  style="display:none;" >
+										<div class="goods-list goods-type02">
+											<div class="goods-thumb">
+												<a href="javascript:;" class="img" onclick="goGoods('87215545', '60000057^8005358^1304351')">
+													<img src="//image.hnsmall.com/images/goods/545/87215545_wide.png" alt="" onError="this.src='//image.hnsmall.com/images/noimage/emptyGoods_wide.jpg'" >
+												</a>
+												<div class="hover-view">
+													<a href="javascript:;" class="btn-cart" onclick="goCart('87215545');"><i class="icon cart">장바구니</i></a>
+												</div>
+											</div>
+											<div class="goods-info">
+												<a href="javascript:;" class="tit" onclick="goGoods('87215545', '60000057^8005358^1304351')">
+													[엘렌느] 26FW FAUX 리버서블 무스탕
+												</a>
+																																					<div class="price column">
+														<dl>
+																															<dt>판매가</dt>
+																														<dd><strong>77,000</strong><em>원</em></dd>
+														</dl>
+																											</div>
+																																					<div class="benefit">
+														<p class="flag-wrap">
+															<i class="flag-plus-5">5%적립</i>
+														</p>
+													</div>
+																							</div>
+										</div>
+									</li>
+															</ul>
+															<div class="btn-box">
+									<a href="javascript:;" class="btn-more" id="curationMore" onclick="curationGoods()"><span>상품 더보기</span><i class="icon arr-ty2"></i></a>
+								</div>
+													</div>
+					</div>
+				
+								<div class="main-fouce-category-wrap">
+									</div>
+
+								<div class="main-quickdelivery-wrap">
+									</div>
+
+								<div class="main-plan-wrap single-line-tit">
+									</div>
+
+								<div class="main-brandbnr-wrap">
+									</div>
+
+								<div class="main-cate-wrap">
+									</div>
+			</div>
+		</div>
+		<!--// mainContainer -->
+
+		
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/mobon.js"></script>
+
+<!-- footer -->
+<div id="footer-wrap" class="ci_refining">
+	<div class="footer">
+		<div class="footer-noti">
+			<div class="inner">
+				<div class="noti-area">
+					<strong>공지사항</strong>
+					<div class="notice-list-wrap" data-option="notice-list">
+						<ul class="swiper-wrapper">
+													</ul>
+					</div>
+				</div>
+				<div class="noti-control">
+					<div class="arrow-btn">
+						<button type="button" class="prev-btn">이전</button>
+						<button type="button" class="next-btn">다음</button>
+					</div>
+					<a href="https://www.hnsmall.com/contents/notice.do" role="button" class="all-btn">전체보기</a>
+				</div>
+			</div>
+		</div>
+		<div class="footer-menu">
+			<div class="inner">
+				<ul>
+					<li><a href="https://www.hnsmall.com/contents/faq.do">FAQ</a></li>
+					<li><a  href="javascript:;" onclick="logPage('trackingarea=60000016^8000875^1064750', '');toplogin('/contents/custcouncelinputForm.do?kindFlag=2');">1:1문의</a></li>
+					<li><a href="https://company.hnsmall.com/front/join/guide">입점안내</a></li>
+					<li><a href="https://hnsmall.recruiter.co.kr/">인재채용</a></li>
+					<li><a href="https://ps.hnsmall.com/app/index.html">홈앤파트너스</a></li>
+				</ul>
+				<ul>
+					<li><a href="https://company.hnsmall.com/front/company/intro">회사소개</a></li>
+					<li><a href="javascript:;" onclick="window.open('https://www.ftc.go.kr/info/bizinfo/communicationViewPopup.jsp?wrkr_no=1058758545', 'communicationViewPopup', 'width=750, height=700;');">사업자정보확인</a></li>
+					<li><a href="https://www.hnsmall.com/contents/privacy.do" class="fwb">개인정보처리방침</a></li>
+					<li><a href="https://www.hnsmall.com/contents/policy.do">이용약관</a></li>
+					<li><a href="javascript:;" onclick="window.open('https://www.hnsmall.com/contents/guarantee.do','','width=570, height=700, top=100, left=100, scrollbars=yes, status=no');">기업은행 채무지급보증안내</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-info">
+			<div class="inner">
+				<div class="company-info">
+					<a class="footer-logo">
+						<img src="https://image.hnsmall.com/images/img2014/common/ci_refining/ico_logo_main.png" alt="hnsmall">
+					</a>
+					<div class="info-txt">
+						<ul>
+							<li>㈜홈앤쇼핑 대표이사 : 권진미</li>
+							<li>주소 : 서울특별시 강서구 공항대로 150</li>
+							<li>사업자번호 : 105-87-58545</li>
+							<li>통신판매업 신고번호 : 2017-서울강서-0384</li>
+							<li>개인정보보호책임자 : 진상욱</li>
+						</ul>
+					</div>
+				</div>
+				<div class="cs-info">
+					<div class="cs-txt">
+						<strong>고객센터</strong>
+						<p class="tel" title="pcwas12">1666-1111</p>
+					</div>
+					<div class="cs-subtxt">
+						<p>Fax : 02-6716-1940</p>
+						<p>Mail : hns@Hnsmall.com</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="footer-award v2">
+			<div class="inner">
+				<p class="info-txt">
+					홈앤쇼핑 내 판매 상품 중 일부는 개별 판매자의 상품이 포함되어있고,<br>
+					이 경우  홈앤쇼핑 통신판매의 당사자가 아니므로 해당 상품, 거래정보 및 거래에 대하여는 개별 판매자에 책임이 있습니다.
+				</p>
+				<ul class="award-list">
+					<li>
+						<img src="https://image.hnsmall.com/images/img2014/common/ico_award01.png" alt="">
+						<p>
+							위해상품차단시스템<br>
+							운영매장
+						</p>
+					</li>
+					<li>
+						<img src="https://image.hnsmall.com/images/img2014/common/ico_award02.png" alt="">
+						<p href="javascript:;" onclick="window.open('/main/bottom_certification.do', 'ismpPopup', 'width=600, height=825, top=10, left=10');">
+							<a href="javascript:;">정보보호 및 개인정보<br>
+							보호 관리체계 인증</a>
+						</p>
+					</li>
+					<li>
+						<img src="https://image.hnsmall.com/images/img2014/common/ico_award03.png" alt="">
+						<p>
+							17회 디지털경영혁신대상<br>
+							중소벤처기업부 장관상
+						</p>
+					</li>
+					<li class="family">
+						<img src="https://image.hnsmall.com/images/img2014/common/ico_award04.png" alt="">
+						<p>가족친화 우수기업</p>
+					</li>
+					<li class="home_shopping">
+						<img src="https://image.hnsmall.com/images/img2014/common/ico_award05.png" alt="">
+						<p>홈쇼핑 부문 대상</p>
+					</li>
+					<li class="consumer_management">
+						<img src="https://image.hnsmall.com/images/img2014/common/ico_award06_02.png" alt="">
+												<!--<p href="javascript:;" onclick="window.open('/main/ccm_certification.do', 'ccmPopup', 'width=604, height=865, top=10, left=10');">-->
+						<p>소비자중심경영</p>
+					</li>
+					<li>
+						<a href="https://www.openforum.co.kr/page/page10" target="_blank">
+							<img src="https://image.hnsmall.com/images/img2014/common/ico_award07.png" alt="">
+							<p>G-PIS <br>제품안전정보활용우수기업</p>
+						</a>
+					</li>
+				</ul>
+				<p class="copyright">copyright ⓒ Home&Shopping co.ltd. all reserved.</p>
+			</div>
+		</div>
+	</div>
+</div>
+<!--// footer -->
+<script type="text/javascript">
+jQuery(document).ready(function(){
+		hnsTracking.naverPremiumScriptCommon("");
+		genArea.genCacheView('60000021','8003009','.noti-area div ul', callFooterSwiper);
+
+
+		function callFooterSwiper() {
+		jQuery('#footer-wrap .notice-list-wrap').each(function () {
+			commonUI.swiper(this, layoutUI.swiperOpt[jQuery(this).data('option')]);
+
+			var notiSlide =  $(this).children().find("li").length
+			if(notiSlide <= 1){
+				$(this).parent().siblings().find('.arrow-btn').hide()
+			}else{
+				$(this).parent().siblings().find('.arrow-btn').show()
+			}
+
+		});
+	}
+
+									});
+</script>
+
+<!-- a1스크립트 전송 영역 : S -->
+<script>
+	var linkback = linkback || {};
+
+	function fn_a1media(page, param){
+		try{
+			if(!linkback.l){
+				var dt = new Date();
+				var date_s = dt.getFullYear().toString()+('0' + (dt.getMonth()+1)).slice(-2)+('0' + dt.getDate()).slice(-2);
+				var scriptUrl = '//linkback.contentsfeed.com/src/' + date_s + '/lb4hns.min.js';
+				jQuery.ajax({
+					url: scriptUrl,
+					dataType: "script",
+					timeout: 10 * 1000
+				})
+				.done(function() {
+					linkback.l=true;
+					if(page === 'finish'){
+						linkback.send('conversion', param);
+						linkback.track('conversion', param);
+					} else if (page === 'join') {
+						linkback.send('conversion', param);
+						linkback.track('conversion', param);
+					} else {
+						//회원정보 페이지 관련 예외 처리
+						var pattern = window.location.pathname.match(/\/customer\//gi);
+						if(pattern == null){
+							linkback.send('inflow');
+							linkback.track('inflow');
+						}
+					}
+				})
+				.fail(function(data, textStatus, errorThrown){
+					console.log('url>'+scriptUrl+'::failMsg>'+textStatus);
+				});
+			}
+		} catch (e){
+			console.log(e);
+		}
+
+	}
+
+	jQuery(document).ready(function(){
+		var pageInfo = "";
+		if(pageInfo === "") {
+			fn_a1media();
+		}
+	});
+</script>
+<!-- a1스크립트 전송 영역 : E -->
+
+<script src="https://cdn.flarelane.com/WebSDK.js" charset="UTF-8"></script>
+<script>
+	try {
+		if ( 'object' == typeof FlareLane ) {
+			FlareLane.initialize({ projectId: "a5789ade-1292-4451-9563-a18b50135698" });
+
+			if ( undefined != js_v_cust_id && null != js_v_cust_id && 0 != String( js_v_cust_id ).trim().length ) {
+				FlareLane.setUserId( js_v_cust_id );
+			}
+		}
+	}
+	catch( e ) {
+	}
+</script>
+	</div>
+	<script type="text/javascript">
+    var wcs_add={};
+    wcs_add["wa"] = "s_511166ff137a";
+</script>
+
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/makePCookie.js"></script>
+
+<!--script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/jquery-1.7.2.min.js"></script-->
+
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/jquery.easing.1.3.js"></script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/ui.jquery.default.js?2023111700"></script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/ui.jquery.common.js?2022071300"></script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/jquery.bxslider.min.js?2014082600"></script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/ui.jquery.search.js?2026040200"></script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/common.js?2019103100"></script>
+<!--<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/wrisetracker.js?2016050200" defer='defer'></script>-->
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/marketingscript.js?2024082800"></script><script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/swiper.min.js"></script>
+<script type="text/javascript" src="https://image.hnsmall.com/common2014/202612170001/js/moment-with-locales.min.js"></script>
+
+<script type="text/javascript">
+var js_v_channel_session        = "";
+var js_v_login_status           = "-1";
+var js_v_cust_id                = "";
+var js_v_cust_name              = "";
+var js_v_mem_id                 = "";
+var js_v_hp                     = "";
+var js_v_email                  = "";
+var js_v_sabun                  = "";
+var js_v_memb_gb                = "";
+var js_v_birthday               = "";
+var js_v_sex                    = "";
+var js_v_city_code              = "";
+var js_v_mall_memb_gb           = "";
+var js_v_static_script_path     = "https://image.hnsmall.com/common2014/202612170001/js";
+var js_v_context_path           = "https://www.hnsmall.com";
+var js_v_static_Gimg_path		= "//image.hnsmall.com/images";
+var js_v_static_Gimg_error		= "//image.hnsmall.com/images/noimage/emptyGoods";
+var js_v_qtcdn_server_url		= "https://cmthns.qtcdn.co.kr"
+
+//푸터 공지사항 팝업
+function popupOpen(boardNo){
+    noticePopupUrl = "https://www.hnsmall.com/contents/noticePopup.do?boardNo="+boardNo+"";
+    window.open(noticePopupUrl, "noticePopup1", "width=522,height=672,top=0px,left=0px,toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=no");
+}
+var js_v_mem_Id_state         = false;
+
+    var js_v_IdPw_login_state = false;
+</script>
+
+<script type="text/javascript">
+    var roosevelt_params = {
+        retargeting_id:'hDq4msXke1B4.nAxLxzUEQ00',
+        tag_label:'6FOIBrpOQLmC1hP57fk_mw'
+    };
+</script>
+<!--script type="text/javascript" src="//adimg.daumcdn.net/rt/roosevelt.js"></script-->
+
+		<!--장바구니 담기 토스트 팝업-->
+<div class="toast-cart-in blue_rbd ci_refining">
+    <div class="cart-in">
+        <i class="icon cart"></i>
+        <span class="text">담기완료</span>
+        <a href="/order/cart.do" class="btn-link">
+            <span>바로가기</span><i class="icon arr-ty1"></i>
+        </a>
+    </div>
+</div>
+<!-- 찜하기 토스트 팝업 -->
+<div class="toastLike on" style="position:absolute;z-index:25001;display: none;">
+    <div class="cont">
+        <i class="icon bigLike"></i>
+        <span>찜한 목록에 <br>추가되었습니다.</span>
+    </div>
+</div>
+<!-- 찜해제하기 토스트 팝업 -->
+<div class="toastLike likePop" style="position:absolute;z-index:25001;display: none;">
+    <div class="cont">
+        <i class="icon bigLike"></i>
+        <span>찜한 목록에서 <br>삭제되었습니다.</span>
+    </div>
+</div>
+<!-- 방송알림 해제 토스트 팝업 -->
+<div class="toastAlarm" style="position:absolute;z-index:25001;display: none;">
+    <div class="cont">
+        <i class="icon alarm"></i>
+        <div class="txtBox">
+            <strong>방송알림 해제완료</strong>
+            <em>(홈&쇼핑, 2026.12.18)</em>
+        </div>
+        <a href="javascript:;" class="btnLine btnOnAlam btnReApply"><span>재알림 신청하기</span></a>
+    </div>
+</div>
+<!-- popup_ 방송알림 레이어팝업 -->
+<iframe id="ifmAlertGoods" name="ifmAlertGoods" class="ifmUni" frameborder="0" scrolling="no" width="800" height="900" style="position:absolute;z-index:25000;display:none;min-height:900px;"></iframe>
+<form id="alertForm" method="get" target="ifmAlertGoods" name="alertForm">
+    <input type="hidden" name="alarmType" value="01"/>
+    <input type="hidden" name="alarmTarget" value=""/>
+    <input type="hidden" name="forwardUrl" value="/index.do"/>
+</form>
+<!--/popup_ 방송알림 레이어팝업 -->
+<!-- @@@ 딤드 레이어팝업 -->
+<div class="deem"></div>
+<!--// @@@ 딤드 레이어팝업 -->
+<script type="text/javascript">
+var goCartFlag = false;
+function goCart(goodsCode, directOrderYn, goodsdtCode){
+    var goodsViewUrl = 'https://www.hnsmall.com/display/goods.do?goods_code=' + goodsCode
+      , orderProcYn = false;
+
+    if (directOrderYn == undefined || directOrderYn == '' ) {
+        directOrderYn = 0;
+    }
+
+    if ( js_v_login_status == "0" && directOrderYn == '0' ) {         alert('비회원은 장바구니 기능을 이용할 수 없습니다.');
+         return;
+    }
+
+    if( !goCartFlag ) {
+        goCartFlag = true;
+                if (goodsdtCode == undefined || goodsdtCode == '' ) {
+                        jQuery.ajax({
+                type : 'post',
+                async : false,
+                url : '/display/goodsDt.do',
+                data : {
+                    goods_code : goodsCode,
+                    data_type : 'json'
+                },
+                dataType : 'json',
+                success : function(response) {
+                    if (response.goodsdtListCode != null && response.goodsdtListCode.length > 0) {
+                        orderProcYn = false;
+                                                if (response.goodsdtListCode.length > 0) {
+                            goodsdtCode = response.goodsdtListCode[0].goodsdtCode;
+                            orderProcYn = true;
+                            if (response.goodsdtListCode[0].adultYn == '1' || response.goodsdtListCode[0].certiTargetYn == '1'){                                orderProcYn = false;
+                            }
+
+                        }else {
+                                                    orderProcYn = false;
+                        }
+                    }
+                    if (!orderProcYn) {
+                        goCartFlag = false;
+                        window.location.href = goodsViewUrl;
+                    }
+                },
+                error : function() {
+                    goCartFlag = false;
+                    window.location.href = goodsViewUrl;
+                }
+            });
+        } else {
+                        orderProcYn = true;
+        }
+
+        if (orderProcYn && goodsdtCode != null && goodsdtCode != '') {
+            jQuery.ajax({
+                type : 'post',
+                async : false,
+                url : '/order/cartAdd.do',
+                data : {
+                    order_qty : 1,
+                    directOrderYn : directOrderYn,
+                    goods_code : goodsCode,
+                    goodsdt_code : goodsdtCode,
+                    data_type : 'json'
+                },
+                dataType : 'json',
+                success : function(response) {
+                    if (response.resultCode == "1") {
+                        toplogin( response.forwardUrl );
+                        goCartFlag = false;
+                        return false;
+                    } else if (response.resultCode == "0") {
+                        if(directOrderYn == "0"){
+                                                        toastAlarm('.toast

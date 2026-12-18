@@ -1,0 +1,3 @@
+GET https://cds.taboola.com/?uid=d3c41420-453e-4fc7-96f4-9f97f1860589-tuct121ec82c&ptf=V2luZG93cw==&ptfv=MTAuMA==&ufv=MTI5LjAuNjY2OC4yOQ==&bnd=SGVhZGxlc3NDaHJvbWU=&bndv=MTI5&bnd=Tm90PUE/QnJhbmQ=&bndv=OA==&bnd=Q2hyb21pdW0=&bndv=MTI5&mbl=ZmFsc2U=&dc=ch
+
+

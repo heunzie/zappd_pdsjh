@@ -1,0 +1,2260 @@
+{
+ "direct": [
+  {
+   "k": "cj-broadType=live",
+   "status": 200,
+   "bytes": 94070,
+   "chans": [],
+   "firstNames": [
+    "에어쿠션",
+    "26SS 램스킨 위빙 샌들",
+    "링클크림 블랙라벨 150ml 1통"
+   ]
+  },
+  {
+   "k": "cj-broadType=plus",
+   "status": 200,
+   "bytes": 52278,
+   "chans": [],
+   "firstNames": [
+    "360 레이스 브라팬티 5세트",
+    "골지 서포트 브라팬티 4세트(런닝형)",
+    "알리나(Alina) 호보백 M"
+   ]
+  },
+  {
+   "k": "cj-broadType=data",
+   "status": 200,
+   "bytes": 52278,
+   "chans": [],
+   "firstNames": [
+    "360 레이스 브라팬티 5세트",
+    "골지 서포트 브라팬티 4세트(런닝형)",
+    "알리나(Alina) 호보백 M"
+   ]
+  },
+  {
+   "k": "cj-broadType=tcommerce",
+   "status": 200,
+   "bytes": 52278,
+   "chans": [],
+   "firstNames": [
+    "360 레이스 브라팬티 5세트",
+    "골지 서포트 브라팬티 4세트(런닝형)",
+    "알리나(Alina) 호보백 M"
+   ]
+  },
+  {
+   "k": "cj-broadType=shopplus",
+   "status": 200,
+   "bytes": 52278,
+   "chans": [],
+   "firstNames": [
+    "360 레이스 브라팬티 5세트",
+    "골지 서포트 브라팬티 4세트(런닝형)",
+    "알리나(Alina) 호보백 M"
+   ]
+  },
+  {
+   "k": "cj-broadType=PLUS",
+   "status": 200,
+   "bytes": 52278,
+   "chans": [],
+   "firstNames": [
+    "360 레이스 브라팬티 5세트",
+    "골지 서포트 브라팬티 4세트(런닝형)",
+    "알리나(Alina) 호보백 M"
+   ]
+  },
+  {
+   "k": "cj-broadType=DATA",
+   "status": 200,
+   "bytes": 52278,
+   "chans": [],
+   "firstNames": [
+    "360 레이스 브라팬티 5세트",
+    "골지 서포트 브라팬티 4세트(런닝형)",
+    "알리나(Alina) 호보백 M"
+   ]
+  },
+  {
+   "k": "cj-broadType=onstyleplus",
+   "status": 200,
+   "bytes": 52278,
+   "chans": [],
+   "firstNames": [
+    "360 레이스 브라팬티 5세트",
+    "골지 서포트 브라팬티 4세트(런닝형)",
+    "알리나(Alina) 호보백 M"
+   ]
+  },
+  {
+   "k": "lotte",
+   "status": 403,
+   "bytes": 937,
+   "chans": [],
+   "firstNames": []
+  },
+  {
+   "k": "lotte&chnlCd=1",
+   "status": 403,
+   "bytes": 938,
+   "chans": [],
+   "firstNames": []
+  },
+  {
+   "k": "lotte&chnlCd=2",
+   "status": 403,
+   "bytes": 937,
+   "chans": [],
+   "firstNames": []
+  },
+  {
+   "k": "lotte&bdType=onetv",
+   "status": 403,
+   "bytes": 937,
+   "chans": [],
+   "firstNames": []
+  },
+  {
+   "k": "lotte&mediaCd=onetv",
+   "status": 403,
+   "bytes": 940,
+   "chans": [],
+   "firstNames": []
+  },
+  {
+   "k": "lotte&chl=2",
+   "status": 403,
+   "bytes": 940,
+   "chans": [],
+   "firstNames": []
+  },
+  {
+   "k": "lotte&channel=onetv",
+   "status": 403,
+   "bytes": 940,
+   "chans": [],
+   "firstNames": []
+  },
+  {
+   "k": "lotte&type=onetv",
+   "status": 403,
+   "bytes": 940,
+   "chans": [],
+   "firstNames": []
+  }
+ ],
+ "sites": {
+  "cj": {
+   "tried": [
+    {
+     "u": "https://display.cjonstyle.com/m/tv/tvSchedule",
+     "status": 403,
+     "final": "https://display.cjonstyle.com/m/tv/tvSchedule",
+     "title": "비정상적인 접근이 감지되어 이용이 제한되었어요 | CJ온스타일",
+     "text": "비정상적인 접근이 감지되어 이용이 제한되었어요 도움이 필요할 경우 CJ온스타일 고객센터(1644-2525)로 문의 부탁드립니다 RAY_ID a6bed63238d710b0"
+    },
+    {
+     "u": "https://www.cjonstyle.com/",
+     "status": 403,
+     "final": "https://display.cjonstyle.com/p/homeTab/main?hmtabMenuId=003147&rPIC=homeonstyle",
+     "title": "비정상적인 접근이 감지되어 이용이 제한되었어요 | CJ온스타일",
+     "text": "비정상적인 접근이 감지되어 이용이 제한되었어요 도움이 필요할 경우 CJ온스타일 고객센터(1644-2525)로 문의 부탁드립니다 RAY_ID a6bed65cc88b10b0"
+    }
+   ],
+   "links": [],
+   "reqs": [
+    {
+     "f": "cj-01.txt",
+     "rt": "document",
+     "st": 403,
+     "m": "GET",
+     "u": "https://display.cjonstyle.com/m/tv/tvSchedule",
+     "post": "",
+     "ct": "text/html; charset=UTF-8",
+     "bytes": 60785,
+     "look": true
+    },
+    {
+     "f": "cj-02.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "POST",
+     "u": "https://display.cjonstyle.com/cdn-cgi/rum?",
+     "post": "{\"startTime\":1797603924792,\"pageloadId\":\"ee3b6f74-09a3-4d31-90f7-ad5719ae7032\",\"eventType\":1,\"nt\":\"navigate\",\"location\":\"https://display.cjonstyle.com/m/tv/tvSchedule\",\"versions\":{\"fl\":\"2024.11.0\",\"js",
+     "ct": "text/plain",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "cj-03.txt",
+     "rt": "document",
+     "st": 403,
+     "m": "GET",
+     "u": "https://display.cjonstyle.com/p/homeTab/main?hmtabMenuId=003147&rPIC=homeonstyle",
+     "post": "",
+     "ct": "text/html; charset=UTF-8",
+     "bytes": 60785,
+     "look": false
+    },
+    {
+     "f": "cj-04.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "POST",
+     "u": "https://display.cjonstyle.com/cdn-cgi/rum?",
+     "post": "{\"startTime\":1797603930947,\"pageloadId\":\"7d58e9d0-7115-4ec8-b095-b6b255b10a02\",\"eventType\":1,\"nt\":\"navigate\",\"location\":\"https://display.cjonstyle.com/p/homeTab/main\",\"versions\":{\"fl\":\"2024.11.0\",\"js\"",
+     "ct": "text/plain",
+     "bytes": 0,
+     "look": false
+    }
+   ]
+  },
+  "lotte": {
+   "tried": [
+    {
+     "u": "https://m.lotteimall.com/main/schedule.lotte",
+     "status": 403,
+     "final": "https://m.lotteimall.com/main/schedule.lotte",
+     "title": "",
+     "text": ""
+    },
+    {
+     "u": "https://www.lotteimall.com/",
+     "status": 403,
+     "final": "https://www.lotteimall.com/",
+     "title": "",
+     "text": ""
+    }
+   ],
+   "links": [],
+   "reqs": [
+    {
+     "f": "lotte-01.txt",
+     "rt": "document",
+     "st": 403,
+     "m": "GET",
+     "u": "https://m.lotteimall.com/main/schedule.lotte",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 940,
+     "look": true
+    },
+    {
+     "f": "lotte-02.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://m.lotteimall.com/_Incapsula_Resource?CWUDNSAI=23&xinfo=52-26582679-0%200NNN%20RT%281797603937963%205%29%20q%280%20-1%20-1%200%29%20r%280%20-1%29%20B16%20U24&incident_id=472000160093809906-152483644120237108&edet=",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 9494,
+     "look": false
+    },
+    {
+     "f": "lotte-03.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://m.lotteimall.com/yrnane-borne-Theremble-scorpion-could-Ioyes-no-c?d=m.lotteimall.com",
+     "post": "{\"solution\":{\"interrogation\":{\"p\":\"YmluMeT7K5Xl2xSkjTlJz9sIjaPqfnvkQWa2mO3aJJODDk/34wSB6KFyd+5LaooBcNomlQqvIUrHrT2LVjE1YkSIUOdFQfYYaT5fTX4hWdR74zsUuOvX0t2XzUSl8AfWiyrJfDSoDOc+vN6lWcxaj6Yu8yRH3EhuYToa5",
+     "ct": "application/json",
+     "bytes": 692,
+     "look": false
+    },
+    {
+     "f": "lotte-04.txt",
+     "rt": "document",
+     "st": 403,
+     "m": "GET",
+     "u": "https://www.lotteimall.com/",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 940,
+     "look": false
+    },
+    {
+     "f": "lotte-05.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.lotteimall.com/_Incapsula_Resource?CWUDNSAI=23&xinfo=50-19967751-0%200NNN%20RT%281797603944028%204%29%20q%280%20-1%20-1%200%29%20r%280%20-1%29%20B16%20U24&incident_id=472000160093796684-114972147081282610&ede",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 9496,
+     "look": false
+    },
+    {
+     "f": "lotte-06.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.lotteimall.com/lade-Actis-dos-browes-and-forthe-No-the-Sleeuerl?d=www.lotteimall.com",
+     "post": "{\"solution\":{\"interrogation\":{\"p\":\"YmluMfAEgqbnKrPzCtfT6foVi2ff/MOH8/zAErPeFzA1NdcpKbby6KIosdrlpsLE/NKB34Dtn2U1pvXkwuKAB03jnUCgxpoTxT9/ErujrI/9hEz9rab6vYnELQDuAJYAJQBGwaODymi/oP4AiQBCICg+b1VBYV5xTL2FC",
+     "ct": "application/json",
+     "bytes": 704,
+     "look": false
+    }
+   ]
+  },
+  "hmall": {
+   "tried": [
+    {
+     "u": "https://www.hmall.com/md/dpa/tvSchedule",
+     "status": 404,
+     "final": "https://www.hmall.com/md/dpa/tvSchedule",
+     "title": "404 - page Not Found",
+     "text": "요청하신 주소의 페이지를 찾을 수 없습니다. 해당 페이지 경로가 변경되었거나, URL 주소가 바르게 입력되어 있는지 확인 부탁드립니다. 홈으로 이동 undefined"
+    },
+    {
+     "u": "https://www.hmall.com/",
+     "status": 200,
+     "final": "https://www.hmall.com/md/dpl/index",
+     "title": "현대홈쇼핑 - 현대Hmall",
+     "text": "현대Hmall 검색 장바구니 본문 콘텐츠로 건너뛰기 모바일 라이브 브랜드 라인업 현대홈쇼핑 최대 5만P 더더적립 최대 혜택 쇼핑백위크 연말 감사제 아이그너 1천원 적립 AI에이전트 2026 뷰티어워즈 현대 백화점 현대 아울렛 실시간 랭킹 혜택 편성표 홈쇼핑 본문 콘텐츠 12/20(일) 21:35 생방송 롯데관광 북유럽 비즈니스 완벽 일주 단 7일간 타임특가 2026 뷰티 어워즈 10% 적립 + 7% 카드혜택 12/17~21 오픈 EVENT AI 쇼핑 에이전트 오픈! 첫 질문하면 1천원 적립 찬스 단 7일간 ~28%쿠폰 12월 쇼핑백"
+    }
+   ],
+   "links": [
+    [
+     "편성표",
+     ""
+    ]
+   ],
+   "reqs": [
+    {
+     "f": "hmall-01.txt",
+     "rt": "document",
+     "st": 404,
+     "m": "GET",
+     "u": "https://www.hmall.com/md/dpa/tvSchedule",
+     "post": "",
+     "ct": "text/html; charset=utf-8",
+     "bytes": 2036,
+     "look": true
+    },
+    {
+     "f": "hmall-02.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/md/dpl/index",
+     "post": "",
+     "ct": "text/html; charset=utf-8",
+     "bytes": 142641,
+     "look": false
+    },
+    {
+     "f": "hmall-03.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google-analytics.com/j/collect?v=1&_v=j102&aip=1&a=1035255393&t=timing&_s=1&dl=https%3A%2F%2Fwww.hmall.com%2Fmd%2Fdpl%2Findex&ul=ko-kr&dt=%ED%98%84%EB%8C%80%ED%99%88%EC%87%BC%ED%95%91%20-%20%ED%98%84%EB%8C%80",
+     "post": "",
+     "ct": "text/plain",
+     "bytes": 3,
+     "look": false
+    },
+    {
+     "f": "hmall-04.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "POST",
+     "u": "https://stats.g.doubleclick.net/j/collect?t=dc&aip=1&_r=3&v=1&_v=j102&tid=UA-143427251-1&cid=560405612.1797603958&jid=976854067&gjid=1176834143&_gid=745046692.1797603958&_u=aGDAgEIJAAAAAGAPIAC~&z=260482791",
+     "post": "",
+     "ct": "text/plain",
+     "bytes": 1,
+     "look": false
+    },
+    {
+     "f": "hmall-05.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://wa.onelink.me/v1/onelink",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 13,
+     "look": false
+    },
+    {
+     "f": "hmall-06.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://image.hmall.com/h2o/gen/js/urlCacheConfig.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 6837,
+     "look": true
+    },
+    {
+     "f": "hmall-07.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "POST",
+     "u": "https://wa.appsflyersdk.com/events?site-id=fb817d0e-adfb-447f-8c48-adb978339f71",
+     "post": "{\"data\":{\"eventType\":\"LOAD\",\"webAppId\":\"fb817d0e-adfb-447f-8c48-adb978339f71\"},\"meta\":{\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari",
+     "ct": "application/json",
+     "bytes": 73,
+     "look": false
+    },
+    {
+     "f": "hmall-08.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "POST",
+     "u": "https://k.clarity.ms/collect",
+     "post": "\u001f�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�RMo�@\u0010�+�9�����]�B(�@Ph\u000f�R\u000e+\u000b9�&�b�Q��\u0015\u0015\u0007$8p�\u0004��\u0004�\u000fh�THp�|�ۙٙ�f�=8�[�^�E1 �D�\u0001��m1����]\u000b\bT���m\u0018��r��\u000e���b�]7}�o��[TYYz�u�W���K�X�n\u0007)B\u0006}k5�HFJL�LђD�\u0002*F�Am\u0010�߾\u001a\u0003Z�� !=fx�����(��\u000f<)N&�*��F\\^",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "hmall-09.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://wa.onelink.me/v1/onelink?af_id=d11f2284-30ab-4df7-b32a-f4a5dbd7aaa3-p",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 51,
+     "look": false
+    },
+    {
+     "f": "hmall-10.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/md/api/cache?url=/api/hf/dp/v1/main-home/left-bnnr&deviceInfo=pc",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 73231,
+     "look": false
+    },
+    {
+     "f": "hmall-11.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/md/api/cache?url=/api/hf/dp/v1/main-home/hmall-logo&deviceInfo=pc",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 279,
+     "look": false
+    },
+    {
+     "f": "hmall-12.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/md/api/cache?url=/api/hf/dp/v1/main-home/co-inf&deviceInfo=pc",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 1114,
+     "look": false
+    },
+    {
+     "f": "hmall-13.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/md/api/redis/homeKeybest",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 319246,
+     "look": true
+    },
+    {
+     "f": "hmall-14.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/api/hf/dp/v1/shopping-agent/icon",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 129,
+     "look": false
+    },
+    {
+     "f": "hmall-15.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://chat.showpinglive.com/api/chatRoomInfo?bfmtNo=mlb202612183017",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 343,
+     "look": true
+    },
+    {
+     "f": "hmall-16.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/md/api/cache?url=/api/hf/dp/v1/api/main-popup&previewDay=0&deviceInfo=pc",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 12441,
+     "look": false
+    },
+    {
+     "f": "hmall-17.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://service-api.flarelane.com/internal/v1/projects/4b9ee6b3-9e45-40b6-b654-3311d7db2a9e/remote-params-web",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 1224,
+     "look": true
+    },
+    {
+     "f": "hmall-18.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hmall.com/api/hf/dp/v1/order/baskt-count?basktKey=",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 83,
+     "look": false
+    },
+    {
+     "f": "hmall-19.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://nam.veta.naver.com/nac/2",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 23,
+     "look": false
+    },
+    {
+     "f": "hmall-20.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://cdnlive.hmall.com/live/ngrp:hmall.stream_mobile/playlist.m3u8",
+     "post": "",
+     "ct": "application/vnd.apple.mpegurl",
+     "bytes": 135,
+     "look": true
+    },
+    {
+     "f": "hmall-21.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "POST",
+     "u": "https://k.clarity.ms/collect",
+     "post": "\u001f�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�Sێ� \u0010�\u0017�O\b7�8�\u0012�`��`�\f\u001b'���w�ͦݷ\ny4\u001e�̙9\u001a~\u0011Gv{¨��&\u0010ଂP�\u0001�������ϙ����t�\u0016���q�\u0011p��CΥ�y����Lσ\t��4l�nۍa�c�n�\u0000b�n���\u0010-x]�\u001a(ơ�D+kH��M�a8�悁Ds��)���\u0005\u0001o�`�J�F\u001e��LA-Ɋ1��=��iZ0ķ\u0010��\u001c�\u0017�\u0014�P�\u0013?��=\u0007' /B\u0010��\u0013",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "hmall-22.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://cdnlive.hmall.com/live/ngrp:hmall.stream_mobile/playlist.m3u8",
+     "post": "",
+     "ct": "application/vnd.apple.mpegurl",
+     "bytes": 135,
+     "look": true
+    }
+   ]
+  },
+  "gs": {
+   "tried": [
+    {
+     "u": "https://www.gsshop.com/shop/tv/tvScheduleMain.gs",
+     "status": 403,
+     "final": "https://www.gsshop.com/shop/tv/tvScheduleMain.gs",
+     "title": "GS SHOP GS이숍의 새이름, GS SHOP",
+     "text": ""
+    },
+    {
+     "u": "https://www.gsshop.com/",
+     "status": 403,
+     "final": "https://www.gsshop.com/",
+     "title": "GS SHOP GS이숍의 새이름, GS SHOP",
+     "text": ""
+    }
+   ],
+   "links": [],
+   "reqs": [
+    {
+     "f": "gs-01.txt",
+     "rt": "document",
+     "st": 403,
+     "m": "GET",
+     "u": "https://www.gsshop.com/shop/tv/tvScheduleMain.gs",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 1090,
+     "look": true
+    },
+    {
+     "f": "gs-02.txt",
+     "rt": "document",
+     "st": 403,
+     "m": "GET",
+     "u": "https://www.gsshop.com/",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 1090,
+     "look": false
+    }
+   ]
+  },
+  "hns": {
+   "tried": [
+    {
+     "u": "https://www.hnsmall.com/display/tvtable",
+     "status": 404,
+     "final": "https://www.hnsmall.com/display/tvtable",
+     "title": "HOME & SHOPPING",
+     "text": "검색 나의쇼핑 장바구니 주문/배송 카테고리 보기 편성표 TV 홈 특가 식품 파트너딜 로그인 고객센터 로그인 닫기 카테고리 TV상품 패션의류 언더웨어 패션잡화 뷰티 스포츠/레저 출산/유아동 가구/침구 생활/건강/반려 주방용품/식기 식품 가전/디지털 도서/교육 렌탈 브랜드스토어 브랜드 더보기 검색 유한킴벌리 인블룸 아모레퍼시픽 대상 이쌀이다 하프클럽 보노하우스 베베숲 비비안 자연의품격 홈 알림 알림 해당 페이지를 찾을 수 없습니다. 주소를 다시 한번 확인해주시기 바랍니다. 공지사항 [Notice]KCA 글로벌"
+    },
+    {
+     "u": "https://www.hnsmall.com/",
+     "status": 200,
+     "final": "https://www.hnsmall.com/index.do",
+     "title": "HOME & SHOPPING",
+     "text": "검색 나의쇼핑 장바구니 주문/배송 카테고리 보기 편성표 TV 홈 특가 식품 파트너딜 로그인 고객센터 로그인 닫기 카테고리 TV상품 패션의류 언더웨어 패션잡화 뷰티 스포츠/레저 출산/유아동 가구/침구 생활/건강/반려 주방용품/식기 식품 가전/디지털 도서/교육 렌탈 브랜드스토어 브랜드 더보기 검색 유한킴벌리 인블룸 아모레퍼시픽 대상 이쌀이다 하프클럽 보노하우스 베베숲 비비안 자연의품격 TV생방송 00 : 23 : 25 편성표 재생 [엘렌느] 26FW FAUX 리버서블 무스탕 판매가 77,000원 바로 구매하기 1개 "
+    },
+    {
+     "u": "https://www.hnsmall.com/display/tvschedule",
+     "status": 200,
+     "final": "https://www.hnsmall.com/display/tvschedule",
+     "title": "HOME & SHOPPING",
+     "text": "검색 나의쇼핑 장바구니 주문/배송 카테고리 보기 편성표 TV 홈 특가 식품 파트너딜 로그인 고객센터 로그인 닫기 카테고리 TV상품 패션의류 언더웨어 패션잡화 뷰티 스포츠/레저 출산/유아동 가구/침구 생활/건강/반려 주방용품/식기 식품 가전/디지털 도서/교육 렌탈 브랜드스토어 브랜드 더보기 검색 유한킴벌리 인블룸 아모레퍼시픽 대상 이쌀이다 하프클럽 보노하우스 베베숲 비비안 자연의품격 홈 TV쇼핑 편성표 편성표 방송채널안내 방송알림 8 화 9 수 10 목 11 금 12 토 13 일 14 월 15 화 16 수 17 목 18 오늘 19 토 20 일 21 월 22 화 23 수 24 목 25 금 26 토 27 일 28 월 이전 다음 01:00 ~ 02:00그레인온캡슐레이션파로효소 [단독][50%"
+    }
+   ],
+   "links": [
+    [
+     "편성표",
+     "https://www.hnsmall.com/display/tvschedule"
+    ],
+    [
+     "편성표",
+     "https://www.hnsmall.com/display/tvschedule"
+    ]
+   ],
+   "reqs": [
+    {
+     "f": "hns-01.txt",
+     "rt": "document",
+     "st": 404,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/display/tvtable",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 37648,
+     "look": false
+    },
+    {
+     "f": "hns-02.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.googleadservices.com/pagead/conversion/943386850/?random=1797603981449&cv=11&fst=1797603981449&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v878960746z8810221644za20gzb810221644zd810221644xeaxf",
+     "post": "",
+     "ct": "application/json; charset=UTF-8",
+     "bytes": 3538,
+     "look": false
+    },
+    {
+     "f": "hns-03.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005397",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1116,
+     "look": false
+    },
+    {
+     "f": "hns-04.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://botmanager.stclab.com/api/v1/macro/detect?tenantId=TN261016-DDD2F7EA&domainName=www.hnsmall.com&loginId=&sessionId=mxt2zv39-adljmgj40yvndqdce6en4&pageUrl=%2Fdisplay%2Ftvtable&queryString=&devTool=&agentTag=BM-bro",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 156,
+     "look": false
+    },
+    {
+     "f": "hns-05.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005399",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1522,
+     "look": false
+    },
+    {
+     "f": "hns-06.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005400",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 165,
+     "look": false
+    },
+    {
+     "f": "hns-07.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://cdn.megadata.co.kr/js/enliple_min2.1.js",
+     "post": "",
+     "ct": "text/javascript",
+     "bytes": 7555,
+     "look": false
+    },
+    {
+     "f": "hns-08.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005352",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18,
+     "look": false
+    },
+    {
+     "f": "hns-09.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003003",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1,
+     "look": false
+    },
+    {
+     "f": "hns-10.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003009",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 718,
+     "look": false
+    },
+    {
+     "f": "hns-11.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003006",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18,
+     "look": false
+    },
+    {
+     "f": "hns-12.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003005",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 2968,
+     "look": false
+    },
+    {
+     "f": "hns-13.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://nam.veta.naver.com/nac/2",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 23,
+     "look": false
+    },
+    {
+     "f": "hns-14.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005398",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 39214,
+     "look": false
+    },
+    {
+     "f": "hns-15.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.googletagmanager.com/ns.html?id=GTM-WKD8898",
+     "post": "",
+     "ct": "text/html; charset=UTF-8",
+     "bytes": 529,
+     "look": false
+    },
+    {
+     "f": "hns-16.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gold.contentsfeed.com/lb/tm?jsoncallback=linkback.setViewStart",
+     "post": "",
+     "ct": "text/plain; charset=UTF-8",
+     "bytes": 36,
+     "look": false
+    },
+    {
+     "f": "hns-17.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gold.contentsfeed.com/lb/getuid",
+     "post": "",
+     "ct": "application/json; charset=UTF-8",
+     "bytes": 26,
+     "look": false
+    },
+    {
+     "f": "hns-18.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.googleadservices.com/pagead/conversion/943386850/?random=1797603988437&cv=11&fst=1797603988437&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v878960746z8810221644za20gzb810221644zd810221644xeaxf",
+     "post": "",
+     "ct": "application/json; charset=UTF-8",
+     "bytes": 3530,
+     "look": false
+    },
+    {
+     "f": "hns-19.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/index.do",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 86641,
+     "look": false
+    },
+    {
+     "f": "hns-20.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://cdn.megadata.co.kr/js/enliple_min2.1.js",
+     "post": "",
+     "ct": "text/javascript",
+     "bytes": 7555,
+     "look": false
+    },
+    {
+     "f": "hns-21.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://botmanager.stclab.com/api/v1/macro/detect?tenantId=TN261016-DDD2F7EA&domainName=www.hnsmall.com&loginId=&sessionId=mxt2zv39-adljmgj40yvndqdce6en4&pageUrl=%2Findex.do&queryString=&devTool=&agentTag=BM-browser-agen",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 156,
+     "look": false
+    },
+    {
+     "f": "hns-22.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005397",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1116,
+     "look": false
+    },
+    {
+     "f": "hns-23.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gum.criteo.com/syncframe?topUrl=www.hnsmall.com&origin=onetag&ceid=8e78bd7a-ae43-4ef2-ae9b-c4e197facc4a&page_view_id=4c150d66-19ef-4afa-9e99-06ab74215d0d",
+     "post": "",
+     "ct": "text/html; charset=utf-8",
+     "bytes": 13649,
+     "look": false
+    },
+    {
+     "f": "hns-24.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005399",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1522,
+     "look": false
+    },
+    {
+     "f": "hns-25.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005400",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 165,
+     "look": false
+    },
+    {
+     "f": "hns-26.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003003",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1,
+     "look": false
+    },
+    {
+     "f": "hns-27.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005352",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18,
+     "look": false
+    },
+    {
+     "f": "hns-28.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gum.criteo.com/sid/json?origin=onetag&domain=hnsmall.com&sn=ChromeSyncframe&so=undefined&topUrl=www.hnsmall.com&ceid=8e78bd7a-ae43-4ef2-ae9b-c4e197facc4a&page_view_id=4c150d66-19ef-4afa-9e99-06ab74215d0d",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 422,
+     "look": false
+    },
+    {
+     "f": "hns-29.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003005",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 2968,
+     "look": false
+    },
+    {
+     "f": "hns-30.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003006",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18,
+     "look": false
+    },
+    {
+     "f": "hns-31.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003009",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 718,
+     "look": false
+    },
+    {
+     "f": "hns-32.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005353",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 3082,
+     "look": true
+    },
+    {
+     "f": "hns-33.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005357",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 204,
+     "look": false
+    },
+    {
+     "f": "hns-34.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005354",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 736,
+     "look": true
+    },
+    {
+     "f": "hns-35.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005360",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 138,
+     "look": true
+    },
+    {
+     "f": "hns-36.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005361",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 3443,
+     "look": false
+    },
+    {
+     "f": "hns-37.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005439",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18,
+     "look": false
+    },
+    {
+     "f": "hns-38.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaView?category_code=60000001&area_code=8000254_0",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 27,
+     "look": false
+    },
+    {
+     "f": "hns-39.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005523",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 9034,
+     "look": false
+    },
+    {
+     "f": "hns-40.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.googletagmanager.com/ns.html?id=GTM-WKD8898",
+     "post": "",
+     "ct": "text/html; charset=UTF-8",
+     "bytes": 529,
+     "look": false
+    },
+    {
+     "f": "hns-41.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gold.contentsfeed.com/lb/tm?jsoncallback=linkback.setViewStart",
+     "post": "",
+     "ct": "text/plain; charset=UTF-8",
+     "bytes": 36,
+     "look": false
+    },
+    {
+     "f": "hns-42.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005359",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 36953,
+     "look": false
+    },
+    {
+     "f": "hns-43.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000057/8005362",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 27904,
+     "look": false
+    },
+    {
+     "f": "hns-44.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005398",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 39214,
+     "look": false
+    },
+    {
+     "f": "hns-45.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.googleadservices.com/pagead/conversion/943386850/?random=1797603996581&cv=11&fst=1797603996581&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v878960746z8810221644za20gzb810221644zd810221644xeaxf",
+     "post": "",
+     "ct": "application/json; charset=UTF-8",
+     "bytes": 3474,
+     "look": true
+    },
+    {
+     "f": "hns-46.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/display/tvschedule",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 72679,
+     "look": true
+    },
+    {
+     "f": "hns-47.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://cdn.megadata.co.kr/js/enliple_min2.1.js",
+     "post": "",
+     "ct": "text/javascript",
+     "bytes": 7555,
+     "look": false
+    },
+    {
+     "f": "hns-48.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://botmanager.stclab.com/api/v1/macro/detect?tenantId=TN261016-DDD2F7EA&domainName=www.hnsmall.com&loginId=&sessionId=mxt2zv39-adljmgj40yvndqdce6en4&pageUrl=%2Fdisplay%2Ftvschedule&queryString=&devTool=&agentTag=BM-",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 156,
+     "look": true
+    },
+    {
+     "f": "hns-49.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005397",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1116,
+     "look": false
+    },
+    {
+     "f": "hns-50.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003003",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1,
+     "look": false
+    },
+    {
+     "f": "hns-51.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005352",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18,
+     "look": false
+    },
+    {
+     "f": "hns-52.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005399",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 1522,
+     "look": false
+    },
+    {
+     "f": "hns-53.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005400",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 165,
+     "look": false
+    },
+    {
+     "f": "hns-54.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003009",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 718,
+     "look": false
+    },
+    {
+     "f": "hns-55.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003006",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18,
+     "look": false
+    },
+    {
+     "f": "hns-56.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003005",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 2968,
+     "look": false
+    },
+    {
+     "f": "hns-57.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.googletagmanager.com/ns.html?id=GTM-WKD8898",
+     "post": "",
+     "ct": "text/html; charset=UTF-8",
+     "bytes": 529,
+     "look": false
+    },
+    {
+     "f": "hns-58.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gold.contentsfeed.com/lb/tm?jsoncallback=linkback.setViewStart",
+     "post": "",
+     "ct": "text/plain; charset=UTF-8",
+     "bytes": 36,
+     "look": false
+    },
+    {
+     "f": "hns-59.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000056/8005398",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 39214,
+     "look": false
+    },
+    {
+     "f": "hns-60.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/common2014/js/tvshopping/lottie/lottie-player.js?_=1797603998888",
+     "post": "",
+     "ct": "application/javascript;charset=UTF-8",
+     "bytes": 345427,
+     "look": false
+    },
+    {
+     "f": "hns-61.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/gen/areaCacheView/gca/60000059/8005369",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 181421,
+     "look": true
+    },
+    {
+     "f": "hns-62.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/common2014/js/tvshopping/lottie/onair.json",
+     "post": "",
+     "ct": "application/json;charset=UTF-8",
+     "bytes": 8438,
+     "look": true
+    },
+    {
+     "f": "hns-63.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.hnsmall.com/common2014/js/tvshopping/lottie/onair.json",
+     "post": "",
+     "ct": "application/json;charset=UTF-8",
+     "bytes": 8438,
+     "look": true
+    }
+   ]
+  },
+  "skstoa": {
+   "tried": [
+    {
+     "u": "https://www.skstoa.com/tv_schedule",
+     "status": 200,
+     "final": "https://www.skstoa.com/tv_schedule",
+     "title": "편성표 | 행복한 쇼핑, SK스토아",
+     "text": " 삼성카드 5% 청구할인 삼성카드 5% 청구할인 삼성카드 5% 청구할인 로그인/회원가입 마이페이지 장바구니 TV쇼핑 편성표 TODAY 가전페스타 초특가ITEM 선물상점 기획전 랭킹 이벤트 2 / 2 04:01 재생 상담신청 TV편성표 로그인/회원가입 최근본상품 최근 본 상품이 없습니다. 앱 다운로드 TOP TV편성표 편성표에서 상품을 검색하세요 방송알림내역 12.11 금 12.12 토 12.13 일 12.14 월 12.15 화 12.16 수 12.17 목 12.18 오늘 12.19 토 12.20 일 12.21 월 1"
+    },
+    {
+     "u": "https://www.skstoa.com/",
+     "status": 200,
+     "final": "https://www.skstoa.com/index",
+     "title": "홈 | 행복한 쇼핑 SK 스토아",
+     "text": "콘텐츠 바로가기 삼성카드 5% 청구할인 삼성카드 5% 청구할인 삼성카드 5% 청구할인 로그인/회원가입 마이페이지 장바구니 TV쇼핑 편성표 TODAY 가전페스타 초특가ITEM 선물상점 기획전 랭킹 이벤트 2 / 2 바로방문 ON 로그인/회원가입 최근본상품 최근 본 상품이 없습니다. 앱 다운로드 TOP 1 / 3 1 / 3 오늘 하루 보지 않기 닫기 1/8 슬라이드 정지 이전방송 21:31 알람 좋아요 TV쇼핑 [최신상]발열 목도리 1세트 49,900 원 무료배송 T 멤버십 ON AIR 03:52 남음 좋아요 TV쇼핑 무배"
+    },
+    {
+     "u": "javascript: goUrl('https://www.skstoa.com\\/tv_schedule')",
+     "status": null,
+     "final": "https://www.skstoa.com/tv_schedule",
+     "title": "편성표 | 행복한 쇼핑, SK스토아",
+     "text": " 삼성카드 5% 청구할인 삼성카드 5% 청구할인 삼성카드 5% 청구할인 로그인/회원가입 마이페이지 장바구니 TV쇼핑 편성표 TODAY 가전페스타 초특가ITEM 선물상점 기획전 랭킹 이벤트 1 / 2 00:00 재생 상담신청 TV편성표 로그인/회원가입 최근본상품 최근 본 상품이 없습니다. 앱 다운로드 TOP TV편성표 편성표에서 상품을 검색하세요 방송알림내역 12.11 금 12.12 토 12.13 일 12.14 월 12.15 화 12.16 수 12.17 목 12.18 오늘 12.19 토 12.20 일 12.21 월 12.22 화 12.23 수 12.24 목 12.25 금 23:31 ~ 00:31 좋아요 버튼 TV쇼핑 질경이 [무료체험분 포함] 최초 질 내부 세정 의료기기 이너케... 상품평"
+    }
+   ],
+   "links": [
+    [
+     "편성표",
+     "javascript: goUrl('https://www.skstoa.com\\/tv_schedule')"
+    ]
+   ],
+   "clicked": [
+    "데이터"
+   ],
+   "reqs": [
+    {
+     "f": "skstoa-01.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/tv_schedule",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 866890,
+     "look": true
+    },
+    {
+     "f": "skstoa-02.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.shoplive.cloud/jnOQlcY6pMQg5j5t3EMS/web_shorts_settings.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 2222,
+     "look": true
+    },
+    {
+     "f": "skstoa-03.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.shoplive.cloud/jnOQlcY6pMQg5j5t3EMS/client_settings.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 3290,
+     "look": true
+    },
+    {
+     "f": "skstoa-05.txt",
+     "rt": "fetch",
+     "st": 204,
+     "m": "POST",
+     "u": "https://analytics.google.com/g/collect?v=2&tid=G-314JKJRY6Z&gtm=45je6cg1v895657365za20ozb854144376zd854144376xf1&_p=1797604012130&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAAAGAC&are=1&cid=1435867815.1797604013&frm=0&ir=",
+     "post": "",
+     "ct": "text/plain",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-06.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://karrot-dsp-conversion-event.daangn.com/configs/1723185903038300001.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 2489,
+     "look": false
+    },
+    {
+     "f": "skstoa-07.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://pips.taboola.com/",
+     "post": "",
+     "ct": "",
+     "bytes": 4,
+     "look": false
+    },
+    {
+     "f": "skstoa-08.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateWingLeft",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 3878,
+     "look": false
+    },
+    {
+     "f": "skstoa-09.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateFooter",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 12674,
+     "look": false
+    },
+    {
+     "f": "skstoa-10.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateWingRight?mainYn=0",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 19299,
+     "look": true
+    },
+    {
+     "f": "skstoa-11.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/cart/nonmember-cart-count",
+     "post": "",
+     "ct": "application/json;charset=UTF-8",
+     "bytes": 26,
+     "look": false
+    },
+    {
+     "f": "skstoa-12.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "GET",
+     "u": "https://cds.taboola.com/?uid=d3c41420-453e-4fc7-96f4-9f97f1860589-tuct121ec82c&ptf=V2luZG93cw==&ptfv=MTAuMA==&ufv=MTI5LjAuNjY2OC4yOQ==&bnd=SGVhZGxlc3NDaHJvbWU=&bndv=MTI5&bnd=Tm90PUE/QnJhbmQ=&bndv=OA==&bnd=Q2hyb21pdW0=&bn",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-13.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateHeader?custNo=",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 201182,
+     "look": false
+    },
+    {
+     "f": "skstoa-14.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.airbridge.io/v2/web/apps/skstoa?browserClientID=95cb2c92-aa7d-405f-be58-d40236b33870&webToken=795005ef08734319acfbe5c4a9cf6c71",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 732,
+     "look": false
+    },
+    {
+     "f": "skstoa-15.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=0&ae=g&auid=2127485311.1797604013&dt=%ED%8E%B8%EC%84%B1%ED%91%9C%20%7C%20%ED%96%89%EB%B3%B5%ED%95%9C%20%EC%87%BC%ED%95%91%2C%20SK%EC%8A%A4%ED%86%A0%EC%95%84&tid=AW-728",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-16.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/rmkt/collect/728750204/?random=1797604014005&cv=11&fst=1797604014005&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6cg1v892826199z8854144376za20gzb854144376zd854144376xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_ex",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-17.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://id.abr.ge/api/v2/third-party-cookie/identifier.html?requestID=565535095",
+     "post": "",
+     "ct": "text/html; charset=utf-8",
+     "bytes": 535,
+     "look": false
+    },
+    {
+     "f": "skstoa-18.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://e1-0850197d5e074be58352ddc860645af6.ecs.us-east-1.on.aws/events?cee=no",
+     "post": "{\"event_name\":\"PageView\",\"smart_setup\":{\"is_auto_web_details\":true},\"event_id\":\"ob3_plugin-set_9b2e019d7609e2f59fe0938090bd41901f1765f3d54a938383a6815fa971d64e\",\"fb.pixel_id\":\"583959775485886\",\"websit",
+     "ct": "application/json",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-19.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://nam.veta.naver.com/nac/2",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 23,
+     "look": false
+    },
+    {
+     "f": "skstoa-20.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://ams.creativecdn.com/tags/v2?type=json&tc=1",
+     "post": "{\"v\":\"v0.2.1\",\"sr\":\"\",\"su\":\"https://www.skstoa.com/tv_schedule\",\"th\":\"MeSM6sgrilXnj8uJEJt6\",\"tags\":[{\"eventType\":\"placebo\"},{\"eventType\":\"uid\",\"id\":\"unknown\",\"expiryDate\":\"2027-12-18T14:26:53.271Z\"},{",
+     "ct": "application/json;charset=utf-8",
+     "bytes": 271,
+     "look": false
+    },
+    {
+     "f": "skstoa-21.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://event.airbridge.io/v3/apps/skstoa",
+     "post": "{\"header\":{\"X-Airbridge-Request-Timestamp\":1797604014317,\"X-Airbridge-SDK-Version\":\"W_SDK_v1.11.25\",\"Authorization\":\"AIRBRIDGE-SDK-TOKEN 795005ef08734319acfbe5c4a9cf6c71\"},\"events\":[{\"eventCategory\":9",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 71,
+     "look": false
+    },
+    {
+     "f": "skstoa-22.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://lex.toss.im/api/lex/event/v2",
+     "post": "{\"event_name\":\"PAGE_VIEW\",\"conversion_id\":\"5780739194736205754\",\"log_id\":\"49620d76-35eb-460c-a72a-31a6d2209899\",\"sdk_version\":\"1.4.6\",\"integration_source\":\"DIRECT\",\"integration_version\":\"1.4.6\",\"path\"",
+     "ct": "application/json",
+     "bytes": 37,
+     "look": false
+    },
+    {
+     "f": "skstoa-23.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 2310,
+     "look": false
+    },
+    {
+     "f": "skstoa-24.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "GET",
+     "u": "https://trc-events.taboola.com/2084985/log/3/unip?en=pre_d_eng_tb&tos=4781&scd=85&ssd=1&est=1797604012564&ver=36&isls=true&src=i&invt=4500&msa=15140&rv=1&tim=1797604017347&vi=1797604012559&ri=65128df8c682918cb2af64aa019e",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-25.txt",
+     "rt": "fetch",
+     "st": 204,
+     "m": "GET",
+     "u": "https://bc.ds.kakao.com/bc?d=%7B%22track_id%22%3A%223432605475600353656%22%2C%22event_code%22%3A%22PageView%22%2C%22params%22%3A%7B%7D%2C%22props%22%3A%7B%22lmt%22%3A%22N%22%7D%2C%22site%22%3A%7B%22identifier%22%3A%22www",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-26.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/index",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 386225,
+     "look": true
+    },
+    {
+     "f": "skstoa-27.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.shoplive.cloud/jnOQlcY6pMQg5j5t3EMS/web_shorts_settings.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 2222,
+     "look": true
+    },
+    {
+     "f": "skstoa-28.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.shoplive.cloud/jnOQlcY6pMQg5j5t3EMS/client_settings.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 3290,
+     "look": true
+    },
+    {
+     "f": "skstoa-30.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/rmkt/collect/728750204/?random=1797604020822&cv=11&fst=1797604020822&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6cg1v892826199z8854144376za20gzb854144376zd854144376xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_ex",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-31.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&ae=g&auid=2127485311.1797604013&dt=%ED%99%88%20%7C%20%ED%96%89%EB%B3%B5%ED%95%9C%20%EC%87%BC%ED%95%91%20SK%20%EC%8A%A4%ED%86%A0%EC%95%84&tid=AW-728750204&dl=https%3A%",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-32.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://ams.creativecdn.com/tags/v2?type=json",
+     "post": "{\"v\":\"v0.2.1\",\"sr\":\"\",\"su\":\"https://www.skstoa.com/index\",\"th\":\"MeSM6sgrilXnj8uJEJt6\",\"tags\":[{\"eventType\":\"uid\",\"id\":\"unknown\",\"expiryDate\":\"2027-12-18T14:27:00.777Z\"},{\"eventType\":\"lid\",\"id\":\"pF0WRT",
+     "ct": "application/json;charset=utf-8",
+     "bytes": 206,
+     "look": false
+    },
+    {
+     "f": "skstoa-33.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://e1-0850197d5e074be58352ddc860645af6.ecs.us-east-1.on.aws/events?cee=no",
+     "post": "{\"event_name\":\"PageView\",\"smart_setup\":{\"is_auto_web_details\":true},\"event_id\":\"ob3_plugin-set_dfd8b6843ae8e4ff451ed492417e88e58915d240ca7532e81d350be3cb0f76f5\",\"fb.pixel_id\":\"583959775485886\",\"websit",
+     "ct": "application/json",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-34.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://karrot-dsp-conversion-event.daangn.com/configs/1723185903038300001.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 2489,
+     "look": false
+    },
+    {
+     "f": "skstoa-35.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://pips.taboola.com/",
+     "post": "",
+     "ct": "",
+     "bytes": 4,
+     "look": false
+    },
+    {
+     "f": "skstoa-36.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "GET",
+     "u": "https://cds.taboola.com/?uid=d3c41420-453e-4fc7-96f4-9f97f1860589-tuct121ec82c&ptf=V2luZG93cw==&ptfv=MTAuMA==&ufv=MTI5LjAuNjY2OC4yOQ==&bnd=SGVhZGxlc3NDaHJvbWU=&bndv=MTI5&bnd=Tm90PUE/QnJhbmQ=&bndv=OA==&bnd=Q2hyb21pdW0=&bn",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-37.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://lex.toss.im/api/lex/event/v2",
+     "post": "{\"event_name\":\"PAGE_VIEW\",\"conversion_id\":\"5780739194736205754\",\"log_id\":\"e43c59bc-15f0-48bb-a58c-b90015aa1dfc\",\"sdk_version\":\"1.4.6\",\"integration_source\":\"DIRECT\",\"integration_version\":\"1.4.6\",\"path\"",
+     "ct": "application/json",
+     "bytes": 37,
+     "look": false
+    },
+    {
+     "f": "skstoa-38.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/mdl/mShop/2402018?&mdulShopGb=03&displayDate=&mPreviewYn=1",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 67901,
+     "look": true
+    },
+    {
+     "f": "skstoa-39.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/cart/nonmember-cart-count",
+     "post": "",
+     "ct": "application/json;charset=UTF-8",
+     "bytes": 26,
+     "look": false
+    },
+    {
+     "f": "skstoa-40.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateHeader?custNo=",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 201182,
+     "look": false
+    },
+    {
+     "f": "skstoa-41.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateWingLeft",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 3878,
+     "look": false
+    },
+    {
+     "f": "skstoa-42.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateWingRight?mainYn=1",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 18657,
+     "look": false
+    },
+    {
+     "f": "skstoa-43.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://ams.creativecdn.com/tags/v2?type=json",
+     "post": "{\"v\":\"v0.2.1\",\"sr\":\"\",\"su\":\"https://www.skstoa.com/index\",\"th\":\"MeSM6sgrilXnj8uJEJt6\",\"tags\":[{\"eventType\":\"home\"},{\"eventType\":\"uid\",\"id\":\"unknown\",\"expiryDate\":\"2027-12-18T14:27:00.777Z\"},{\"eventTyp",
+     "ct": "application/json;charset=utf-8",
+     "bytes": 111,
+     "look": false
+    },
+    {
+     "f": "skstoa-44.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.airbridge.io/v2/web/apps/skstoa?browserClientID=95cb2c92-aa7d-405f-be58-d40236b33870&webToken=795005ef08734319acfbe5c4a9cf6c71",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 732,
+     "look": false
+    },
+    {
+     "f": "skstoa-45.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://id.abr.ge/api/v2/third-party-cookie/identifier.html?requestID=514879370",
+     "post": "",
+     "ct": "text/html; charset=utf-8",
+     "bytes": 535,
+     "look": false
+    },
+    {
+     "f": "skstoa-46.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gum.criteo.com/syncframe?topUrl=www.skstoa.com&origin=onetag&ceid=50c89722-239e-45f3-a24a-86be01566a46&page_view_id=3abbfab1-6c2f-4bb2-ac6a-48f33763f5ff",
+     "post": "",
+     "ct": "text/html; charset=utf-8",
+     "bytes": 13649,
+     "look": false
+    },
+    {
+     "f": "skstoa-47.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://gum.criteo.com/sid/json?origin=onetag&domain=skstoa.com&sn=ChromeSyncframe&so=undefined&topUrl=www.skstoa.com&ceid=50c89722-239e-45f3-a24a-86be01566a46&page_view_id=3abbfab1-6c2f-4bb2-ac6a-48f33763f5ff",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 433,
+     "look": false
+    },
+    {
+     "f": "skstoa-48.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateFooter",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 12674,
+     "look": false
+    },
+    {
+     "f": "skstoa-49.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://event.airbridge.io/v3/apps/skstoa",
+     "post": "{\"header\":{\"X-Airbridge-Request-Timestamp\":1797604023924,\"X-Airbridge-SDK-Version\":\"W_SDK_v1.11.25\",\"Authorization\":\"AIRBRIDGE-SDK-TOKEN 795005ef08734319acfbe5c4a9cf6c71\"},\"events\":[{\"eventCategory\":9",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 71,
+     "look": false
+    },
+    {
+     "f": "skstoa-50.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 2310,
+     "look": false
+    },
+    {
+     "f": "skstoa-51.txt",
+     "rt": "fetch",
+     "st": 204,
+     "m": "GET",
+     "u": "https://bc.ds.kakao.com/bc?d=%7B%22track_id%22%3A%223432605475600353656%22%2C%22event_code%22%3A%22PageView%22%2C%22params%22%3A%7B%7D%2C%22props%22%3A%7B%22lmt%22%3A%22N%22%7D%2C%22site%22%3A%7B%22identifier%22%3A%22www",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-52.txt",
+     "rt": "fetch",
+     "st": 204,
+     "m": "POST",
+     "u": "https://analytics.google.com/g/collect?v=2&tid=G-314JKJRY6Z&gtm=45je6cg1v895657365za20ozb854144376zd854144376xf1&_p=1797604020590&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAAAGQC&are=1&cid=1435867815.1797604013&frm=0&ir=1&pscdl",
+     "post": "",
+     "ct": "text/plain",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-53.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "GET",
+     "u": "https://trc-events.taboola.com/2084985/log/3/unip?en=pre_d_eng_tb&tos=12793&scd=85&ssd=2&est=1797604012564&ver=36&isls=true&src=i&invt=5500&msa=0&rv=1&tim=1797604026305&vi=1797604020628&ri=5394bb0521faa850b8efa3d9600c2c3",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-54.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.shoplive.cloud/jnOQlcY6pMQg5j5t3EMS/web_shorts_settings.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 2222,
+     "look": true
+    },
+    {
+     "f": "skstoa-55.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.shoplive.cloud/jnOQlcY6pMQg5j5t3EMS/client_settings.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 3290,
+     "look": true
+    },
+    {
+     "f": "skstoa-56.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://pips.taboola.com/",
+     "post": "",
+     "ct": "",
+     "bytes": 4,
+     "look": false
+    },
+    {
+     "f": "skstoa-57.txt",
+     "rt": "xhr",
+     "st": 204,
+     "m": "GET",
+     "u": "https://cds.taboola.com/?uid=d3c41420-453e-4fc7-96f4-9f97f1860589-tuct121ec82c&ptf=V2luZG93cw==&ptfv=MTAuMA==&ufv=MTI5LjAuNjY2OC4yOQ==&bnd=SGVhZGxlc3NDaHJvbWU=&bndv=MTI5&bnd=Tm90PUE/QnJhbmQ=&bndv=OA==&bnd=Q2hyb21pdW0=&bn",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-59.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=1&ae=g&auid=2127485311.1797604013&dt=%ED%8E%B8%EC%84%B1%ED%91%9C%20%7C%20%ED%96%89%EB%B3%B5%ED%95%9C%20%EC%87%BC%ED%95%91%2C%20SK%EC%8A%A4%ED%86%A0%EC%95%84&en=page_vi",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-60.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=1&ae=g&auid=2127485311.1797604013&dt=%ED%8E%B8%EC%84%B1%ED%91%9C%20%7C%20%ED%96%89%EB%B3%B5%ED%95%9C%20%EC%87%BC%ED%95%91%2C%20SK%EC%8A%A4%ED%86%A0%EC%95%84&en=source_",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-61.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/rmkt/collect/728750204/?random=1797604031385&cv=11&fst=1797604031385&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6cg1v892826199z8854144376za20gzb854144376zd854144376xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_ex",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-62.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://www.google.com/ccm/collect?rcb=3&frm=0&apvc=0&ae=g&auid=2127485311.1797604013&dt=%ED%8E%B8%EC%84%B1%ED%91%9C%20%7C%20%ED%96%89%EB%B3%B5%ED%95%9C%20%EC%87%BC%ED%95%91%2C%20SK%EC%8A%A4%ED%86%A0%EC%95%84&tid=AW-7287",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-63.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://karrot-dsp-conversion-event.daangn.com/configs/1723185903038300001.json",
+     "post": "",
+     "ct": "application/json",
+     "bytes": 2489,
+     "look": false
+    },
+    {
+     "f": "skstoa-64.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://e1-0850197d5e074be58352ddc860645af6.ecs.us-east-1.on.aws/events?cee=no",
+     "post": "{\"event_name\":\"PageView\",\"smart_setup\":{\"is_auto_web_details\":true},\"event_id\":\"ob3_plugin-set_09ba2aa5899db019c0decb522268087883f5052a061f5730b7aae8b0bb50b6af\",\"fb.pixel_id\":\"583959775485886\",\"websit",
+     "ct": "application/json",
+     "bytes": 0,
+     "look": false
+    },
+    {
+     "f": "skstoa-65.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://ams.creativecdn.com/tags/v2?type=json",
+     "post": "{\"v\":\"v0.2.1\",\"sr\":\"https://www.skstoa.com/index\",\"su\":\"https://www.skstoa.com/tv_schedule\",\"th\":\"MeSM6sgrilXnj8uJEJt6\",\"tags\":[{\"eventType\":\"placebo\"},{\"eventType\":\"uid\",\"id\":\"unknown\",\"expiryDate\":\"",
+     "ct": "application/json;charset=utf-8",
+     "bytes": 142,
+     "look": false
+    },
+    {
+     "f": "skstoa-66.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://lex.toss.im/api/lex/event/v2",
+     "post": "{\"event_name\":\"PAGE_VIEW\",\"conversion_id\":\"5780739194736205754\",\"log_id\":\"0aa971f7-2f62-486a-85c1-e210bb8618c5\",\"sdk_version\":\"1.4.6\",\"integration_source\":\"DIRECT\",\"integration_version\":\"1.4.6\",\"path\"",
+     "ct": "application/json",
+     "bytes": 37,
+     "look": false
+    },
+    {
+     "f": "skstoa-67.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/tv_schedule",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 866890,
+     "look": true
+    },
+    {
+     "f": "skstoa-68.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "GET",
+     "u": "https://config.airbridge.io/v2/web/apps/skstoa?browserClientID=95cb2c92-aa7d-405f-be58-d40236b33870&webToken=795005ef08734319acfbe5c4a9cf6c71",
+     "post": "",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 732,
+     "look": false
+    },
+    {
+     "f": "skstoa-69.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://id.abr.ge/api/v2/third-party-cookie/identifier.html?requestID=16514609",
+     "post": "",
+     "ct": "text/html; charset=utf-8",
+     "bytes": 533,
+     "look": false
+    },
+    {
+     "f": "skstoa-70.txt",
+     "rt": "fetch",
+     "st": 200,
+     "m": "POST",
+     "u": "https://event.airbridge.io/v3/apps/skstoa",
+     "post": "{\"header\":{\"X-Airbridge-Request-Timestamp\":1797604033793,\"X-Airbridge-SDK-Version\":\"W_SDK_v1.11.25\",\"Authorization\":\"AIRBRIDGE-SDK-TOKEN 795005ef08734319acfbe5c4a9cf6c71\"},\"events\":[{\"eventCategory\":9",
+     "ct": "application/json; charset=utf-8",
+     "bytes": 71,
+     "look": false
+    },
+    {
+     "f": "skstoa-71.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateWingLeft",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 3878,
+     "look": false
+    },
+    {
+     "f": "skstoa-72.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/cart/nonmember-cart-count",
+     "post": "",
+     "ct": "application/json;charset=UTF-8",
+     "bytes": 26,
+     "look": false
+    },
+    {
+     "f": "skstoa-73.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateHeader?custNo=",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 201182,
+     "look": false
+    },
+    {
+     "f": "skstoa-74.txt",
+     "rt": "document",
+     "st": 200,
+     "m": "GET",
+     "u": "https://t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html",
+     "post": "",
+     "ct": "text/html",
+     "bytes": 2310,
+     "look": false
+    },
+    {
+     "f": "skstoa-75.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateFooter",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 12674,
+     "look": false
+    },
+    {
+     "f": "skstoa-76.txt",
+     "rt": "fetch",
+     "st": 204,
+     "m": "GET",
+     "u": "https://bc.ds.kakao.com/bc?d=%7B%22track_id%22%3A%223432605475600353656%22%2C%22event_code%22%3A%22PageView%22%2C%22params%22%3A%7B%7D%2C%22props%22%3A%7B%22lmt%22%3A%22N%22%7D%2C%22site%22%3A%7B%22identifier%22%3A%22www",
+     "post": "",
+     "ct": "",
+     "bytes": 0,
+     "look": true
+    },
+    {
+     "f": "skstoa-77.txt",
+     "rt": "xhr",
+     "st": 200,
+     "m": "GET",
+     "u": "https://www.skstoa.com/templateWingRight?mainYn=0",
+     "post": "",
+     "ct": "text/html;charset=UTF-8",
+     "bytes": 19299,
+     "look": true
+    },
+    {
+     "f": "skstoa-78.txt",
+     "rt": "fetch",
+     "st": 204,
+     "m": "POST",
+     "u": "https://analytics.google.com/g/collect?v=2&tid=G-314JKJRY6Z&gtm=45je6cg1v895657365za20ozb854144376zd854144376xf1&_p=1797604031133&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAAAGQC&are=1&cid=1435867815.1797604013&frm=0&ir=1&pscdl",
+     "post": "",
+     "ct": "text/plain",
+     "bytes": 0,
+     "look": true
+    }
+   ]
+  },
+  "ssg": {
+   "tried": [
+    {
+     "u": "https://www.shinsegaetvshopping.com/broadcast/schedule",
+     "status": 417,
+     "final": "https://www.shinsegaetvshopping.com/broadcast/schedule",
+     "title": "417 Expectation Failed",
+     "text": " 417 Expectation Failed The server cannot meet the requirements of the Expect request-header field. If you have any questions, please contact the administrator with the following code. BAE1B0BBF341998EB969EE583FE22DB8 "
+    },
+    {
+     "u": "https://www.shinsegaetvshopping.com/",
+     "status": 417,
+     "final": "https://www.shinsegaetvshopping.com/",
+     "title": "417 Expectation Failed",
+     "text": " 417 Expectation Failed The server cannot meet the requirements of the Expect request-header field. If you have any questions, please contact the administrator with the following code. 3856865EB474F9B039C8FA6CC7C8237A "
+    }
+   ],
+   "links": [],
+   "reqs": [
+    {
+     "f": "ssg-01.txt",
+     "rt": "document",
+     "st": 417,
+     "m": "GET",
+     "u": "https://www.shinsegaetvshopping.com/broadcast/schedule",
+     "post": "",
+     "ct": "text/html; charset=UTF-8",
+     "bytes": 1325,
+     "look": true
+    },
+    {
+     "f": "ssg-02.txt",
+     "rt": "document",
+     "st": 417,
+     "m": "GET",
+     "u": "https://www.shinsegaetvshopping.com/",
+     "post": "",
+     "ct": "text/html; charset=UTF-8",
+     "bytes": 1325,
+     "look": false
+    }
+   ]
+  },
+  "wshop": {
+   "tried": [
+    {
+     "u": "https://www.wshop.co.kr/broadcast/schedule",
+     "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.wshop.co.kr/broadcast/schedule\", waiting until \"domcontent"
+    },
+    {
+     "u": "https://www.wshop.co.kr/",
+     "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.wshop.co.kr/\", waiting until \"domcontentloaded\"\n"
+    }
+   ],
+   "reqs": []
+  }
+ }
+}

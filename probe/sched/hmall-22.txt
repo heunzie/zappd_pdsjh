@@ -1,0 +1,7 @@
+GET https://cdnlive.hmall.com/live/ngrp:hmall.stream_mobile/playlist.m3u8
+
+
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-STREAM-INF:BANDWIDTH=1225789,CODECS="avc1.42c020,mp4a.40.2",RESOLUTION=640x360
+chunklist_b1125789.m3u8

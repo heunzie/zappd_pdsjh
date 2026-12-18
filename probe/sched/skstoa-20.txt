@@ -1,0 +1,4 @@
+POST https://ams.creativecdn.com/tags/v2?type=json&tc=1
+{"v":"v0.2.1","sr":"","su":"https://www.skstoa.com/tv_schedule","th":"MeSM6sgrilXnj8uJEJt6","tags":[{"eventType":"placebo"},{"eventType":"uid","id":"unknown","expiryDate":"2027-12-18T14:26:53.271Z"},{"eventType":"lid","id":"pF0WRTgmXN1lNMf1SaDI","expiryDate":"2027-12-18T14:26:53.271Z"}]}
+
+[{"url":"https://ib.adnxs.com/setuid?entity=315&code=vLBGlRaOoanJyyinv7uubWzh3WoSMeSDBurOQmOAFxg&consent=1","type":"IMG"},{"url":"https://ams46.creativecdn.com/info?tk=nuYDV83dEwYl1gC8UuuXeVa0IzTk1i3NUBazsHgRDeGv0KX-8O3542kDUg63jvsjN0ZGKK8GJmHzAecrtNg4swA","type":"IMG"}]

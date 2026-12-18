@@ -1,0 +1,80 @@
+GET https://t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html
+
+
+<!DOCTYPE html>
+<html>
+  <body>
+    <script>
+      (function () {
+        function send (message) {
+          window.parent.postMessage(message, "*");
+        }
+
+        function sendSupported () {
+          send("adfit:3PC:supported");
+        }
+
+        function sendPartitioned () {
+          send("adfit:3PC:partitioned");
+        }
+
+        function sendUnsupported () {
+          send("adfit:3PC:unsupported");
+        }
+
+        function writeTestCookies () {
+          document.cookie = "test=U; SameSite=None; Path=/; Secure; Max-Age=3600;";
+          document.cookie = "__Host-test=P; SameSite=None; Path=/; Secure; Max-Age=3600; Partitioned;";
+        }
+
+        function clearTestCookies () {
+          document.cookie = "test=U; SameSite=None; Path=/; Secure; expires=Thu, 01 Jan 1970 00:00:01 GMT;";
+          document.cookie = "__Host-test=P; SameSite=None; Path=/; Secure; expires=Thu, 01 Jan 1970 00:00:01 GMT; Partitioned;";
+        }
+
+        // Firefox(Total Cookie Protection)·Brave는 일반 3자 쿠키도 사이트별로 분리 저장해 읽히게 한다.
+        // 분리되지 않은 저장소에 접근할 수 없다고 확인될 때만 partitioned로 보낸다.
+        // hasStorageAccess가 없거나, 바로 예외를 던지거나, reject되면 쿠키를 읽은 결과대로 supported로 보낸다.
+        function sendByStorageAccess () {
+          if (typeof document.hasStorageAccess !== "function") {
+            sendSupported();
+            return;
+          }
+
+          try {
+            Promise.resolve(document.hasStorageAccess()).then(function (hasAccess) {
+              if (hasAccess === false) {
+                sendPartitioned();
+              } else {
+                sendSupported();
+              }
+            }, sendSupported);
+          } catch (e) {
+            sendSupported();
+          }
+        }
+
+        var isUnpartitionedReadable;
+        var isPartitionedReadable;
+
+        try {
+          writeTestCookies();
+          isUnpartitionedReadable = /test=U/.test(document.cookie);
+          isPartitionedReadable = /test=P/.test(document.cookie);
+          clearTestCookies();
+        } catch (e) {
+          sendUnsupported();
+          return;
+        }
+
+        if (isUnpartitionedReadable) {
+          sendByStorageAccess();
+        } else if (isPartitionedReadable) {
+          sendPartitioned();
+        } else {
+          sendUnsupported();
+        }
+      })();
+    </script>
+  </body>
+</html>

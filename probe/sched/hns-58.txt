@@ -1,0 +1,4 @@
+GET https://gold.contentsfeed.com/lb/tm?jsoncallback=linkback.setViewStart
+
+
+linkback.setViewStart(1797603998089)

@@ -1,0 +1,4 @@
+GET https://wa.onelink.me/v1/onelink?af_id=d11f2284-30ab-4df7-b32a-f4a5dbd7aaa3-p
+
+
+{"cookie":"d11f2284-30ab-4df7-b32a-f4a5dbd7aaa3-p"}

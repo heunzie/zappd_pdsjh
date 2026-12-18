@@ -1,0 +1,501 @@
+GET https://www.skstoa.com/templateHeader?custNo=
+
+
+<script type="text/javascript">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var static_path = 'https://www.skstoa.com';
+var payment_path ='https://www.skstoa.com';
+
+
+</script>
+<header id="header">
+    <div class="header_top">
+        <div class="w1260 clearfix">
+            <div class="left">
+                <div class="bnr">
+                                        <ul class="bxslider12">
+                                                <li class="ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_이벤트" ga-label="">
+                        	                        		<div class="cardtop"><a href="javascript: goUrl('https://www.skstoa.com/plan/event/detail/2026113683');"><span class="cdimg" style="bottom: 5px;position: relative;">&nbsp;</span> <span class="cdtxt"> 삼성카드 <span class="red"> <b>5</b><em>%</em> </span> 청구할인 </span> </a></div>
+
+                        	                        </li>
+                                            </ul>
+                                    </div>
+            </div>
+            <div class="center">
+                <h1 id="logo"><a href="https://www.skstoa.com/index" class="ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_BI로고" ga-label=""><img src="/static/common/assets/images/logo.png" alt="SK 스토아 메인로고"></a></h1>
+                <div class="search_area">
+                    <form>
+                        <div class="search_box">
+                            <div class="top">
+                                <input type="text" id="searchWord" name="searchWord" maxlength="50" placeholder="검색어를 입력해 주세요" autocomplete="off" text="검색어를 입력해 주세요">
+                                                                <button type="button" onclick="searchDetail();" class="ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_검색아이콘" ga-label=""><img src="/static/common/assets/images/search.jpg" alt="검색버튼"></button>
+                            </div>
+                            <!--최근 검색어 및 인기검색어 레이어. 현재 class hide로 숨겨져 있음-->
+                            <div class="bottom1 hide" id="searchWindow">								
+								<div class="flex_box">
+									<div class="search_list_ty ty02">
+										<div class="tit">
+											최근 검색어
+										</div>
+										<div class="no_date" id="NoMyKeyWord" style="display:none">
+											최근 검색어가 없습니다.
+										</div>
+										<ul id="myKeyWord" style= "display:none;">
+										</ul>
+										<div class="search_del" style= "display:none;" id="MyKeyWordAllDel">
+											<a href="javascript:removeAllMyKeyword();">검색어 전체삭제</a>
+										</div>
+									</div>
+    								<div class="search_list_ty popular">
+        								<div class="tit">
+        									인기 검색어
+        								</div>
+        								<ul id="popularKeyword">
+										</ul>
+									</div>
+								</div>
+								
+                            </div>
+                            <!--연관 검색어 레이어. 현재 class hide로 숨겨져 있음-->
+                            <div class="bottom1 hide" id="autoZone">
+								<div class="relation_event" id="autoEvent" style= "display:none;">
+									
+								</div>
+								
+								<div class="flex_box" id="autoKeyWord" style= "display:none;">
+									
+								</div>
+								<div class="search_list_ty02">
+                                    <ul id="autoCategory" style= "display:none;">
+                                    
+                                    </ul>
+                                    
+                                    <ul id="autoBrand" style= "display:none;">
+                         
+                                    </ul>
+                                    
+                                    <!--<ul id="autoEvent" style= "display:none;">
+                         
+									</ul>-->
+                                    
+                                    <ul id="autoPlan" style= "display:none;">
+                         
+                                    </ul>
+								</div>
+                            </div>
+
+						</div>
+                    </form>
+                </div>
+            </div>
+            <div class="right header-utility">
+                <ul class="clearfix utility-menu">
+										<li class="login"><a href="javascript: goLoginForm()" class="tooltip2_area ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_로그인" ga-label=""><img src="/static/common/assets/images/icon/ico_login.svg" alt="로그인/회원가입"><span>로그인/회원가입</span></a></li>
+                                        <li><a href="https://www.skstoa.com/mypage/myPage" class="ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_마이페이지" ga-label=""><img src="/static/common/assets/images/icon/icon_mypage.svg" alt="마이페이지"><span>마이페이지</span></a></li>
+                    <li><a href="https://www.skstoa.com/cart/cartdblist" class="ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_장바구니" ga-label=""><img src="/static/common/assets/images/icon/icon_cart.svg" alt="장바구니"><span class="cart">장바구니</span><span id="popupBasketCnt" style="display:none;" class="num">8</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="header_bottom">
+        <div class="w1260 clearfix">
+            <div class="left">
+                <div class="btn_category">
+                    <span class="btn_txt nanum_s_b ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리" ga-label="">카테고리</span>
+                    <div id="lnb">
+                        <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <li>
+                                <a href="/tv_shopping" class="link_lnb ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>TV쇼핑" ga-label="">TV쇼핑</a>
+                                
+                                <div class="lnb2 inner_lnb">
+                                	<div class="cont clearfix">
+										<div class="grp_half">
+		                                    
+		                                    <div class="inner_half">
+			                                    <a class="tit_inner ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>TV쇼핑" ga-label="" href="/tv_shopping">TV쇼핑</a>
+		                                    	<ul class="list_cate">
+		                                            			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000187" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>신선/가공식품" ga-label="">신선/가공식품</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20001891" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>건강식품" ga-label="">건강식품</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000181" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>의류" ga-label="">의류</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000184" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>언더웨어" ga-label="">언더웨어</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000188" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>생활" ga-label="">생활</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000189" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>주방" ga-label="">주방</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000183" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>뷰티" ga-label="">뷰티</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000185" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>스포츠/레저" ga-label="">스포츠/레저</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000182" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>잡화/명품/주얼리" ga-label="">잡화/명품/주얼리</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000191" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>가구/침구/홈데코" ga-label="">가구/침구/홈데코</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000186" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>가전/디지털" ga-label="">가전/디지털</a></li>
+			                                            			                                        			                                            			                                            <li><a href="/category/goods-list/20000190" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>여행/렌탈/보험" ga-label="">여행/렌탈/보험</a></li>
+			                                            			                                        			                                        			                                        			                                        			                                        		                                            		                                        </ul>
+		                                    </div>
+		                                    
+                                            		                                    <div class="inner_half">
+	                                                                    						<div class="grp_brand">
+                        							<storng class="tit_brand">브랜드관</storng>
+                      								<div class="box_brand">
+			                                            <ul class="list_brand">
+			                                            			                                                			                                                			                                                			                                                <li><a href="https://www.skstoa.com/display/brand/000374" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>종근당건강" ga-label="">
+																종근당건강
+			                                                </a></li>
+			                                            			                                                			                                                			                                                			                                                <li><a href="https://www.skstoa.com/display/brand/000723" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>에몬스" ga-label="">
+																에몬스
+			                                                </a></li>
+			                                            			                                                			                                                			                                                			                                                <li><a href="https://www.skstoa.com/display/brand/007579" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>스케쳐스" ga-label="">
+																스케쳐스
+			                                                </a></li>
+			                                            			                                                			                                                			                                                			                                                <li><a href="https://www.skstoa.com/display/brand/008246" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>비에날씬" ga-label="">
+																비에날씬
+			                                                </a></li>
+			                                            			                                                			                                                			                                                			                                                <li><a href="https://www.skstoa.com/display/brand/015955" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>존스뉴욕" ga-label="">
+																존스뉴욕
+			                                                </a></li>
+			                                            			                                                			                                                			                                                			                                                <li><a href="https://www.skstoa.com/display/brand/016791" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>홀베리" ga-label="">
+																홀베리
+			                                                </a></li>
+			                                            			                                            </ul>
+			                                        </div>
+			                                        
+							                    								                    	
+		                                        </div>
+	                                            												
+													                                            			                                    <div class="grp_bnr">
+						                        	<ul class="list_bnr">
+						                        											                        <li>
+									                        	<a href="/plan/planshop/detail/2021033745" class="link_bnr ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_기획전>[ETV] 26FW 헬렌카렌 수정본_와이드배너" ga-label="">
+										                            <span class="thumb_bnr">
+										                              <img src="/resources/img/empty/lazyload_W.jpg" data-src="//imagecdn.skstoa.com/banner/010/1154010_w.jpg" alt="" class="img_bnr lazyload" />
+										                            </span>
+										                            <strong class="tit_bnr">TV쇼핑 SK단독 패션브랜드 헬렌카렌</strong>
+										                        	<span class="txt_bnr">26FW 인기상품+ 10%적립혜택</span>
+										                        </a>
+									                        </li>
+						                                						                        	</ul>
+				                                </div>
+																										                                    </div>
+		                                    		                                    
+		                                </div>
+        	                        </div>
+                                </div>
+                            </li>
+                                                    
+                                                                                                                                                                                                                <li>
+                                        <a href="https://www.skstoa.com/category/goods-list/20000002" class="link_lnb ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>의류" ga-label="">의류</a>
+                                        
+                                        <div class="lnb2 inner_lnb">
+	                                		<div class="cont clearfix">
+												<div class="grp_half">
+                                        		
+	                                        		<div class="inner_half">
+					                                    <a class="tit_inner ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>의류" ga-label="" href="https://www.skstoa.com/category/goods-list/20000002">의류</a>
+				                                    	<ul class="list_cate">
+				                                            			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000100" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>여성의류" ga-label="">여성의류</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000101" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>남성의류" ga-label="">남성의류</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000102" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>캐쥬얼의류" ga-label="">캐쥬얼의류</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20001774" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>명품의류" ga-label="">명품의류</a></li>
+			                                                    		                                                    				                                        </ul>
+				                                    </div>
+                                        			
+                                        			<div class="inner_half">
+			                                            		                                                    	                                                    		                                                    		                                                    			                        						<div class="grp_brand">
+			                        							<storng class="tit_brand">브랜드관</storng>
+			                      								<div class="box_brand">
+				                                                    				                                                    						                                            <ul class="list_brand">
+						                                            				                                                       <li><a href="https://www.skstoa.com/display/brand/000710" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>루시앙" ga-label="">
+																		    루시앙
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/000873" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>뱅뱅" ga-label="">
+																		    뱅뱅
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/001265" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>타미힐피거(의류)" ga-label="">
+																		    타미힐피거(의류)
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/005275" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>폴로 랄프로렌" ga-label="">
+																		    폴로 랄프로렌
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/016323" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>헬리꽁땡" ga-label="">
+																		    헬리꽁땡
+						                                               </a></li>
+				                                                    						                                            </ul>
+				                                                    				                                                    						                                        </div>
+						                                        
+			                                                    						                                        
+					                                        </div>
+		                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    														
+																			                                    <div class="grp_bnr">
+								                        	<ul class="list_bnr">
+									                           						                                            						                                        						                                            						                                            						                                                																			<li>
+													                        	<a href="https://www.skstoa.com/plan/planshop/detail/2026042853" class="link_bnr ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_기획전>패션플러스" ga-label="">
+														                            <span class="thumb_bnr">
+														                              <img src="/resources/img/empty/lazyload_W.jpg" data-src="//imagecdn.skstoa.com/banner/747/1152747_w.jpg" alt="" class="img_bnr lazyload" />
+														                            </span>
+														                            <strong class="tit_bnr">패션플러스 가을패션 연합전</strong>
+														                        	<span class="txt_bnr">가을신상/아울렛 특가 최대 60% 할인</span>
+														                        </a>
+													                        </li>
+						                                                						                                            						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        								                        	</ul>
+						                                </div>
+																		                                    </div>
+                                        
+    		                                    </div>
+	                                        </div>
+                                        </div>
+                                    </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li>
+                                        <a href="https://www.skstoa.com/category/goods-list/20000003" class="link_lnb ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>잡화/명품/주얼리" ga-label="">잡화/명품/주얼리</a>
+                                        
+                                        <div class="lnb2 inner_lnb">
+	                                		<div class="cont clearfix">
+												<div class="grp_half">
+                                        		
+	                                        		<div class="inner_half">
+					                                    <a class="tit_inner ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>잡화/명품/주얼리" ga-label="" href="https://www.skstoa.com/category/goods-list/20000003">잡화/명품/주얼리</a>
+				                                    	<ul class="list_cate">
+				                                            			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000103" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>패션잡화" ga-label="">패션잡화</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000104" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>패션슈즈" ga-label="">패션슈즈</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000105" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>명품" ga-label="">명품</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000106" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>쥬얼리/시계" ga-label="">쥬얼리/시계</a></li>
+			                                                    		                                                    				                                        </ul>
+				                                    </div>
+                                        			
+                                        			<div class="inner_half">
+			                                            		                                                    		                                                    			                        						<div class="grp_brand">
+			                        							<storng class="tit_brand">브랜드관</storng>
+			                      								<div class="box_brand">
+				                                                    				                                                    						                                            <ul class="list_brand">
+						                                            				                                                       <li><a href="https://www.skstoa.com/display/brand/000280" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>구찌" ga-label="">
+																		    구찌
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/001211" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>잭앤질" ga-label="">
+																		    잭앤질
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/003423" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>골든구스" ga-label="">
+																		    골든구스
+						                                               </a></li>
+				                                                    				                                                    						                                        </div>
+						                                        
+			                                                    						                                        
+					                                        </div>
+		                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    														
+																			                                    <div class="grp_bnr">
+								                        	<ul class="list_bnr">
+									                           						                                            						                                            						                                                																			<li>
+													                        	<a href="http://www.skstoa.com/plan/planshop/detail/2021023685" class="link_bnr ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_기획전>한국금거래소" ga-label="">
+														                            <span class="thumb_bnr">
+														                              <img src="/resources/img/empty/lazyload_W.jpg" data-src="//image.skstoa.com/banner/012/1125012_w.jpg" alt="" class="img_bnr lazyload" />
+														                            </span>
+														                            <strong class="tit_bnr">한국금거래소 할인전</strong>
+														                        	<span class="txt_bnr">골드바/순금기념품/ACC 外</span>
+														                        </a>
+													                        </li>
+						                                                						                                            						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        								                        	</ul>
+						                                </div>
+																		                                    </div>
+                                        
+    		                                    </div>
+	                                        </div>
+                                        </div>
+                                    </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li>
+                                        <a href="https://www.skstoa.com/category/goods-list/20000004" class="link_lnb ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>뷰티" ga-label="">뷰티</a>
+                                        
+                                        <div class="lnb2 inner_lnb">
+	                                		<div class="cont clearfix">
+												<div class="grp_half">
+                                        		
+	                                        		<div class="inner_half">
+					                                    <a class="tit_inner ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>뷰티" ga-label="" href="https://www.skstoa.com/category/goods-list/20000004">뷰티</a>
+				                                    	<ul class="list_cate">
+				                                            			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000107" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>스킨케어" ga-label="">스킨케어</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000108" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>메이크업" ga-label="">메이크업</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000109" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>미용기기" ga-label="">미용기기</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000110" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>헤어케어" ga-label="">헤어케어</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000111" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>바디케어" ga-label="">바디케어</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20001795" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>뷰티소품" ga-label="">뷰티소품</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20001796" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>향수/홈프레그런스" ga-label="">향수/홈프레그런스</a></li>
+			                                                    		                                                    				                                        </ul>
+				                                    </div>
+                                        			
+                                        			<div class="inner_half">
+			                                            		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    		                                                    			                        						<div class="grp_brand">
+			                        							<storng class="tit_brand">브랜드관</storng>
+			                      								<div class="box_brand">
+				                                                    				                                                    						                                            <ul class="list_brand">
+						                                            				                                                       <li><a href="https://www.skstoa.com/display/brand/005440" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>아벤느" ga-label="">
+																		    아벤느
+						                                               </a></li>
+				                                                    				                                                    						                                        </div>
+						                                        
+			                                                    						                                        
+					                                        </div>
+		                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    														
+																			                                    <div class="grp_bnr">
+								                        	<ul class="list_bnr">
+									                           						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                            						                                                																			<li>
+													                        	<a href="http://www.skstoa.com/plan/planshop/detail/2022096435" class="link_bnr ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_기획전>뷰티 BEST 브랜드 모음전 와이드 배너" ga-label="">
+														                            <span class="thumb_bnr">
+														                              <img src="/resources/img/empty/lazyload_W.jpg" data-src="//imagecdn.skstoa.com/banner/792/1133792_w.jpg" alt="" class="img_bnr lazyload" />
+														                            </span>
+														                            <strong class="tit_bnr">LG생활건강 뷰티</strong>
+														                        	<span class="txt_bnr">BEST 브랜드 모음전</span>
+														                        </a>
+													                        </li>
+						                                                						                                            						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        								                        	</ul>
+						                                </div>
+																		                                    </div>
+                                        
+    		                                    </div>
+	                                        </div>
+                                        </div>
+                                    </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li>
+                                        <a href="https://www.skstoa.com/category/goods-list/20000005" class="link_lnb ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>언더웨어" ga-label="">언더웨어</a>
+                                        
+                                        <div class="lnb2 inner_lnb">
+	                                		<div class="cont clearfix">
+												<div class="grp_half">
+                                        		
+	                                        		<div class="inner_half">
+					                                    <a class="tit_inner ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>언더웨어" ga-label="" href="https://www.skstoa.com/category/goods-list/20000005">언더웨어</a>
+				                                    	<ul class="list_cate">
+				                                            			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000112" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>여성속옷" ga-label="">여성속옷</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000113" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>남성속옷" ga-label="">남성속옷</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000115" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>주니어/아동속옷" ga-label="">주니어/아동속옷</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000116" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>홈웨어" ga-label="">홈웨어</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000117" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>양말/스타킹/레깅스" ga-label="">양말/스타킹/레깅스</a></li>
+			                                                    		                                                    				                                        </ul>
+				                                    </div>
+                                        			
+                                        			<div class="inner_half">
+			                                            		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    		                                                    			                        						<div class="grp_brand">
+			                        							<storng class="tit_brand">브랜드관</storng>
+			                      								<div class="box_brand">
+				                                                    				                                                    						                                            <ul class="list_brand">
+						                                            				                                                       <li><a href="https://www.skstoa.com/display/brand/000279" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>아디다스" ga-label="">
+																		    아디다스
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/000410" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>푸마" ga-label="">
+																		    푸마
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/001072" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>트라이" ga-label="">
+																		    트라이
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/002349" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>몽벨" ga-label="">
+																		    몽벨
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/011095" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>이젠벅" ga-label="">
+																		    이젠벅
+						                                               </a></li>
+				                                                    						                                            </ul>
+				                                                    				                                                    						                                        </div>
+						                                        
+			                                                    						                                        
+					                                        </div>
+		                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    														
+																			                                    <div class="grp_bnr">
+								                        	<ul class="list_bnr">
+									                           						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                            						                                                																			<li>
+													                        	<a href="" class="link_bnr ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_기획전>[캘빈클라인] CK 여성 언더웨어 속옷 브라 팬티 특가 기획전" ga-label="">
+														                            <span class="thumb_bnr">
+														                              <img src="/resources/img/empty/lazyload_W.jpg" data-src="//imagecdn.skstoa.com/banner/129/1150129_w.jpg" alt="" class="img_bnr lazyload" />
+														                            </span>
+														                            <strong class="tit_bnr">캘빈클라인 여성 속옷 브라 팬티 특가 대방출</strong>
+														                        	<span class="txt_bnr">무료배송 혜택까지~</span>
+														                        </a>
+													                        </li>
+						                                                						                                            						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        								                        	</ul>
+						                                </div>
+																		                                    </div>
+                                        
+    		                                    </div>
+	                                        </div>
+                                        </div>
+                                    </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li>
+                                        <a href="https://www.skstoa.com/category/goods-list/20000009" class="link_lnb ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>생활" ga-label="">생활</a>
+                                        
+                                        <div class="lnb2 inner_lnb">
+	                                		<div class="cont clearfix">
+												<div class="grp_half">
+                                        		
+	                                        		<div class="inner_half">
+					                                    <a class="tit_inner ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>생활" ga-label="" href="https://www.skstoa.com/category/goods-list/20000009">생활</a>
+				                                    	<ul class="list_cate">
+				                                            			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000139" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>세제/세정/방충/탈취" ga-label="">세제/세정/방충/탈취</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000140" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>헤어/바디/구강" ga-label="">헤어/바디/구강</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000141" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>행거/수납/정리" ga-label="">행거/수납/정리</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000142" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>청소/세탁/욕실" ga-label="">청소/세탁/욕실</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000143" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>화장지/물티슈/생리대" ga-label="">화장지/물티슈/생리대</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000144" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>건강/생활잡화" ga-label="">건강/생활잡화</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000145" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>인테리어/소품/디퓨저" ga-label="">인테리어/소품/디퓨저</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000146" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>도서/문구/취미" ga-label="">도서/문구/취미</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20001467" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>반려동물" ga-label="">반려동물</a></li>
+			                                                    		                                                    				                                        </ul>
+				                                    </div>
+                                        			
+                                        			<div class="inner_half">
+			                                            		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    		                                                    			                        						<div class="grp_brand">
+			                        							<storng class="tit_brand">브랜드관</storng>
+			                      								<div class="box_brand">
+				                                                    				                                                    						                                            <ul class="list_brand">
+						                                            				                                                       <li><a href="https://www.skstoa.com/display/brand/000011" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>애경" ga-label="">
+																		    애경
+						                                               </a></li>
+				                                                    				                                                    				                                                    				                                                       <li><a href="https://www.skstoa.com/display/brand/002850" class="link_brand ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_브랜드>LG생활건강" ga-label="">
+																		    LG생활건강
+						                                               </a></li>
+				                                                    				                                                    						                                        </div>
+						                                        
+			                                                    						                                        
+					                                        </div>
+		                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    		                                                    	                                                    														
+																			                                    <div class="grp_bnr">
+								                        	<ul class="list_bnr">
+									                           						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                            						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        						                                            						                                        								                        	</ul>
+						                                </div>
+																		                                    </div>
+                                        
+    		                                    </div>
+	                                        </div>
+                                        </div>
+                                    </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <li>
+                                        <a href="https://www.skstoa.com/category/goods-list/20000008" class="link_lnb ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>신선/가공식품" ga-label="">신선/가공식품</a>
+                                        
+                                        <div class="lnb2 inner_lnb">
+	                                		<div class="cont clearfix">
+												<div class="grp_half">
+                                        		
+	                                        		<div class="inner_half">
+					                                    <a class="tit_inner ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>신선/가공식품" ga-label="" href="https://www.skstoa.com/category/goods-list/20000008">신선/가공식품</a>
+				                                    	<ul class="list_cate">
+				                                            			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20001876" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>신선식품" ga-label="">신선식품</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000130" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>가공식품" ga-label="">가공식품</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000134" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>김치/반찬류" ga-label="">김치/반찬류</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000135" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>장/오일/조미료" ga-label="">장/오일/조미료</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20000133" class="link_cate ga-event" ga-category="PC_Web_LOGGER_EVENT" ga-action="GNB_카테고리>과자/빵/간식" ga-label="">과자/빵/간식</a></li>
+			                                                    		                                                    			                                                    			                                                    <li><a href="https://www.skstoa.com/category/goods-list/20001707" class="link_cate ga-event" ga-

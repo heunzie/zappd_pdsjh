@@ -1,0 +1,4 @@
+GET https://www.hmall.com/api/hf/dp/v1/shopping-agent/icon
+
+
+{"respCode":"dp.clt.00001","successYn":"Y","respData":{"eligible":false,"hasAgentIconCode":true,"hasQuota":false},"respMsg":"성공"}

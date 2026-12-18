@@ -1,0 +1,28 @@
+GET https://id.abr.ge/api/v2/third-party-cookie/identifier.html?requestID=565535095
+
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+
+<pre>
+    requestID: 565535095
+    Reply: map[uuid:66b7d033-92c2-47ba-90cf-e3294f735ddd]
+</pre>
+<script>
+    var message = {
+        requestID: '565535095',
+        
+        reply: (document.cookie.indexOf('ab180ClientId=') !== -1) ? {"uuid":"66b7d033-92c2-47ba-90cf-e3294f735ddd"} : { error: 'Third party cookie is not supported' }
+        
+    }
+
+    window.parent.postMessage(
+        
+        JSON.stringify(message)
+        
+    , '*');
+</script>
+</body>
+</html>

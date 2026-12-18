@@ -1,0 +1,542 @@
+GET https://www.skstoa.com/templateWingRight?mainYn=0
+
+
+<script type="text/javascript">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var static_path = 'https://www.skstoa.com';
+var payment_path ='https://www.skstoa.com';
+
+
+</script>
+
+		    <!-- 동영상 -->
+	    		    		    <div class="stoa_wing__video">
+		        <div class="vodBanner">
+		            <div class="vodBanner__thumbnail">
+		                <img src="https://imagecdn.skstoa.com/goods/572/64722572_s.jpg" onerror="this.src='/resources/img/empty/image_S.jpg'">
+		        	</div>
+		        	<video playsinline=""></video>
+		        			        	<p class="vodBanner__playTime wingOnAirTime" endDate="2026/12/18 23:31:00">00:00</p>
+		        			        	<button class="play" type="button" onclick="location.href='/display/goods/64722572'" data-video="">재생</button>
+		      	 </div>
+		      	 		      	 			      	 		<a href="/display/goods/64722572" class="btn_purchase">상담신청</a>
+		      	 			      	 		     	 <a href="/tv_schedule" class="btn_tv">TV편성표</a>
+		    </div>
+		    	            
+    <!-- 로그인,회원가입,장바구니,찜 -->
+    <div class="stoa_wing__common">
+          	<a href="javascript: goLoginForm()" class="wing_login">로그인/회원가입</a>
+        </div>
+    
+    <!-- //최근 본 상품 -->
+        <div class="stoa_wing_recent">
+        <span class="stoa_blind">최근본상품</span>
+                	<div class="none">최근 본<br>상품이<br>없습니다.</div>
+                <div class="button_up_down">
+        	<div class="swiper-button-next down"></div>
+        	<div class="swiper-button-prev up"></div>
+        </div>
+    </div>
+    	<!-- //최근 본 상품 -->
+	
+	    
+    <!-- 앱 다운로드 -->
+    <div class="app_download">
+        <span class="title">앱 다운로드</span>
+        <div class="qr"><img src="/static/common/assets/images/download_qr.png" alt="앱 다운로드"></div>
+    </div>
+    <!-- //앱 다운로드 -->
+    
+    <!-- Top 버튼 -->
+    	<button type="button" class="btn_top" onclick="window.scrollTo(0, 0);"><span>TOP</span></button>
+    <!-- //Top 버튼 -->
+
+    <!-- 고객제안 이벤트 팝업 - s -->
+<div class="popup_wapper" id="wingBanner03"><!-- 20200616 공통모듈 사용으로 popup outer 추가-->
+  <!-- 고객제안 이벤트 팝업 -->
+  <div class="popup w640">
+      <form>
+        <header class="pop_header">
+          <p class="tit">더!좋아져라 <span class="f_red">SK스토아</span></p>
+          <p class="tit_sub">더 좋은 SK스토아가 되라고 응원해 주세요.</p>
+          <button class="x closePopNew_js" type="button"><img src="/static/common/assets/images/x_15.png" alt="팝업 닫기"></button>
+        </header>
+        <section>
+          <p class="pop_info_txt">서비스 이용하시다 불편하셨던 경험에 대한 의견과<br>더 좋은 서비스를 위한 제안을 남겨주세요! </p>
+          <table class="pop_tbl">
+            <caption>SK스토어 고객제안</caption>
+            <colgroup>
+              <col width="106px">
+              <col >
+            </colgroup>
+            <tbody>
+              <tr>
+                <th>의견</th>
+                <td>
+                    <textarea placeholder="고객님의 소중한 의견을 적극 반영하겠습니다.&#13;&#10;(500자 이내)" title="의견작성란 (500자 이내)" id="commentTxt" maxLength="500"></textarea>
+                </td>
+              </tr>
+              <tr>
+                <th>사진</th>
+                <td class="photoUp2">
+                  <div class="img_file_box">
+                    <ul class="img_file_wrap">
+                                            <li>
+                        <div class="img_file">
+                          <div class="on_img" style="display:none">
+                            <img src="" alt="업로드 이미지">
+                            <button type="button" class="btn_remove_photo" onclick="deleteImage(1);">업로드 이미지 삭제</button>
+                          </div>
+                          <label for="file01">업로드 이미지</label>
+                          <input type="file" id="file01" title="이미지 파일 업로드">
+                        </div>
+                      </li>
+                                            <li>
+                        <div class="img_file">
+                          <div class="on_img" style="display:none">
+                            <img src="" alt="업로드 이미지">
+                            <button type="button" class="btn_remove_photo" onclick="deleteImage(2);">업로드 이미지 삭제</button>
+                          </div>
+                          <label for="file02">업로드 이미지</label>
+                          <input type="file" id="file02" title="이미지 파일 업로드">
+                        </div>
+                      </li>
+                                            <li>
+                        <div class="img_file">
+                          <div class="on_img" style="display:none">
+                            <img src="" alt="업로드 이미지">
+                            <button type="button" class="btn_remove_photo" onclick="deleteImage(3);">업로드 이미지 삭제</button>
+                          </div>
+                          <label for="file03">업로드 이미지</label>
+                          <input type="file" id="file03" title="이미지 파일 업로드">
+                        </div>
+                      </li>
+                                          </ul>
+                    <p class="info_txt">* 이미지는 JPG/PNG 포맷, 용량은 10MB 이하만 등록이 가능합니다.</p>
+                    <p class="info_txt">* 등록된 사진 변경을 원하실 경우 삭제하시고 다시 등록해 주세요.</p>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th colspan="2">
+                  <ul class="list_dot">
+                    <li>상품, 주문, 배송, 결제 등에 관련 문의는 <a href="https://www.skstoa.com/customer/counsel/write">1:1 문의</a>에 남겨주세요.</li>
+                    <li>구매하신 상품 또는 구매 예정인 상품에 대한 문의는 해당 상품 Q&A에 남겨주세요.</li>
+                    <li>빠른 문제 해결을 위해 고객님들이 <a href="https://www.skstoa.com/customer/faqlist">자주하는 질문</a>을 모아 두었습니다.</li>
+                  </ul>
+                </th>
+              </tr>
+            </tbody>
+          </table>
+          <div class="btn_wrap">
+              <a href="" class="btn48 btn_half btn_red js_result">의견 남기기</a> <!--완료 시 .js_result 클래스 추가-->
+          </div>
+        </section>
+      </form>
+    </div>
+    
+    <!--완료 애니메이션 팝업 - s -->
+    <div class="popup resurt_heart">
+      <div class="img_wrap">
+        <img src="/static/common/assets/images/resurt_heart_img.png" class="img01" alt="더! 좋아지는 SK스토아가 되겠습니다.">
+        <span class="img_ani">
+          <img src="/static/common/assets/images/resurt_heart_ico1.png" class="obj01" alt="">
+          <img src="/static/common/assets/images/resurt_heart_ico2.png" class="obj_item obj02" alt="">
+          <img src="/static/common/assets/images/resurt_heart_ico3.png" class="obj_item obj03" alt="">
+          <img src="/static/common/assets/images/resurt_heart_ico4.png" class="obj_item obj04" alt="">
+        </span>
+        <img src="/static/common/assets/images/resurt_heart_img2.png" class="img_bg" alt="">
+      </div>
+    </div>
+    <!--완료 애니메이션 팝업 - e -->
+</div>
+    
+    <!--// 고객제안 이벤트 팝업  - e -->
+    <form name="commentInputFrm" id="commentInputFrm">
+       <input type="hidden" name="commentContent" id="commentContent">
+       <input type="hidden" name="img1" id="img1">
+       <input type="hidden" name="img2" id="img2">
+       <input type="hidden" name="img3" id="img3">
+    </form>
+
+<script type="text/javascript">
+var browser = "";
+var userAgent = "";
+var browserVer = "";
+
+jQuery(function(){
+    
+    userAgent=navigator.userAgent.toLowerCase();
+    if (userAgent.indexOf("opr") !== -1) {
+        reg = /opr\/(\S+)/;
+        browser = "Opera";
+        browserVer = reg.exec(userAgent)[1];
+    } else if (userAgent.indexOf("edge") !== -1) {
+        reg = /edge\/(\S+)/;
+        browser = "Edge";
+        browserVer = reg.exec(userAgent)[1];
+    } else if (userAgent.indexOf("chrome") !== -1) {
+        reg = /chrome\/(\S+)/;
+        browser = "Chrome";
+        browserVer = reg.exec(userAgent)[1];
+    } else if (userAgent.indexOf("safari") !== -1) {
+        reg = /safari\/(\S+)/;
+        browser = "Safari";
+        browserVer = reg.exec(userAgent)[1];
+    } else if (userAgent.indexOf("firefox") !== -1) {
+        reg = /firefox\/(\S+)/;
+        browser = "Firefox";
+        browserVer = reg.exec(userAgent)[1];
+    } else if (userAgent.indexOf("trident") !== -1) {
+        browser = "IE";
+        
+        if (userAgent.indexOf("msie") !== -1) {
+            reg = /msie (\S+)/;
+            browserVer = reg.exec(userAgent)[1];
+            browserVer = browser.version.replace(";", "");
+        } else {
+            reg = /rv:(\S+)/;
+            browserVer = reg.exec(userAgent)[1];
+            browserVer = browserVer.replace(")", "");
+        }
+    }
+
+    const swiper = new Swiper(".recent_list", {
+        direction: "vertical",
+        slidesPerView: 'auto',
+        navigation: {
+            nextEl: ".button_up_down .down",
+            prevEl: ".button_up_down .up",
+        },
+    });
+});
+
+function uploadImage() {
+    $('#fileInput').click();
+}
+
+var hookiPhoto = {
+    init : function(){
+        var target = $(".photoUp2");
+        this.fileInput1 = target.find("input:file").eq(0);
+        this.fileInput2 = target.find("input:file").eq(1);
+        this.fileInput3 = target.find("input:file").eq(2);
+        this.imgSec = target.find("ul").children("li").children("label");
+        
+        this.addEvent();
+    },
+    
+    initClone : function(){
+        var target = $(".photoUp2");
+        this.fileInput1 = target.find("input:file").eq(0);
+        this.fileInput2 = target.find("input:file").eq(1);
+        this.fileInput3 = target.find("input:file").eq(2);
+        this.imgSec = target.find("ul").children("li").children("label");
+    },
+    
+    addEvent : function(){
+        this.upload();
+    },
+    
+
+    upload :function(){
+        var hookiPhoto = this;
+        var photoIdx = 0;
+        this.imgSec.children("label").on("click", function(){
+            photoIdx = $(this).parent("li").index();
+        });
+
+        this.fileInput1.on("change",function(){
+            imageUpload(1);
+        });
+        this.fileInput2.on("change", function(){
+            imageUpload(2);
+        });
+        this.fileInput3.on("change", function(){
+            imageUpload(3);
+        });
+    },
+}
+
+function imageUpload(index){
+    //upload ajax
+    var formData = new FormData();
+    if($('.img_file_wrap').children().children().children('input')[index-1].files.length > 0 ){
+        formData.append('imageFile', $('.img_file_wrap').children().children().children('input')[index-1].files[0]);
+        
+        //image size check
+        var imgSize = $('.img_file_wrap').children().children().children('input')[index-1].files[0].size;
+        
+        if(imgSize > 10485760 ){
+            alert("이미지 용량이 너무 큽니다. 10MB 이하로 등록해주세요.");
+            return false;
+        }
+    }else{
+        return false;
+    }
+    
+    jQuery.ajax({
+        global: false,
+        type: 'POST',
+        url: '/comment/comment-image-add',
+        data: formData,
+        async: true,
+        cache: false,
+        dataType: 'json',
+        timeout: 10000,
+        contentType: false,
+        processData: false
+    }).done(function (data, textStatus, jqXHR) {
+        if(200 == data.code) {
+
+            var value = 'https://imagecdn.skstoa.com'+data.imagePath;//  value 가 유효한 주소로 체인지한번 되어야함.
+            var type = value.split(".");
+            var imageIndex = "0";
+            var imageUrlCnt = "0";
+
+            if($(".on_img").eq(0).css('display') == "none"){
+                imageIndex = "0";
+                imageUrlCnt = "1";
+            }else if($(".on_img").eq(1).css('display') == "none"){
+                imageIndex = "1";
+                imageUrlCnt = "2";
+            }else if($(".on_img").eq(2).css('display') == "none"){
+                imageIndex = "2";
+                imageUrlCnt = "3";
+            }
+
+            if(type[type.length-1].toUpperCase() == "PNG" || type[type.length-1].toUpperCase() == "JPG"|| type[type.length-1].toUpperCase() == "JPEG"){
+                $(".on_img").eq(imageIndex).css('display', 'block');
+                $('.on_img').eq(imageIndex).children("img").attr("src", value);
+
+            }else{
+                alert("png/jpg 확장자만 등록 하실 수 있습니다. 이미지 파일을 확인 해 주세요.");
+            }
+
+        } else {
+            alert(data.message);
+        }
+    }).fail(function (jqXHR, textStatus, errorThrown) {
+        alert("저장에 실패하였습니다.");
+    });
+    
+    $('#fileInput').replaceWith($('#fileInput').clone(true));
+    hookiPhoto.initClone();
+}
+
+hookiPhoto.init();
+
+function clearPopup(){
+    $('#commentTxt').val('');
+    
+    $('.on_img').eq(0).children('img').attr('src', '');
+    $('.on_img').eq(1).children('img').attr('src', '');
+    $('.on_img').eq(2).children('img').attr('src', '');
+    
+    $('.on_img').eq(0).css('display', 'none');
+    $('.on_img').eq(1).css('display', 'none');
+    $('.on_img').eq(2).css('display', 'none');
+    
+    $('#file01').val('');
+    $('#file02').val('');
+    $('#file03').val('');
+}
+
+
+function deleteImage(index){
+
+    if(!confirm('사진을 삭제하시겠습니까?')){
+        return false;
+    }
+    if(index == 1){
+        // 2, 3번째 사진이 있는 경우
+        if($('.on_img').eq(1).css('display') == "block" && $('.on_img').eq(2).css('display') == "block"){
+            $('.on_img').eq(0).children('img').attr('src', $('.on_img').eq(1).children('img').attr('src'));
+            $('.on_img').eq(1).children('img').attr('src', $('.on_img').eq(2).children('img').attr('src'));
+            $('.on_img').eq(2).children('img').attr('src', '');
+            $('#file03').val('');
+            $('.on_img').eq(2).css('display', 'none');
+        }else if($('.on_img').eq(1).css('display') == "block"){
+            $('.on_img').eq(0).children('img').attr('src', $('.on_img').eq(1).children('img').attr('src'));
+            $('.on_img').eq(1).children('img').attr('src', '');
+            $('#file02').val('');
+            $('.on_img').eq(1).css('display', 'none');
+        }else{
+            $('.on_img').eq(0).children('img').attr('src', '');
+            $('#file01').val('');
+            $('.on_img').eq(0).css('display', 'none');
+        }
+    }else if(index == 2){
+        // 3번째에 사진 있을 경우
+        if($('.on_img').eq(2).css('display') == "block"){
+            $('.on_img').eq(1).children('img').attr('src', $('.on_img').eq(2).children('img').attr('src'));
+            $('.on_img').eq(2).children('img').attr('src', '');
+            $('#file03').val('');
+            $('.on_img').eq(2).css('display', 'none');
+        }else{
+            $('.on_img').eq(1).children('img').attr('src', '');
+            $('#file02').val('');
+            $('.on_img').eq(1).css('display', 'none');
+        }
+    }else{
+        // 3번째 사진 지우기
+        $('.on_img').eq(2).children('img').attr('src', '');
+        $('#file03').val('');
+        $('.on_img').eq(2).css('display', 'none');
+    }
+    
+    
+}
+$(document).on("click", ".openPopNew_js", function (e) {
+    e.preventDefault();
+    var target = $($(this).data("target"));
+    target.show();
+    target.prepend('<div class="dim_new"></div>');
+});
+
+$(document).on("click", ".closePopNew_js", function (e) {
+    e.preventDefault();
+    var target = $(this).closest(".popup_wapper");
+    target.hide();
+    target.find('.dim_new').remove();
+    clearPopup();
+});
+
+// 장바구니, 찜 개수 불러오기
+selectActionData(undefined, true);
+    
+//최근 본 상품 위,아래 이동
+if($('.recent_list .swiper-slide').length > 3) {
+    $('.button_up_down').css({display : 'block'})
+} else {
+    $('.button_up_down').css({display : 'none'})
+}
+
+$('.recent_list .item').on('mouseenter',function(){
+    $(this).addClass('on');
+    $(this).closest('.recent_list').addClass('on');
+});
+$('.recent_list .item').on('mouseleave',function(){
+    $(this).removeClass('on');
+    $(this).closest('.recent_list').removeClass('on');
+});
+
+$(document).everyTime(1000, "countTimer", function(){
+    if($('.wingOnAirTime') != undefined) {
+        var timers = $('.wingOnAirTime');
+        
+        for(var i=0; i<timers.length; i++) {
+            var timer = timers[i];
+            var endDate = new Date(timer.getAttribute('endDate'));
+            var curDate = new Date();
+            var leftTime = (endDate - curDate) / 1000;
+            if (leftTime <= 0) {
+            	wingTimerClass(timers, "00:00");
+            } else {
+                var leftMin = Math.floor(leftTime % 3600 / 60) + (Math.floor(leftTime / 3600) * 60);
+                var leftSec = Math.floor(leftTime % 3600 % 60);
+                wingTimerClass(timers, (leftMin < 10 ? "0" : "") + leftMin + ":" + (leftSec < 10 ? "0" : "") + leftSec);
+            }
+            leftTime = leftTime - 1;
+            
+            timer.setAttribute('leftTime', leftTime);
+        }
+    }
+});
+
+function wingTimerClass(obj, timeHtml){
+    $('.wingOnAirTime').html(timeHtml);
+}
+
+// 20200601 고객제안 이벤트 팝업 - s
+$(function(){
+  $('.js_result').click(function(e){
+    var commentTxt = $('#commentTxt').val();
+    if (commentTxt == null || commentTxt == '' ) {
+        alert("의견을 입력해 주세요");
+        return false;
+    }
+   
+    
+    var img1 = $('.on_img').eq(0).children('img').attr('src');
+    var img2 = $('.on_img').eq(1).children('img').attr('src');
+    var img3 = $('.on_img').eq(2).children('img').attr('src');
+    
+    var param = new Object();
+        param['img1'] = img1;
+        param['img2'] = img2;
+        param['img3'] = img3;
+        param['commentTxt'] = commentTxt;
+        param['browser'] = browser;
+        param['browserVer'] = browserVer;
+    
+    
+    commonAjax("/customer/customerBoard-add",  param, 'json', 'POST', false)
+    .done(function(data, textStatus, jqXHR){
+        if(201 == data.code) {
+             e.preventDefault();
+             var target = $($('.js_result')).closest('.popup_wapper');
+             target.find('.dim_new').css('z-index','101');
+             target.find('.resurt_heart').fadeIn('speed');
+
+             // 에니메이션 시작
+             setTimeout(function(){
+                $('.resurt_heart .img_ani').addClass('on');
+             },100);
+             // 2.5초후 사라짐
+             setTimeout(function(){
+                target.hide(); //20200622 고객제안 수정 - 한번에 사라지게
+                target.find('.resurt_heart').hide(); //20200622 고객제안 수정 - 한번에 사라지게
+                target.find('.dim_new').remove();
+                $('.resurt_heart .img_ani').removeClass('on');
+             },2500);
+             clearPopup();
+        } else {
+            if(401 == data.code) {
+                alert('로그인이 필요합니다.');
+                window.location.href="https://www.skstoa.com/member/login";
+                return false;
+            } else {
+                alert('실패하였습니다.');
+                window.location.href="https://www.skstoa.com/index#home";
+                return false;
+            }
+        }
+    })
+    .fail(function(jqXHR, textStatus, errorThrown){
+        if( jqXHR.responseText != undefined && jqXHR.responseText.indexOf("<script>alert('해킹 공격이 가능한 코드가 포함되어 있습니다") > -1 ){
+            document.write(jqXHR.responseText);
+        }else{
+            alert("저장에 실패하였습니다.");
+        }
+    });
+    return false;
+  });
+});
+// 20200601 고객제안 이벤트 팝업 - e
+</script>

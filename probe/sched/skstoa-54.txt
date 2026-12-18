@@ -1,0 +1,46 @@
+GET https://config.shoplive.cloud/jnOQlcY6pMQg5j5t3EMS/web_shorts_settings.json
+
+
+{
+  "apiEndpoint":"https://api.shoplive.cloud",
+  "shortformApiEndpoint":"https://shortform-api.shoplive.cloud",
+  "eventTraceEndpoint":"https://event.shoplive.cloud/v1/jnOQlcY6pMQg5j5t3EMS/shorts/eventTrace",
+  "capiEndpoint":"https://capi.shoplive.cloud",
+  "common":{
+    "apiEndpoint":"https://api.shoplive.cloud",
+    "shortformApiEndpoint":"https://shortform-api.shoplive.cloud",
+    "collection":{
+      "productLayout":"CARD",
+      "showViewCount":true,
+      "showProduct":true
+    },
+    "conversion":{
+      "useViewed":true
+    }
+  },
+  "web":{
+    "detail":{
+      "useShareButton":false,
+      "useCommentButton":false,
+      "useLikeButton":false,
+      "useWebSafeAreaTop":true,
+      "useWebSafeAreaBottom":true,
+      "seekerVisibleOverSeconds":"10",
+      "useBookmark":false,
+      "screenTabActionType":"PAUSE",
+      "keepLastMuteState":false,
+      "showViewCount":false
+    },
+    "customCSS":"#cloud-shoplive-shorts-modal nav.seeker-item{height:initial;background:initial;border-bottom:initial} .csl-sf #top-frame ~ #guide-screen {display: none;}\n.csl-sf.csl-TemplateShorts.grid-2:not(.horizontal).cslw-mm .template-item, .csl-sf.csl-TemplateShorts.grid-2:not(.horizontal).cslw-ms .template-item, .csl-sf.csl-TemplateShorts.grid-2:not(.horizontal).cslw-mm .template-item, .csl-sf.csl-TemplateShorts.grid-2:not(.horizontal).cslw-ml .template-item{ margin: 0 4px 12px; } .csl-sf.csl-TemplateShorts + .button-wrapper {padding-top:0;} .csl-sf.csl-TemplateShorts + .button-wrapper .more-button { background-color:#F5F5F5; color:#222; font-size:14px; white-space: nowrap;}\n\n.csl-sf.csl-TemplateShorts.grid-2.horizontal .wrap-template-info {\n  min-height: 44px !important;\n}\n\n.csl-TemplateShorts .template-item .bottom { \n  border-top: none;    text-align: left;  margin-top: 0;\n}\n\n.csl-sf.grid-2.horizontal .template-aspect-resource{isolation: auto;}",
+    "preview":{
+      "detailCollectionListAll":true,
+      "position":"BOTTOM_RIGHT",
+      "marginLeft":12,
+      "marginRight":12,
+      "marginTop":60,
+      "marginBottom":76
+    },
+    "useHlsJsWhenWebkit":false
+  },
+  "hosts":{"eventTraceHost":"https://event.shoplive.cloud","conversionTrackingHost":"https://api.shoplive.cloud"}
+}

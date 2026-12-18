@@ -1,0 +1,4 @@
+POST https://ams.creativecdn.com/tags/v2?type=json
+{"v":"v0.2.1","sr":"https://www.skstoa.com/index","su":"https://www.skstoa.com/tv_schedule","th":"MeSM6sgrilXnj8uJEJt6","tags":[{"eventType":"placebo"},{"eventType":"uid","id":"unknown","expiryDate":"2027-12-18T14:27:11.361Z"},{"eventType":"lid","id":"pF0WRTgmXN1lNMf1SaDI","expiryDate":"2027-12-18T14:27:11.361Z"}]}
+
+[{"url":"https://pixel.rubiconproject.com/tap.php?v=58592&nid=3470&put=vLBGlRaOoanJyyinv7uubWzh3WoSMeSDBurOQmOAFxg&expires=180","type":"IMG"}]

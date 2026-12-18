@@ -1,0 +1,126 @@
+GET https://www.skstoa.com/templateWingLeft
+
+
+<script type="text/javascript">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var static_path = 'https://www.skstoa.com';
+var payment_path ='https://www.skstoa.com';
+
+
+</script>
+            <ul class="bxslider_l_wing">
+                <li>
+            <div class="top">
+                <a href="javascript: goUrl('https:\/\/www.skstoa.com\/plan\/planshop\/detail\/2025092125');">
+                                    <img src="//imagecdn.skstoa.com/banner/100/1154100_ec.jpg" onerror="/resources/img/empty/image_on.jpg" />
+                                </a>
+            </div>
+            <div class="bottom">
+                <a href="javascript: goUrl('https:\/\/www.skstoa.com\/plan\/event\/detail\/2021074309');">
+                                    <img src="//imagecdn.skstoa.com/banner/573/1148573_ec.png" onerror="/resources/img/empty/image_on.jpg" />
+                                </a>
+            </div>
+        </li>
+                <li>
+            <div class="top">
+                <a href="javascript: goUrl('https:\/\/www.skstoa.com\/plan\/event\/detail\/2026123712');">
+                                    <img src="//imagecdn.skstoa.com/banner/106/1154106_ec.jpg" onerror="/resources/img/empty/image_on.jpg" />
+                                </a>
+            </div>
+            <div class="bottom">
+                <a href="javascript: goUrl('https:\/\/www.skstoa.com\/plan\/event\/detail\/2023057962');">
+                                    <img src="//imagecdn.skstoa.com/banner/574/1148574_ec.png" onerror="/resources/img/empty/image_on.jpg" />
+                                </a>
+            </div>
+        </li>
+            </ul>
+        <div class="control">
+        <a href="javascript:;" class="btnWing_prev"><img src="/static/common/assets/images/bnr_arrow_l_1.png" alt=""></a>
+        <a href="javascript:;" class="btnWing_next"><img src="/static/common/assets/images/bnr_arrow_r_1.png" alt=""></a>
+    </div>
+    <script type="text/javascript">
+jQuery(function(){
+//스크롤시 따라오는 윙배너
+    var $contents = $('#contents'),
+        $wing_wrap = $('#wing');
+
+    $(window).on('scroll', function(){
+        var thisTop = $contents.offset().top;
+        //최상단 배너 크기에 따라 변수값 달라지게
+        $(document).on("click",".js_open_top_bnr",function(){
+            thisTop = $contents.offset().top;
+        });
+        $(document).on("click",".js_close_top_bnr",function(){
+            thisTop = $contents.offset().top;
+        });
+        $(document).on("click",".js_x_top_bnr",function(){
+            thisTop = $contents.offset().top;
+        });
+
+        var scrTop = $(document).scrollTop();
+
+        if(scrTop > thisTop){
+            $wing_wrap.addClass('fix');
+        }else{
+            $wing_wrap.removeClass('fix');
+        };
+    });
+
+    //좌측 윙배너의 상단 슬라이드 기능
+    if($(".bxslider_l_wing > li").length > 1){
+        var chkLeftWing = true;
+        var sliderLeftWing = $('.bxslider_l_wing').bxSlider({
+          touchEnabled: false,
+          auto: true,
+          autoHover: true,
+          speed: 600,
+          controls: false,
+          pager: true,
+          pagerType: 'short',
+          onSlideAfter: function () {
+            chkLeftWing = true;
+            sliderLeftWing.startAuto();
+          }
+        });
+        $(".l_wing .control .btnWing_prev").click(function () {
+          if(!chkLeftWing) return;
+          chkLeftWing = false;
+          sliderLeftWing.stopAuto();
+          sliderLeftWing.goToPrevSlide();
+        });
+        $(".l_wing .control .btnWing_next").click(function () {
+          if(!chkLeftWing) return;
+          chkLeftWing = false;
+          sliderLeftWing.stopAuto();
+          sliderLeftWing.goToNextSlide();
+        });
+      }else{
+        $(".bxslider_l_wing").parent().find(".control").hide();
+      }
+});
+</script>

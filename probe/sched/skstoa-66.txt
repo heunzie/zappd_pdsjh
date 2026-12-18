@@ -1,0 +1,4 @@
+POST https://lex.toss.im/api/lex/event/v2
+{"event_name":"PAGE_VIEW","conversion_id":"5780739194736205754","log_id":"0aa971f7-2f62-486a-85c1-e210bb8618c5","sdk_version":"1.4.6","integration_source":"DIRECT","integration_version":"1.4.6","path":"/tv_schedule","source":"WEB","commerce_platform":"CUSTOM","tbid":"61035877-89b9-4289-a809-14fe22b34c93","tbid_created_at":1797604013602,"device":{"os":"Windows","os_version":"10"},"browser":{"name":"Chrome","version":"128.0","major":"128","engine":"Blink","engine_version":"128.0","uach":{"brands":[{"brand":"HeadlessChrome","version":"129"},{"brand":"Not=A?Brand","version":"8"},{"brand":"Chromium","version":"129"}],"mobile":false,"platform":"Windows"}},"timestamp":1797604031436}
+
+{"resultType":"SUCCESS","success":{}}

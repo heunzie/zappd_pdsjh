@@ -1,0 +1,4 @@
+GET https://config.airbridge.io/v2/web/apps/skstoa?browserClientID=95cb2c92-aa7d-405f-be58-d40236b33870&webToken=795005ef08734319acfbe5c4a9cf6c71
+
+
+{"androidMarket":"https://play.google.com/store/apps/details?id=sk.com.shopping","appIconImageUrl":"https://play-lh.googleusercontent.com/dYLGDkDo_ejD8jANR4BigdQ2SjYLkUrwrX2Im9iU4xxxMTGfp7G6CK4ZAFFL-see4NPM","appId":10880,"appName":"SK스토아 (SK가 만든 TV쇼핑, SK stoa)","appSubdomain":"skstoa","appTitle":"SK스토아 (SK가 만든 TV쇼핑, SK stoa)","iosMarket":"https://apps.apple.com/kr/app/sk%EC%8A%A4%ED%86%A0%EC%95%84/id1129146609","ownerUserId":8338,"sdkFlag":0,"webLanding":"http://m.skstoa.com/","isHTTPDeeplinkEnabled":{"ios":true,"android":true},"protectedAttributionWindowEnabled":true,"blockOverwriteUserInLegacyNativeInterface":false,"deeplinkInTablet":{"ios":false,"android":false},"optimizeTouchpointOriginURLEnabled":false,"template":{}}

@@ -1,0 +1,4 @@
+GET https://www.hnsmall.com/gen/areaCacheView/gca/60000021/8003009
+
+
+<style>  </style><li class="swiper-slide"><a href="javascript:;" onclick="popupOpen(66430)"><p class="noti-txt">[Notice]KCA 글로벌 어린이 삼킴사고 예방 캠페인</p><span class="day">2026.12.17</span></a></li><li class="swiper-slide"><a href="javascript:;" onclick="popupOpen(66201)"><p class="noti-txt">[Notice][공지] 홈&쇼핑 &클럽 멤버십 개편 사전 안내</p><span class="day">2026.12.01</span></a></li><li class="swiper-slide"><a href="javascript:;" onclick="popupOpen(64143)"><p class="noti-txt">[Notice]적립금 정책변경 안내사항 (8/1부 시행)</p><span class="day">2026.07.01</span></a></li><li class="swiper-slide"><a href="javascript:;" onclick="popupOpen(59004)"><p class="noti-txt">[Notice]전화없이 직접 신청하는 취소/교환/반품!! </p><span class="day">2025.08.07</span></a></li>
