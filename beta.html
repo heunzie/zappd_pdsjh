@@ -449,10 +449,14 @@ tbody tr:hover td{background:var(--surface-2)}
 .zl{display:flex;align-items:center;gap:4px;padding:4px 10px;font-size:12.5px;font-weight:600;border-right:1px solid var(--line);background:var(--surface-2);position:sticky;left:0;z-index:2;overflow:hidden;white-space:nowrap}
 .zr.own .zl{background:color-mix(in srgb,var(--accent) 10%,var(--surface-2))}
 .ztrack{position:relative;min-height:58px}
-.zaxis{position:sticky;top:0;z-index:4;background:var(--surface);min-height:30px}
-.zaxis .ztrack{min-height:30px}
+.zaxis{position:sticky;top:0;z-index:4;background:var(--surface);min-height:50px}
+.zaxis .ztrack{min-height:50px}
 .zaxis .ztrack span{position:absolute;top:6px;transform:translateX(-50%);font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
-.zaxis .ztrack span[class]{top:auto;bottom:-1px;font-size:10px;color:var(--warn);font-weight:700}
+/* 재핑 표시: 시간 줄 아래 따로 한 줄, 진한 칩으로 (시간 글자와 안 겹치게) */
+.zaxis .ztrack span[class]{top:auto;bottom:5px;font-size:10.5px;color:#fff;background:var(--warn);font-weight:700;padding:0 5px;border-radius:4px;line-height:16px;cursor:help}
+.zaxis .ztrack span.sm{background:color-mix(in srgb,var(--warn) 78%,var(--surface))}
+.zaxl{position:absolute;right:8px;bottom:5px;font-size:10.5px;font-weight:700;color:var(--warn);white-space:nowrap}
+.zaxis .zl{position:relative}
 .zbody{position:relative}
 .zlines{position:absolute;top:0;bottom:0;left:var(--zl);right:0;pointer-events:none;z-index:1}
 .zslot{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 9%,transparent);border-left:2px solid var(--accent);border-right:2px solid var(--accent)}
@@ -463,7 +467,7 @@ tbody tr:hover td{background:var(--surface-2)}
 .zb.hs{border-left:3px solid var(--c,var(--muted))}
 .zr.own .zb{border-color:var(--accent);border-left-width:3px;font-weight:700}
 .zb.out{opacity:.45}
-.zr.zref{position:sticky;top:31px;z-index:3;border-bottom:2px solid var(--accent);box-shadow:0 3px 8px rgba(0,0,0,.08);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.zr.zref{position:sticky;top:51px;z-index:3;border-bottom:2px solid var(--accent);box-shadow:0 3px 8px rgba(0,0,0,.08);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .zr.own .zb{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .zr.own .zb .zt,.zr.own .zb .zt b{color:inherit;opacity:.9}
 .zr.own .zb.out{opacity:1;background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink);font-weight:600}
@@ -519,13 +523,14 @@ tbody tr:hover td{background:var(--surface-2)}
 .pv-on .zscroll{border:0;border-radius:0;background:var(--surface)}
 .pv-on .zgrid{min-width:0}
 .pv-on .zr,.pv-on .ztrack{min-height:40px}
-.pv-on .zaxis,.pv-on .zaxis .ztrack{min-height:34px}
+.pv-on .zaxis,.pv-on .zaxis .ztrack{min-height:40px}
 .pv-on .zaxis .ztrack span{top:3px;font-size:10px}
-.pv-on .zaxis .ztrack span[class]{top:auto;bottom:1px;font-size:10px}
+.pv-on .zaxis .ztrack span[class]{top:auto;bottom:3px;font-size:10px;line-height:14px;padding:0 4px}
+.zaxis .ztrack span i{font-style:normal}.pv-on .zaxis .ztrack span[class] i{display:none}.pv-on .zaxis .ztrack span[class]{min-width:15px;text-align:center;padding:0 3px}
 .pv-on .subrow{flex-wrap:nowrap}
 .pv-on .subrow .datepick{flex:1 1 auto;order:1;min-width:0}
 .pv-on .subrow .gonow{order:2;margin-left:0}
-.pv-on .zr.zref{top:34px}
+.pv-on .zr.zref{top:40px}
 .pv-on .zr.zref .ztrack{min-height:46px}
 .pv-on .zl{font-size:11.5px;padding:0 6px}
 .pv-on .zb{top:3px;bottom:3px;padding:2px 4px}
@@ -2486,7 +2491,7 @@ function renderZoom() {
     const nmz = state.date === boardToday() ? nowMin() : null;
     const lines = (nmz !== null && nmz > w0 && nmz < w1 ? `<div class="znow" style="left:${pct(nmz)}"></div>` : '') + `<div class="zslot" style="left:${pct(sm)};width:calc(${pct(em)} - ${pct(sm)})"></div>` + sw.map(s => `<div class="zsw ${s.list.length >= 3 ? 'big' : ''}" style="left:${pct(s.min)}"></div>`).join('');
     body = tab === 'detail' ? `<div class="zscroll zdetail"><div class="zdin">${openDetail(src.idx, src.pool, true) || ''}</div></div>` : `<div class="zscroll"><div class="zgrid"${gw ? ` style="min-width:${gw}px"` : ''}>
-      <div class="zr zaxis"><div class="zl">${PHONE() ? `<span class="zctl"><button data-zl="-1" ${pvZoom ? '' : 'disabled'} aria-label="축소">−</button><button data-zl="1" ${pvZoom < PV_MAX ? '' : 'disabled'} aria-label="확대">+</button></span><small class="zlv">${PV_LABEL[pvZoom]}</small>` : ''}</div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}">⇄${s.list.length}</span>`).join('')}</div></div>
+      <div class="zr zaxis"><div class="zl">${PHONE() ? '' : '<span class="zaxl" title="그 시각에 프로그램이 바뀌는 TV 채널 수">⇄ 재핑</span>'}${PHONE() ? `<span class="zctl"><button data-zl="-1" ${pvZoom ? '' : 'disabled'} aria-label="축소">−</button><button data-zl="1" ${pvZoom < PV_MAX ? '' : 'disabled'} aria-label="확대">+</button></span><small class="zlv">${PV_LABEL[pvZoom]}</small>` : ''}</div><div class="ztrack">${ticks.map(m => `<span style="left:${pct(m)}">${m2hm(m)}</span>`).join('')}${sw.map(s => `<span class="${s.list.length >= 3 ? 'big' : 'sm'}" style="left:${pct(s.min)}" title="${esc(s.s + ' 재핑 ' + s.list.length + '곳 · ' + s.list.map(e => e.c.name + ' → ' + e.to).join(' / '))}"><i>⇄</i>${s.list.length}</span>`).join('')}</div></div>
       <div class="zbody"><div class="zlines">${lines}</div>${rows}</div></div></div>`;
   }
   $('#zpanel').innerHTML = `<div class="zhead"><div><div class="chname">${head.ch} · <span class="mono">${m2hm(sm)}–${m2hm(em)}</span> <span class="quiet">${em - sm}분</span></div><h3>${esc(head.n)}</h3></div>
