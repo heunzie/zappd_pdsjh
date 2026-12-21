@@ -2,7 +2,7 @@ name: probe (상품 페이지 시험, probe 브랜치 전용)
 on:
   push:
     branches: [probe]
-    paths: ['probe/broadcast-main-probe.mjs']
+    paths: ['probe/broadcast-main-probe.mjs', '.github/workflows/probe.yml']
 permissions:
   contents: write
 jobs:
@@ -18,7 +18,7 @@ jobs:
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
       - run: git fetch -q origin main && git checkout origin/main -- data
-      - run: mkdir -p probe/main \&\& cd probe/main \&\& node ../broadcast-main-probe.mjs 2026-12-21
+      - run: mkdir -p probe/main && cd probe/main && node ../broadcast-main-probe.mjs 2026-12-21
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |
