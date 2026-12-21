@@ -1,16 +1,13 @@
 import fs from 'node:fs';
-const D = '20261223', out = {};
-const j = await (await fetch(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/tv/${D}?formDate=${D}&cnnlCd=TV`)).json();
-const o = (j.data.resultData.totalOrgan || []).find(x => String(x.startDtm).slice(8, 12) === '0520');
-const pick = g => g && ({ code: g.partNumber || g.goodsCd, name: g.productNm || g.goodsNm, ...Object.fromEntries(Object.entries(g).filter(([k, v]) => v !== null && typeof v !== 'object' && !/img|Img|url|Url/.test(k))) });
-out.slotKeys = o && Object.fromEntries(Object.entries(o).filter(([k, v]) => typeof v !== 'object' || v === null));
-out.goods = o && pick(o.goods);
-out.rel = o && (o.relTotalOrgan || []).map(r => ({ ...Object.fromEntries(Object.entries(r).filter(([k, v]) => typeof v !== 'object' || v === null)), goods: pick(r.goods) }));
-out.info = {};
-for (const c of ['36089599', '36379735']) {
-  const i = await (await fetch(`https://mapi.nsmall.com/md/api/v1/product/info/${c}?deviceChnId=MOBIL`)).json();
-  const r = i?.data?.resultData || {};
-  out.info[c] = { brdctInfo: r.brdctInfo, name: r.detailInfo?.productNm, headCopy: r.headCopyInfo, labels: r.labelInfo };
+const out = [];
+for (const [kind, cnnl] of [['tv', 'TV'], ['shopplus', 'CTCOM']]) for (const D of ['20261220', '20261221', '20261222', '20261223', '20261224']) {
+  const j = await (await fetch(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/${kind}/${D}?formDate=${D}&cnnlCd=${cnnl}`)).json();
+  for (const o of j?.data?.resultData?.totalOrgan || []) {
+    const g = o.goods || {};
+    out.push({ ch: kind, d: D, t: String(o.startDtm).slice(8, 12), pgmNm: o.pgmNm, brdctOrd: o.brdctOrd, liveCd: o.liveCd,
+      goods: { c: g.goodsCd, n: g.productNm, lim: g.brdctLimitGoodsYn, prg: g.brdctPrgrsYn, ord: g.orderYn },
+      rel: (o.relTotalOrgan || []).map(r => ({ c: r.goodsCd, n: r.goods?.productNm, relGbn: r.relGbn, broadProdYn: r.broadProdYn, prg: r.brdctPrgrsYn, ord: r.orderYn, lim: r.goods?.brdctLimitGoodsYn })) });
+  }
 }
 fs.mkdirSync('probe/nsslot', { recursive: true });
-fs.writeFileSync('probe/nsslot/out.json', JSON.stringify(out, null, 1));
+fs.writeFileSync('probe/nsslot/all.json', JSON.stringify(out));
