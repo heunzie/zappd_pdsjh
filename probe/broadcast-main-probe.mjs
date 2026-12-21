@@ -57,7 +57,7 @@ const HTML = {
   gs: { slot: '.prd-group-wrap', prod: 'article[data-prdcd]', code: 'attr:data-prdcd', time: '[data-broadStartDate]|data-broadStartDate' },
   ssg: { slot: 'dl', need: '._time', prod: '[data-gtm-item-id]', code: 'attr:data-gtm-item-id', time: '._time' },
   hns: { slot: 'li.item', need: '.live-time', prod: '[onclick*="goGoods("]', code: /goGoods\('(\d+)'/, time: '.live-time' },
-  sk: { slotFrom: '.timebox', until: '[onclick*="goGoodsDetail("]', prod: '[onclick*="goGoodsDetail("]', code: /goGoodsDetail\('(\d+)/, time: '.timebox' },
+  sk: { slotFrom: '.timebox', until: '.product_tbl', prod: '[onclick*="goGoodsDetail("], [p-id]', code: /^(\d{6,})$|goGoodsDetail\('(\d+)/, time: '.timebox' },
   w: { slotFrom: '.schedule_left', until: '.schedule_right', prod: '[onclick*="goods"], a[href*="/display/goods/"]', code: /(?:display\/goods\/|goodsCode['"=:,\s(]+|goGoods\w*\(\s*['"]?)(\d{6,})/, time: '.time' },
 };
 let browser = null;
@@ -71,7 +71,7 @@ async function htmlSlots(html, cfg) {
     const codeOf = el => {
       if (typeof cfg.code === 'string') return el.getAttribute(cfg.code.slice(5)) || '';
       const s = [...el.attributes].map(a => a.value).join(' ');
-      return (s.match(re) || [])[1] || '';
+      const m = [...el.attributes].map(a => a.value.match(re)).find(Boolean); return m ? (m[1] || m[2] || '') : '';
     };
     let slots = [];
     if (cfg.slot) slots = [...document.querySelectorAll(cfg.slot)].filter(s => !cfg.need || s.querySelector(cfg.need));
@@ -97,6 +97,7 @@ async function htmlSlots(html, cfg) {
 
 // ---------- 분석: 칸마다 딱 한 상품에만 있는 표시 ----------
 function analyze(slots) {
+  for (const sl of slots) { const seen = new Set(); sl.items = sl.items.filter(it => it.code && !seen.has(it.code) && seen.add(it.code)); }
   const multi = slots.filter(s => s.items.length >= 2);
   const tally = new Map(); const srcU = new Map();
   for (const s of multi) {
@@ -109,7 +110,11 @@ function analyze(slots) {
   const pct = n => Math.round(100 * n / (multi.length || 1));
   const cand = [...tally].map(([t, r]) => ({ mark: t, slotsPct: pct(r.slots), firstPct: Math.round(100 * r.first / r.slots) })).filter(x => x.slotsPct >= 60).sort((a, b) => b.slotsPct - a.slotsPct).slice(0, 8);
   const struct = [...srcU].map(([k, r]) => ({ array: k, slotsPct: pct(r.slots), firstPct: Math.round(100 * r.first / r.slots) })).filter(x => x.slotsPct >= 60);
-  return { slots: slots.length, multiItemSlots: multi.length, uniqueMarks: cand, uniqueArray: struct };
+  const vals = new Map();
+  for (const sl of slots) sl.items.forEach((it, i) => { const ent = it.tokens ? it.tokens.map(t => t.includes('=') ? t.split('=') : [t, '있음']) : Object.entries(it.f); for (const [k, v] of ent) { if (!vals.has(k)) vals.set(k, new Map()); const m = vals.get(k); if (!m.has(v)) m.set(v, { n: 0, first: 0, ex: [] }); const r = m.get(v); r.n++; if (i === 0) r.first++; if (r.ex.length < 3) r.ex.push(it.name); } });
+  const values = {};
+  for (const [k, m] of vals) if (m.size >= 2 && m.size <= 5 && !/Cd$|Id$|No$|Seq$/.test(k) || /prdBrcSeq|bitmExpsOrdg|smexGrpNo/.test(k)) values[k] = Object.fromEntries([...m].slice(0, 6).map(([v, r]) => [v, { 개수: r.n, 칸첫째: r.first, 예: r.ex }]));
+  return { slots: slots.length, multiItemSlots: multi.length, uniqueMarks: cand, uniqueArray: struct, values };
 }
 
 const SRC = [
