@@ -1,29 +1,15 @@
-# Gemini 시험 2026-12-23T14:34
+# Gemini 시험 2026-12-23T14:38
 
 - 키 있음: true
-- 쓴 모델: gemini-2.5-flash-lite
+- 쓴 모델: gemini-2.5-flash+검색, gemini-3.5-flash-lite+검색, gemini-3.5-flash-lite
 - 모델 목록 확인: gemini-2.5-flash-preview-tts, gemini-flash-latest, gemini-flash-lite-latest, gemini-2.5-flash, gemini-2.5-flash-lite, gemini-2.5-flash-image, gemini-3-flash-preview, gemini-3.1-flash-lite-preview, gemini-3.1-flash-lite, gemini-3.1-flash-image-preview, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-omni-flash-preview, gemini-omni-1.1-flash, gemini-omni-1.2-flash, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, gemini-3.1-flash-tts-preview, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-2.5-flash-native-audio-latest, gemini-2.5-flash-native-audio-preview-09-2025, gemini-2.5-flash-native-audio-preview-12-2025, gemini-3.1-flash-live-preview
-- 결과: 성공 0 / 20, 오류 {"404":20}
+- 결과: 성공 2 / 6, 오류 {"404":2,"429":2}
 
 | 회차 | 지금(다음) | Gemini 한 줄 | 방영일 | 출처 |
 |---|---|---|---|---|
-| JTBC|입만 살았네 55회 | 고령층의 무릎 통증과 퇴행성 관절염을 다스리는 핵심인 염증 조절 방법을 알아본다. | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| JTBC|건강명당 살팔자 3회 | 평범한 일상에 숨겨진 비밀. | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| MBN|나의 해방일지 55회 | 혈관 노화의 신호 유령 혈관을 잡아라 | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| MBN|보스의 노골적 취향 11회 | 너만 몰랐으면 하는 비밀 | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| 채널A|잘 살면 좋잖아 54회 | 대장암 3기 진단 받았던 그녀가 죽음의 고비를 넘기고 활력을 되찾은 비밀은? | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| 채널A|스타건강랭킹 넘버원 74회 | 아직 암의 불씨가 남아있다?! | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| 채널A|개와 늑대의 시간 2 47회 | 무조건적인 입질에 발생한 법적 분쟁까지? | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|건강한 아침 해뜰날 103회 | 겨울철 면역력 관리법이 공개된다. | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|장수상회 194회 | 한복을 오래 짓기 위한 박술녀의 건강 비결 | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|인생의 연장전 221회 | 365일 건강의 첫 방어선! | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|왕은 무얼 자셨는가 특별판 1회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|금타는 금요일 특별판 5회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|왕은 무얼 자셨는가 특별판 5회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|질병의 법칙 131회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| 채널A|채널A 화요드라마 키드냅게임 11회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| TV조선|인생의 연장전 특별판 96회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| MBN|해피라이프 Make Better Next 60회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| MBN|보부상 55회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| MBN|더 펀치 105회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
-| MBN|판도라 450회 | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u |  |  |
+| 채널A|잘 살면 좋잖아 54회 [gemini-2.5-flash+검색] | 대장암 3기 진단 받았던 그녀가 죽음의 고비를 넘기고 활력을 되찾은 비밀은? | 404 NOT_FOUND This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th |  |  |
+| TV조선|왕은 무얼 자셨는가 특별판 1회 [gemini-2.5-flash+검색] | (없음) | 404 NOT_FOUND This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th |  |  |
+| 채널A|잘 살면 좋잖아 54회 [gemini-3.5-flash-lite+검색] | 대장암 3기 진단 받았던 그녀가 죽음의 고비를 넘기고 활력을 되찾은 비밀은? | 429 RESOURCE_EXHAUSTED You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h |  |  |
+| TV조선|왕은 무얼 자셨는가 특별판 1회 [gemini-3.5-flash-lite+검색] | (없음) | 429 RESOURCE_EXHAUSTED You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h |  |  |
+| 채널A|잘 살면 좋잖아 54회 [gemini-3.5-flash-lite] | 대장암 3기 진단 받았던 그녀가 죽음의 고비를 넘기고 활력을 되찾은 비밀은? |  |  |  |
+| TV조선|왕은 무얼 자셨는가 특별판 1회 [gemini-3.5-flash-lite] | (없음) |  |  |  |
