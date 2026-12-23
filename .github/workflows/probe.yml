@@ -2,7 +2,7 @@ name: probe (상품 페이지 시험, probe 브랜치 전용)
 on:
   push:
     branches: [probe]
-    paths: ['probe/name-audit.mjs']
+    paths: ['probe/flag-probe.mjs']
 permissions:
   contents: write
 jobs:
@@ -18,7 +18,7 @@ jobs:
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
       - run: git fetch -q origin main && git checkout origin/main -- data
-      - run: node probe/name-audit.mjs
+      - run: node probe/flag-probe.mjs
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |
@@ -26,5 +26,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git reset -q
           git add probe/audit
-          git commit -m "probe: 제품명 확인 결과" || exit 0
+          git commit -m "probe: 회사별 방송한정 칸 찾기" || exit 0
           git push origin HEAD:probe
