@@ -67,6 +67,8 @@ function mallUrlFor(ch, code) {
   return map[ch] || '';
 }
 
+// hsmoa 가 브랜드 빈칸 대신 넣는 문구 (2026-12-23: 875개 중 106개 'No brand names found.', 60개 '[No brand names found.]')
+const NO_BRAND_RX = /^\s*\[?\s*No brand names found\.?\s*\]?\s*$/i;
 const LIVE_TEXT_RX = /방송에서만|방송\s*중\s*(?:구매|판매|특가|혜택|전용|조건)|방송시간에만|생방송\s*(?:중|전용|특가)|라이브\s*(?:전용|특가)/i;
 const SALE_HEAD_RX = /(?:^|\s)[\[(【]\s*(?:\d{1,2}\s*%\s*(?:세일|할인|특가|OFF)|회차\s*세일|초특가|기획\s*특가|원데이\s*특가|세일|특가\s*세일)\b/i;
 const MULTI_TAG_RX = /최다\s*구성|더블\s*구성|점보\s*구성|특별\s*구성|매진\s*구성|풀\s*세트|대용량\s*구성|\+\s*\d+\s*(?:개월|박스|통|병|팩|포|봉|세트|종|매|캔)\s*더/i;
@@ -203,7 +205,8 @@ export function pickBroadcastMain(item, hbhHints = null) {
       p: item.p || 0, sp: item.sp || 0, cp: item.cp || 0, cpw: item.cpw || '',
       mx: item.mx || 0, dr: item.dr || 0,
       u: item.u || '', c: extractCodeFromUrl(item.u, item.c),
-      lv: Boolean(item.lv || (item.lo === true || item.lo === 1) || LIVE_TEXT_RX.test(`${item.n || ''} ${item.cpw || ''}`)),
+      // lvv 가 있는 방송(2026-12-23 이후 수집)만 새 규칙. 예전 방송은 예전 계산 그대로 두어 지난 데이터가 바뀌지 않게 함
+      lv: Boolean((item.lvv ? item.lv : (item.lv || item.lo === true || item.lo === 1)) || LIVE_TEXT_RX.test(`${item.n || ''} ${item.cpw || ''}`)),
       lo: item.lo || 0, rp: Boolean(item.rp), rc: +(item.rc || 0),
       rb: slotStamp, src: item.src || '',
     },
@@ -213,7 +216,7 @@ export function pickBroadcastMain(item, hbhHints = null) {
       p: o.p || 0, sp: o.sp || 0, cp: o.cp || 0, cpw: o.cpw || '',
       mx: o.mx || 0, dr: o.dr || 0,
       u: o.u || '', c: extractCodeFromUrl(o.u, o.c),
-      lv: Boolean(o.lv || (o.lo === true || o.lo === 1) || LIVE_TEXT_RX.test(`${o.n || ''} ${o.cpw || ''}`)),
+      lv: Boolean(o.lv || (!item.lvv && (o.lo === true || o.lo === 1)) || LIVE_TEXT_RX.test(`${o.n || ''} ${o.cpw || ''}`)),
       lo: o.lo || 0, rp: Boolean(o.rp), rc: +(o.rc || 0),
       rb: o.rb || '', src: o.src || '', demoted: Boolean(o.demoted),
     })),
@@ -243,14 +246,32 @@ export function pickBroadcastMain(item, hbhHints = null) {
   const origZeroCand = deduped.find(c => NORM_KEY(c.n) === origZeroKey) || deduped[0];
   if (!origZeroCand) return { winner: null };
 
+  // NS 공식 방송 정보(ob)가 있는 칸은 점수 계산을 하지 않는다 (2026-12-23 heunzie: 가공 없이 NS 표시로만)
+  //  방송전용 표시가 있으면(r:A/B) 그 상품(bm), 없으면(r:C) 홈쇼핑모아 메인 그대로. 방송전용(lv)도 NS 표시만 씀
+  if (item.ob) {
+    const live = new Set(item.ob.it.filter(x => x.l).map(x => x.c));
+    let w = origZeroCand;
+    if (item.ob.r !== 'C') {
+      const o = item.ob.it.find(x => x.c === item.ob.bm);
+      w = deduped.find(c => c.c === item.ob.bm) || (o && deduped.find(c => NORM_KEY(c.n) === NORM_KEY(o.n)));
+      if (!w && o) { w = { n: o.n, b: o.b || '', p: o.p || 0, sp: o.sp || 0, cp: 0, cpw: '', mx: 0, dr: 0, u: '', c: o.c, lo: 0, rp: false, rc: 0, rb: slotStamp, src: 'o', demoted: false }; deduped.push(w); }
+      if (w) w.c = item.ob.bm; else w = origZeroCand;
+    }
+    for (const c of deduped) c.lv = live.has(c.c);
+    w.reason = 'official';
+    return { winner: w, origZeroCand, deduped };
+  }
+
   const hasRb = rawOps.some(o => o && o.rb);
   const hbhTokens = lookupHbhTokens(hbhHints, item.ch, item.d, item.s);
   const brandHint = item.b || item.tb || origZeroCand.b || '';
 
   // 후보 자격 필터링: rb가 다른 날짜로 찍혀 있어도 동일 브랜드이거나 HBH 키워드와 일치하면 후보로 포함!
+  const officialMain = item.ob && item.ob.bm ? String(item.ob.bm) : '';
   const eligible = deduped.filter(c => {
     const isOrigZero = c === origZeroCand;
     if (isOrigZero) return true;
+    if (officialMain && c.c === officialMain) return true; // 공식 편성의 방송 주력은 항상 후보
     if (isBareOptionName(c.n, origZeroCand.n)) return false;
     const hbhHit = hbhTokens.length > 0 && hbhTokens.some(tk => NORM_KEY(c.n).includes(tk));
     if (!hbhHit && !isRelatedToBaseName(c, origZeroCand.n, brandHint)) return false;
@@ -276,6 +297,9 @@ export function pickBroadcastMain(item, hbhHints = null) {
     const hasDeepDiscount = c.p > 0 && c.sp > 0 && c.sp <= c.p * 0.80;
 
     c.pack = pack;
+
+    // 0) 공식 편성의 방송 주력 (NS: brdctLimitGoodsYn 기준, ob.bm) — 공식 데이터가 무조건 우선
+    if (officialMain && c.c === officialMain) { score += 1000; reason = 'official'; }
 
     // 1) 부속품·단품 체험분 강력 배제
     if (ACCESSORY_RX.test(c.n)) score -= 130;
@@ -426,6 +450,7 @@ export function applyBroadcastMain(list, hbhHints = null) {
         const baseOp = c.refOp || {};
         return {
           ...baseOp,
+          ...(item.ob ? { lv: undefined } : {}), // 공식 정보가 있는 칸은 예전에 잘못 붙은 lv 를 남기지 않음
           n: c.n,
           p: c.p || c.sp || 0,
           sp: c.sp || c.p || 0,
@@ -502,15 +527,13 @@ const HSMOA_EXTRACT = (sites) => {
     const pi = s.price_info || {};
     const ifm = ((s.interest_free_info && s.interest_free_info.card_infos) || []).reduce((m, c) => Math.max(m, +c.period || 0), 0);
     const cd = (pi.card_discount_infos || []).map(c => c.card_name + ' ' + c.discount_rate + '%').join(', ');
-    const brand = s.brand && !String(s.brand).startsWith('[') ? String(s.brand).trim() : '';
+    const noBrand = v => /^\s*\[?\s*No brand names found\.?\s*\]?\s*$/i.test(String(v || '')); // hsmoa 빈 브랜드 문구 (브라우저 안이라 여기서 정의)
+    const brand = s.brand && !String(s.brand).startsWith('[') && !noBrand(s.brand) ? String(s.brand).trim() : '';
     const brandKey = nk(brand || String(s.name || '').replace(/^(?:\s*(?:\[[^\]]*\]|\([^)]*\)))+\s*/, '').split(/\s+/)[0]);
     const slotDt = (s.start_datetime || '').slice(0, 16);
 
-    const allInSlot = [s, ...(s.same_time_products || [])];
-    const maxNumLo = allInSlot.reduce((m, z) => Math.max(m, typeof z.live_order === 'number' ? z.live_order : 0), 0);
-    const isLoFlag = z => typeof z.live_order === 'boolean' ? z.live_order : (typeof z.live_order === 'number' && maxNumLo <= 1 && z.live_order === 1);
+    // 방송전용 판단은 상품명·홍보 문구로만 (hsmoa 응답에 방송전용 칸 없음. live_order 는 메인에만 있고 거의 전부 1이라 방송전용 뜻이 아님 — 2026-12-23 칸 검증)
     const liveOf = x => Boolean(
-      isLoFlag(x) || x.live_only || x.is_live_only || x.buy_only_live || x.live_buy_only || x.on_air_only ||
       /방송에서만|방송\s*중\s*(?:구매|판매|특가|혜택|전용)|방송시간에만|생방송\s*(?:중|전용|특가)|라이브\s*(?:전용|특가)/i.test(
         `${x.name || ''} ${(x.promotion_info && x.promotion_info.promotion_price_word) || ''}`
       )
@@ -526,7 +549,7 @@ const HSMOA_EXTRACT = (sites) => {
       const xlv = liveOf(x);
       const xrc = rcOf(x);
       const xpr = promoTagOf(x);
-      const xb = x.brand && !String(x.brand).startsWith('[') ? String(x.brand).trim() : '';
+      const xb = x.brand && !String(x.brand).startsWith('[') && !noBrand(x.brand) ? String(x.brand).trim() : '';
       const rb = (x.recent_broadcast_start_datetime || '').slice(0, 16);
       const sameBrand = brandKey && nk(`${xb} ${x.name || ''}`).includes(brandKey) ? 1 : 0;
       const prio = (xlv ? 10 : 0) + (xpr ? 7 : 0) + (rb === slotDt ? 5 : 0) + (sameBrand ? 4 : 0) + (xrc >= 30 ? 3 : 0);
@@ -568,11 +591,11 @@ const EPG_CH = [[9, 'KBS1', '지상파'], [7, 'KBS2', '지상파'], [11, 'MBC', 
   [1, 'ENA', '케이블'], [3, 'tvN', '케이블'], [23, '연합뉴스TV', '뉴스'], [24, 'YTN', '뉴스']];
 
 function capSize(doc, limit) {
-  let s = JSON.stringify(doc);
+  // 새로 추가한 칸(ob, lvv)은 크기 계산에서 뺌: 넣었다고 기존 '함께 등록된 상품'(op)이 잘려 나가지 않게
+  const size = () => Buffer.byteLength(JSON.stringify(doc, (k, v) => (k === 'ob' || k === 'lvv' ? undefined : v)));
   for (const cap of [6, 4, 2, 1, 0]) {
-    if (Buffer.byteLength(s) <= limit) break;
+    if (size() <= limit) break;
     for (const i of doc.items) i.op = (i.op || []).slice(0, cap);
-    s = JSON.stringify(doc);
   }
   return doc;
 }
@@ -628,66 +651,89 @@ function groupOfficialSlots(rows) {
     const slot = map.get(key);
     if (!slot.pg && r.pg) slot.pg = r.pg;
     if (!slot.prods.some(p => (r.c && p.c === r.c) || NORM_KEY(p.n) === NORM_KEY(r.n))) {
-      slot.prods.push({ n: r.n, b: r.b || '', p: r.p || 0, sp: r.sp || 0, c: r.c || '', lv: r.lv ? 1 : 0, rp: r.rp ? 1 : 0, rc: r.rc || 0 });
+      slot.prods.push({ n: r.n, b: r.b || '', p: r.p || 0, sp: r.sp || 0, c: r.c || '', lv: r.lv ? 1 : 0, rp: r.rp ? 1 : 0, rc: r.rc || 0, ...(r.lim ? { lim: 1 } : {}) });
     }
   }
   return [...map.values()];
 }
 
+// NS 편성 응답에서 실제로 확인한 칸만 읽는다 (2026-12-23 칸 검증, probe/audit/report.md)
+//  totalOrgan[]: startDtm, endDtm, pgmNm(방송명), goods(메인 상품), relTotalOrgan[](서브 상품)
+//  goods / relTotalOrgan[].goods: productNm, goodsCd, brandNm, salePrice, dcPrice,
+//    brdctLimitGoodsYn = 방송에서만 구매 가능 (Y/N)
+//  relTotalOrgan[] 바깥 칸: brdctPrgrsYn = 이번 방송에서 판매 (Y/N), orderYn = Y / T_UN / T_EN / N …
+//    (4개월 서브 9,329개: brdctLimitGoodsYn=Y 이면 전부 orderYn=T_UN/T_EN 이고 brdctPrgrsYn=Y, 반대 경우 0건)
+// 방송 주력(ob.bm): 메인이 방송전용이면 메인(r:A) → 아니면 방송전용 서브 중 첫째(r:B) → 없으면 메인(r:C)
 const parseNsOfficial = (j) => {
   const rd = (j && j.data && j.data.resultData) || {};
-  const list = rd.totalOrgan || rd.ctcomOrgan || rd.shopPlusOrgan || rd.organList || [];
-  const rows = [];
+  const list = rd.totalOrgan || [];
+  const rows = [], obBySlot = new Map();
   for (const o of list) {
     const a = String(o.startDtm || ''), z = String(o.endDtm || '');
     if (a.length < 12 || z.length < 12) continue;
     const d = `${a.slice(0, 4)}-${a.slice(4, 6)}-${a.slice(6, 8)}`;
     const s = `${a.slice(8, 10)}:${a.slice(10, 12)}`, e = `${z.slice(8, 10)}:${z.slice(10, 12)}`;
-    const pg = o.pgmNm || '';
+    const pg = String(o.pgmNm || '').trim();
 
-    const pushGoods = (g, isRep) => {
-      if (!g || typeof g !== 'object') return;
-      const n = String(g.productNm || g.itncatentrynm || g.goodsNm || '').trim();
-      if (!n) return;
-      const c = String(g.partNumber || g.goodsCd || g.catentryId || '').trim();
-      const b = String(g.brandNm || g.mmftNm || '').trim();
-      const rc = num(g.reviewCnt || g.goodsEvalCnt || 0);
-      const lv = Boolean(
-        g.brdctLimitYn === 'Y' || g.liveLimitYn === 'Y' || g.liveBuyYn === 'Y' ||
-        g.onAirOnlyYn === 'Y' || g.brcOnlyYn === 'Y' || g.liveOnlyYn === 'Y' ||
-        g.ordYn === 'L' || o.brdctLimitYn === 'Y' ||
-        LIVE_TEXT_RX.test(`${n} ${g.headCopy || ''} ${g.promNm || ''}`)
-      );
-      const p = num(g.salePrice || g.price);
-      const rawDc = num(g.dcPrice || g.promPrice);
+    const goodsRow = (g, isRep) => {
+      if (!g || typeof g !== 'object') return null;
+      const n = String(g.productNm || '').trim();
+      if (!n) return null;
+      const c = String(g.goodsCd || '').trim();
+      const b = String(g.brandNm || '').replace(/[\s\u3000]+/g, ' ').trim();
+      const lim = g.brdctLimitGoodsYn === 'Y';
+      const lv = lim || LIVE_TEXT_RX.test(n);
+      const p = num(g.salePrice);
+      const rawDc = num(g.dcPrice);
       const sp = rawDc && rawDc < p ? rawDc : p;
-      rows.push({ d, s, e, pg, n, b, p, sp, c, rc, lv: lv ? 1 : 0, rp: isRep ? 1 : 0 });
+      return { d, s, e, pg, n, b, p, sp, c, rc: 0, lv: lv ? 1 : 0, rp: isRep ? 1 : 0, lim };
     };
 
-    pushGoods(o.goods || o, true);
-    // 슬롯 객체 내 모든 연관·하위 상품 배열(relTotalOrgan, subGoods, relGoodsList 등)을 동적 스캔
-    for (const [k, val] of Object.entries(o)) {
-      if (k === 'goods' || !Array.isArray(val)) continue;
-      for (const sub of val) {
-        if (!sub || typeof sub !== 'object') continue;
-        const sg = (sub.goods && typeof sub.goods === 'object') ? sub.goods : sub;
-        if (sg.productNm || sg.itncatentrynm || sg.goodsNm) pushGoods(sg, false);
-      }
+    const main = goodsRow(o.goods, true);
+    if (main) main.prg = true;
+    const subs = [];
+    for (const sub of (Array.isArray(o.relTotalOrgan) ? o.relTotalOrgan : [])) {
+      const r = goodsRow(sub && sub.goods, false);
+      if (!r) continue;
+      r.prg = sub.brdctPrgrsYn === 'Y';
+      subs.push(r);
+    }
+    // 같은 이름이 코드 여러 개로 등록됨(일반용·방송전용·이번 방송 미판매) → 이번 방송에서 파는 것, 그중 방송전용을 남김
+    const rank = x => (x.prg ? 2 : 0) + (x.lim ? 1 : 0);
+    const byName = new Map();
+    for (const x of main ? [main, ...subs] : subs) {
+      const k = NORM_KEY(x.n), cur = byName.get(k);
+      if (!cur) byName.set(k, x);
+      else if (rank(x) > rank(cur)) byName.set(k, { ...x, rp: cur.rp || x.rp });
+    }
+    const uniq = [...byName.values()];
+    rows.push(...uniq);
+    // 방송 정보: 메인 + 이번 방송에서 판매(brdctPrgrsYn=Y)하는 서브
+    if (main) {
+      const top = uniq.find(x => x.rp);
+      const limSub = uniq.find(x => !x.rp && x.lim);
+      const bm = top.lim ? top : limSub || top;
+      const it = uniq.filter(x => x.prg).slice(0, 12)
+        .map(x => ({ n: x.n, ...(x.c ? { c: x.c } : {}), p: x.p, sp: x.sp, ...(x.b ? { b: x.b } : {}), ...(x.lim ? { l: 1 } : {}), ...(x.rp ? { m: 1 } : {}) }));
+      obBySlot.set(`${d}|${s}`, { pg, ...(bm.c ? { bm: bm.c } : {}), r: top.lim ? 'A' : limSub ? 'B' : 'C', it, nsub: subs.length });
     }
   }
-  return groupOfficialSlots(rows);
+  const slots = groupOfficialSlots(rows);
+  for (const sl of slots) { const ob = obBySlot.get(`${sl.d}|${sl.s}`); if (ob) sl.ob = ob; }
+  return slots;
 };
 
 const OFFICIAL = {
   nsmall: async (req, d) => {
-    const j = await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/tv/${ymd(d)}?formDate=${ymd(d)}&cnnlCd=TV`, { timeout: 20000 })).json();
-    return parseNsOfficial(j);
+    const out = [];
+    for (const q of [prevDay(d), d]) out.push(...parseNsOfficial(await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/tv/${ymd(q)}?formDate=${ymd(q)}&cnnlCd=TV`, { timeout: 20000 })).json()));
+    return out;
   },
   nsmallplus: async (req, d) => {
     for (const pathKind of ['shopplus', 'tv']) {
       try {
-        const j = await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/${pathKind}/${ymd(d)}?formDate=${ymd(d)}&cnnlCd=CTCOM`, { timeout: 20000 })).json();
-        const parsed = parseNsOfficial(j);
+        const parsed = [];
+        for (const q of [prevDay(d), d]) parsed.push(...parseNsOfficial(await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/${pathKind}/${ymd(q)}?formDate=${ymd(q)}&cnnlCd=CTCOM`, { timeout: 20000 })).json()));
         if (parsed.length) return parsed;
       } catch {}
     }
@@ -702,21 +748,21 @@ const OFFICIAL = {
       (p.itemList || []).forEach((it, idx) => {
         const n = (it.itemNm || '').trim();
         if (!n) return;
-        const lv = Boolean(it.broadOnlyYn === 'Y' || it.liveOnlyYn === 'Y' || it.onAirOnlyYn === 'Y' || LIVE_TEXT_RX.test(n));
-        rows.push({ d: sd, s, e, pg: p.pgmNm || '', n, p: it.salePrice || 0, sp: it.hpSalePrice || 0, c: String(it.itemCd || ''), lv: lv ? 1 : 0, rp: (it.mainYn === 'Y' || idx === 0) ? 1 : 0 });
+        const lv = LIVE_TEXT_RX.test(n);
+        rows.push({ d: sd, s, e, pg: p.pgmNm || '', n, p: it.salePrice || 0, sp: it.hpSalePrice || 0, c: String(it.itemCd || ''), lv: lv ? 1 : 0, rp: idx === 0 ? 1 : 0 });
       });
     }
     return groupOfficialSlots(rows);
   },
   immall: async (req, d) => {
     const x = await (await req.post('https://www.gongyoungshop.kr/tvshopping/selectScheduleSub.do', { form: { brcStdDate: ymd(d) }, timeout: 20000 })).text();
-    const rows = [...x.matchAll(/<prdList>([\s\S]*?)<\/prdList>/g)].map(m => {
+    const rows = [...x.matchAll(/<prdList>([\s\S]*?)<\/prdList>/g)].filter(m => xmlTag(m[1], 'tvPrdYn') !== 'N').map(m => {
       const b = m[1], a = xmlTag(b, 'brcBgnDtm'), z = xmlTag(b, 'brcEndDtm'), n = xmlTag(b, 'prdNm');
-      const lv = Boolean(xmlTag(b, 'brcOnlyYn') === 'Y' || xmlTag(b, 'onAirSlYn') === 'Y' || LIVE_TEXT_RX.test(n));
+      const lv = LIVE_TEXT_RX.test(n);
       return {
         d: `${a.slice(0, 4)}-${a.slice(4, 6)}-${a.slice(6, 8)}`, s: `${a.slice(8, 10)}:${a.slice(10, 12)}`, e: `${z.slice(8, 10)}:${z.slice(10, 12)}`,
         n, p: num(xmlTag(b, 'prdPrc')), sp: num(xmlTag(b, 'salePrc')), pg: xmlTag(b, 'brcPgmNm'),
-        c: xmlTag(b, 'prdId') || xmlTag(b, 'prdCd'), lv: lv ? 1 : 0, rp: xmlTag(b, 'mainPrdYn') === 'Y' ? 1 : 0,
+        c: xmlTag(b, 'prdId'), lv: lv ? 1 : 0, rp: xmlTag(b, 'prdBrcSeq') === '1' ? 1 : 0,
       };
     });
     return groupOfficialSlots(rows);
@@ -744,8 +790,8 @@ const OFFICIAL = {
       (x.productList || []).forEach((pr, idx) => {
         const ps = pr.priceSummary || {}, n = (pr.prdNm || x.schdNm || '').trim();
         if (!n) return;
-        const lv = Boolean(pr.onAirSlYn === 'Y' || pr.brdOnlyYn === 'Y' || LIVE_TEXT_RX.test(n));
-        rows.push({ d: sd, s, e, pg: x.schdNm || '', n, p: ps.ecMktSlPc || 0, sp: ps.ecSlPc || 0, c: String(pr.prdId || ''), lv: lv ? 1 : 0, rp: (pr.dlgPrdYn === 'Y' || idx === 0) ? 1 : 0 });
+        const lv = LIVE_TEXT_RX.test(n);
+        rows.push({ d: sd, s, e, pg: x.schdNm || '', n, p: ps.ecMktSlPc || 0, sp: ps.ecSlPc || 0, c: String(pr.dpPrdId || ''), lv: lv ? 1 : 0, rp: (pr.dlgPrdYn === 'Y' || idx === 0) ? 1 : 0 });
       });
     }
     return groupOfficialSlots(rows);
@@ -769,10 +815,14 @@ async function syncWithOfficial(req, d, items) {
     if (!slots) {
       OFFICIAL_DOWN.add(ch);
       const prevFile = path.join(DATA, `${TC.includes(ch) ? 't-' : ''}${d}.json`);
-      const prev = ((readJson(prevFile) || {}).items || []).filter(i => i.ch === ch && i.src === 'o');
+      const prevAll = ((readJson(prevFile) || {}).items || []).filter(i => i.ch === ch);
+      // 공식 방송 정보(ob)는 직전 수집 값을 그대로 유지
+      let obKept = 0;
+      for (const it of chItems) { if (it.ob) continue; const o = prevAll.find(x => x.s === it.s && x.ob); if (o) { it.ob = o.ob; obKept++; } }
+      const prev = prevAll.filter(i => i.src === 'o');
       const kept = prev.filter(o => { const [a, z] = span(o); return !mine.some(({ sp: [b, y] }) => Math.min(z, y) - Math.max(a, b) >= 5); });
       added.push(...kept);
-      OFFICIAL_LOG.push(`${d} ${ch} unreachable, kept ${kept.length}`);
+      OFFICIAL_LOG.push(`${d} ${ch} unreachable, kept ${kept.length}, ob kept ${obKept}`);
       continue;
     }
 
@@ -793,7 +843,7 @@ async function syncWithOfficial(req, d, items) {
           ch, d, s: os.s, e: os.e, n: p0.n, b: p0.b || '', c1: '', c2: '', c3: '',
           p: p0.p || p0.sp || 0, sp: p0.sp || p0.p || 0,
           mx: 0, dr: 0, cp: 0, cpw: '', lp: 0, cd: '', ifm: 0, pg: os.pg || '',
-          u: mallUrlFor(ch, p0.c), lo: 0, op: restOps, opn: restOps.length, src: 'o',
+          u: mallUrlFor(ch, p0.c), lo: 0, op: restOps, opn: restOps.length, src: 'o', ...(os.ob ? { ob: os.ob } : {}),
           ...(p0.c ? { c: p0.c } : {}), ...(p0.lv ? { lv: 1 } : {}), ...(p0.rc ? { rc: p0.rc } : {}),
         });
         nAdded++;
@@ -801,6 +851,7 @@ async function syncWithOfficial(req, d, items) {
       }
 
       const target = matched.item;
+      if (os.ob) target.ob = os.ob;
       const targetCode = extractCodeFromUrl(target.u, target.c);
       if (targetCode && !target.c) target.c = targetCode;
       target.op = target.op || [];
@@ -809,6 +860,10 @@ async function syncWithOfficial(req, d, items) {
         const opKey = NORM_KEY(op.n);
         const sameAsMain = (op.c && target.c && op.c === target.c) || (opKey && opKey === NORM_KEY(target.n));
         if (sameAsMain) {
+          if (op.lim && op.c && target.c !== op.c) { // 같은 이름의 방송전용 등록분이 따로 있음
+            target.c = op.c; target.u = mallUrlFor(ch, op.c) || target.u;
+            if (op.p) { target.p = op.p; target.sp = op.sp || op.p; target.cp = 0; target.cpw = ''; target.dr = target.sp < target.p ? Math.round((1 - target.sp / target.p) * 100) : 0; target.lp = 0; }
+          }
           if (op.c && !target.c) target.c = op.c;
           if (op.b && !target.b) target.b = op.b;
           if (op.lv) target.lv = 1;
@@ -817,6 +872,10 @@ async function syncWithOfficial(req, d, items) {
         }
         const existingOp = target.op.find(x => (op.c && x.c && op.c === x.c) || (opKey && NORM_KEY(x.n) === opKey));
         if (existingOp) {
+          if (op.lim && op.c && existingOp.c !== op.c) { // 같은 이름의 방송전용 등록분이 따로 있음
+            existingOp.c = op.c; delete existingOp.u;
+            if (op.p) { existingOp.p = op.p; existingOp.sp = op.sp || op.p; existingOp.cp = 0; }
+          }
           if (op.c && !existingOp.c) existingOp.c = op.c;
           if (op.b && !existingOp.b) existingOp.b = op.b;
           if (op.lv) existingOp.lv = 1;
@@ -1082,6 +1141,7 @@ async function main() {
   const hs = {};
   for (const d of days) hs[d] = await hsmoaDay(page, d);
   for (const d of days) if (near(d) && hs[d].filter(i => TV.includes(i.ch)).length >= minTvFor(d)) hs[d] = hs[d].concat(await syncWithOfficial(ctx.request, d, hs[d]));
+  for (const d of days) for (const i of hs[d]) i.lvv = 1; // 이번에 새로 받은 방송: lv 가 새 규칙으로 계산됨
   await browser.close();
 
   const hbhHints = await hbhPromise;
@@ -1107,9 +1167,10 @@ async function main() {
       const o = byExact.get(`${i.ch}|${i.s}|${i.n}`) || bySlot.get(`${i.ch}|${i.s}`);
       if (!o) continue;
       if (o.on && !i.on) i.on = o.on;
+      if (o.ob && !i.ob) i.ob = o.ob; // 공식 방송 정보는 지난 방송도 유지
 
       const prevCandidates = [
-        { n: o.n, b: o.b || '', p: o.p || 0, sp: o.sp || 0, cp: o.cp || 0, mx: o.mx || 0, rb: `${o.d}T${o.s}`, ...(o.c ? { c: o.c } : {}), ...(o.lv ? { lv: 1 } : {}), ...(o.rc ? { rc: o.rc } : {}) },
+        { n: o.n, b: o.b || '', p: o.p || 0, sp: o.sp || 0, cp: o.cp || 0, mx: o.mx || 0, rb: `${o.d}T${o.s}`, ...(o.c ? { c: o.c } : {}), ...(o.lv && o.lvv ? { lv: 1 } : {}), ...(o.rc ? { rc: o.rc } : {}) },
         ...(o.op || []),
       ];
       const mergedOps = [...(i.op || [])];
@@ -1151,6 +1212,11 @@ async function main() {
     keepAiredLineup(tc, prevTc);
     applyBroadcastMain(tv, hbhHints);
     applyBroadcastMain(tc, hbhHints);
+    for (const i of [...tv, ...tc]) {
+      i.lvv = 1; // lv 를 2026-12-23 규칙(공식 방송전용 칸 + 상품명 문구)으로 계산함
+      if (NO_BRAND_RX.test(i.b || '')) i.b = '';
+      for (const o of i.op || []) if (NO_BRAND_RX.test(o.b || '')) delete o.b;
+    }
 
     const res = {
       tv: tv.length, tc: tc.length, epg: !!epg[d],
