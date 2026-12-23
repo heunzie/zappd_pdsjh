@@ -1,20 +1,20 @@
 {
- "at": "2026-12-23T21:40",
+ "at": "2026-12-23T21:44",
  "files": {
   "2026-12-23.json": {
    "old": 178,
    "new": 178,
-   "mainChanged": 32,
+   "mainChanged": 31,
    "lvOld": 169,
    "lvNew": 39,
-   "noBrandOld": 22,
+   "noBrandOld": 21,
    "noBrandNew": 0,
    "ob": 22,
    "official": 0,
    "byCh": {
     "nsmall": {
      "n": 32,
-     "changed": 18,
+     "changed": 17,
      "lv": 19,
      "ob": 22
     },
@@ -59,7 +59,7 @@
   "t-2026-12-23.json": {
    "old": 312,
    "new": 312,
-   "mainChanged": 24,
+   "mainChanged": 25,
    "lvOld": 311,
    "lvNew": 57,
    "noBrandOld": 34,
@@ -117,7 +117,7 @@
     },
     "lotteonetv": {
      "n": 28,
-     "changed": 1,
+     "changed": 2,
      "lv": 7,
      "ob": 0
     },
@@ -756,10 +756,10 @@
    "f": "2026-12-23.json",
    "s": "21:40",
    "ch": "nsmall",
-   "old": "1개세트 드모아 딥슬립 에어웹 베개 W",
+   "old": "3+1개세트 드모아 딥슬립 에어웹 베개 W",
    "new": "3+1개세트 드모아 딥슬립 에어웹 베개 W",
-   "mrs": "live",
-   "on": "1개세트 드모아 딥슬립 에어웹 베개 W",
+   "mrs": "",
+   "on": "",
    "lv": 1,
    "ob": {
     "pg": "드모아베개",
@@ -3195,7 +3195,7 @@
    "ch": "nsmall",
    "c": "36346117",
    "n": "3+1개세트 드모아 딥슬립 에어웹 베개 W",
-   "mrs": "live",
+   "mrs": "",
    "lv": 1,
    "ob": {
     "pg": "드모아베개",
@@ -3231,7 +3231,7 @@
      "c": "36346113",
      "n": "1개세트 드모아 딥슬립 에어웹 베개 W",
      "lv": 0,
-     "src": ""
+     "src": "o"
     },
     {
      "c": "36346114",
@@ -6063,6 +6063,15 @@
   },
   {
    "f": "t-2026-12-23.json",
+   "ch": "lotteonetv",
+   "s": "20:40",
+   "n": "○ [잭니클라우스] 26FW 여성 울블렌디드 웜 니트 풀오버 3종 ",
+   "src": "",
+   "bCount": 28,
+   "aCount": 28
+  },
+  {
+   "f": "t-2026-12-23.json",
    "ch": "cjmallplus",
    "s": "21:45",
    "n": "[선택1] 캡슐 커피머신 지니오S 쉐어+스타벅스 캡슐 6팩+돌체구스토 텀블러+캡슐보관함",
@@ -6234,7 +6243,7 @@
   }
  ],
  "log": {
-  "at": "2026-12-23T12:39:17Z",
+  "at": "2026-12-23T12:42:59Z",
   "official": [
    "2026-12-23 nsmall slots 22 added 0 enriched 22",
    "2026-12-23 nsmallplus slots 23 added 0 enriched 23",
@@ -6265,8 +6274,8 @@
     "tv": 178,
     "tc": 312,
     "epg": false,
-    "tvMainPromoted": 29,
-    "tcMainPromoted": 25,
+    "tvMainPromoted": 28,
+    "tcMainPromoted": 26,
     "tvSaved": true,
     "tcSaved": true
    },
