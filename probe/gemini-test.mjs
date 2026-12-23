@@ -29,7 +29,8 @@ out.model = CASES.map(c => c.model + (c.search ? '+검색' : '')).join(', ');
 // 2) 시험할 회차: 최근 것 중 다음에서 줄거리 찾은 10개 + 못 찾은 10개
 const ep = JSON.parse(fs.readFileSync('data/episodes.json', 'utf8'));
 const recent = Object.entries(ep).filter(([, v]) => (v.air || '') >= '2026-12-16' || (v.tried || '') >= '2026-12-22');
-const pick0 = [...recent.filter(([, v]) => v.line).slice(4, 5), ...recent.filter(([, v]) => !v.line).slice(0, 1)];
+const N = +(process.env.N || 10);
+const pick0 = [...recent.filter(([, v]) => v.line).slice(0, N), ...recent.filter(([, v]) => !v.line).slice(0, N)];
 const pick = CASES.flatMap(c => pick0.map(p => ({ c, p })));
 const PROMPT = (ch, title, n) => `한국 방송 채널 ${ch}의 프로그램 "${title}" ${n}회에 대해 구글 검색으로 확인한 내용만 사용해 답하세요.
 반드시 아래 JSON 한 개만 출력하세요(설명 문장 금지).
@@ -61,7 +62,15 @@ for (const { c, p: [key, v] } of pick) {
     }
   } catch (e) { t.err = String(e).slice(0, 120); }
   out.tests.push(t); save();
-  await sleep(7000); // 분당 요청 한도를 넘지 않게
+  await sleep(+(process.env.GAP || 3000)); // 분당 요청 한도를 넘지 않게
 }
+// 토큰·검색 합계와 비용 추정 (3.5 Flash-Lite 유료 등급: 입력 $0.30/1M, 출력(생각 포함) $2.50/1M, 검색 월 5,000건 무료)
+const U = out.tests.filter(t => t.usage).map(t => t.usage);
+const sum = k => U.reduce((n, u) => n + (u[k] || 0), 0);
+out.usageTotal = { calls: U.length, prompt: sum('promptTokenCount'), output: sum('candidatesTokenCount'), thoughts: sum('thoughtsTokenCount'), toolUse: sum('toolUsePromptTokenCount'), searches: out.tests.reduce((n, t) => n + (t.queries || []).length, 0) };
+const per = x => U.length ? x / U.length : 0;
+const inTok = per(out.usageTotal.prompt + out.usageTotal.toolUse), outTok = per(out.usageTotal.output + out.usageTotal.thoughts);
+out.costPerCallUsd = (inTok * 0.30 + outTok * 2.50) / 1e6;
+out.monthly700 = { usd: +(out.costPerCallUsd * 700).toFixed(3), searches: Math.round(per(out.usageTotal.searches) * 700) };
 save();
 console.log('done', out.tests.length, JSON.stringify(out.errors));
