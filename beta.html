@@ -1014,7 +1014,6 @@ const MAIN_LIVE = {on: true};
 const HBH_API_URL = ''; // 공개 저장소라 HBH 아카이브 API 주소는 넣지 않음 (비어 있으면 HBH 힌트 없이 동작)
 const HBH_HINTS = new Map(); // key: "ch|YYYY-MM-DD|HH:MM" -> PD 기입 상품명
 let MANUAL_PINS = {};        // key: "ch|YYYY-MM-DD|HH:MM" -> 수동 지정 상품명
-const NS_MAIN_MAP = new Map(); // key: "ch|YYYY-MM-DD|HH:MM" -> NS 공식 편성 방송 메인 {r:'l'|'f', m:[{c,n,b,p,sp}]} (data/ns-main)
 try {
   if (document.querySelector('[data-nm]')) TIDY.on = localStorage.getItem('zap.tidy') !== 'raw';
   if (document.querySelector('[data-main]')) MAIN_LIVE.on = localStorage.getItem('zap.main') !== 'base';
@@ -1032,8 +1031,7 @@ const CONSUMABLE_UNITS = new Set(['개월', '주', '박스', '통', '병', '팩'
 const REASON_KO = {
   pin: '수동 메인 지정', hbh: 'HBH 실방송 매칭', live: '방송중전용 코드',
   sale: '세일·방송할인 메인', pack: '다구성 메인 승격', review: '주력 리뷰·판매 상품',
-  single: '단품→다구성 본품', multi: '다구성 메인', off: '공식편성 코드',
-  nsl: 'NS 방송한정 (공식 편성)', nsf: 'NS 전면 상품 (공식 편성)'
+  single: '단품→다구성 본품', multi: '다구성 메인', off: '공식편성 코드'
 };
 const nKey = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
 const stripTags = s => String(s || '').replace(/^(?:\s*(?:\[[^\]]*\]|\([^)]*\)|【[^】]*】))+\s*/g, '').trim();
@@ -1323,49 +1321,6 @@ function resolveLiveMain(src, dayPool) {
     };
   }
 
-  // 3-NS) NS는 점수 없이 공식 편성표 표시로 바로 결정 (타사는 아래 점수제 그대로)
-  //   방송한정(brdctLimitGoodsYn=Y) 상품이 있으면 그중 첫 상품이 메인, 나머지 방송한정 상품은 후보 맨 앞.
-  //   없으면 NS 편성표의 전면 상품이 메인. 수동 지정(핀)이 있으면 핀이 우선.
-  const nsMain = (src.ch === 'nsmall' || src.ch === 'nsmallplus') && !src._nsSkip && !MANUAL_PINS[slotPinKey(src)] ? NS_MAIN_MAP.get(slotPinKey(src)) : null;
-  if (nsMain && nsMain.m && nsMain.m.length) {
-    const limited = nsMain.r === 'l';
-    const mCodes = new Set(nsMain.m.map(g => String(g.c)));
-    const picks = nsMain.m.map(g => {
-      let c = deduped.find(x => x.code && x.code === String(g.c));
-      if (!c) {
-        c = {
-          fromSlotTop: false, raw: g.n, tn: '', tb: g.b || brandHint,
-          p: g.p || g.sp || 0, sp: g.sp || g.p || 0, lp: 0, u: '', code: String(g.c),
-          lv: false, rc: 0, rb: stamp, src: 'o', demoted: false, fromPool: false
-        };
-        deduped.push(c);
-      }
-      return c;
-    });
-    deduped.forEach(c => { c.lv = limited && Boolean(c.code && mCodes.has(c.code)); });
-    deduped.sort((a, b) => (picks.includes(b) ? 1 : 0) - (picks.includes(a) ? 1 : 0));
-    const w = picks[0];
-    if (w === origZero || (origZero.code && w.code === origZero.code)) {
-      const zTn = origZero.tn || (origZero.fromSlotTop ? src._slotTn : cleanPromotedTidy(origZero.raw, brandHint));
-      return {
-        promoted: false, pinned: false, raw: origZero.raw, tn: zTn,
-        tt: origZero.fromSlotTop ? src._slotTt : null, ts: origZero.fromSlotTop ? src._slotTs : '', tr: origZero.fromSlotTop ? src._slotTr : '',
-        p: origZero.p, sp: origZero.sp, lp: origZero.fromSlotTop ? origZero.lp : 0,
-        u: urlFromCode(src.ch, origZero.code, origZero.u), code: origZero.code || '', live: Boolean(origZero.lv),
-        op: buildOpsExcluding(origZero, false)
-      };
-    }
-    return {
-      promoted: true, pinned: false, reason: REASON_KO[limited ? 'nsl' : 'nsf'],
-      prevRaw: origZero.raw, prevCode: origZero.code || '',
-      raw: w.raw, tn: w.tn || cleanPromotedTidy(w.raw, w.tb || brandHint),
-      tt: w.fromSlotTop ? src._slotTt : null, ts: w.fromSlotTop ? src._slotTs : '', tr: w.fromSlotTop ? src._slotTr : '',
-      p: w.p || w.sp || 0, sp: w.sp || w.p || 0, lp: w.fromSlotTop ? w.lp : 0,
-      u: urlFromCode(src.ch, w.code, w.u), code: w.code || '', live: Boolean(w.lv),
-      op: buildOpsExcluding(w, true)
-    };
-  }
-
   // 3) [방송중코드] 모드 후보 자격 및 스코어링
   const pinTarget = MANUAL_PINS[slotPinKey(src)] || '';
   const pinKey = pinTarget ? nKey(pinTarget) : '';
@@ -1520,6 +1475,8 @@ function resolveLiveMain(src, dayPool) {
 }
 
 function tidyItem(i, dayPool) {
+  // NS 공식 편성(nsOfficialItems)은 고르기·이름 다듬기·수동 지정 없이 그대로
+  if (i._ns) return {...i, tb: '', tt: null, ts: '', tr: '', mcode: i.c || '', mlive: i._ns.r === 'l', mPromoted: false, mPinned: false, mReason: '', mPrevRaw: '', mPrevCode: ''};
   const saved = {
     ...i,
     _slotRaw: i._slotRaw ?? i.raw ?? i.n,
@@ -1557,11 +1514,13 @@ function tidyItem(i, dayPool) {
 const tidyMeta = it => {
   if (!it) return '';
   const badges = [];
+  if (it._ns) badges.push(`<span style="border-color:var(--tint);color:var(--tint);font-weight:700">NS 공식 편성 · ${it._ns.r === 'l' ? '방송한정' + (it._ns.k > 1 ? ` ${it._ns.k}개 중 첫 상품` : '') : '전면 상품'}</span>`);
+  if (it._ns && it._ns.u) badges.push('<span style="border-color:var(--now);color:var(--now);font-weight:700" title="방송이 끝난 뒤에야 처음 받았고 판매종료 상품이 있어, 방송한정 표시가 지워졌을 수 있습니다">확인 불가</span>');
   if (it.mlive) badges.push('<span style="border-color:var(--now);color:var(--now);font-weight:700">방송중 구매전용</span>');
   if (it.mPromoted) badges.push(`<span style="border-color:var(--tint);color:var(--tint);font-weight:700">메인교정 · ${esc(it.mReason)}</span>`);
   if (it.mcode) badges.push(`<span class="mono">코드 ${esc(it.mcode)}</span>`);
   const tg = TIDY.on ? [it.ts, ...(it.tt || [])].filter(Boolean).slice(0, 4) : [];
-  const pinReset = MANUAL_PINS[slotPinKey(it)]
+  const pinReset = !it._ns && MANUAL_PINS[slotPinKey(it)]
     ? ` <button type="button" class="minibtn" style="padding:1px 7px;font-size:11px" data-pin-slot="${esc(slotPinKey(it))}" data-pin-raw="">자동판별 복귀</button>` : '';
   const tagsHtml = (badges.length || tg.length || (TIDY.on && it.tr) || pinReset)
     ? `<div class="ttags">${badges.join('')}${tg.map(x => `<span>${esc(x)}</span>`).join('')}${TIDY.on && it.tr ? `<span>${esc(it.tr)}</span>` : ''}${pinReset}</div>` : '';
@@ -1641,18 +1600,9 @@ let unsubDay = null;
 // ---------- data prep ----------
 function prep(items, OWN) {
   const valid = items.filter(i => CHMAP[i.ch]);
-  const dayPool = buildDayBrandPool(valid);
-  // NS 공식 편성 메인은 방송(시간)마다 한 항목에만 적용: 그 방송 메인 코드를 가진 항목, 없으면 첫 항목
-  const nsSkip = new Set(), nsBySlot = new Map();
-  for (const i of valid) { const nm = NS_MAIN_MAP.get(slotPinKey(i)); if (nm) { const k = slotPinKey(i); if (!nsBySlot.has(k)) nsBySlot.set(k, {nm, list: []}); nsBySlot.get(k).list.push(i); } }
-  for (const {nm, list} of nsBySlot.values()) {
-    if (list.length < 2) continue;
-    const codes = new Set(nm.m.map(g => String(g.c)));
-    const keep = list.find(i => codes.has(String(i.oc || codeFromUrl(i.u, i.c) || ''))) || list[0];
-    for (const i of list) if (i !== keep) nsSkip.add(i);
-  }
+  const dayPool = buildDayBrandPool(valid.filter(i => !i._ns));
   // items flagged nx come from the next day's file and sit after 24:00
-  const timed = valid.map(i => tidyItem(nsSkip.has(i) ? {...i, _nsSkip: 1} : i, dayPool)).map(i => {
+  const timed = valid.map(i => tidyItem(i, dayPool)).map(i => {
     const off = i.nx ? 1440 : 0; const s = toMin(i.s); let e = toMin(i.e); if (!i.e || e <= s) e += 1440; if (e - s > 360) e = s + 60;
     return {...i, sm: s + off, em: e + off};
   });
@@ -1662,7 +1612,7 @@ function prep(items, OWN) {
   const merged = [];
   for (const i of raw) {
     const last = merged[merged.length - 1];
-    if (last && last.ch === i.ch && last.raw === i.raw && last.e === i.s) { last.e = i.e; last.em = i.em; continue; }
+    if (last && !i._ns && last.ch === i.ch && last.raw === i.raw && last.e === i.s) { last.e = i.e; last.em = i.em; continue; }
     merged.push({...i});
   }
   return merged.map((i, idx) => ({...i, idx}));
@@ -1758,11 +1708,32 @@ function updateMainToggleBadge() {
     ms.forEach(b => b.addEventListener('click', () => { MAIN_LIVE.on = b.dataset.main === 'live'; try { localStorage.setItem('zap.main', MAIN_LIVE.on ? 'live' : 'base'); } catch (e) {} syncM(); if (state.date) render(); })); syncM();
   }
 })();
+// NS홈쇼핑·NS Shop+ 방송은 hsmoa 대신 NS 공식 편성표(data/ns-main)만으로 만든다.
+// 메인: 방송한정(brdctLimitGoodsYn=Y) 상품(여럿이면 편성표 순서로 첫 상품), 없으면 전면 상품. 이름·가격은 공식 값 그대로.
+const NS_CH = new Set(['nsmall', 'nsmallplus']);
+function nsOfficialItem(sl) {
+  const g = sl.g || [], m = new Set((sl.m || []).map(String));
+  const w = g.find(x => m.has(String(x.c))) || g[0];
+  if (!w) return null;
+  const rb = `${sl.d}T${sl.s}`;
+  return {
+    ch: sl.ch, d: sl.d, s: sl.s, e: sl.e, pg: sl.pg || '', src: 'o',
+    n: w.n, raw: w.n, b: w.b || '', c: String(w.c), p: w.p || w.sp || 0, sp: w.sp || w.p || 0, lp: 0,
+    ifm: w.ifm || 0, cd: w.cd || '', u: urlFromCode(sl.ch, String(w.c), ''), lv: sl.r === 'l' ? 1 : 0, rc: 0,
+    op: g.filter(x => x !== w).map(x => ({n: x.n, raw: x.n, b: x.b || '', p: x.p || x.sp || 0, sp: x.sp || x.p || 0, c: String(x.c), u: urlFromCode(sl.ch, String(x.c), ''), rb, src: 'o', lv: x.y ? 1 : 0, off: x.off ? 1 : 0})),
+    opn: Math.max(0, g.length - 1),
+    _ns: {r: sl.r, u: sl.u ? 1 : 0, k: m.size}
+  };
+}
+const nsOfficialItems = (doc, ch, nx) => ((doc && doc.slots) || []).filter(sl => sl.ch === ch && sl.d === doc.date && (!nx || toMin(sl.s) < DAY_END - 1440))
+  .map(nsOfficialItem).filter(Boolean).map(i => nx ? {...i, nx: 1} : i);
 function render() {
   const tvDoc = state.docs.tv, setDoc = tvDoc || state.docs.tc;
-  const withNext = (doc, nd) => [...((doc && doc.items) || []), ...((nd && nd.items) || []).filter(i => toMin(i.s) < DAY_END - 1440).map(i => ({...i, nx: 1}))];
-  state.tvItems = prep(withNext(tvDoc, state.docs.tvNext), SETS.tv.own);
-  state.tcAll = prep(withNext(state.docs.tc, state.docs.tcNext), SETS.tc.own);
+  const withNext = (doc, nd, own) => [
+    ...[...((doc && doc.items) || []), ...((nd && nd.items) || []).filter(i => toMin(i.s) < DAY_END - 1440).map(i => ({...i, nx: 1}))].filter(i => !NS_CH.has(i.ch)),
+    ...nsOfficialItems(state.docs.nsm, own), ...nsOfficialItems(state.docs.nsmNext, own, true)];
+  state.tvItems = prep(withNext(tvDoc, state.docs.tvNext, SETS.tv.own), SETS.tv.own);
+  state.tcAll = prep(withNext(state.docs.tc, state.docs.tcNext, SETS.tc.own), SETS.tc.own);
   state.nsList = state.tvItems.filter(i => i.ch === SETS.tv.own).sort((a, b) => a.sm - b.sm);
   // 데이터홈쇼핑: NS TV broadcasts (ids shifted so they don't clash with the data channels') + the data channels
   // TV + 데이터 함께 (데이터 채널 방송은 번호가 겹치지 않게 +100000)
@@ -1771,8 +1742,10 @@ function render() {
   const items = state.items;
   $('#emptyState').hidden = true; $('#app').hidden = false;
   const miss = [tvDoc ? '' : 'TV홈쇼핑', state.docs.tc ? '' : '데이터홈쇼핑'].filter(Boolean);
-  state.setMissing = miss.length > 0;
-  if (miss.length) $('#setNote').textContent = `${miss.join('·')} 편성이 이 날짜에는 아직 수집되지 않았습니다. 다음 자동 수집 후 표시됩니다.`;
+  const nsMiss = !(state.docs.nsm && (state.docs.nsm.slots || []).length);
+  state.setMissing = miss.length > 0 || nsMiss;
+  $('#setNote').textContent = [miss.length ? `${miss.join('·')} 편성이 이 날짜에는 아직 수집되지 않았습니다. 다음 자동 수집 후 표시됩니다.` : '',
+    nsMiss ? 'NS 공식 편성 없음 — 이 날짜의 NS 공식 편성표를 아직 받지 못해 NS홈쇼핑·NS Shop+ 방송을 비워 둡니다.' : ''].filter(Boolean).join(' ');
   syncViewOpts();
   // one "last collected" time for the whole board (the collect run that wrote the newest data)
   const ca = state.lastAt || [tvDoc, state.docs.tc].map(d => d && d.collectedAt).filter(Boolean).sort().pop();
@@ -2364,7 +2337,7 @@ function openDetail(idx, pool, asHtml) {
   const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격 미공개</p>`;
 const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
   const pKey = slotPinKey(it);
-  const pinBtn = o => `${o.demoted ? ' <span class="src">기존 0번</span>' : ''}<button type="button" class="minibtn" style="padding:1px 6px;font-size:10.5px;margin-left:6px" data-pin-slot="${esc(pKey)}" data-pin-raw="${esc(o.raw || o.n)}">메인 지정</button>`;
+  const pinBtn = o => it._ns ? `${o.lv ? ' <span class="src">방송한정</span>' : ''}${o.off ? ' <span class="src">판매종료</span>' : ''}` : `${o.demoted ? ' <span class="src">기존 0번</span>' : ''}<button type="button" class="minibtn" style="padding:1px 6px;font-size:10.5px;margin-left:6px" data-pin-slot="${esc(pKey)}" data-pin-raw="${esc(o.raw || o.n)}">메인 지정</button>`;
   const rbTxt = rb => `${+rb.slice(5, 7)}/${+rb.slice(8, 10)} ${rb.slice(11, 16)}`;
   const othersHtml = others.length ? `<details class="calm"><summary>함께 묶인 타 회차·동일 브랜드 상품 ${others.length}개</summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${nmh(o)}${pinBtn(o)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 기준</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
   const opsHtml = (ops.length ? `<div class="section-h"><h2>함께 등록된 상품 <span class="quiet">${oc}</span></h2></div>
@@ -2691,10 +2664,8 @@ async function bootStatic() {
       has.has(nd) ? get('data/' + nd + '.json').catch(() => null) : null, tset.has(nd) ? get('data/t-' + nd + '.json').catch(() => null) : null,
       get('data/ns-main/' + d + '.json').catch(() => null), get('data/ns-main/' + nd + '.json').catch(() => null)]);
     if (state.date !== d) return;
-    NS_MAIN_MAP.clear();
-    for (const doc of [nsm, nsmNext]) for (const sl of ((doc && doc.slots) || [])) if (!sl.u) NS_MAIN_MAP.set(`${sl.ch}|${sl.d}|${sl.s}`, sl); // u=1(확인 불가)는 기존 표시 유지
     clearTimeout(slow); document.body.classList.remove('loading');
-    state.docs = {tv, tc, tvNext, tcNext};
+    state.docs = {tv, tc, tvNext, tcNext, nsm, nsmNext};
     if (!tv && !tc) { showEmpty(d + ' 편성을 불러오지 못했습니다', '잠시 후 새로 고쳐 주세요.'); return; }
     render();
   };
