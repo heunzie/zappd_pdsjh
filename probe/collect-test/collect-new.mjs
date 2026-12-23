@@ -246,6 +246,22 @@ export function pickBroadcastMain(item, hbhHints = null) {
   const origZeroCand = deduped.find(c => NORM_KEY(c.n) === origZeroKey) || deduped[0];
   if (!origZeroCand) return { winner: null };
 
+  // NS 공식 방송 정보(ob)가 있는 칸은 점수 계산을 하지 않는다 (2026-12-23 heunzie: 가공 없이 NS 표시로만)
+  //  방송전용 표시가 있으면(r:A/B) 그 상품(bm), 없으면(r:C) 홈쇼핑모아 메인 그대로. 방송전용(lv)도 NS 표시만 씀
+  if (item.ob) {
+    const live = new Set(item.ob.it.filter(x => x.l).map(x => x.c));
+    let w = origZeroCand;
+    if (item.ob.r !== 'C') {
+      const o = item.ob.it.find(x => x.c === item.ob.bm);
+      w = deduped.find(c => c.c === item.ob.bm) || (o && deduped.find(c => NORM_KEY(c.n) === NORM_KEY(o.n)));
+      if (!w && o) { w = { n: o.n, b: o.b || '', p: o.p || 0, sp: o.sp || 0, cp: 0, cpw: '', mx: 0, dr: 0, u: '', c: o.c, lo: 0, rp: false, rc: 0, rb: slotStamp, src: 'o', demoted: false }; deduped.push(w); }
+      if (w) w.c = item.ob.bm; else w = origZeroCand;
+    }
+    for (const c of deduped) c.lv = live.has(c.c);
+    w.reason = 'official';
+    return { winner: w, origZeroCand, deduped };
+  }
+
   const hasRb = rawOps.some(o => o && o.rb);
   const hbhTokens = lookupHbhTokens(hbhHints, item.ch, item.d, item.s);
   const brandHint = item.b || item.tb || origZeroCand.b || '';
@@ -434,6 +450,7 @@ export function applyBroadcastMain(list, hbhHints = null) {
         const baseOp = c.refOp || {};
         return {
           ...baseOp,
+          ...(item.ob ? { lv: undefined } : {}), // 공식 정보가 있는 칸은 예전에 잘못 붙은 lv 를 남기지 않음
           n: c.n,
           p: c.p || c.sp || 0,
           sp: c.sp || c.p || 0,
@@ -708,14 +725,15 @@ const parseNsOfficial = (j) => {
 
 const OFFICIAL = {
   nsmall: async (req, d) => {
-    const j = await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/tv/${ymd(d)}?formDate=${ymd(d)}&cnnlCd=TV`, { timeout: 20000 })).json();
-    return parseNsOfficial(j);
+    const out = [];
+    for (const q of [prevDay(d), d]) out.push(...parseNsOfficial(await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/tv/${ymd(q)}?formDate=${ymd(q)}&cnnlCd=TV`, { timeout: 20000 })).json()));
+    return out;
   },
   nsmallplus: async (req, d) => {
     for (const pathKind of ['shopplus', 'tv']) {
       try {
-        const j = await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/${pathKind}/${ymd(d)}?formDate=${ymd(d)}&cnnlCd=CTCOM`, { timeout: 20000 })).json();
-        const parsed = parseNsOfficial(j);
+        const parsed = [];
+        for (const q of [prevDay(d), d]) parsed.push(...parseNsOfficial(await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/${pathKind}/${ymd(q)}?formDate=${ymd(q)}&cnnlCd=CTCOM`, { timeout: 20000 })).json()));
         if (parsed.length) return parsed;
       } catch {}
     }
