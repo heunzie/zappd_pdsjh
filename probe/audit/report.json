@@ -1,0 +1,11434 @@
+{
+ "at": "2026-12-23T01:10:52.331Z",
+ "days": [
+  "2026-12-23",
+  "2026-12-24"
+ ],
+ "log": [
+  "NS tv 2026-12-23 200 resultData keys: totalOrgan",
+  "NS shopplus 2026-12-23 200 resultData keys: totalOrgan",
+  "NS tv 2026-12-24 200 resultData keys: totalOrgan",
+  "NS shopplus 2026-12-24 200 resultData keys: totalOrgan",
+  "CJ 2026-12-23 200 top keys: status,errorCode,message,result,error result keys: programList",
+  "CJ 2026-12-24 200 top keys: status,errorCode,message,result,error result keys: programList",
+  "공영 2026-12-23 200 prdList 0",
+  "공영 2026-12-24 200 prdList 0",
+  "롯데 2026-12-23 403 JSON 아님: <html style=\"height:100%\"><head><META NAME=\"ROBOTS\" CONTENT=\"NOINDEX, NOFOLLOW\">",
+  "KT 2026-12-23 200 JSON",
+  "롯데 2026-12-24 403 JSON 아님: <html style=\"height:100%\"><head><META NAME=\"ROBOTS\" CONTENT=\"NOINDEX, NOFOLLOW\">",
+  "KT 2026-12-24 200 JSON",
+  "hsmoa 2026-12-23 방송 487",
+  "hsmoa 2026-12-24 방송 388"
+ ],
+ "liveOrderCombos": [
+  [
+   "메인=1 / 칸 안 값: 1,undefined",
+   493
+  ],
+  [
+   "메인=1 / 칸 안 값: 1",
+   369
+  ],
+  [
+   "메인=undefined / 칸 안 값: undefined",
+   11
+  ],
+  [
+   "메인=2 / 칸 안 값: 2,undefined",
+   2
+  ]
+ ],
+ "sources": {
+  "hsmoa 방송": {
+   "where": "collect.mjs HSMOA_EXTRACT (메인 s)",
+   "objects": 875,
+   "reads": {
+    "pdid": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 818,
+     "top": [
+      [
+       "hmall_2259212107",
+       5
+      ],
+      [
+       "hmall_2260419918",
+       5
+      ],
+      [
+       "cjmall_2100791639",
+       5
+      ],
+      [
+       "gsshop_1141994777",
+       4
+      ],
+      [
+       "gsshop_1133788225",
+       3
+      ],
+      [
+       "nsmall_36328544",
+       3
+      ]
+     ]
+    },
+    "start_datetime": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 520,
+     "top": [
+      [
+       "2026-12-23T00:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T01:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T02:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T11:35:00+09:00",
+       7
+      ],
+      [
+       "2026-12-23T23:55:00+09:00",
+       7
+      ],
+      [
+       "2026-12-24T01:00:00+09:00",
+       7
+      ]
+     ]
+    },
+    "end_datetime": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 563,
+     "top": [
+      [
+       "2026-12-23T01:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T02:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T11:35:00+09:00",
+       7
+      ],
+      [
+       "2026-12-23T23:55:00+09:00",
+       7
+      ],
+      [
+       "2026-12-24T19:35:00+09:00",
+       7
+      ],
+      [
+       "2026-12-23T07:15:00+09:00",
+       6
+      ]
+     ]
+    },
+    "tv_channel": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 18,
+     "top": [
+      [
+       "hmallplus",
+       72
+      ],
+      [
+       "gsmyshop",
+       69
+      ],
+      [
+       "lotteonetv",
+       59
+      ],
+      [
+       "bshop",
+       56
+      ],
+      [
+       "nsmall",
+       53
+      ],
+      [
+       "shopnt",
+       49
+      ]
+     ]
+    },
+    "name": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 811,
+     "top": [
+      [
+       "[AnD] 에이앤디 26FW FAUX 밍크 후드 롱 자켓",
+       5
+      ],
+      [
+       "파베르(FABER) 라치우드 엔드그레인 도마",
+       5
+      ],
+      [
+       "겟잇스타일 단독 제로이치 판테인 로션 400ml*6개+크림 200ml*3",
+       5
+      ],
+      [
+       "닥터린 플라세넥스 발효 양태반 골드 2+2박스(방송에서만 2박스 더) 총",
+       4
+      ],
+      [
+       "쏘내추럴 26FW 프리미에르 호주산 울100 홀가 니트 3종",
+       3
+      ],
+      [
+       "설아래 문경 오미자차 90mlx14포x4박스, 총56포 ",
+       3
+      ]
+     ]
+    },
+    "brand": {
+     "n": 875,
+     "present": 864,
+     "filled": 854,
+     "distinct": 484,
+     "top": [
+      [
+       "No brand names found.",
+       106
+      ],
+      [
+       "[No brand names found.]",
+       60
+      ],
+      [
+       "",
+       10
+      ],
+      [
+       "닥터린",
+       7
+      ],
+      [
+       "대원제약",
+       6
+      ],
+      [
+       "에이앤디",
+       6
+      ]
+     ]
+    },
+    "price": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 204,
+     "top": [
+      [
+       "0",
+       53
+      ],
+      [
+       "39900",
+       50
+      ],
+      [
+       "59900",
+       49
+      ],
+      [
+       "69900",
+       40
+      ],
+      [
+       "49900",
+       35
+      ],
+      [
+       "99000",
+       30
+      ]
+     ]
+    },
+    "sale_price": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 394,
+     "top": [
+      [
+       "0",
+       53
+      ],
+      [
+       "39900",
+       25
+      ],
+      [
+       "59900",
+       24
+      ],
+      [
+       "99000",
+       23
+      ],
+      [
+       "29900",
+       17
+      ],
+      [
+       "69900",
+       17
+      ]
+     ]
+    },
+    "url": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 122,
+     "top": [
+      [
+       "https://www.hmall.com/md/pda/itemPtc?utm",
+       118
+      ],
+      [
+       "https://m.gsshop.com/alia/aliaGate.gs?me",
+       118
+      ],
+      [
+       "https://m.lotteimall.com/coop/affilGate.",
+       108
+      ],
+      [
+       "http://m.kshop.co.kr/display/mc/product/",
+       67
+      ],
+      [
+       "https://m.shoppingntmall.com/display/goo",
+       49
+      ],
+      [
+       "https://m.shinsegaetvshopping.com/displa",
+       46
+      ]
+     ]
+    },
+    "site_pid": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goods_no": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goodsNo": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "item_cd": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "prd_id": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "review_count": {
+     "n": 875,
+     "present": 864,
+     "filled": 864,
+     "distinct": 356,
+     "top": [
+      [
+       "0",
+       224
+      ],
+      [
+       "1",
+       30
+      ],
+      [
+       "2",
+       27
+      ],
+      [
+       "14",
+       13
+      ],
+      [
+       "3",
+       13
+      ],
+      [
+       "6",
+       12
+      ]
+     ]
+    },
+    "review_cnt": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "eval_count": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "review_info.review_count": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "review_info.count": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "price_info.max_discount_price": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 457,
+     "top": [
+      [
+       "0",
+       53
+      ],
+      [
+       "39900",
+       25
+      ],
+      [
+       "29900",
+       17
+      ],
+      [
+       "49900",
+       16
+      ],
+      [
+       "99000",
+       15
+      ],
+      [
+       "59900",
+       13
+      ]
+     ]
+    },
+    "price_info.total_discount_rate": {
+     "n": 875,
+     "present": 875,
+     "filled": 875,
+     "distinct": 38,
+     "top": [
+      [
+       "0",
+       272
+      ],
+      [
+       "5",
+       187
+      ],
+      [
+       "10",
+       90
+      ],
+      [
+       "14",
+       50
+      ],
+      [
+       "20",
+       33
+      ],
+      [
+       "16",
+       24
+      ]
+     ]
+    },
+    "price_info.card_discount_infos[].card_name": {
+     "n": 875,
+     "present": 433,
+     "filled": 981,
+     "distinct": 10,
+     "top": [
+      [
+       "롯데",
+       213
+      ],
+      [
+       "농협",
+       177
+      ],
+      [
+       "하나",
+       119
+      ],
+      [
+       "신한",
+       98
+      ],
+      [
+       "GS Pay 롯데",
+       98
+      ],
+      [
+       "GS Pay 신한",
+       98
+      ]
+     ]
+    },
+    "price_info.card_discount_infos[].discount_rate": {
+     "n": 875,
+     "present": 433,
+     "filled": 981,
+     "distinct": 5,
+     "top": [
+      [
+       "5",
+       879
+      ],
+      [
+       "7",
+       75
+      ],
+      [
+       "10",
+       22
+      ],
+      [
+       "8",
+       3
+      ],
+      [
+       "4",
+       2
+      ]
+     ]
+    },
+    "interest_free_info.card_infos[].period": {
+     "n": 875,
+     "present": 60,
+     "filled": 600,
+     "distinct": 3,
+     "top": [
+      [
+       "3",
+       300
+      ],
+      [
+       "4",
+       240
+      ],
+      [
+       "6",
+       60
+      ]
+     ]
+    },
+    "promotion_info.promotion_price": {
+     "n": 875,
+     "present": 362,
+     "filled": 362,
+     "distinct": 246,
+     "top": [
+      [
+       "37900",
+       12
+      ],
+      [
+       "53910",
+       8
+      ],
+      [
+       "44910",
+       7
+      ],
+      [
+       "47410",
+       6
+      ],
+      [
+       "66410",
+       6
+      ],
+      [
+       "62910",
+       5
+      ]
+     ]
+    },
+    "promotion_info.promotion_price_word": {
+     "n": 875,
+     "present": 362,
+     "filled": 362,
+     "distinct": 2,
+     "top": [
+      [
+       "쿠폰적용가",
+       296
+      ],
+      [
+       "모아위크가",
+       66
+      ]
+     ]
+    },
+    "launching_price": {
+     "n": 875,
+     "present": 864,
+     "filled": 17,
+     "distinct": 14,
+     "top": [
+      [
+       "null",
+       847
+      ],
+      [
+       "129000",
+       3
+      ],
+      [
+       "79900",
+       2
+      ],
+      [
+       "69900",
+       2
+      ],
+      [
+       "239000",
+       1
+      ],
+      [
+       "159000",
+       1
+      ]
+     ]
+    },
+    "category1": {
+     "n": 875,
+     "present": 864,
+     "filled": 864,
+     "distinct": 17,
+     "top": [
+      [
+       "식품",
+       272
+      ],
+      [
+       "의류",
+       189
+      ],
+      [
+       "뷰티",
+       112
+      ],
+      [
+       "생필품/주방",
+       55
+      ],
+      [
+       "잡화",
+       47
+      ],
+      [
+       "스포츠/레저",
+       44
+      ]
+     ]
+    },
+    "category2": {
+     "n": 875,
+     "present": 864,
+     "filled": 864,
+     "distinct": 70,
+     "top": [
+      [
+       "여성의류",
+       145
+      ],
+      [
+       "건강식품",
+       136
+      ],
+      [
+       "가공식품",
+       67
+      ],
+      [
+       "스킨케어",
+       59
+      ],
+      [
+       "신선식품",
+       58
+      ],
+      [
+       "주방용품",
+       34
+      ]
+     ]
+    },
+    "category3": {
+     "n": 875,
+     "present": 864,
+     "filled": 864,
+     "distinct": 203,
+     "top": [
+      [
+       "개별인정 건강식품",
+       60
+      ],
+      [
+       "자켓/코트",
+       36
+      ],
+      [
+       "뷰티푸드",
+       31
+      ],
+      [
+       "니트/스웨터",
+       30
+      ],
+      [
+       "보험",
+       25
+      ],
+      [
+       "패딩 점퍼",
+       25
+      ]
+     ]
+    },
+    "show_program_info.display_name": {
+     "n": 875,
+     "present": 8,
+     "filled": 8,
+     "distinct": 8,
+     "top": [
+      [
+       "최은경쇼",
+       1
+      ],
+      [
+       "최화정쇼",
+       1
+      ],
+      [
+       "영스타일",
+       1
+      ],
+      [
+       "웅니버스",
+       1
+      ],
+      [
+       "빅마마SHOW",
+       1
+      ],
+      [
+       "동가게",
+       1
+      ]
+     ]
+    },
+    "live_order": {
+     "n": 875,
+     "present": 864,
+     "filled": 864,
+     "distinct": 2,
+     "top": [
+      [
+       "1",
+       862
+      ],
+      [
+       "2",
+       2
+      ]
+     ]
+    },
+    "live_only": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "is_live_only": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "buy_only_live": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "live_buy_only": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "on_air_only": {
+     "n": 875,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "same_time_products": {
+     "n": 875,
+     "present": 864,
+     "filled": 495,
+     "distinct": 26,
+     "top": [
+      [
+       "null",
+       369
+      ],
+      [
+       "[배열 1]",
+       243
+      ],
+      [
+       "[배열 2]",
+       82
+      ],
+      [
+       "[배열 3]",
+       63
+      ],
+      [
+       "[배열 5]",
+       29
+      ],
+      [
+       "[배열 7]",
+       12
+      ]
+     ]
+    },
+    "same_time_products_count": {
+     "n": 875,
+     "present": 864,
+     "filled": 864,
+     "distinct": 26,
+     "top": [
+      [
+       "0",
+       369
+      ],
+      [
+       "1",
+       243
+      ],
+      [
+       "2",
+       82
+      ],
+      [
+       "3",
+       63
+      ],
+      [
+       "5",
+       29
+      ],
+      [
+       "7",
+       12
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "name": {
+     "n": 875,
+     "distinct": 811,
+     "top": [
+      [
+       "[AnD] 에이앤디 26FW FAUX 밍크 후드 롱 자켓",
+       5
+      ],
+      [
+       "파베르(FABER) 라치우드 엔드그레인 도마",
+       5
+      ],
+      [
+       "겟잇스타일 단독 제로이치 판테인 로션 400ml*6개+크림 200ml*3",
+       5
+      ],
+      [
+       "닥터린 플라세넥스 발효 양태반 골드 2+2박스(방송에서만 2박스 더) 총",
+       4
+      ]
+     ]
+    },
+    "simple_name": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "commerce_id": {
+     "n": 875,
+     "distinct": 71,
+     "top": [
+      [
+       "0",
+       793
+      ],
+      [
+       "11350087",
+       5
+      ],
+      [
+       "11349577",
+       5
+      ],
+      [
+       "11124421",
+       2
+      ]
+     ]
+    },
+    "pid": {
+     "n": 875,
+     "distinct": 818,
+     "top": [
+      [
+       "2259212107",
+       5
+      ],
+      [
+       "2260419918",
+       5
+      ],
+      [
+       "2100791639",
+       5
+      ],
+      [
+       "1141994777",
+       4
+      ]
+     ]
+    },
+    "site": {
+     "n": 875,
+     "distinct": 12,
+     "top": [
+      [
+       "hmall",
+       118
+      ],
+      [
+       "gsshop",
+       118
+      ],
+      [
+       "lotteimall",
+       108
+      ],
+      [
+       "cjmall",
+       95
+      ]
+     ]
+    },
+    "url": {
+     "n": 875,
+     "distinct": 122,
+     "top": [
+      [
+       "https://www.hmall.com/md/pda/itemPtc?utm",
+       118
+      ],
+      [
+       "https://m.gsshop.com/alia/aliaGate.gs?me",
+       118
+      ],
+      [
+       "https://m.lotteimall.com/coop/affilGate.",
+       108
+      ],
+      [
+       "http://m.kshop.co.kr/display/mc/product/",
+       67
+      ]
+     ]
+    },
+    "sale_price": {
+     "n": 875,
+     "distinct": 394,
+     "top": [
+      [
+       "0",
+       53
+      ],
+      [
+       "39900",
+       25
+      ],
+      [
+       "59900",
+       24
+      ],
+      [
+       "99000",
+       23
+      ]
+     ]
+    },
+    "price": {
+     "n": 875,
+     "distinct": 204,
+     "top": [
+      [
+       "0",
+       53
+      ],
+      [
+       "39900",
+       50
+      ],
+      [
+       "59900",
+       49
+      ],
+      [
+       "69900",
+       40
+      ]
+     ]
+    },
+    "images": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "category1": {
+     "n": 864,
+     "distinct": 17,
+     "top": [
+      [
+       "식품",
+       272
+      ],
+      [
+       "의류",
+       189
+      ],
+      [
+       "뷰티",
+       112
+      ],
+      [
+       "생필품/주방",
+       55
+      ]
+     ]
+    },
+    "sale_status": {
+     "n": 875,
+     "distinct": 3,
+     "top": [
+      [
+       "on_sale",
+       534
+      ],
+      [
+       "live_sale",
+       332
+      ],
+      [
+       "soldout",
+       9
+      ]
+     ]
+    },
+    "recent_score": {
+     "n": 864,
+     "distinct": 663,
+     "top": [
+      [
+       "35",
+       12
+      ],
+      [
+       "42",
+       9
+      ],
+      [
+       "32",
+       7
+      ],
+      [
+       "31",
+       7
+      ]
+     ]
+    },
+    "pdid": {
+     "n": 875,
+     "distinct": 818,
+     "top": [
+      [
+       "hmall_2259212107",
+       5
+      ],
+      [
+       "hmall_2260419918",
+       5
+      ],
+      [
+       "cjmall_2100791639",
+       5
+      ],
+      [
+       "gsshop_1141994777",
+       4
+      ]
+     ]
+    },
+    "category2": {
+     "n": 864,
+     "distinct": 70,
+     "top": [
+      [
+       "여성의류",
+       145
+      ],
+      [
+       "건강식품",
+       136
+      ],
+      [
+       "가공식품",
+       67
+      ],
+      [
+       "스킨케어",
+       59
+      ]
+     ]
+    },
+    "category3": {
+     "n": 864,
+     "distinct": 203,
+     "top": [
+      [
+       "개별인정 건강식품",
+       60
+      ],
+      [
+       "자켓/코트",
+       36
+      ],
+      [
+       "뷰티푸드",
+       31
+      ],
+      [
+       "니트/스웨터",
+       30
+      ]
+     ]
+    },
+    "schedule_score": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "admin_score": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "site_score": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "review_count": {
+     "n": 864,
+     "distinct": 356,
+     "top": [
+      [
+       "0",
+       224
+      ],
+      [
+       "1",
+       30
+      ],
+      [
+       "2",
+       27
+      ],
+      [
+       "14",
+       13
+      ]
+     ]
+    },
+    "review_rating": {
+     "n": 864,
+     "distinct": 23,
+     "top": [
+      [
+       "0",
+       224
+      ],
+      [
+       "4.8",
+       113
+      ],
+      [
+       "4.7",
+       91
+      ],
+      [
+       "4.6",
+       81
+      ]
+     ]
+    },
+    "image": {
+     "n": 875,
+     "distinct": 728,
+     "top": [
+      [
+       "https://img.publichs.com/ECMCFO/share/pr",
+       20
+      ],
+      [
+       "http://cdn.image.buzzni.com/2026/12/17/F",
+       5
+      ],
+      [
+       "https://image.hmall.com/static/1/2/21/59",
+       5
+      ],
+      [
+       "https://image.hmall.com/static/9/9/41/60",
+       5
+      ]
+     ]
+    },
+    "promotion_info": {
+     "n": 875,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       513
+      ],
+      [
+       "{객체}",
+       362
+      ]
+     ]
+    },
+    "point_info": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "entity_id": {
+     "n": 875,
+     "distinct": 875,
+     "top": [
+      [
+       "14576147",
+       1
+      ],
+      [
+       "14582791",
+       1
+      ],
+      [
+       "14583400",
+       1
+      ],
+      [
+       "14583255",
+       1
+      ]
+     ]
+    },
+    "tv_channel_type": {
+     "n": 864,
+     "distinct": 2,
+     "top": [
+      [
+       "tcommerce2",
+       532
+      ],
+      [
+       "homeshopping",
+       332
+      ]
+     ]
+    },
+    "tv_channel": {
+     "n": 875,
+     "distinct": 18,
+     "top": [
+      [
+       "hmallplus",
+       72
+      ],
+      [
+       "gsmyshop",
+       69
+      ],
+      [
+       "lotteonetv",
+       59
+      ],
+      [
+       "bshop",
+       56
+      ]
+     ]
+    },
+    "live_order": {
+     "n": 864,
+     "distinct": 2,
+     "top": [
+      [
+       "1",
+       862
+      ],
+      [
+       "2",
+       2
+      ]
+     ]
+    },
+    "live_rank": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "start_datetime": {
+     "n": 875,
+     "distinct": 520,
+     "top": [
+      [
+       "2026-12-23T00:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T01:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T02:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T11:35:00+09:00",
+       7
+      ]
+     ]
+    },
+    "start_hour_datetime": {
+     "n": 864,
+     "distinct": 48,
+     "top": [
+      [
+       "2026-12-23T03:00:00+09:00",
+       40
+      ],
+      [
+       "2026-12-23T04:00:00+09:00",
+       31
+      ],
+      [
+       "2026-12-24T04:00:00+09:00",
+       30
+      ],
+      [
+       "2026-12-24T03:00:00+09:00",
+       29
+      ]
+     ]
+    },
+    "end_datetime": {
+     "n": 875,
+     "distinct": 563,
+     "top": [
+      [
+       "2026-12-23T01:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T02:00:00+09:00",
+       8
+      ],
+      [
+       "2026-12-23T11:35:00+09:00",
+       7
+      ],
+      [
+       "2026-12-23T23:55:00+09:00",
+       7
+      ]
+     ]
+    },
+    "parent_id": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "same_time_products": {
+     "n": 864,
+     "distinct": 26,
+     "top": [
+      [
+       "null",
+       369
+      ],
+      [
+       "[배열 1]",
+       243
+      ],
+      [
+       "[배열 2]",
+       82
+      ],
+      [
+       "[배열 3]",
+       63
+      ]
+     ]
+    },
+    "same_time_products_count": {
+     "n": 864,
+     "distinct": 26,
+     "top": [
+      [
+       "0",
+       369
+      ],
+      [
+       "1",
+       243
+      ],
+      [
+       "2",
+       82
+      ],
+      [
+       "3",
+       63
+      ]
+     ]
+    },
+    "like_info": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "live": {
+     "n": 864,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       846
+      ],
+      [
+       "{객체}",
+       18
+      ]
+     ]
+    },
+    "alarm_info": {
+     "n": 875,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       875
+      ]
+     ]
+    },
+    "is_ad": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "is_ads": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "ad_item_id": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "ad_promotional_message": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "mission_type": {
+     "n": 864,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       761
+      ],
+      [
+       "mission_ad_alarm_promotion_product_ad",
+       103
+      ]
+     ]
+    },
+    "ad_list": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "[배열 0]",
+       864
+      ]
+     ]
+    },
+    "card_info": {
+     "n": 875,
+     "distinct": 7,
+     "top": [
+      [
+       "[배열 0]",
+       387
+      ],
+      [
+       "[배열 1]",
+       238
+      ],
+      [
+       "[배열 3]",
+       82
+      ],
+      [
+       "[배열 4]",
+       73
+      ]
+     ]
+    },
+    "product_meta_type": {
+     "n": 875,
+     "distinct": 2,
+     "top": [
+      [
+       "tv_link",
+       793
+      ],
+      [
+       "tv_db",
+       82
+      ]
+     ]
+    },
+    "ai_meta": {
+     "n": 864,
+     "distinct": 2,
+     "top": [
+      [
+       "{객체}",
+       659
+      ],
+      [
+       "null",
+       205
+      ]
+     ]
+    },
+    "brand": {
+     "n": 864,
+     "distinct": 484,
+     "top": [
+      [
+       "No brand names found.",
+       106
+      ],
+      [
+       "[No brand names found.]",
+       60
+      ],
+      [
+       "",
+       10
+      ],
+      [
+       "닥터린",
+       7
+      ]
+     ]
+    },
+    "launching_price": {
+     "n": 864,
+     "distinct": 14,
+     "top": [
+      [
+       "null",
+       847
+      ],
+      [
+       "129000",
+       3
+      ],
+      [
+       "79900",
+       2
+      ],
+      [
+       "69900",
+       2
+      ]
+     ]
+    },
+    "sale_rate": {
+     "n": 864,
+     "distinct": 33,
+     "top": [
+      [
+       "0",
+       474
+      ],
+      [
+       "5",
+       89
+      ],
+      [
+       "10",
+       81
+      ],
+      [
+       "null",
+       52
+      ]
+     ]
+    },
+    "sale_impact_rate": {
+     "n": 864,
+     "distinct": 57,
+     "top": [
+      [
+       "0",
+       504
+      ],
+      [
+       "5",
+       57
+      ],
+      [
+       "null",
+       52
+      ],
+      [
+       "10",
+       31
+      ]
+     ]
+    },
+    "max_price_hour_diff": {
+     "n": 864,
+     "distinct": 222,
+     "top": [
+      [
+       "34",
+       56
+      ],
+      [
+       "null",
+       52
+      ],
+      [
+       "58",
+       46
+      ],
+      [
+       "154",
+       26
+      ]
+     ]
+    },
+    "interest_free_info": {
+     "n": 875,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       815
+      ],
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "aplus_brand": {
+     "n": 864,
+     "distinct": 397,
+     "top": [
+      [
+       "null",
+       294
+      ],
+      [
+       "No brand names found.",
+       14
+      ],
+      [
+       "대원제약",
+       6
+      ],
+      [
+       "코어 어센틱",
+       5
+      ]
+     ]
+    },
+    "show_program_info": {
+     "n": 864,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       856
+      ],
+      [
+       "{객체}",
+       8
+      ]
+     ]
+    },
+    "price_info": {
+     "n": 875,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       875
+      ]
+     ]
+    },
+    "ranking_info": {
+     "n": 864,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       864
+      ]
+     ]
+    },
+    "is_seller_discount": {
+     "n": 875,
+     "distinct": 2,
+     "top": [
+      [
+       "false",
+       864
+      ],
+      [
+       "true",
+       11
+      ]
+     ]
+    },
+    "is_commerce_product": {
+     "n": 11,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       11
+      ]
+     ]
+    },
+    "recent_broadcast_start_datetime": {
+     "n": 11,
+     "distinct": 4,
+     "top": [
+      [
+       "2026-12-23T00:00:00+09:00",
+       7
+      ],
+      [
+       "2026-12-24T00:31:00+09:00",
+       2
+      ],
+      [
+       "2026-12-23T00:31:00+09:00",
+       1
+      ],
+      [
+       "2026-12-24T00:38:00+09:00",
+       1
+      ]
+     ]
+    },
+    "recent_broadcast_end_datetime": {
+     "n": 11,
+     "distinct": 4,
+     "top": [
+      [
+       "2026-12-23T01:00:00+09:00",
+       7
+      ],
+      [
+       "2026-12-24T01:31:00+09:00",
+       2
+      ],
+      [
+       "2026-12-23T01:31:00+09:00",
+       1
+      ],
+      [
+       "2026-12-24T01:38:00+09:00",
+       1
+      ]
+     ]
+    },
+    "price_per_unit": {
+     "n": 11,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       11
+      ]
+     ]
+    },
+    "is_promotion": {
+     "n": 11,
+     "distinct": 2,
+     "top": [
+      [
+       "true",
+       7
+      ],
+      [
+       "false",
+       4
+      ]
+     ]
+    }
+   }
+  },
+  "hsmoa 같은시간 상품": {
+   "where": "collect.mjs HSMOA_EXTRACT (same_time_products[] → op)",
+   "objects": 1700,
+   "reads": {
+    "name": {
+     "n": 1700,
+     "present": 1700,
+     "filled": 1700,
+     "distinct": 1594,
+     "top": [
+      [
+       "닥터린 플라세넥스 발효 양태반 골드 1박스(30병)",
+       4
+      ],
+      [
+       "오슬로 만능 스텐볼",
+       3
+      ],
+      [
+       "[카드 5%할인][예지]두번구운 진도 토종 특곱창돌김 35g(10매) x",
+       3
+      ],
+      [
+       "24K 클로버 반지 SET",
+       3
+      ],
+      [
+       "24K 클로버 귀걸이",
+       3
+      ],
+      [
+       "24K 클로버 볼 목걸이",
+       3
+      ]
+     ]
+    },
+    "brand": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "price": {
+     "n": 1700,
+     "present": 1700,
+     "filled": 1700,
+     "distinct": 340,
+     "top": [
+      [
+       "59900",
+       84
+      ],
+      [
+       "69900",
+       76
+      ],
+      [
+       "39900",
+       73
+      ],
+      [
+       "49900",
+       69
+      ],
+      [
+       "99000",
+       54
+      ],
+      [
+       "139000",
+       48
+      ]
+     ]
+    },
+    "sale_price": {
+     "n": 1700,
+     "present": 1700,
+     "filled": 1700,
+     "distinct": 594,
+     "top": [
+      [
+       "39900",
+       37
+      ],
+      [
+       "99900",
+       36
+      ],
+      [
+       "59900",
+       33
+      ],
+      [
+       "89000",
+       30
+      ],
+      [
+       "49900",
+       30
+      ],
+      [
+       "129000",
+       28
+      ]
+     ]
+    },
+    "url": {
+     "n": 1700,
+     "present": 1700,
+     "filled": 1700,
+     "distinct": 110,
+     "top": [
+      [
+       "https://www.hmall.com/md/pda/itemPtc?Ref",
+       242
+      ],
+      [
+       "https://www.shinsegaetvshopping.com/disp",
+       230
+      ],
+      [
+       "https://m.nsmall.com/gate?ptnCd=481&targ",
+       177
+      ],
+      [
+       "https://m.lotteimall.com/coop/affilGate.",
+       158
+      ],
+      [
+       "https://display.cjonstyle.com/p/item/209",
+       157
+      ],
+      [
+       "https://m.gsshop.com/alia/aliaGate.gs?me",
+       144
+      ]
+     ]
+    },
+    "site_pid": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goods_no": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goodsNo": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "item_cd": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "prd_id": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "review_count": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "review_cnt": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "eval_count": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "review_info.review_count": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "review_info.count": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "promotion_info.promotion_price": {
+     "n": 1700,
+     "present": 662,
+     "filled": 662,
+     "distinct": 307,
+     "top": [
+      [
+       "44910",
+       18
+      ],
+      [
+       "62910",
+       14
+      ],
+      [
+       "37900",
+       13
+      ],
+      [
+       "50920",
+       11
+      ],
+      [
+       "75910",
+       11
+      ],
+      [
+       "50070",
+       10
+      ]
+     ]
+    },
+    "promotion_info.promotion_price_word": {
+     "n": 1700,
+     "present": 662,
+     "filled": 662,
+     "distinct": 2,
+     "top": [
+      [
+       "쿠폰적용가",
+       539
+      ],
+      [
+       "모아위크가",
+       123
+      ]
+     ]
+    },
+    "price_info.max_discount_price": {
+     "n": 1700,
+     "present": 1700,
+     "filled": 1700,
+     "distinct": 678,
+     "top": [
+      [
+       "39900",
+       37
+      ],
+      [
+       "49900",
+       30
+      ],
+      [
+       "94910",
+       26
+      ],
+      [
+       "59900",
+       19
+      ],
+      [
+       "44910",
+       18
+      ],
+      [
+       "84550",
+       17
+      ]
+     ]
+    },
+    "recent_broadcast_start_datetime": {
+     "n": 1700,
+     "present": 1700,
+     "filled": 1700,
+     "distinct": 324,
+     "top": [
+      [
+       "2026-12-23T20:45:00+09:00",
+       85
+      ],
+      [
+       "2026-12-23T11:35:00+09:00",
+       64
+      ],
+      [
+       "2026-12-24T20:45:00+09:00",
+       50
+      ],
+      [
+       "2026-12-24T08:15:00+09:00",
+       38
+      ],
+      [
+       "2026-12-23T07:15:00+09:00",
+       38
+      ],
+      [
+       "2026-12-24T10:25:00+09:00",
+       27
+      ]
+     ]
+    },
+    "live_order": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "live_only": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "is_live_only": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "buy_only_live": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "live_buy_only": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "on_air_only": {
+     "n": 1700,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    }
+   },
+   "actualKeys": {
+    "pdid": {
+     "n": 1700,
+     "distinct": 1629,
+     "top": [
+      [
+       "gsshop_1141995357",
+       4
+      ],
+      [
+       "ssgshop_1001879535",
+       2
+      ],
+      [
+       "ssgshop_1001879767",
+       2
+      ],
+      [
+       "ssgshop_20073176",
+       2
+      ]
+     ]
+    },
+    "entity_id": {
+     "n": 1700,
+     "distinct": 1700,
+     "top": [
+      [
+       "14576148",
+       1
+      ],
+      [
+       "14576149",
+       1
+      ],
+      [
+       "14576150",
+       1
+      ],
+      [
+       "14576151",
+       1
+      ]
+     ]
+    },
+    "commerce_id": {
+     "n": 1700,
+     "distinct": 143,
+     "top": [
+      [
+       "0",
+       1546
+      ],
+      [
+       "8588110",
+       2
+      ],
+      [
+       "8588112",
+       2
+      ],
+      [
+       "10728784",
+       2
+      ]
+     ]
+    },
+    "name": {
+     "n": 1700,
+     "distinct": 1594,
+     "top": [
+      [
+       "닥터린 플라세넥스 발효 양태반 골드 1박스(30병)",
+       4
+      ],
+      [
+       "오슬로 만능 스텐볼",
+       3
+      ],
+      [
+       "[카드 5%할인][예지]두번구운 진도 토종 특곱창돌김 35g(10매) x",
+       3
+      ],
+      [
+       "24K 클로버 반지 SET",
+       3
+      ]
+     ]
+    },
+    "url": {
+     "n": 1700,
+     "distinct": 110,
+     "top": [
+      [
+       "https://www.hmall.com/md/pda/itemPtc?Ref",
+       242
+      ],
+      [
+       "https://www.shinsegaetvshopping.com/disp",
+       230
+      ],
+      [
+       "https://m.nsmall.com/gate?ptnCd=481&targ",
+       177
+      ],
+      [
+       "https://m.lotteimall.com/coop/affilGate.",
+       158
+      ]
+     ]
+    },
+    "sale_status": {
+     "n": 1700,
+     "distinct": 3,
+     "top": [
+      [
+       "on_sale",
+       1361
+      ],
+      [
+       "live_sale",
+       283
+      ],
+      [
+       "soldout",
+       56
+      ]
+     ]
+    },
+    "image": {
+     "n": 1700,
+     "distinct": 1274,
+     "top": [
+      [
+       "https://img.publichs.com/ECMCFO/share/pr",
+       36
+      ],
+      [
+       "http://cdn.image.buzzni.com/2026/11/06/8",
+       8
+      ],
+      [
+       "http://cdn.image.buzzni.com/2026/11/06/g",
+       6
+      ],
+      [
+       "http://cdn.image.buzzni.com/2026/11/06/9",
+       5
+      ]
+     ]
+    },
+    "price": {
+     "n": 1700,
+     "distinct": 340,
+     "top": [
+      [
+       "59900",
+       84
+      ],
+      [
+       "69900",
+       76
+      ],
+      [
+       "39900",
+       73
+      ],
+      [
+       "49900",
+       69
+      ]
+     ]
+    },
+    "is_commerce_product": {
+     "n": 1700,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       1700
+      ]
+     ]
+    },
+    "sale_price": {
+     "n": 1700,
+     "distinct": 594,
+     "top": [
+      [
+       "39900",
+       37
+      ],
+      [
+       "99900",
+       36
+      ],
+      [
+       "59900",
+       33
+      ],
+      [
+       "89000",
+       30
+      ]
+     ]
+    },
+    "pid": {
+     "n": 1700,
+     "distinct": 1629,
+     "top": [
+      [
+       "1141995357",
+       4
+      ],
+      [
+       "1001879535",
+       2
+      ],
+      [
+       "1001879767",
+       2
+      ],
+      [
+       "20073176",
+       2
+      ]
+     ]
+    },
+    "site": {
+     "n": 1700,
+     "distinct": 12,
+     "top": [
+      [
+       "cjmall",
+       443
+      ],
+      [
+       "nsmall",
+       246
+      ],
+      [
+       "hmall",
+       242
+      ],
+      [
+       "ssgshop",
+       230
+      ]
+     ]
+    },
+    "promotion_info": {
+     "n": 1700,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       1038
+      ],
+      [
+       "{객체}",
+       662
+      ]
+     ]
+    },
+    "product_meta_type": {
+     "n": 1700,
+     "distinct": 2,
+     "top": [
+      [
+       "tv_link",
+       1546
+      ],
+      [
+       "tv_db",
+       154
+      ]
+     ]
+    },
+    "tv_channel": {
+     "n": 1700,
+     "distinct": 18,
+     "top": [
+      [
+       "cjmall",
+       340
+      ],
+      [
+       "ssgshop",
+       230
+      ],
+      [
+       "hmall",
+       202
+      ],
+      [
+       "nsmall",
+       177
+      ]
+     ]
+    },
+    "recent_broadcast_start_datetime": {
+     "n": 1700,
+     "distinct": 324,
+     "top": [
+      [
+       "2026-12-23T20:45:00+09:00",
+       85
+      ],
+      [
+       "2026-12-23T11:35:00+09:00",
+       64
+      ],
+      [
+       "2026-12-24T20:45:00+09:00",
+       50
+      ],
+      [
+       "2026-12-24T08:15:00+09:00",
+       38
+      ]
+     ]
+    },
+    "recent_broadcast_end_datetime": {
+     "n": 1700,
+     "distinct": 342,
+     "top": [
+      [
+       "2026-12-23T22:55:00+09:00",
+       96
+      ],
+      [
+       "2026-12-23T12:35:00+09:00",
+       64
+      ],
+      [
+       "2026-12-24T11:35:00+09:00",
+       50
+      ],
+      [
+       "2026-12-24T22:55:00+09:00",
+       46
+      ]
+     ]
+    },
+    "alarm_info": {
+     "n": 1700,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       1700
+      ]
+     ]
+    },
+    "start_datetime": {
+     "n": 1700,
+     "distinct": 327,
+     "top": [
+      [
+       "2026-12-23T20:45:00+09:00",
+       85
+      ],
+      [
+       "2026-12-23T11:35:00+09:00",
+       64
+      ],
+      [
+       "2026-12-24T20:45:00+09:00",
+       51
+      ],
+      [
+       "2026-12-23T07:15:00+09:00",
+       47
+      ]
+     ]
+    },
+    "end_datetime": {
+     "n": 1700,
+     "distinct": 341,
+     "top": [
+      [
+       "2026-12-23T22:55:00+09:00",
+       96
+      ],
+      [
+       "2026-12-23T12:35:00+09:00",
+       64
+      ],
+      [
+       "2026-12-24T11:35:00+09:00",
+       50
+      ],
+      [
+       "2026-12-24T22:55:00+09:00",
+       47
+      ]
+     ]
+    },
+    "price_per_unit": {
+     "n": 1700,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       1700
+      ]
+     ]
+    },
+    "is_promotion": {
+     "n": 1700,
+     "distinct": 3,
+     "top": [
+      [
+       "true",
+       1131
+      ],
+      [
+       "false",
+       559
+      ],
+      [
+       "null",
+       10
+      ]
+     ]
+    },
+    "card_info": {
+     "n": 1700,
+     "distinct": 7,
+     "top": [
+      [
+       "[배열 0]",
+       736
+      ],
+      [
+       "[배열 3]",
+       328
+      ],
+      [
+       "[배열 1]",
+       251
+      ],
+      [
+       "[배열 2]",
+       229
+      ]
+     ]
+    },
+    "interest_free_info": {
+     "n": 1700,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       1581
+      ],
+      [
+       "{객체}",
+       119
+      ]
+     ]
+    },
+    "price_info": {
+     "n": 1700,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       1700
+      ]
+     ]
+    },
+    "is_seller_discount": {
+     "n": 1700,
+     "distinct": 2,
+     "top": [
+      [
+       "false",
+       1694
+      ],
+      [
+       "true",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  "NS 편성 칸": {
+   "where": "collect.mjs parseNsOfficial (totalOrgan[])",
+   "objects": 87,
+   "reads": {
+    "startDtm": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 85,
+     "top": [
+      [
+       "20261223020000",
+       2
+      ],
+      [
+       "20261224020000",
+       2
+      ],
+      [
+       "20261223033000",
+       1
+      ],
+      [
+       "20261223042000",
+       1
+      ],
+      [
+       "20261223052000",
+       1
+      ],
+      [
+       "20261223062000",
+       1
+      ]
+     ]
+    },
+    "endDtm": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 85,
+     "top": [
+      [
+       "20261224214000",
+       2
+      ],
+      [
+       "20261225020000",
+       2
+      ],
+      [
+       "20261223033000",
+       1
+      ],
+      [
+       "20261223042000",
+       1
+      ],
+      [
+       "20261223052000",
+       1
+      ],
+      [
+       "20261223062000",
+       1
+      ]
+     ]
+    },
+    "pgmNm": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "N_히트상품앵콜방송 2부",
+       2
+      ],
+      [
+       "N_히트상품앵콜방송 3부",
+       2
+      ],
+      [
+       "N_히트상품앵콜방송 4부",
+       2
+      ],
+      [
+       "골드파로효소",
+       2
+      ],
+      [
+       "N_히트상품앵콜방송 1부",
+       2
+      ],
+      [
+       "관절엔아나파랙틴",
+       1
+      ]
+     ]
+    },
+    "goods": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       87
+      ]
+     ]
+    },
+    "goodsCd": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "36328544",
+       3
+      ],
+      [
+       "36289514",
+       2
+      ],
+      [
+       "35965509",
+       2
+      ],
+      [
+       "35978698",
+       2
+      ],
+      [
+       "36254114",
+       1
+      ],
+      [
+       "36004856",
+       1
+      ]
+     ]
+    },
+    "brdctLimitYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "relTotalOrgan": {
+     "n": 87,
+     "present": 87,
+     "filled": 63,
+     "distinct": 13,
+     "top": [
+      [
+       "[배열 1]",
+       27
+      ],
+      [
+       "[배열 0]",
+       24
+      ],
+      [
+       "[배열 3]",
+       11
+      ],
+      [
+       "[배열 2]",
+       8
+      ],
+      [
+       "[배열 5]",
+       5
+      ],
+      [
+       "[배열 13]",
+       3
+      ]
+     ]
+    },
+    "liveCd": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 3,
+     "top": [
+      [
+       "B",
+       70
+      ],
+      [
+       "C",
+       15
+      ],
+      [
+       "A",
+       2
+      ]
+     ]
+    },
+    "brdctOrd": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 5,
+     "top": [
+      [
+       "1",
+       48
+      ],
+      [
+       "2",
+       23
+      ],
+      [
+       "3",
+       12
+      ],
+      [
+       "4",
+       3
+      ],
+      [
+       "6",
+       1
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "endDtm": {
+     "n": 87,
+     "distinct": 85,
+     "top": [
+      [
+       "20261224214000",
+       2
+      ],
+      [
+       "20261225020000",
+       2
+      ],
+      [
+       "20261223033000",
+       1
+      ],
+      [
+       "20261223042000",
+       1
+      ]
+     ]
+    },
+    "goodsCd": {
+     "n": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "36328544",
+       3
+      ],
+      [
+       "36289514",
+       2
+      ],
+      [
+       "35965509",
+       2
+      ],
+      [
+       "35978698",
+       2
+      ]
+     ]
+    },
+    "liveCd": {
+     "n": 87,
+     "distinct": 3,
+     "top": [
+      [
+       "B",
+       70
+      ],
+      [
+       "C",
+       15
+      ],
+      [
+       "A",
+       2
+      ]
+     ]
+    },
+    "pgmCd": {
+     "n": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "1139926",
+       2
+      ],
+      [
+       "1139927",
+       2
+      ],
+      [
+       "1139928",
+       2
+      ],
+      [
+       "1138359",
+       2
+      ]
+     ]
+    },
+    "startDtm": {
+     "n": 87,
+     "distinct": 85,
+     "top": [
+      [
+       "20261223020000",
+       2
+      ],
+      [
+       "20261224020000",
+       2
+      ],
+      [
+       "20261223033000",
+       1
+      ],
+      [
+       "20261223042000",
+       1
+      ]
+     ]
+    },
+    "pgmNm": {
+     "n": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "N_히트상품앵콜방송 2부",
+       2
+      ],
+      [
+       "N_히트상품앵콜방송 3부",
+       2
+      ],
+      [
+       "N_히트상품앵콜방송 4부",
+       2
+      ],
+      [
+       "골드파로효소",
+       2
+      ]
+     ]
+    },
+    "brdctOrd": {
+     "n": 87,
+     "distinct": 5,
+     "top": [
+      [
+       "1",
+       48
+      ],
+      [
+       "2",
+       23
+      ],
+      [
+       "3",
+       12
+      ],
+      [
+       "4",
+       3
+      ]
+     ]
+    },
+    "goods": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       87
+      ]
+     ]
+    },
+    "relTotalOrgan": {
+     "n": 87,
+     "distinct": 13,
+     "top": [
+      [
+       "[배열 1]",
+       27
+      ],
+      [
+       "[배열 0]",
+       24
+      ],
+      [
+       "[배열 3]",
+       11
+      ],
+      [
+       "[배열 2]",
+       8
+      ]
+     ]
+    },
+    "emrBrdctOrd": {
+     "n": 1,
+     "distinct": 1,
+     "top": [
+      [
+       "1",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "NS 편성 메인 goods": {
+   "where": "collect.mjs parseNsOfficial pushGoods(o.goods)",
+   "objects": 87,
+   "reads": {
+    "productNm": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "하나더퍼스트5N5건강보험 3종 암간병25플랜+(7분이상 상담시)보랄저압냄",
+       3
+      ],
+      [
+       "그레인온 파로 280gX1봉",
+       2
+      ],
+      [
+       "이시형 박사의 인생 마그네슘 영양제 1박스",
+       2
+      ],
+      [
+       "온작 이영자의 뼈없는 갈비탕 900gX8팩",
+       2
+      ],
+      [
+       "시즌8 이경제 더힘찬 통녹용 사슴진액 4박스/4개월분",
+       1
+      ],
+      [
+       "뉴밋 유기농 엑스트라버진 올리브오일 100% 12박스",
+       1
+      ]
+     ]
+    },
+    "itncatentrynm": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goodsNm": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "partNumber": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goodsCd": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "36328544",
+       3
+      ],
+      [
+       "36289514",
+       2
+      ],
+      [
+       "35965509",
+       2
+      ],
+      [
+       "35978698",
+       2
+      ],
+      [
+       "36254114",
+       1
+      ],
+      [
+       "36004856",
+       1
+      ]
+     ]
+    },
+    "catentryId": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brandNm": {
+     "n": 87,
+     "present": 87,
+     "filled": 16,
+     "distinct": 16,
+     "top": [
+      [
+       "",
+       71
+      ],
+      [
+       "쿠쿠",
+       2
+      ],
+      [
+       "이경제",
+       1
+      ],
+      [
+       "청호나이스",
+       1
+      ],
+      [
+       "테팔",
+       1
+      ],
+      [
+       "순창메주",
+       1
+      ]
+     ]
+    },
+    "mmftNm": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "reviewCnt": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goodsEvalCnt": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brdctLimitYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "liveLimitYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "liveBuyYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "onAirOnlyYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brcOnlyYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "liveOnlyYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "ordYn": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "headCopy": {
+     "n": 87,
+     "present": 87,
+     "filled": 74,
+     "distinct": 2,
+     "top": [
+      [
+       "구매 후 3천원 적립",
+       74
+      ],
+      [
+       "",
+       13
+      ]
+     ]
+    },
+    "promNm": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "salePrice": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 47,
+     "top": [
+      [
+       "39900",
+       15
+      ],
+      [
+       "0",
+       6
+      ],
+      [
+       "29900",
+       5
+      ],
+      [
+       "59900",
+       4
+      ],
+      [
+       "69900",
+       3
+      ],
+      [
+       "59000",
+       3
+      ]
+     ]
+    },
+    "price": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "dcPrice": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 50,
+     "top": [
+      [
+       "39900",
+       15
+      ],
+      [
+       "0",
+       6
+      ],
+      [
+       "59900",
+       4
+      ],
+      [
+       "29900",
+       4
+      ],
+      [
+       "99000",
+       3
+      ],
+      [
+       "69900",
+       3
+      ]
+     ]
+    },
+    "promPrice": {
+     "n": 87,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brdctLimitGoodsYn": {
+     "n": 87,
+     "present": 87,
+     "filled": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       66
+      ],
+      [
+       "Y",
+       21
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "sysDate": {
+     "n": 87,
+     "distinct": 3,
+     "top": [
+      [
+       "2026-12-23 10:09:56",
+       38
+      ],
+      [
+       "2026-12-23 10:09:00",
+       25
+      ],
+      [
+       "2026-12-23 10:08:16",
+       24
+      ]
+     ]
+    },
+    "accptPathCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "500",
+       87
+      ]
+     ]
+    },
+    "busChnId": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "TV",
+       47
+      ],
+      [
+       "CTCOM",
+       40
+      ]
+     ]
+    },
+    "deviceChnId": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "INT",
+       87
+      ]
+     ]
+    },
+    "ptnCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "multiCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "goodsCd": {
+     "n": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "36328544",
+       3
+      ],
+      [
+       "36289514",
+       2
+      ],
+      [
+       "35965509",
+       2
+      ],
+      [
+       "35978698",
+       2
+      ]
+     ]
+    },
+    "vndrCd": {
+     "n": 87,
+     "distinct": 69,
+     "top": [
+      [
+       "100000",
+       6
+      ],
+      [
+       "1005464",
+       3
+      ],
+      [
+       "1005438",
+       2
+      ],
+      [
+       "1006484",
+       2
+      ]
+     ]
+    },
+    "payTypeCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "saleYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       87
+      ]
+     ]
+    },
+    "goodsTypeCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "styleMngYn": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       71
+      ],
+      [
+       "Y",
+       16
+      ]
+     ]
+    },
+    "giftYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "makeNatnText": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "brandCd": {
+     "n": 87,
+     "distinct": 79,
+     "top": [
+      [
+       "852519",
+       3
+      ],
+      [
+       "874537",
+       2
+      ],
+      [
+       "889122",
+       2
+      ],
+      [
+       "782816",
+       2
+      ]
+     ]
+    },
+    "dlvrWayCd1": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "10",
+       81
+      ],
+      [
+       "20",
+       6
+      ]
+     ]
+    },
+    "dlvrWayCd2": {
+     "n": 87,
+     "distinct": 5,
+     "top": [
+      [
+       "10",
+       65
+      ],
+      [
+       "20",
+       9
+      ],
+      [
+       "70",
+       6
+      ],
+      [
+       "90",
+       6
+      ]
+     ]
+    },
+    "ctrPositCd": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "H01",
+       81
+      ],
+      [
+       "C02",
+       6
+      ]
+     ]
+    },
+    "outgoLocId": {
+     "n": 87,
+     "distinct": 37,
+     "top": [
+      [
+       "2",
+       13
+      ],
+      [
+       "1",
+       10
+      ],
+      [
+       "3",
+       9
+      ],
+      [
+       "44",
+       6
+      ]
+     ]
+    },
+    "saleWayCd": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "20",
+       81
+      ],
+      [
+       "10",
+       6
+      ]
+     ]
+    },
+    "orderPrgrsTypeCd": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "100",
+       81
+      ],
+      [
+       "800",
+       6
+      ]
+     ]
+    },
+    "rmaDlvrYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "rmaGnrlRegnDlvrExpns": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "rmaJejuRegnDlvrExpns": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "instGoodsYn": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       86
+      ],
+      [
+       "Y",
+       1
+      ]
+     ]
+    },
+    "orderPostPrdnYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "adltGoodsYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       87
+      ]
+     ]
+    },
+    "brdctLimitGoodsYn": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       66
+      ],
+      [
+       "Y",
+       21
+      ]
+     ]
+    },
+    "brdctStartPreOrderPossMi": {
+     "n": 87,
+     "distinct": 4,
+     "top": [
+      [
+       "0",
+       66
+      ],
+      [
+       "30",
+       19
+      ],
+      [
+       "60",
+       1
+      ],
+      [
+       "40",
+       1
+      ]
+     ]
+    },
+    "brdctEndPostOrderPossMi": {
+     "n": 87,
+     "distinct": 4,
+     "top": [
+      [
+       "0",
+       66
+      ],
+      [
+       "30",
+       19
+      ],
+      [
+       "60",
+       1
+      ],
+      [
+       "40",
+       1
+      ]
+     ]
+    },
+    "brdctDateLimitYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       87
+      ]
+     ]
+    },
+    "dispTypeCd": {
+     "n": 87,
+     "distinct": 4,
+     "top": [
+      [
+       "10",
+       65
+      ],
+      [
+       "15",
+       16
+      ],
+      [
+       "45",
+       3
+      ],
+      [
+       "40",
+       3
+      ]
+     ]
+    },
+    "dutyUseDur": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "mmRntalPrc": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "apprStatCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "20",
+       87
+      ]
+     ]
+    },
+    "unitRegiTypeCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "itnEpsuYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       87
+      ]
+     ]
+    },
+    "cnnlCd": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "TV",
+       47
+      ],
+      [
+       "CTCOM",
+       40
+      ]
+     ]
+    },
+    "saleStat": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "ON",
+       87
+      ]
+     ]
+    },
+    "modelNm": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "rmtrlPoo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "everyCpExcptYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "cardChrgDcExcptYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       87
+      ]
+     ]
+    },
+    "lumpSumDcExcptYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       87
+      ]
+     ]
+    },
+    "brandNm": {
+     "n": 87,
+     "distinct": 16,
+     "top": [
+      [
+       "",
+       71
+      ],
+      [
+       "쿠쿠",
+       2
+      ],
+      [
+       "이경제",
+       1
+      ],
+      [
+       "청호나이스",
+       1
+      ]
+     ]
+    },
+    "ptcptCnt": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "score": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "imgCnt": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "dlvrsprCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "stockQty": {
+     "n": 87,
+     "distinct": 68,
+     "top": [
+      [
+       "999999",
+       6
+      ],
+      [
+       "0",
+       6
+      ],
+      [
+       "100",
+       3
+      ],
+      [
+       "3000",
+       3
+      ]
+     ]
+    },
+    "cnnlNumCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "stockOutFlag": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "",
+       81
+      ],
+      [
+       "S",
+       6
+      ]
+     ]
+    },
+    "stockOutType": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "",
+       81
+      ],
+      [
+       "재고 품절",
+       6
+      ]
+     ]
+    },
+    "unitCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "productNm": {
+     "n": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "하나더퍼스트5N5건강보험 3종 암간병25플랜+(7분이상 상담시)보랄저압냄",
+       3
+      ],
+      [
+       "그레인온 파로 280gX1봉",
+       2
+      ],
+      [
+       "이시형 박사의 인생 마그네슘 영양제 1박스",
+       2
+      ],
+      [
+       "온작 이영자의 뼈없는 갈비탕 900gX8팩",
+       2
+      ]
+     ]
+    },
+    "otlocId": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "qstCnt": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "giftExistYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "ftcGoodsClssfCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "custPrchQtyLimitYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "maxOrderPossQty": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "catGb": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "goldCategoryYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "recomDealYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       87
+      ]
+     ]
+    },
+    "keepWayCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "freeDlvrPossAmt": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "qcDlvrYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "ermrnDlvrYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "headCopy": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "구매 후 3천원 적립",
+       74
+      ],
+      [
+       "",
+       13
+      ]
+     ]
+    },
+    "ordQty": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "unitCnt": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "brdctContractYn": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "Y",
+       70
+      ],
+      [
+       "N",
+       17
+      ]
+     ]
+    },
+    "displayYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "salePrice": {
+     "n": 87,
+     "distinct": 47,
+     "top": [
+      [
+       "39900",
+       15
+      ],
+      [
+       "0",
+       6
+      ],
+      [
+       "29900",
+       5
+      ],
+      [
+       "59900",
+       4
+      ]
+     ]
+    },
+    "dcPrice": {
+     "n": 87,
+     "distinct": 50,
+     "top": [
+      [
+       "39900",
+       15
+      ],
+      [
+       "0",
+       6
+      ],
+      [
+       "59900",
+       4
+      ],
+      [
+       "29900",
+       4
+      ]
+     ]
+    },
+    "dcRate": {
+     "n": 87,
+     "distinct": 7,
+     "top": [
+      [
+       "0",
+       78
+      ],
+      [
+       "10",
+       3
+      ],
+      [
+       "6",
+       2
+      ],
+      [
+       "3",
+       1
+      ]
+     ]
+    },
+    "applyPrice": {
+     "n": 87,
+     "distinct": 47,
+     "top": [
+      [
+       "39900",
+       15
+      ],
+      [
+       "0",
+       6
+      ],
+      [
+       "29900",
+       5
+      ],
+      [
+       "59900",
+       4
+      ]
+     ]
+    },
+    "cstTypeCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "10",
+       87
+      ]
+     ]
+    },
+    "costBase": {
+     "n": 87,
+     "distinct": 74,
+     "top": [
+      [
+       "0",
+       6
+      ],
+      [
+       "27132",
+       3
+      ],
+      [
+       "9150",
+       2
+      ],
+      [
+       "32239",
+       2
+      ]
+     ]
+    },
+    "minSalePrice": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "-1",
+       87
+      ]
+     ]
+    },
+    "optionMinPrice": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       87
+      ]
+     ]
+    },
+    "prcWaveDisp": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "acamtDcWay": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "acamtVal": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       87
+      ]
+     ]
+    },
+    "acamtApplyEndDttm": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "iefrInstmMnmnt": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       87
+      ]
+     ]
+    },
+    "lspDcApplyYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       87
+      ]
+     ]
+    },
+    "lspDcWay": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "lspVal": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       87
+      ]
+     ]
+    },
+    "easmGoodsYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "goodsType": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "product",
+       87
+      ]
+     ]
+    },
+    "wishYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "wishInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "headCopyInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       87
+      ]
+     ]
+    },
+    "dlvrInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "staffBnftInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       87
+      ]
+     ]
+    },
+    "giftInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "brdctInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       87
+      ]
+     ]
+    },
+    "promotionInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "labelInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       87
+      ]
+     ]
+    },
+    "emblmInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "brdctAlarmInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "anchorInfo": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "vodThumbYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "alcoholGoodsYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "chkSaleYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       87
+      ]
+     ]
+    },
+    "brdctType": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "pgmCd": {
+     "n": 87,
+     "distinct": 82,
+     "top": [
+      [
+       "1139926",
+       2
+      ],
+      [
+       "1139927",
+       2
+      ],
+      [
+       "1139928",
+       2
+      ],
+      [
+       "1138359",
+       2
+      ]
+     ]
+    },
+    "brdctDate": {
+     "n": 87,
+     "distinct": 2,
+     "top": [
+      [
+       "20261223",
+       49
+      ],
+      [
+       "20261224",
+       38
+      ]
+     ]
+    },
+    "isRel": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       87
+      ]
+     ]
+    },
+    "flag": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "formStartDttm": {
+     "n": 87,
+     "distinct": 85,
+     "top": [
+      [
+       "2026-12-23 02:00:00",
+       2
+      ],
+      [
+       "2026-12-24 02:00:00",
+       2
+      ],
+      [
+       "2026-12-23 03:30:00",
+       1
+      ],
+      [
+       "2026-12-23 04:20:00",
+       1
+      ]
+     ]
+    },
+    "formEndDttm": {
+     "n": 87,
+     "distinct": 85,
+     "top": [
+      [
+       "2026-12-24 21:40:00",
+       2
+      ],
+      [
+       "2026-12-25 02:00:00",
+       2
+      ],
+      [
+       "2026-12-23 03:30:00",
+       1
+      ],
+      [
+       "2026-12-23 04:20:00",
+       1
+      ]
+     ]
+    },
+    "liveCd": {
+     "n": 87,
+     "distinct": 3,
+     "top": [
+      [
+       "B",
+       70
+      ],
+      [
+       "C",
+       15
+      ],
+      [
+       "A",
+       2
+      ]
+     ]
+    },
+    "brdctPrgrsYn": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    },
+    "rfndShapeCd": {
+     "n": 87,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       87
+      ]
+     ]
+    }
+   }
+  },
+  "NS 편성 서브 (relTotalOrgan[])": {
+   "where": "collect.mjs parseNsOfficial (서브 바깥 칸)",
+   "objects": 248,
+   "reads": {
+    "goods": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       248
+      ]
+     ]
+    },
+    "goodsCd": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 234,
+     "top": [
+      [
+       "36289443",
+       2
+      ],
+      [
+       "36289445",
+       2
+      ],
+      [
+       "36194772",
+       2
+      ],
+      [
+       "36194777",
+       2
+      ],
+      [
+       "36289368",
+       2
+      ],
+      [
+       "36247275",
+       2
+      ]
+     ]
+    },
+    "relGbn": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "subProd",
+       248
+      ]
+     ]
+    },
+    "broadProdYn": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       248
+      ]
+     ]
+    },
+    "brdctPrgrsYn": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       150
+      ],
+      [
+       "Y",
+       98
+      ]
+     ]
+    },
+    "orderYn": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 5,
+     "top": [
+      [
+       "Y",
+       161
+      ],
+      [
+       "T_UN",
+       65
+      ],
+      [
+       "N",
+       12
+      ],
+      [
+       "T_EN",
+       9
+      ],
+      [
+       "D_UN",
+       1
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "goodsCd": {
+     "n": 248,
+     "distinct": 234,
+     "top": [
+      [
+       "36289443",
+       2
+      ],
+      [
+       "36289445",
+       2
+      ],
+      [
+       "36194772",
+       2
+      ],
+      [
+       "36194777",
+       2
+      ]
+     ]
+    },
+    "imageUrl": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "http://product-image.prod-nsmall.com/new",
+       248
+      ]
+     ]
+    },
+    "orderYn": {
+     "n": 248,
+     "distinct": 5,
+     "top": [
+      [
+       "Y",
+       161
+      ],
+      [
+       "T_UN",
+       65
+      ],
+      [
+       "N",
+       12
+      ],
+      [
+       "T_EN",
+       9
+      ]
+     ]
+    },
+    "pgmCd": {
+     "n": 248,
+     "distinct": 58,
+     "top": [
+      [
+       "1138359",
+       24
+      ],
+      [
+       "1140029",
+       21
+      ],
+      [
+       "1122040",
+       19
+      ],
+      [
+       "1137526",
+       13
+      ]
+     ]
+    },
+    "relGbn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "subProd",
+       248
+      ]
+     ]
+    },
+    "broadProdYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       248
+      ]
+     ]
+    },
+    "brdctPrgrsYn": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       150
+      ],
+      [
+       "Y",
+       98
+      ]
+     ]
+    },
+    "goods": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       248
+      ]
+     ]
+    }
+   }
+  },
+  "NS 편성 서브 goods": {
+   "where": "collect.mjs parseNsOfficial pushGoods(sub.goods)",
+   "objects": 248,
+   "reads": {
+    "productNm": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 222,
+     "top": [
+      [
+       "제주 한림 특등급 찰기장 400gX4팩",
+       2
+      ],
+      [
+       "골드 카무트®브랜드밀효소G 3박스",
+       2
+      ],
+      [
+       "골드 카무트®브랜드밀효소G 5박스",
+       2
+      ],
+      [
+       "파로 저당 견과류바 4박스/총 40개",
+       2
+      ],
+      [
+       "파로 저당 견과류바 1박스/총 10개",
+       2
+      ],
+      [
+       "파로 고단백질바 216gX3봉",
+       2
+      ]
+     ]
+    },
+    "goodsCd": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 234,
+     "top": [
+      [
+       "36289443",
+       2
+      ],
+      [
+       "36289445",
+       2
+      ],
+      [
+       "36194772",
+       2
+      ],
+      [
+       "36194777",
+       2
+      ],
+      [
+       "36289368",
+       2
+      ],
+      [
+       "36247275",
+       2
+      ]
+     ]
+    },
+    "brandNm": {
+     "n": 248,
+     "present": 248,
+     "filled": 47,
+     "distinct": 10,
+     "top": [
+      [
+       "",
+       201
+      ],
+      [
+       "한삼인",
+       21
+      ],
+      [
+       "동국제약",
+       11
+      ],
+      [
+       "리더스",
+       5
+      ],
+      [
+       "로지나",
+       3
+      ],
+      [
+       "쿠쿠",
+       2
+      ]
+     ]
+    },
+    "reviewCnt": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brdctLimitYn": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "liveLimitYn": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "liveBuyYn": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "onAirOnlyYn": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brcOnlyYn": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "liveOnlyYn": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "ordYn": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "headCopy": {
+     "n": 248,
+     "present": 248,
+     "filled": 241,
+     "distinct": 2,
+     "top": [
+      [
+       "구매 후 3천원 적립",
+       241
+      ],
+      [
+       "",
+       7
+      ]
+     ]
+    },
+    "promNm": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "salePrice": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 119,
+     "top": [
+      [
+       "39900",
+       14
+      ],
+      [
+       "69900",
+       10
+      ],
+      [
+       "29900",
+       9
+      ],
+      [
+       "59900",
+       9
+      ],
+      [
+       "49900",
+       7
+      ],
+      [
+       "99000",
+       7
+      ]
+     ]
+    },
+    "price": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "dcPrice": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 137,
+     "top": [
+      [
+       "39900",
+       14
+      ],
+      [
+       "59900",
+       8
+      ],
+      [
+       "29900",
+       7
+      ],
+      [
+       "99000",
+       7
+      ],
+      [
+       "69900",
+       7
+      ],
+      [
+       "39800",
+       7
+      ]
+     ]
+    },
+    "promPrice": {
+     "n": 248,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brdctLimitGoodsYn": {
+     "n": 248,
+     "present": 248,
+     "filled": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       174
+      ],
+      [
+       "Y",
+       74
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "sysDate": {
+     "n": 248,
+     "distinct": 3,
+     "top": [
+      [
+       "2026-12-23 10:08:16",
+       98
+      ],
+      [
+       "2026-12-23 10:09:56",
+       97
+      ],
+      [
+       "2026-12-23 10:09:00",
+       53
+      ]
+     ]
+    },
+    "accptPathCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "500",
+       248
+      ]
+     ]
+    },
+    "busChnId": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "TV",
+       178
+      ],
+      [
+       "CTCOM",
+       70
+      ]
+     ]
+    },
+    "deviceChnId": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "INT",
+       248
+      ]
+     ]
+    },
+    "ptnCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "multiCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "goodsCd": {
+     "n": 248,
+     "distinct": 234,
+     "top": [
+      [
+       "36289443",
+       2
+      ],
+      [
+       "36289445",
+       2
+      ],
+      [
+       "36194772",
+       2
+      ],
+      [
+       "36194777",
+       2
+      ]
+     ]
+    },
+    "vndrCd": {
+     "n": 248,
+     "distinct": 59,
+     "top": [
+      [
+       "1005438",
+       24
+      ],
+      [
+       "105017",
+       21
+      ],
+      [
+       "1003714",
+       20
+      ],
+      [
+       "100679",
+       16
+      ]
+     ]
+    },
+    "payTypeCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "saleYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       248
+      ]
+     ]
+    },
+    "goodsTypeCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "styleMngYn": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       190
+      ],
+      [
+       "Y",
+       58
+      ]
+     ]
+    },
+    "giftYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "makeNatnText": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "brandCd": {
+     "n": 248,
+     "distinct": 70,
+     "top": [
+      [
+       "751155",
+       21
+      ],
+      [
+       "874537",
+       20
+      ],
+      [
+       "782816",
+       17
+      ],
+      [
+       "884081",
+       13
+      ]
+     ]
+    },
+    "dlvrWayCd1": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "10",
+       240
+      ],
+      [
+       "20",
+       8
+      ]
+     ]
+    },
+    "dlvrWayCd2": {
+     "n": 248,
+     "distinct": 4,
+     "top": [
+      [
+       "10",
+       196
+      ],
+      [
+       "20",
+       43
+      ],
+      [
+       "70",
+       8
+      ],
+      [
+       "90",
+       1
+      ]
+     ]
+    },
+    "ctrPositCd": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "H01",
+       240
+      ],
+      [
+       "C02",
+       8
+      ]
+     ]
+    },
+    "outgoLocId": {
+     "n": 248,
+     "distinct": 33,
+     "top": [
+      [
+       "2",
+       56
+      ],
+      [
+       "1",
+       38
+      ],
+      [
+       "23",
+       26
+      ],
+      [
+       "3",
+       24
+      ]
+     ]
+    },
+    "saleWayCd": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "20",
+       247
+      ],
+      [
+       "10",
+       1
+      ]
+     ]
+    },
+    "orderPrgrsTypeCd": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "100",
+       247
+      ],
+      [
+       "800",
+       1
+      ]
+     ]
+    },
+    "rmaDlvrYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "rmaGnrlRegnDlvrExpns": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "rmaJejuRegnDlvrExpns": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "instGoodsYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       248
+      ]
+     ]
+    },
+    "orderPostPrdnYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "adltGoodsYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       248
+      ]
+     ]
+    },
+    "brdctLimitGoodsYn": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       174
+      ],
+      [
+       "Y",
+       74
+      ]
+     ]
+    },
+    "brdctStartPreOrderPossMi": {
+     "n": 248,
+     "distinct": 4,
+     "top": [
+      [
+       "0",
+       174
+      ],
+      [
+       "30",
+       72
+      ],
+      [
+       "40",
+       1
+      ],
+      [
+       "50",
+       1
+      ]
+     ]
+    },
+    "brdctEndPostOrderPossMi": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "0",
+       174
+      ],
+      [
+       "30",
+       74
+      ]
+     ]
+    },
+    "brdctDateLimitYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       248
+      ]
+     ]
+    },
+    "dispTypeCd": {
+     "n": 248,
+     "distinct": 3,
+     "top": [
+      [
+       "10",
+       189
+      ],
+      [
+       "15",
+       58
+      ],
+      [
+       "45",
+       1
+      ]
+     ]
+    },
+    "dutyUseDur": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "mmRntalPrc": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "apprStatCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "20",
+       248
+      ]
+     ]
+    },
+    "unitRegiTypeCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "itnEpsuYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       248
+      ]
+     ]
+    },
+    "cnnlCd": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "TV",
+       178
+      ],
+      [
+       "CTCOM",
+       70
+      ]
+     ]
+    },
+    "saleStat": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "ON",
+       240
+      ],
+      [
+       "OFF",
+       8
+      ]
+     ]
+    },
+    "modelNm": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "rmtrlPoo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "everyCpExcptYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "cardChrgDcExcptYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       248
+      ]
+     ]
+    },
+    "lumpSumDcExcptYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       248
+      ]
+     ]
+    },
+    "brandNm": {
+     "n": 248,
+     "distinct": 10,
+     "top": [
+      [
+       "",
+       201
+      ],
+      [
+       "한삼인",
+       21
+      ],
+      [
+       "동국제약",
+       11
+      ],
+      [
+       "리더스",
+       5
+      ]
+     ]
+    },
+    "ptcptCnt": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "score": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "imgCnt": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "dlvrsprCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "stockQty": {
+     "n": 248,
+     "distinct": 170,
+     "top": [
+      [
+       "100",
+       15
+      ],
+      [
+       "9999",
+       6
+      ],
+      [
+       "997",
+       6
+      ],
+      [
+       "0",
+       6
+      ]
+     ]
+    },
+    "cnnlNumCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "stockOutFlag": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "",
+       235
+      ],
+      [
+       "S",
+       13
+      ]
+     ]
+    },
+    "stockOutType": {
+     "n": 248,
+     "distinct": 3,
+     "top": [
+      [
+       "",
+       235
+      ],
+      [
+       "S1-판매중 상품 아님",
+       8
+      ],
+      [
+       "재고 품절",
+       5
+      ]
+     ]
+    },
+    "unitCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "productNm": {
+     "n": 248,
+     "distinct": 222,
+     "top": [
+      [
+       "제주 한림 특등급 찰기장 400gX4팩",
+       2
+      ],
+      [
+       "골드 카무트®브랜드밀효소G 3박스",
+       2
+      ],
+      [
+       "골드 카무트®브랜드밀효소G 5박스",
+       2
+      ],
+      [
+       "파로 저당 견과류바 4박스/총 40개",
+       2
+      ]
+     ]
+    },
+    "otlocId": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "qstCnt": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "giftExistYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "ftcGoodsClssfCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "custPrchQtyLimitYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "maxOrderPossQty": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "catGb": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "goldCategoryYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "recomDealYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       248
+      ]
+     ]
+    },
+    "keepWayCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "freeDlvrPossAmt": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "qcDlvrYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "ermrnDlvrYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "headCopy": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "구매 후 3천원 적립",
+       241
+      ],
+      [
+       "",
+       7
+      ]
+     ]
+    },
+    "ordQty": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "unitCnt": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "brdctContractYn": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "Y",
+       184
+      ],
+      [
+       "N",
+       64
+      ]
+     ]
+    },
+    "displayYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "salePrice": {
+     "n": 248,
+     "distinct": 119,
+     "top": [
+      [
+       "39900",
+       14
+      ],
+      [
+       "69900",
+       10
+      ],
+      [
+       "29900",
+       9
+      ],
+      [
+       "59900",
+       9
+      ]
+     ]
+    },
+    "dcPrice": {
+     "n": 248,
+     "distinct": 137,
+     "top": [
+      [
+       "39900",
+       14
+      ],
+      [
+       "59900",
+       8
+      ],
+      [
+       "29900",
+       7
+      ],
+      [
+       "99000",
+       7
+      ]
+     ]
+    },
+    "dcRate": {
+     "n": 248,
+     "distinct": 18,
+     "top": [
+      [
+       "0",
+       196
+      ],
+      [
+       "10",
+       15
+      ],
+      [
+       "9",
+       5
+      ],
+      [
+       "7",
+       4
+      ]
+     ]
+    },
+    "applyPrice": {
+     "n": 248,
+     "distinct": 119,
+     "top": [
+      [
+       "39900",
+       14
+      ],
+      [
+       "69900",
+       10
+      ],
+      [
+       "29900",
+       9
+      ],
+      [
+       "59900",
+       9
+      ]
+     ]
+    },
+    "cstTypeCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "10",
+       248
+      ]
+     ]
+    },
+    "costBase": {
+     "n": 248,
+     "distinct": 197,
+     "top": [
+      [
+       "41930",
+       4
+      ],
+      [
+       "20332",
+       3
+      ],
+      [
+       "38934",
+       3
+      ],
+      [
+       "83399",
+       3
+      ]
+     ]
+    },
+    "minSalePrice": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "-1",
+       248
+      ]
+     ]
+    },
+    "optionMinPrice": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       248
+      ]
+     ]
+    },
+    "prcWaveDisp": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "acamtDcWay": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "acamtVal": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       248
+      ]
+     ]
+    },
+    "acamtApplyEndDttm": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "iefrInstmMnmnt": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       248
+      ]
+     ]
+    },
+    "lspDcApplyYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       248
+      ]
+     ]
+    },
+    "lspDcWay": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "lspVal": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       248
+      ]
+     ]
+    },
+    "easmGoodsYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "goodsType": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "product",
+       248
+      ]
+     ]
+    },
+    "wishYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "wishInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "headCopyInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       248
+      ]
+     ]
+    },
+    "dlvrInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "staffBnftInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       248
+      ]
+     ]
+    },
+    "giftInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "brdctInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       248
+      ]
+     ]
+    },
+    "promotionInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "labelInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       248
+      ]
+     ]
+    },
+    "emblmInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "brdctAlarmInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "anchorInfo": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "vodThumbYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "alcoholGoodsYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "chkSaleYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       248
+      ]
+     ]
+    },
+    "brdctType": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "pgmCd": {
+     "n": 248,
+     "distinct": 58,
+     "top": [
+      [
+       "1138359",
+       24
+      ],
+      [
+       "1140029",
+       21
+      ],
+      [
+       "1122040",
+       19
+      ],
+      [
+       "1137526",
+       13
+      ]
+     ]
+    },
+    "brdctDate": {
+     "n": 248,
+     "distinct": 2,
+     "top": [
+      [
+       "20261223",
+       151
+      ],
+      [
+       "20261224",
+       97
+      ]
+     ]
+    },
+    "isRel": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       248
+      ]
+     ]
+    },
+    "flag": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "formStartDttm": {
+     "n": 248,
+     "distinct": 61,
+     "top": [
+      [
+       "2026-12-24 14:30:00",
+       21
+      ],
+      [
+       "2026-12-23 16:30:00",
+       19
+      ],
+      [
+       "2026-12-23 14:35:00",
+       13
+      ],
+      [
+       "2026-12-23 09:41:30",
+       13
+      ]
+     ]
+    },
+    "formEndDttm": {
+     "n": 248,
+     "distinct": 62,
+     "top": [
+      [
+       "2026-12-24 15:30:00",
+       21
+      ],
+      [
+       "2026-12-23 17:30:00",
+       19
+      ],
+      [
+       "2026-12-24 21:40:00",
+       15
+      ],
+      [
+       "2026-12-23 15:30:00",
+       13
+      ]
+     ]
+    },
+    "liveCd": {
+     "n": 248,
+     "distinct": 3,
+     "top": [
+      [
+       "B",
+       172
+      ],
+      [
+       "C",
+       58
+      ],
+      [
+       "A",
+       18
+      ]
+     ]
+    },
+    "brdctPrgrsYn": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    },
+    "rfndShapeCd": {
+     "n": 248,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       248
+      ]
+     ]
+    }
+   }
+  },
+  "NS 상품정보 /product/info": {
+   "where": "ns-goods.mjs (+ 시트 Rows.gs 비교용)",
+   "objects": 60,
+   "reads": {
+    "giftInfo.giftBnftList[].giftTitle": {
+     "n": 60,
+     "present": 1,
+     "filled": 1,
+     "distinct": 1,
+     "top": [
+      [
+       "(.별도배송) B박스 이경제 더힘찬 통녹용 사슴진액 4박스",
+       1
+      ]
+     ]
+    },
+    "giftInfo.giftBnftList[].giftNm": {
+     "n": 60,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "detailInfo.brandNm": {
+     "n": 60,
+     "present": 60,
+     "filled": 60,
+     "distinct": 17,
+     "top": [
+      [
+       "주영엔에스",
+       12
+      ],
+      [
+       "그레인온",
+       11
+      ],
+      [
+       "에이스바이옴",
+       9
+      ],
+      [
+       "칼만",
+       6
+      ],
+      [
+       "닥터파이토",
+       5
+      ],
+      [
+       "이경제",
+       2
+      ]
+     ]
+    },
+    "detailInfo.salePrice": {
+     "n": 60,
+     "present": 60,
+     "filled": 60,
+     "distinct": 48,
+     "top": [
+      [
+       "189000",
+       3
+      ],
+      [
+       "209000",
+       2
+      ],
+      [
+       "29900",
+       2
+      ],
+      [
+       "39900",
+       2
+      ],
+      [
+       "359000",
+       2
+      ],
+      [
+       "159000",
+       2
+      ]
+     ]
+    },
+    "detailInfo.dcPrice": {
+     "n": 60,
+     "present": 60,
+     "filled": 60,
+     "distinct": 50,
+     "top": [
+      [
+       "209000",
+       2
+      ],
+      [
+       "29900",
+       2
+      ],
+      [
+       "39900",
+       2
+      ],
+      [
+       "129000",
+       2
+      ],
+      [
+       "69000",
+       2
+      ],
+      [
+       "179000",
+       2
+      ]
+     ]
+    },
+    "brdctInfo.brdctLimitYn": {
+     "n": 60,
+     "present": 60,
+     "filled": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       44
+      ],
+      [
+       "Y",
+       16
+      ]
+     ]
+    },
+    "promotionInfo.iefrInstmMnmnt": {
+     "n": 60,
+     "present": 60,
+     "filled": 60,
+     "distinct": 8,
+     "top": [
+      [
+       "0",
+       25
+      ],
+      [
+       "3",
+       12
+      ],
+      [
+       "6",
+       10
+      ],
+      [
+       "10",
+       6
+      ],
+      [
+       "12",
+       4
+      ],
+      [
+       "18",
+       1
+      ]
+     ]
+    },
+    "promotionInfo.cpBnftList[].bnftVal": {
+     "n": 60,
+     "present": 9,
+     "filled": 9,
+     "distinct": 7,
+     "top": [
+      [
+       "5",
+       2
+      ],
+      [
+       "10000",
+       2
+      ],
+      [
+       "30000",
+       1
+      ],
+      [
+       "47",
+       1
+      ],
+      [
+       "52",
+       1
+      ],
+      [
+       "44",
+       1
+      ]
+     ]
+    },
+    "promotionInfo.cardBnftList[].cardBnftVal": {
+     "n": 60,
+     "present": 6,
+     "filled": 11,
+     "distinct": 1,
+     "top": [
+      [
+       "5",
+       11
+      ]
+     ]
+    },
+    "promotionInfo.lspAmt": {
+     "n": 60,
+     "present": 60,
+     "filled": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "0",
+       56
+      ],
+      [
+       "10000",
+       3
+      ],
+      [
+       "5000",
+       1
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "detailInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "dlvrInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "giftInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "headCopyInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "brdctInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "promotionInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "labelInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    },
+    "marketingScriptInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       60
+      ]
+     ]
+    }
+   },
+   "actualKeys.brdctInfo": {
+    "goodsCd": {
+     "n": 60,
+     "distinct": 60,
+     "top": [
+      [
+       "36254114",
+       1
+      ],
+      [
+       "36336791",
+       1
+      ],
+      [
+       "36336792",
+       1
+      ],
+      [
+       "36254128",
+       1
+      ]
+     ]
+    },
+    "brdctLimitYn": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       44
+      ],
+      [
+       "Y",
+       16
+      ]
+     ]
+    },
+    "brdctType": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "TV",
+       60
+      ]
+     ]
+    },
+    "pgmCd": {
+     "n": 60,
+     "distinct": 11,
+     "top": [
+      [
+       "1138359",
+       13
+      ],
+      [
+       "1130037",
+       12
+      ],
+      [
+       "1130508",
+       6
+      ],
+      [
+       "1139309",
+       6
+      ]
+     ]
+    },
+    "brdctDate": {
+     "n": 60,
+     "distinct": 5,
+     "top": [
+      [
+       "20261223",
+       32
+      ],
+      [
+       "20261224",
+       12
+      ],
+      [
+       "20261225",
+       11
+      ],
+      [
+       "20261230",
+       3
+      ]
+     ]
+    },
+    "cnnlNumCd": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "01",
+       60
+      ]
+     ]
+    },
+    "formStartDttm": {
+     "n": 60,
+     "distinct": 14,
+     "top": [
+      [
+       "2026-12-23 06:20:00",
+       12
+      ],
+      [
+       "2026-12-24 20:35:00",
+       12
+      ],
+      [
+       "2026-12-25 09:30:00",
+       6
+      ],
+      [
+       "2026-12-23 09:30:00",
+       6
+      ]
+     ]
+    },
+    "formEndDttm": {
+     "n": 60,
+     "distinct": 14,
+     "top": [
+      [
+       "2026-12-23 07:20:00",
+       12
+      ],
+      [
+       "2026-12-24 21:40:00",
+       12
+      ],
+      [
+       "2026-12-25 10:30:00",
+       6
+      ],
+      [
+       "2026-12-23 10:35:00",
+       6
+      ]
+     ]
+    },
+    "pastVod": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    },
+    "liveCd": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "B",
+       30
+      ],
+      [
+       "C",
+       24
+      ],
+      [
+       "A",
+       6
+      ]
+     ]
+    },
+    "redisSaveDttm": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "null",
+       54
+      ],
+      [
+       "2026-12-23 10:10:21",
+       6
+      ]
+     ]
+    },
+    "brdctPrgrsYn": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "null",
+       54
+      ],
+      [
+       "Y",
+       3
+      ],
+      [
+       "N",
+       3
+      ]
+     ]
+    }
+   },
+   "actualKeys.detailInfo": {
+    "goodsCd": {
+     "n": 60,
+     "distinct": 60,
+     "top": [
+      [
+       "36254114",
+       1
+      ],
+      [
+       "36336791",
+       1
+      ],
+      [
+       "36336792",
+       1
+      ],
+      [
+       "36254128",
+       1
+      ]
+     ]
+    },
+    "unitCd": {
+     "n": 60,
+     "distinct": 60,
+     "top": [
+      [
+       "10295358573",
+       1
+      ],
+      [
+       "10296090396",
+       1
+      ],
+      [
+       "10296090405",
+       1
+      ],
+      [
+       "10295359505",
+       1
+      ]
+     ]
+    },
+    "vndrCd": {
+     "n": 60,
+     "distinct": 15,
+     "top": [
+      [
+       "1005438",
+       13
+      ],
+      [
+       "102795",
+       12
+      ],
+      [
+       "1003079",
+       9
+      ],
+      [
+       "108827",
+       6
+      ]
+     ]
+    },
+    "styleMngYn": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       58
+      ],
+      [
+       "Y",
+       2
+      ]
+     ]
+    },
+    "makeNatnText": {
+     "n": 60,
+     "distinct": 4,
+     "top": [
+      [
+       "한국",
+       46
+      ],
+      [
+       "이탈리아",
+       6
+      ],
+      [
+       "중국",
+       6
+      ],
+      [
+       "베트남",
+       2
+      ]
+     ]
+    },
+    "brandCd": {
+     "n": 60,
+     "distinct": 17,
+     "top": [
+      [
+       "834356",
+       12
+      ],
+      [
+       "874537",
+       11
+      ],
+      [
+       "880997",
+       9
+      ],
+      [
+       "829668",
+       6
+      ]
+     ]
+    },
+    "orderPrgrsTypeCd": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "100",
+       60
+      ]
+     ]
+    },
+    "instGoodsYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       60
+      ]
+     ]
+    },
+    "orderPostPrdnYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       60
+      ]
+     ]
+    },
+    "adltGoodsYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       60
+      ]
+     ]
+    },
+    "dispTypeCd": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "10",
+       58
+      ],
+      [
+       "15",
+       2
+      ]
+     ]
+    },
+    "dutyUseDur": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       60
+      ]
+     ]
+    },
+    "mmRntalPrc": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       60
+      ]
+     ]
+    },
+    "busChnId": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "TV",
+       60
+      ]
+     ]
+    },
+    "modelNm": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    },
+    "rmtrlPoo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    },
+    "productNm": {
+     "n": 60,
+     "distinct": 56,
+     "top": [
+      [
+       "닥터파이토 파이토블락 코엔삼백초(LHF618) 3박스/3개월분",
+       2
+      ],
+      [
+       "칼만 통5중 저압냄비 블랙 6L",
+       2
+      ],
+      [
+       "칼만 통5중 저압냄비 블랙 10L",
+       2
+      ],
+      [
+       "칼만 통5중 저압냄비 블랙 4.6L",
+       2
+      ]
+     ]
+    },
+    "ptcptCnt": {
+     "n": 60,
+     "distinct": 20,
+     "top": [
+      [
+       "0",
+       24
+      ],
+      [
+       "1",
+       7
+      ],
+      [
+       "326",
+       6
+      ],
+      [
+       "2177",
+       3
+      ]
+     ]
+    },
+    "score": {
+     "n": 60,
+     "distinct": 13,
+     "top": [
+      [
+       "0",
+       24
+      ],
+      [
+       "5",
+       7
+      ],
+      [
+       "4.4",
+       6
+      ],
+      [
+       "4.6",
+       5
+      ]
+     ]
+    },
+    "qstCnt": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "0",
+       58
+      ],
+      [
+       "4",
+       1
+      ],
+      [
+       "15",
+       1
+      ]
+     ]
+    },
+    "presentYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       60
+      ]
+     ]
+    },
+    "custPrchQtyLimitYn": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       46
+      ],
+      [
+       "Y",
+       14
+      ]
+     ]
+    },
+    "onSiteSaleGoodsYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       60
+      ]
+     ]
+    },
+    "custDurSpr": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "",
+       46
+      ],
+      [
+       "1",
+       14
+      ]
+     ]
+    },
+    "maxOrderPossQty": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "0",
+       46
+      ],
+      [
+       "5",
+       13
+      ],
+      [
+       "10",
+       1
+      ]
+     ]
+    },
+    "endYmd": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       60
+      ]
+     ]
+    },
+    "potalSearchBlockYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       60
+      ]
+     ]
+    },
+    "addAddrYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       60
+      ]
+     ]
+    },
+    "addBirthYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       60
+      ]
+     ]
+    },
+    "brandNm": {
+     "n": 60,
+     "distinct": 17,
+     "top": [
+      [
+       "주영엔에스",
+       12
+      ],
+      [
+       "그레인온",
+       11
+      ],
+      [
+       "에이스바이옴",
+       9
+      ],
+      [
+       "칼만",
+       6
+      ]
+     ]
+    },
+    "mnfNm": {
+     "n": 60,
+     "distinct": 23,
+     "top": [
+      [
+       "광동헬스바이오㈜ 2공장",
+       9
+      ],
+      [
+       "옳음애 농업회사법인 주식회사",
+       6
+      ],
+      [
+       "Guangdong Shunfa Hardware Products Co., ",
+       6
+      ],
+      [
+       "(주)서흥헬스케어 2공장",
+       5
+      ]
+     ]
+    },
+    "ftcGoodsClssfCd": {
+     "n": 60,
+     "distinct": 6,
+     "top": [
+      [
+       "21",
+       23
+      ],
+      [
+       "22",
+       23
+      ],
+      [
+       "17",
+       6
+      ],
+      [
+       "20",
+       4
+      ]
+     ]
+    },
+    "okcashEpsExcptYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       60
+      ]
+     ]
+    },
+    "salePrice": {
+     "n": 60,
+     "distinct": 48,
+     "top": [
+      [
+       "189000",
+       3
+      ],
+      [
+       "209000",
+       2
+      ],
+      [
+       "29900",
+       2
+      ],
+      [
+       "39900",
+       2
+      ]
+     ]
+    },
+    "dcPrice": {
+     "n": 60,
+     "distinct": 50,
+     "top": [
+      [
+       "209000",
+       2
+      ],
+      [
+       "29900",
+       2
+      ],
+      [
+       "39900",
+       2
+      ],
+      [
+       "129000",
+       2
+      ]
+     ]
+    },
+    "dcRate": {
+     "n": 60,
+     "distinct": 11,
+     "top": [
+      [
+       "0",
+       48
+      ],
+      [
+       "7",
+       2
+      ],
+      [
+       "5",
+       2
+      ],
+      [
+       "11",
+       1
+      ]
+     ]
+    },
+    "staffDcPrice": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       60
+      ]
+     ]
+    },
+    "staffLspAppliedYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       60
+      ]
+     ]
+    },
+    "cstTypeCd": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "10",
+       60
+      ]
+     ]
+    },
+    "prcWaveDisp": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    },
+    "catGb": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "20",
+       40
+      ],
+      [
+       "10",
+       10
+      ],
+      [
+       "39",
+       10
+      ]
+     ]
+    },
+    "noSaleMallMsg": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    },
+    "noSaleMallYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       60
+      ]
+     ]
+    },
+    "stockOutFlag": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "",
+       46
+      ],
+      [
+       "B",
+       14
+      ]
+     ]
+    },
+    "stockOutType": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "",
+       46
+      ],
+      [
+       "B1-N/Y",
+       9
+      ],
+      [
+       "B1-Y/Y",
+       5
+      ]
+     ]
+    },
+    "goodsSpcsHtml": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "<P>&nbsp;</P>\r\n<P style=\"TEXT-ALIGN: cen",
+       60
+      ]
+     ]
+    },
+    "ordQty": {
+     "n": 60,
+     "distinct": 30,
+     "top": [
+      [
+       "0",
+       14
+      ],
+      [
+       "2",
+       8
+      ],
+      [
+       "1",
+       5
+      ],
+      [
+       "5",
+       3
+      ]
+     ]
+    },
+    "photoList": {
+     "n": 60,
+     "distinct": 4,
+     "top": [
+      [
+       "[배열 2]",
+       51
+      ],
+      [
+       "[배열 3]",
+       5
+      ],
+      [
+       "[배열 4]",
+       2
+      ],
+      [
+       "[배열 5]",
+       2
+      ]
+     ]
+    },
+    "alcoholicInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       60
+      ]
+     ]
+    },
+    "recomDealYn": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       60
+      ]
+     ]
+    },
+    "nliveCd": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    }
+   },
+   "actualKeys.promotionInfo": {
+    "iefrInstmMnmnt": {
+     "n": 60,
+     "distinct": 8,
+     "top": [
+      [
+       "0",
+       25
+      ],
+      [
+       "3",
+       12
+      ],
+      [
+       "6",
+       10
+      ],
+      [
+       "10",
+       6
+      ]
+     ]
+    },
+    "lspAmt": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "0",
+       56
+      ],
+      [
+       "10000",
+       3
+      ],
+      [
+       "5000",
+       1
+      ]
+     ]
+    },
+    "sbDcAmt": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       60
+      ]
+     ]
+    },
+    "acamtDcWay": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    },
+    "acamtRto": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       60
+      ]
+     ]
+    },
+    "acamtAmt": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       60
+      ]
+     ]
+    },
+    "acamtApplyEndDttm": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       60
+      ]
+     ]
+    },
+    "cardBnftList": {
+     "n": 60,
+     "distinct": 3,
+     "top": [
+      [
+       "[배열 0]",
+       54
+      ],
+      [
+       "[배열 2]",
+       5
+      ],
+      [
+       "[배열 1]",
+       1
+      ]
+     ]
+    },
+    "cpBnftList": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "[배열 0]",
+       51
+      ],
+      [
+       "[배열 1]",
+       9
+      ]
+     ]
+    },
+    "cardFreeInstmList": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "[배열 10]",
+       60
+      ]
+     ]
+    }
+   },
+   "actualKeys.giftInfo": {
+    "giftBnftList": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "[배열 0]",
+       59
+      ],
+      [
+       "[배열 1]",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "NS 상품설명 /description": {
+   "where": "ns-goods.mjs",
+   "objects": 60,
+   "reads": {
+    "brdctGoodsCmpstItemList[].goodsSpecsItemNm": {
+     "n": 60,
+     "present": 60,
+     "filled": 169,
+     "distinct": 3,
+     "top": [
+      [
+       "본상품구성",
+       60
+      ],
+      [
+       "특별구성",
+       60
+      ],
+      [
+       "원료/원산지(법적표시)",
+       49
+      ]
+     ]
+    },
+    "brdctGoodsCmpstItemList[].specsInputVal": {
+     "n": 60,
+     "present": 60,
+     "filled": 114,
+     "distinct": 78,
+     "top": [
+      [
+       "null",
+       55
+      ],
+      [
+       "[상품1] 관절엔 아나파랙틴\r\n천심련추출물(인도산), 상어연골분말(호주산",
+       9
+      ],
+      [
+       "파로(엠머밀) 100% (이탈리아산)",
+       6
+      ],
+      [
+       "[상품1] 관절엔 아나파랙틴 : 14.1g(470mg x 30캡슐)/ 1",
+       5
+      ],
+      [
+       "삼백초(국내산), 목화씨유분말(미국산), 해조칼슘(영국산)",
+       5
+      ],
+      [
+       "[상품1] 아나파랙틴패치 (혼합형) 48매(원형 36매 + 사각 12매)",
+       4
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "brdctGoodsCmpstItemList": {
+     "n": 60,
+     "distinct": 2,
+     "top": [
+      [
+       "[배열 3]",
+       49
+      ],
+      [
+       "[배열 2]",
+       11
+      ]
+     ]
+    },
+    "essnDclrtInfoList": {
+     "n": 60,
+     "distinct": 4,
+     "top": [
+      [
+       "[배열 12]",
+       25
+      ],
+      [
+       "[배열 15]",
+       23
+      ],
+      [
+       "[배열 11]",
+       10
+      ],
+      [
+       "[배열 6]",
+       2
+      ]
+     ]
+    },
+    "rtnExchExpnsInfoList": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "[배열 2]",
+       60
+      ]
+     ]
+    },
+    "goodsSpcsHtml": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "<P>&nbsp;</P>\r\n<P style=\"TEXT-ALIGN: cen",
+       60
+      ]
+     ]
+    },
+    "useGuideInfo": {
+     "n": 60,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       60
+      ]
+     ]
+    }
+   }
+  },
+  "CJ 편성 방송": {
+   "where": "collect.mjs OFFICIAL.cjmall (programList[])",
+   "objects": 49,
+   "reads": {
+    "bdStrDtm": {
+     "n": 49,
+     "present": 49,
+     "filled": 49,
+     "distinct": 49,
+     "top": [
+      [
+       "1797955200000",
+       1
+      ],
+      [
+       "1797958800000",
+       1
+      ],
+      [
+       "1797962400000",
+       1
+      ],
+      [
+       "1797964200000",
+       1
+      ],
+      [
+       "1797965100000",
+       1
+      ],
+      [
+       "1797966900000",
+       1
+      ]
+     ]
+    },
+    "bdEndDtm": {
+     "n": 49,
+     "present": 49,
+     "filled": 49,
+     "distinct": 49,
+     "top": [
+      [
+       "1797958800000",
+       1
+      ],
+      [
+       "1797962400000",
+       1
+      ],
+      [
+       "1797964200000",
+       1
+      ],
+      [
+       "1797965100000",
+       1
+      ],
+      [
+       "1797966900000",
+       1
+      ],
+      [
+       "1797968700000",
+       1
+      ]
+     ]
+    },
+    "pgmNm": {
+     "n": 49,
+     "present": 49,
+     "filled": 49,
+     "distinct": 37,
+     "top": [
+      [
+       "심야재방 베스트 1부",
+       2
+      ],
+      [
+       "심야재방 베스트 2부",
+       2
+      ],
+      [
+       "심야재방 베스트 3부",
+       2
+      ],
+      [
+       "심야재방 베스트 4부",
+       2
+      ],
+      [
+       "심야재방 베스트 5부",
+       2
+      ],
+      [
+       "1촌1명품/1사1명품",
+       2
+      ]
+     ]
+    },
+    "itemList": {
+     "n": 49,
+     "present": 49,
+     "filled": 49,
+     "distinct": 16,
+     "top": [
+      [
+       "[배열 2]",
+       12
+      ],
+      [
+       "[배열 1]",
+       10
+      ],
+      [
+       "[배열 3]",
+       8
+      ],
+      [
+       "[배열 4]",
+       3
+      ],
+      [
+       "[배열 7]",
+       2
+      ],
+      [
+       "[배열 13]",
+       2
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "bnrLinkTpCd": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    },
+    "pgmCd": {
+     "n": 49,
+     "distinct": 37,
+     "top": [
+      [
+       "563595",
+       2
+      ],
+      [
+       "563596",
+       2
+      ],
+      [
+       "563802",
+       2
+      ],
+      [
+       "563801",
+       2
+      ]
+     ]
+    },
+    "pgmNm": {
+     "n": 49,
+     "distinct": 37,
+     "top": [
+      [
+       "심야재방 베스트 1부",
+       2
+      ],
+      [
+       "심야재방 베스트 2부",
+       2
+      ],
+      [
+       "심야재방 베스트 3부",
+       2
+      ],
+      [
+       "심야재방 베스트 4부",
+       2
+      ]
+     ]
+    },
+    "mobileBnrImgUrl": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    },
+    "bnrLinkVal": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    },
+    "bdStrDtm": {
+     "n": 49,
+     "distinct": 49,
+     "top": [
+      [
+       "1797955200000",
+       1
+      ],
+      [
+       "1797958800000",
+       1
+      ],
+      [
+       "1797962400000",
+       1
+      ],
+      [
+       "1797964200000",
+       1
+      ]
+     ]
+    },
+    "bnrLinkMatrNm": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    },
+    "bdEndDtm": {
+     "n": 49,
+     "distinct": 49,
+     "top": [
+      [
+       "1797958800000",
+       1
+      ],
+      [
+       "1797962400000",
+       1
+      ],
+      [
+       "1797964200000",
+       1
+      ],
+      [
+       "1797965100000",
+       1
+      ]
+     ]
+    },
+    "itemList": {
+     "n": 49,
+     "distinct": 16,
+     "top": [
+      [
+       "[배열 2]",
+       12
+      ],
+      [
+       "[배열 1]",
+       10
+      ],
+      [
+       "[배열 3]",
+       8
+      ],
+      [
+       "[배열 4]",
+       3
+      ]
+     ]
+    },
+    "moreYn": {
+     "n": 49,
+     "distinct": 2,
+     "top": [
+      [
+       "0",
+       33
+      ],
+      [
+       "1",
+       16
+      ]
+     ]
+    },
+    "pcBnrImgUrl": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    },
+    "bnrNm": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    },
+    "plnExhbId": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    },
+    "bnrLinkUrl": {
+     "n": 49,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       49
+      ]
+     ]
+    }
+   }
+  },
+  "CJ 편성 상품": {
+   "where": "collect.mjs OFFICIAL.cjmall (itemList[])",
+   "objects": 377,
+   "reads": {
+    "itemNm": {
+     "n": 377,
+     "present": 377,
+     "filled": 377,
+     "distinct": 375,
+     "top": [
+      [
+       "[론칭가239,000원] 26FW 옴니히트 남성 다운패딩 코트",
+       2
+      ],
+      [
+       "[론칭가239,000원] 26FW 옴니히트 여성 롱 다운패딩 코트",
+       2
+      ],
+      [
+       "캐나다 오리아나 야생블루베리 100% 20+1박스",
+       1
+      ],
+      [
+       "캐나다 오리아나 야생블루베리 100% 10박스",
+       1
+      ],
+      [
+       "[최화정쇼 PICK] 샤퀴테리 홀리데이 패키지 (잠봉2+모르타델라1+로모",
+       1
+      ],
+      [
+       "[최초가 219,000원]26FW 레이나 미디 푸퍼 다운",
+       1
+      ]
+     ]
+    },
+    "itemCd": {
+     "n": 377,
+     "present": 377,
+     "filled": 377,
+     "distinct": 375,
+     "top": [
+      [
+       "2095758433",
+       2
+      ],
+      [
+       "2095758716",
+       2
+      ],
+      [
+       "2085138617",
+       1
+      ],
+      [
+       "2085135733",
+       1
+      ],
+      [
+       "2101688848",
+       1
+      ],
+      [
+       "2091053125",
+       1
+      ]
+     ]
+    },
+    "salePrice": {
+     "n": 377,
+     "present": 377,
+     "filled": 376,
+     "distinct": 130,
+     "top": [
+      [
+       "99900",
+       23
+      ],
+      [
+       "74900",
+       14
+      ],
+      [
+       "48000",
+       14
+      ],
+      [
+       "179000",
+       12
+      ],
+      [
+       "139000",
+       11
+      ],
+      [
+       "69900",
+       9
+      ]
+     ]
+    },
+    "hpSalePrice": {
+     "n": 377,
+     "present": 377,
+     "filled": 376,
+     "distinct": 124,
+     "top": [
+      [
+       "99900",
+       22
+      ],
+      [
+       "60000",
+       16
+      ],
+      [
+       "0",
+       14
+      ],
+      [
+       "179000",
+       14
+      ],
+      [
+       "74900",
+       13
+      ],
+      [
+       "79000",
+       10
+      ]
+     ]
+    },
+    "broadOnlyYn": {
+     "n": 377,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "liveOnlyYn": {
+     "n": 377,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "onAirOnlyYn": {
+     "n": 377,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "mainYn": {
+     "n": 377,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    }
+   },
+   "actualKeys": {
+    "discountRate": {
+     "n": 377,
+     "distinct": 26,
+     "top": [
+      [
+       "0",
+       318
+      ],
+      [
+       "10",
+       8
+      ],
+      [
+       "13",
+       5
+      ],
+      [
+       "3",
+       5
+      ]
+     ]
+    },
+    "brandName": {
+     "n": 377,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       377
+      ]
+     ]
+    },
+    "harmGrd": {
+     "n": 377,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       377
+      ]
+     ]
+    },
+    "marketPrice": {
+     "n": 377,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       377
+      ]
+     ]
+    },
+    "salePrice": {
+     "n": 377,
+     "distinct": 130,
+     "top": [
+      [
+       "99900",
+       23
+      ],
+      [
+       "74900",
+       14
+      ],
+      [
+       "48000",
+       14
+      ],
+      [
+       "179000",
+       12
+      ]
+     ]
+    },
+    "benefitList": {
+     "n": 377,
+     "distinct": 3,
+     "top": [
+      [
+       "[배열 0]",
+       244
+      ],
+      [
+       "[배열 1]",
+       100
+      ],
+      [
+       "[배열 2]",
+       33
+      ]
+     ]
+    },
+    "nanumDelivTpCd": {
+     "n": 377,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       377
+      ]
+     ]
+    },
+    "itemCd": {
+     "n": 377,
+     "distinct": 375,
+     "top": [
+      [
+       "2095758433",
+       2
+      ],
+      [
+       "2095758716",
+       2
+      ],
+      [
+       "2085138617",
+       1
+      ],
+      [
+       "2085135733",
+       1
+      ]
+     ]
+    },
+    "generalItemYn": {
+     "n": 377,
+     "distinct": 2,
+     "top": [
+      [
+       "1",
+       205
+      ],
+      [
+       "0",
+       172
+      ]
+     ]
+    },
+    "itemNm": {
+     "n": 377,
+     "distinct": 375,
+     "top": [
+      [
+       "[론칭가239,000원] 26FW 옴니히트 남성 다운패딩 코트",
+       2
+      ],
+      [
+       "[론칭가239,000원] 26FW 옴니히트 여성 롱 다운패딩 코트",
+       2
+      ],
+      [
+       "캐나다 오리아나 야생블루베리 100% 20+1박스",
+       1
+      ],
+      [
+       "캐나다 오리아나 야생블루베리 100% 10박스",
+       1
+      ]
+     ]
+    },
+    "customerPrice": {
+     "n": 377,
+     "distinct": 142,
+     "top": [
+      [
+       "99900",
+       23
+      ],
+      [
+       "74900",
+       14
+      ],
+      [
+       "48000",
+       14
+      ],
+      [
+       "179000",
+       12
+      ]
+     ]
+    },
+    "chnCd": {
+     "n": 377,
+     "distinct": 1,
+     "top": [
+      [
+       "30002002",
+       377
+      ]
+     ]
+    },
+    "limitYn": {
+     "n": 377,
+     "distinct": 2,
+     "top": [
+      [
+       "1",
+       338
+      ],
+      [
+       "0",
+       39
+      ]
+     ]
+    },
+    "pgmOpenGrdCd": {
+     "n": 377,
+     "distinct": 2,
+     "top": [
+      [
+       "01",
+       376
+      ],
+      [
+       "02",
+       1
+      ]
+     ]
+    },
+    "vodYn": {
+     "n": 377,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       377
+      ]
+     ]
+    },
+    "contact2ndYn": {
+     "n": 377,
+     "distinct": 2,
+     "top": [
+      [
+       "false",
+       373
+      ],
+      [
+       "true",
+       4
+      ]
+     ]
+    },
+    "soldOutYn": {
+     "n": 377,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       377
+      ]
+     ]
+    },
+    "onlyUnitYn": {
+     "n": 377,
+     "distinct": 3,
+     "top": [
+      [
+       "true",
+       197
+      ],
+      [
+       "false",
+       179
+      ],
+      [
+       "null",
+       1
+      ]
+     ]
+    },
+    "hpSalePrice": {
+     "n": 377,
+     "distinct": 124,
+     "top": [
+      [
+       "99900",
+       22
+      ],
+      [
+       "60000",
+       16
+      ],
+      [
+       "0",
+       14
+      ],
+      [
+       "179000",
+       14
+      ]
+     ]
+    },
+    "itemTypeCd": {
+     "n": 377,
+     "distinct": 89,
+     "top": [
+      [
+       "08010103",
+       68
+      ],
+      [
+       "07010504",
+       36
+      ],
+      [
+       "00010207",
+       17
+      ],
+      [
+       "00010301",
+       12
+      ]
+     ]
+    },
+    "contact2ndTxtDispYn": {
+     "n": 377,
+     "distinct": 2,
+     "top": [
+      [
+       "Y",
+       376
+      ],
+      [
+       "null",
+       1
+      ]
+     ]
+    },
+    "itemImgUrl": {
+     "n": 377,
+     "distinct": 375,
+     "top": [
+      [
+       "goods_images/20/433/2095758433L.jpg?time",
+       2
+      ],
+      [
+       "goods_images/20/716/2095758716L.jpg?time",
+       2
+      ],
+      [
+       "goods_images/20/617/2085138617L.jpg?time",
+       1
+      ],
+      [
+       "goods_images/20/733/2085135733L.jpg?time",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "공영 편성 상품": {
+   "where": "collect.mjs OFFICIAL.immall (<prdList>)",
+   "objects": 0,
+   "reads": {
+    "brcBgnDtm": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brcEndDtm": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "prdNm": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "prdPrc": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "salePrc": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brcPgmNm": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "prdId": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "prdCd": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "brcOnlyYn": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "onAirSlYn": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "mainPrdYn": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "prdBrcSeq": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    }
+   },
+   "actualKeys": {}
+  },
+  "롯데 편성 상품": {
+   "where": "collect.mjs OFFICIAL.lotteimall (body.prod[])",
+   "objects": 0,
+   "reads": {
+    "name": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "stime": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "etime": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "price_orig": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "price_disc": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goods_no": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "goodsNo": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "main_yn": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "live_only_yn": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "onair_only_yn": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "broad_only_yn": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "badge": {
+     "n": 0,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    }
+   },
+   "actualKeys": {}
+  },
+  "KT 편성 방송": {
+   "where": "collect.mjs OFFICIAL.kshop (tvScheduleList[])",
+   "objects": 46,
+   "reads": {
+    "brdBgnDtm": {
+     "n": 46,
+     "present": 46,
+     "filled": 46,
+     "distinct": 45,
+     "top": [
+      [
+       "2026-12-23T14:33:02.000+0000",
+       2
+      ],
+      [
+       "2026-12-22T14:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T15:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T16:36:21.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T17:36:21.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T18:37:01.000+0000",
+       1
+      ]
+     ]
+    },
+    "brdClDtm": {
+     "n": 46,
+     "present": 46,
+     "filled": 46,
+     "distinct": 45,
+     "top": [
+      [
+       "2026-12-23T15:33:02.000+0000",
+       2
+      ],
+      [
+       "2026-12-22T15:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T16:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T17:36:21.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T18:36:21.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T19:07:01.000+0000",
+       1
+      ]
+     ]
+    },
+    "schdNm": {
+     "n": 46,
+     "present": 46,
+     "filled": 46,
+     "distinct": 39,
+     "top": [
+      [
+       "란체티_니트(겨울)",
+       3
+      ],
+      [
+       "24k_한국금거래센터",
+       3
+      ],
+      [
+       "여에스더_국민영양프로젝트",
+       2
+      ],
+      [
+       "DB손해보험_안심케어",
+       2
+      ],
+      [
+       "쿠진_마하라이트청소기",
+       2
+      ],
+      [
+       "르투아_양모자켓+풀오버",
+       1
+      ]
+     ]
+    },
+    "productList": {
+     "n": 46,
+     "present": 46,
+     "filled": 46,
+     "distinct": 5,
+     "top": [
+      [
+       "[배열 1]",
+       27
+      ],
+      [
+       "[배열 2]",
+       12
+      ],
+      [
+       "[배열 6]",
+       3
+      ],
+      [
+       "[배열 3]",
+       2
+      ],
+      [
+       "[배열 8]",
+       2
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "brdSchdId": {
+     "n": 46,
+     "distinct": 45,
+     "top": [
+      [
+       "4000155406",
+       2
+      ],
+      [
+       "4000155383",
+       1
+      ],
+      [
+       "4000157859",
+       1
+      ],
+      [
+       "4000155384",
+       1
+      ]
+     ]
+    },
+    "brdPgmId": {
+     "n": 46,
+     "distinct": 15,
+     "top": [
+      [
+       "000003",
+       7
+      ],
+      [
+       "10000101",
+       6
+      ],
+      [
+       "000010",
+       6
+      ],
+      [
+       "000014",
+       5
+      ]
+     ]
+    },
+    "brdStdDate": {
+     "n": 46,
+     "distinct": 3,
+     "top": [
+      [
+       "2026-12-22T15:00:00.000+0000",
+       28
+      ],
+      [
+       "2026-12-23T15:00:00.000+0000",
+       17
+      ],
+      [
+       "2026-12-21T15:00:00.000+0000",
+       1
+      ]
+     ]
+    },
+    "brdBgnDtm": {
+     "n": 46,
+     "distinct": 45,
+     "top": [
+      [
+       "2026-12-23T14:33:02.000+0000",
+       2
+      ],
+      [
+       "2026-12-22T14:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T15:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T16:36:21.000+0000",
+       1
+      ]
+     ]
+    },
+    "brdClDtm": {
+     "n": 46,
+     "distinct": 45,
+     "top": [
+      [
+       "2026-12-23T15:33:02.000+0000",
+       2
+      ],
+      [
+       "2026-12-22T15:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T16:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T17:36:21.000+0000",
+       1
+      ]
+     ]
+    },
+    "slClDtm": {
+     "n": 46,
+     "distinct": 45,
+     "top": [
+      [
+       "2026-12-23T16:33:02.000+0000",
+       2
+      ],
+      [
+       "2026-12-22T16:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T17:36:01.000+0000",
+       1
+      ],
+      [
+       "2026-12-22T18:36:21.000+0000",
+       1
+      ]
+     ]
+    },
+    "schdNm": {
+     "n": 46,
+     "distinct": 39,
+     "top": [
+      [
+       "란체티_니트(겨울)",
+       3
+      ],
+      [
+       "24k_한국금거래센터",
+       3
+      ],
+      [
+       "여에스더_국민영양프로젝트",
+       2
+      ],
+      [
+       "DB손해보험_안심케어",
+       2
+      ]
+     ]
+    },
+    "onair": {
+     "n": 46,
+     "distinct": 2,
+     "top": [
+      [
+       "false",
+       45
+      ],
+      [
+       "true",
+       1
+      ]
+     ]
+    },
+    "brdingSel": {
+     "n": 46,
+     "distinct": 2,
+     "top": [
+      [
+       "false",
+       43
+      ],
+      [
+       "true",
+       3
+      ]
+     ]
+    },
+    "vodStreamingUrl": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       46
+      ]
+     ]
+    },
+    "state": {
+     "n": 46,
+     "distinct": 3,
+     "top": [
+      [
+       "1",
+       34
+      ],
+      [
+       "-1",
+       11
+      ],
+      [
+       "0",
+       1
+      ]
+     ]
+    },
+    "stateSel": {
+     "n": 46,
+     "distinct": 3,
+     "top": [
+      [
+       "1",
+       33
+      ],
+      [
+       "-1",
+       10
+      ],
+      [
+       "0",
+       3
+      ]
+     ]
+    },
+    "prdSlStsCd": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       46
+      ]
+     ]
+    },
+    "delegateSlStsCd": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       46
+      ]
+     ]
+    },
+    "livetalkMngmYn": {
+     "n": 46,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       40
+      ],
+      [
+       "Y",
+       6
+      ]
+     ]
+    },
+    "productList": {
+     "n": 46,
+     "distinct": 5,
+     "top": [
+      [
+       "[배열 1]",
+       27
+      ],
+      [
+       "[배열 2]",
+       12
+      ],
+      [
+       "[배열 6]",
+       3
+      ],
+      [
+       "[배열 3]",
+       2
+      ]
+     ]
+    },
+    "nftfProductList": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "[배열 0]",
+       46
+      ]
+     ]
+    },
+    "dpPrdIdStrArr": {
+     "n": 46,
+     "distinct": 42,
+     "top": [
+      [
+       "13266381",
+       2
+      ],
+      [
+       "11617035",
+       2
+      ],
+      [
+       "5575025",
+       2
+      ],
+      [
+       "12709983,12709984,12709985,12709986,1270",
+       2
+      ]
+     ]
+    },
+    "spdpId": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       46
+      ]
+     ]
+    },
+    "rvwSpdpNm": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "null",
+       46
+      ]
+     ]
+    },
+    "vodUrlAddr": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       46
+      ]
+     ]
+    },
+    "vodProductList": {
+     "n": 46,
+     "distinct": 2,
+     "top": [
+      [
+       "[배열 0]",
+       45
+      ],
+      [
+       "[배열 1]",
+       1
+      ]
+     ]
+    },
+    "brdChannelType": {
+     "n": 46,
+     "distinct": 1,
+     "top": [
+      [
+       "tv",
+       46
+      ]
+     ]
+    }
+   }
+  },
+  "KT 편성 상품": {
+   "where": "collect.mjs OFFICIAL.kshop (productList[])",
+   "objects": 91,
+   "reads": {
+    "prdNm": {
+     "n": 91,
+     "present": 91,
+     "filled": 91,
+     "distinct": 68,
+     "top": [
+      [
+       "26FW 란체티 카라본딩니트 3종",
+       3
+      ],
+      [
+       "24K 클로버 볼 팔찌",
+       3
+      ],
+      [
+       "24K 클로버 반지 SET",
+       3
+      ],
+      [
+       "24K 클로버 귀걸이",
+       3
+      ],
+      [
+       "24K 클로버 볼 목걸이",
+       3
+      ],
+      [
+       "24K 플로렌 목걸이",
+       3
+      ]
+     ]
+    },
+    "prdId": {
+     "n": 91,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "priceSummary.ecMktSlPc": {
+     "n": 91,
+     "present": 91,
+     "filled": 91,
+     "distinct": 31,
+     "top": [
+      [
+       "0",
+       41
+      ],
+      [
+       "99000",
+       3
+      ],
+      [
+       "199000",
+       3
+      ],
+      [
+       "1570000",
+       3
+      ],
+      [
+       "1299000",
+       3
+      ],
+      [
+       "999000",
+       3
+      ]
+     ]
+    },
+    "priceSummary.ecSlPc": {
+     "n": 91,
+     "present": 91,
+     "filled": 91,
+     "distinct": 39,
+     "top": [
+      [
+       "89000",
+       18
+      ],
+      [
+       "0",
+       7
+      ],
+      [
+       "59000",
+       3
+      ],
+      [
+       "69000",
+       3
+      ],
+      [
+       "89900",
+       3
+      ],
+      [
+       "119000",
+       3
+      ]
+     ]
+    },
+    "onAirSlYn": {
+     "n": 91,
+     "present": 91,
+     "filled": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "Y",
+       66
+      ],
+      [
+       "N",
+       25
+      ]
+     ]
+    },
+    "brdOnlyYn": {
+     "n": 91,
+     "present": 0,
+     "filled": 0,
+     "distinct": 0,
+     "top": []
+    },
+    "dlgPrdYn": {
+     "n": 91,
+     "present": 91,
+     "filled": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "Y",
+       46
+      ],
+      [
+       "N",
+       45
+      ]
+     ]
+    }
+   },
+   "actualKeys": {
+    "dpPrdId": {
+     "n": 91,
+     "distinct": 82,
+     "top": [
+      [
+       "13266381",
+       2
+      ],
+      [
+       "11617035",
+       2
+      ],
+      [
+       "5575025",
+       2
+      ],
+      [
+       "12709983",
+       2
+      ]
+     ]
+    },
+    "prdLclsId": {
+     "n": 91,
+     "distinct": 10,
+     "top": [
+      [
+       "45",
+       28
+      ],
+      [
+       "75",
+       18
+      ],
+      [
+       "10",
+       14
+      ],
+      [
+       "55",
+       9
+      ]
+     ]
+    },
+    "prdNm": {
+     "n": 91,
+     "distinct": 68,
+     "top": [
+      [
+       "26FW 란체티 카라본딩니트 3종",
+       3
+      ],
+      [
+       "24K 클로버 볼 팔찌",
+       3
+      ],
+      [
+       "24K 클로버 반지 SET",
+       3
+      ],
+      [
+       "24K 클로버 귀걸이",
+       3
+      ]
+     ]
+    },
+    "mobPrdNm": {
+     "n": 91,
+     "distinct": 68,
+     "top": [
+      [
+       "26FW 란체티 카라본딩니트 3종",
+       3
+      ],
+      [
+       "24K 클로버 볼 팔찌",
+       3
+      ],
+      [
+       "24K 클로버 반지 SET",
+       3
+      ],
+      [
+       "24K 클로버 귀걸이",
+       3
+      ]
+     ]
+    },
+    "allPrdNm": {
+     "n": 91,
+     "distinct": 82,
+     "top": [
+      [
+       "DB손해보험 (무)참좋은운전자상해보험_현물지원(저압냄비+찜기)",
+       2
+      ],
+      [
+       "(위) 26 란체티 겨울 카라본딩니트 3종",
+       2
+      ],
+      [
+       "(TV_정율) 쿠진 마하라이트 무선 청소기 (무료체험ver)",
+       2
+      ],
+      [
+       "1. (방송중) 24K 클로버 볼 팔찌(+펜던트/루나볼 목걸이, 액막이 ",
+       2
+      ]
+     ]
+    },
+    "prdImgFlNm": {
+     "n": 91,
+     "distinct": 65,
+     "top": [
+      [
+       "//d2/product/emc/202611/11/61/7035/11617",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9983/12709",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9984/12709",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9985/12709",
+       3
+      ]
+     ]
+    },
+    "prdClsfCd": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "00",
+       91
+      ]
+     ]
+    },
+    "sngOrdYn": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       89
+      ],
+      [
+       "Y",
+       2
+      ]
+     ]
+    },
+    "onAirSlYn": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "Y",
+       66
+      ],
+      [
+       "N",
+       25
+      ]
+     ]
+    },
+    "slStsCd": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "00",
+       91
+      ]
+     ]
+    },
+    "whlOrdMdaYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       91
+      ]
+     ]
+    },
+    "whlSlMdaYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       91
+      ]
+     ]
+    },
+    "slQty": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       91
+      ]
+     ]
+    },
+    "adltPrdYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       91
+      ]
+     ]
+    },
+    "vodUrlAddr": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       91
+      ]
+     ]
+    },
+    "itgbPrdTpCd": {
+     "n": 91,
+     "distinct": 3,
+     "top": [
+      [
+       "00",
+       52
+      ],
+      [
+       "20",
+       32
+      ],
+      [
+       "10",
+       7
+      ]
+     ]
+    },
+    "itgbPrdTpCdNm": {
+     "n": 91,
+     "distinct": 3,
+     "top": [
+      [
+       "일반",
+       52
+      ],
+      [
+       "혼합",
+       32
+      ],
+      [
+       "상담상품",
+       7
+      ]
+     ]
+    },
+    "dlvfTpCd": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "SUP",
+       69
+      ],
+      [
+       "PRD",
+       22
+      ]
+     ]
+    },
+    "dlvfTpCdNm": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "협력사",
+       69
+      ],
+      [
+       "상품",
+       22
+      ]
+     ]
+    },
+    "dlvf": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       91
+      ]
+     ]
+    },
+    "ismnDlvf": {
+     "n": 91,
+     "distinct": 5,
+     "top": [
+      [
+       "0",
+       61
+      ],
+      [
+       "6000",
+       18
+      ],
+      [
+       "5000",
+       5
+      ],
+      [
+       "3000",
+       4
+      ]
+     ]
+    },
+    "dlvfStdAmt": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       91
+      ]
+     ]
+    },
+    "rtnDlvf": {
+     "n": 91,
+     "distinct": 5,
+     "top": [
+      [
+       "0",
+       83
+      ],
+      [
+       "5000",
+       3
+      ],
+      [
+       "6000",
+       2
+      ],
+      [
+       "2500",
+       2
+      ]
+     ]
+    },
+    "exnDlvf": {
+     "n": 91,
+     "distinct": 4,
+     "top": [
+      [
+       "0",
+       85
+      ],
+      [
+       "5000",
+       3
+      ],
+      [
+       "6000",
+       2
+      ],
+      [
+       "7000",
+       1
+      ]
+     ]
+    },
+    "dlvReqrDd": {
+     "n": 91,
+     "distinct": 5,
+     "top": [
+      [
+       "2",
+       66
+      ],
+      [
+       "14",
+       18
+      ],
+      [
+       "5",
+       3
+      ],
+      [
+       "7",
+       3
+      ]
+     ]
+    },
+    "asGrntMmsCunt": {
+     "n": 91,
+     "distinct": 6,
+     "top": [
+      [
+       "1",
+       40
+      ],
+      [
+       "12",
+       28
+      ],
+      [
+       "6",
+       20
+      ],
+      [
+       "0",
+       1
+      ]
+     ]
+    },
+    "asAcpPnpTpCd": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "10",
+       52
+      ],
+      [
+       "20",
+       39
+      ]
+     ]
+    },
+    "asAcpPnpTpCdNm": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "당사",
+       52
+      ],
+      [
+       "협력사안내",
+       39
+      ]
+     ]
+    },
+    "cnorId": {
+     "n": 91,
+     "distinct": 6,
+     "top": [
+      [
+       "0082",
+       59
+      ],
+      [
+       "0086",
+       20
+      ],
+      [
+       "0084",
+       7
+      ],
+      [
+       "0062",
+       2
+      ]
+     ]
+    },
+    "cnorNm": {
+     "n": 91,
+     "distinct": 6,
+     "top": [
+      [
+       "한국",
+       59
+      ],
+      [
+       "중국",
+       20
+      ],
+      [
+       "베트남",
+       7
+      ],
+      [
+       "인도네시아",
+       2
+      ]
+     ]
+    },
+    "mkrId": {
+     "n": 91,
+     "distinct": 31,
+     "top": [
+      [
+       "9999",
+       33
+      ],
+      [
+       "1443",
+       10
+      ],
+      [
+       "8376",
+       4
+      ],
+      [
+       "8453",
+       4
+      ]
+     ]
+    },
+    "mkrNm": {
+     "n": 91,
+     "distinct": 31,
+     "top": [
+      [
+       "기타",
+       33
+      ],
+      [
+       "메타제닉스",
+       10
+      ],
+      [
+       "코스맥스바이오",
+       4
+      ],
+      [
+       "(주)엘지생활건강",
+       4
+      ]
+     ]
+    },
+    "dlrId": {
+     "n": 91,
+     "distinct": 35,
+     "top": [
+      [
+       "439043",
+       18
+      ],
+      [
+       "435254",
+       16
+      ],
+      [
+       "440319",
+       4
+      ],
+      [
+       "434243",
+       4
+      ]
+     ]
+    },
+    "dlrNm": {
+     "n": 91,
+     "distinct": 35,
+     "top": [
+      [
+       "주식회사 클로리에",
+       18
+      ],
+      [
+       "에스더포뮬러(주)",
+       16
+      ],
+      [
+       "피디스페이스 주식회사",
+       4
+      ],
+      [
+       "(주)엘지생활건강",
+       4
+      ]
+     ]
+    },
+    "brndNm": {
+     "n": 91,
+     "distinct": 35,
+     "top": [
+      [
+       "한국금거래센터",
+       18
+      ],
+      [
+       "여에스더",
+       16
+      ],
+      [
+       "라끄베르",
+       4
+      ],
+      [
+       "기타",
+       3
+      ]
+     ]
+    },
+    "gdasSumScr": {
+     "n": 91,
+     "distinct": 45,
+     "top": [
+      [
+       "0",
+       30
+      ],
+      [
+       "100",
+       4
+      ],
+      [
+       "60",
+       3
+      ],
+      [
+       "980",
+       2
+      ]
+     ]
+    },
+    "gdasCalScr": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       91
+      ]
+     ]
+    },
+    "gdasCunt": {
+     "n": 91,
+     "distinct": 32,
+     "top": [
+      [
+       "0",
+       30
+      ],
+      [
+       "1",
+       9
+      ],
+      [
+       "2",
+       6
+      ],
+      [
+       "10",
+       5
+      ]
+     ]
+    },
+    "ctgrCdId": {
+     "n": 91,
+     "distinct": 33,
+     "top": [
+      [
+       "70000394",
+       19
+      ],
+      [
+       "70000117",
+       6
+      ],
+      [
+       "70000115",
+       6
+      ],
+      [
+       "70001236",
+       5
+      ]
+     ]
+    },
+    "prdInstDtm": {
+     "n": 91,
+     "distinct": 80,
+     "top": [
+      [
+       "2026-12-09T23:55:51.000+0000",
+       2
+      ],
+      [
+       "2026-12-03T01:06:16.000+0000",
+       2
+      ],
+      [
+       "2026-12-09T01:32:58.000+0000",
+       2
+      ],
+      [
+       "2026-10-14T02:05:01.000+0000",
+       2
+      ]
+     ]
+    },
+    "slBgnDtm": {
+     "n": 91,
+     "distinct": 79,
+     "top": [
+      [
+       "2026-08-17T15:00:00.000+0000",
+       2
+      ],
+      [
+       "2026-12-07T15:00:00.000+0000",
+       2
+      ],
+      [
+       "2025-10-20T15:00:00.000+0000",
+       2
+      ],
+      [
+       "2026-12-09T01:32:58.000+0000",
+       2
+      ]
+     ]
+    },
+    "slClDtm": {
+     "n": 91,
+     "distinct": 4,
+     "top": [
+      [
+       "2999-01-30T15:00:00.000+0000",
+       86
+      ],
+      [
+       "2042-11-11T15:00:00.000+0000",
+       2
+      ],
+      [
+       "2030-12-30T15:00:00.000+0000",
+       2
+      ],
+      [
+       "2044-11-07T15:00:00.000+0000",
+       1
+      ]
+     ]
+    },
+    "inslDlvYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       91
+      ]
+     ]
+    },
+    "whNo": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "990",
+       87
+      ],
+      [
+       "102",
+       4
+      ]
+     ]
+    },
+    "srcngMdaTpCd": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       91
+      ]
+     ]
+    },
+    "prsClsfCd": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "20",
+       89
+      ],
+      [
+       "00",
+       2
+      ]
+     ]
+    },
+    "ordMkgYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       91
+      ]
+     ]
+    },
+    "txtnClsfCd": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "1",
+       91
+      ]
+     ]
+    },
+    "maxOrdQty": {
+     "n": 91,
+     "distinct": 5,
+     "top": [
+      [
+       "0",
+       69
+      ],
+      [
+       "99",
+       16
+      ],
+      [
+       "10",
+       2
+      ],
+      [
+       "1",
+       2
+      ]
+     ]
+    },
+    "mnlClsfCd": {
+     "n": 91,
+     "distinct": 15,
+     "top": [
+      [
+       "22",
+       22
+      ],
+      [
+       "01",
+       18
+      ],
+      [
+       "19",
+       18
+      ],
+      [
+       "18",
+       9
+      ]
+     ]
+    },
+    "dlvMtdTpCd": {
+     "n": 91,
+     "distinct": 3,
+     "top": [
+      [
+       "1",
+       77
+      ],
+      [
+       "0",
+       10
+      ],
+      [
+       "3",
+       4
+      ]
+     ]
+    },
+    "all1ImgFlNm": {
+     "n": 19,
+     "distinct": 18,
+     "top": [
+      [
+       "/d2/product/emc/202504/A6/52/2166/A65221",
+       2
+      ],
+      [
+       "//d2/product/emc/202610/10/95/3635/10953",
+       1
+      ],
+      [
+       "//d2/product/emc/202610/10/95/3496/10953",
+       1
+      ],
+      [
+       "/d2/product/emc/202610/A1/42/70328/A1427",
+       1
+      ]
+     ]
+    },
+    "all2ImgFlNm": {
+     "n": 19,
+     "distinct": 18,
+     "top": [
+      [
+       "/d2/product/emc/202504/A6/52/2166/A65221",
+       2
+      ],
+      [
+       "//d2/product/emc/202610/10/95/3635/10953",
+       1
+      ],
+      [
+       "//d2/product/emc/202610/10/95/3496/10953",
+       1
+      ],
+      [
+       "/d2/product/emc/202610/A1/42/70328/A1427",
+       1
+      ]
+     ]
+    },
+    "all3ImgFlNm": {
+     "n": 91,
+     "distinct": 65,
+     "top": [
+      [
+       "//d2/product/emc/202611/11/61/7035/11617",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9983/12709",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9984/12709",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9985/12709",
+       3
+      ]
+     ]
+    },
+    "all4ImgFlNm": {
+     "n": 91,
+     "distinct": 65,
+     "top": [
+      [
+       "//d2/product/emc/202611/11/61/7035/11617",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9983/12709",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9984/12709",
+       3
+      ],
+      [
+       "//d2/product/emc/202611/12/70/9985/12709",
+       3
+      ]
+     ]
+    },
+    "rectPrdImgFlNm": {
+     "n": 57,
+     "distinct": 51,
+     "top": [
+      [
+       "//d2/product/emc/202611/11/61/7035/11617",
+       3
+      ],
+      [
+       "//d2/product/emc/202110/19/06/393/190639",
+       2
+      ],
+      [
+       "//d2/product/emc/202508/55/75/025/557502",
+       2
+      ],
+      [
+       "//d2/product/emc/202612/12/70/9983/12709",
+       2
+      ]
+     ]
+    },
+    "pkprdClsfCd": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "",
+       91
+      ]
+     ]
+    },
+    "wishRegistered": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "false",
+       91
+      ]
+     ]
+    },
+    "brdSchdId": {
+     "n": 91,
+     "distinct": 45,
+     "top": [
+      [
+       "4000155394",
+       8
+      ],
+      [
+       "4000158242",
+       8
+      ],
+      [
+       "4000155415",
+       6
+      ],
+      [
+       "4000158243",
+       6
+      ]
+     ]
+    },
+    "priceSummary": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       91
+      ]
+     ]
+    },
+    "promotionSummary": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "{객체}",
+       91
+      ]
+     ]
+    },
+    "wishResistered": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "false",
+       91
+      ]
+     ]
+    },
+    "dlgPrdYn": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "Y",
+       46
+      ],
+      [
+       "N",
+       45
+      ]
+     ]
+    },
+    "stockQty": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "1",
+       91
+      ]
+     ]
+    },
+    "mobVodUrlAddr": {
+     "n": 84,
+     "distinct": 1,
+     "top": [
+      [
+       "(가림)",
+       84
+      ]
+     ]
+    },
+    "payboocPromoBcYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "false",
+       91
+      ]
+     ]
+    },
+    "tomoDlvYn": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       87
+      ],
+      [
+       "Y",
+       4
+      ]
+     ]
+    },
+    "inslPrdAddExTpCd": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "00",
+       91
+      ]
+     ]
+    },
+    "tvPrdYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       91
+      ]
+     ]
+    },
+    "freeDlvYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "Y",
+       91
+      ]
+     ]
+    },
+    "srprDpdcPrdYn": {
+     "n": 91,
+     "distinct": 2,
+     "top": [
+      [
+       "N",
+       89
+      ],
+      [
+       "Y",
+       2
+      ]
+     ]
+    },
+    "ecpnPrdYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "N",
+       91
+      ]
+     ]
+    },
+    "rmQtyChkYn": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "false",
+       91
+      ]
+     ]
+    },
+    "rmQty": {
+     "n": 91,
+     "distinct": 1,
+     "top": [
+      [
+       "0",
+       91
+      ]
+     ]
+    },
+    "brndId": {
+     "n": 91,
+     "distinct": 35,
+     "top": [
+      [
+       "133448",
+       18
+      ],
+      [
+       "112646",
+       16
+      ],
+      [
+       "001120",
+       4
+      ],
+      [
+       "999999",
+       3
+      ]
+     ]
+    },
+    "mobPrdImgFlNm": {
+     "n": 1,
+     "distinct": 1,
+     "top": [
+      [
+       "//d2/product/emc/202610/10/95/3496/10953",
+       1
+      ]
+     ]
+    }
+   }
+  }
+ }
+}
