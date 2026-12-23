@@ -1031,7 +1031,7 @@ const CONSUMABLE_UNITS = new Set(['개월', '주', '박스', '통', '병', '팩'
 const REASON_KO = {
   pin: '수동 메인 지정', hbh: 'HBH 실방송 매칭', live: '방송중전용 코드',
   sale: '세일·방송할인 메인', pack: '다구성 메인 승격', review: '주력 리뷰·판매 상품',
-  single: '단품→다구성 본품', multi: '다구성 메인', off: '공식편성 코드'
+  single: '단품→다구성 본품', multi: '다구성 메인', off: '공식편성 코드', official: 'NS 공식 방송 상품'
 };
 const nKey = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
 const stripTags = s => String(s || '').replace(/^(?:\s*(?:\[[^\]]*\]|\([^)]*\)|【[^】]*】))+\s*/g, '').trim();
@@ -1352,6 +1352,18 @@ function resolveLiveMain(src, dayPool) {
   const baseNorm = nKey(origZero.raw);
   const serverWinKey = (src.mv >= 2 && src._slotMn) ? nKey(src._slotMn) : '';
 
+  // NS 공식 방송 정보(ob)가 있는 칸은 화면에서 다시 계산하지 않는다. 직접 고정(pin)한 경우만 예외
+  let official = null;
+  if (src.ob && !pinKey) {
+    const live = new Set(src.ob.it.filter(x => x.l).map(x => x.c));
+    official = origZero;
+    if (src.ob.r !== 'C') {
+      const o = src.ob.it.find(x => x.c === src.ob.bm);
+      official = deduped.find(c => c.code === src.ob.bm) || (o && deduped.find(c => nKey(c.raw) === nKey(o.n))) || origZero;
+    }
+    for (const c of deduped) c.lv = live.has(c.code);
+  }
+
   // 동일 품목 후보 간 다구성 우위(Peer Dominance: 같거나 더 싼 가격에 주단위 수량이 더 많은 방송중 증량 코드) 계산
   eligible.forEach(c => {
     const bp = c.sp || c.p || 0;
@@ -1446,7 +1458,8 @@ function resolveLiveMain(src, dayPool) {
   });
 
   eligible.sort((a, b) => b.sc - a.sc || (b === origZero ? 1 : 0) - (a === origZero ? 1 : 0) || a._ord - b._ord);
-  const w = eligible[0] || origZero;
+  const w = official || eligible[0] || origZero;
+  if (official) w.rs = 'official';
   const isDiff = w !== origZero && (nKey(w.raw) !== baseNorm || (w.sp || w.p || 0) !== baseBest);
 
   if (!isDiff) {
