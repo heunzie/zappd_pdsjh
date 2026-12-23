@@ -1,0 +1,28 @@
+name: probe-gemini (Gemini 회차 요약 시험, probe 브랜치 전용)
+on:
+  push:
+    branches: [probe]
+    paths: ['probe/gemini-test.mjs']
+permissions:
+  contents: write
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - run: git fetch -q origin main && git checkout origin/main -- data/episodes.json
+      - run: node probe/gemini-test.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: gemini-2.5-flash-lite
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git reset -q
+          git add probe/gemini
+          git commit -m "probe: Gemini 시험 결과" || exit 0
+          git push origin HEAD:probe
