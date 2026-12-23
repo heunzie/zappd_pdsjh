@@ -31,11 +31,15 @@ jobs:
       - if: always()
         run: node probe/collect-test/compare.mjs
       - if: always()
+        env: { TZ: Asia/Seoul }
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git reset -q
           tail -c 20000 probe/collect-test/collect.log > probe/collect-test/collect-tail.log || true
-          git add probe/collect-test/report.json probe/collect-test/collect-tail.log
+          rm -rf probe/collect-test/out && mkdir -p probe/collect-test/out/old probe/collect-test/out/new
+          for d in $(date -d today +%F) $(date -d tomorrow +%F); do cp /tmp/old-data/$d.json /tmp/old-data/t-$d.json probe/collect-test/out/old/; cp data/$d.json data/t-$d.json probe/collect-test/out/new/; done
+          cp data/index.json probe/collect-test/out/new/
+          git add probe/collect-test/out probe/collect-test/report.json probe/collect-test/collect-tail.log
           git commit -m "probe: 새 수집 코드 시험 결과" || exit 0
           git push origin HEAD:probe
