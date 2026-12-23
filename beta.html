@@ -2692,7 +2692,7 @@ async function bootStatic() {
       get('data/ns-main/' + d + '.json').catch(() => null), get('data/ns-main/' + nd + '.json').catch(() => null)]);
     if (state.date !== d) return;
     NS_MAIN_MAP.clear();
-    for (const doc of [nsm, nsmNext]) for (const sl of ((doc && doc.slots) || [])) NS_MAIN_MAP.set(`${sl.ch}|${sl.d}|${sl.s}`, sl);
+    for (const doc of [nsm, nsmNext]) for (const sl of ((doc && doc.slots) || [])) if (!sl.u) NS_MAIN_MAP.set(`${sl.ch}|${sl.d}|${sl.s}`, sl); // u=1(확인 불가)는 기존 표시 유지
     clearTimeout(slow); document.body.classList.remove('loading');
     state.docs = {tv, tc, tvNext, tcNext};
     if (!tv && !tc) { showEmpty(d + ' 편성을 불러오지 못했습니다', '잠시 후 새로 고쳐 주세요.'); return; }

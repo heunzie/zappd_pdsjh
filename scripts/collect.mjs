@@ -637,6 +637,8 @@ function groupOfficialSlots(rows) {
 // NS 방송 메인 (점수 없음): 전면·하위 상품 중 편성표 goods.brdctLimitGoodsYn = 'Y'(방송에서만 구매가능)인 상품 전부,
 // 없으면 전면 상품 1개. (편성표의 goods.brdctInfo.brdctLimitYn 은 비어 있음. 같은 값은 상품 API brdctInfo.brdctLimitYn)
 // 결과는 data/ns-main/<날짜>.json 새 파일에만 쓴다 — 기존 data/<날짜>.json 은 그대로.
+// 주의: 편성표는 지난 방송도 상품의 '지금' 상태로 보여준다. 방송 뒤 판매종료된 방송한정 상품은 Y가 N으로 바뀐다
+// (예: 12/23 07:20 골드파로효소 12박스). 그래서 방송이 끝나기 전에 본 판정을 남기고, 끝난 뒤 본 값으로 덮어쓰지 않는다.
 function nsMainOf(o) {
   const seen = new Set(), goods = [];
   for (const g of [o.goods || o, ...(o.relTotalOrgan || []).map(r => r && r.goods)]) {
@@ -648,6 +650,9 @@ function nsMainOf(o) {
   const pick = lim.length ? lim : goods.slice(0, 1);
   return {
     r: lim.length ? 'l' : 'f',
+    a: String(o.startDtm || '').slice(0, 12),                    // 방송 시작 yyyyMMddHHmm
+    z: String(o.endDtm || '').slice(0, 12),                      // 방송 끝 yyyyMMddHHmm
+    off: goods.filter(g => g.saleStat && g.saleStat !== 'ON').length, // 지금 판매종료인 상품 수
     m: pick.map(g => {
       const p = num(g.salePrice), dc = num(g.dcPrice);
       return { c: String(g.goodsCd), n: String(g.productNm || '').trim(), b: String(g.brandNm || '').trim(), p, sp: dc && dc < p ? dc : p };
@@ -781,6 +786,17 @@ const hmMin = hm => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
 const span = x => { const a = hmMin(x.s); let z = hmMin(x.e); if (z <= a) z += 1440; return [a, z]; };
 
 const NS_MAIN = {};   // 날짜 → NS 방송 메인 목록 (data/ns-main/<날짜>.json)
+const NS_NOW = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace(/\D/g, ''); // KST yyyyMMddHHmm
+// 같은 방송을 다시 봤을 때:
+//  - 끝난 뒤 본 값은 이전 기록이 있으면 버린다
+//  - 방송 중에 본 값이 '전면'이고 이전 기록이 '방송한정'이면 이전 기록 유지 (방송 중 판매종료로 Y가 지워진 경우)
+//  - 그 밖에 방송 전에 본 값은 새 값으로 바꾼다 (편성 변경 반영)
+const nsMerge = (prev, fresh) => {
+  if (!prev) return fresh;
+  if (!fresh.pre) return prev;
+  if (fresh.air && fresh.r === 'f' && prev.r === 'l') return prev;
+  return fresh;
+};
 
 async function syncWithOfficial(req, d, items) {
   const added = [];
@@ -796,7 +812,11 @@ async function syncWithOfficial(req, d, items) {
     if (rawSlots && (ch === 'nsmall' || ch === 'nsmallplus')) {
       for (const os of rawSlots) {
         if (!os.nsm || !os.nsm.m.length || !/^\d{4}-\d\d-\d\d$/.test(os.d)) continue;
-        (NS_MAIN[os.d] = NS_MAIN[os.d] || []).push({ ch, d: os.d, s: os.s, e: os.e, pg: os.pg || '', r: os.nsm.r, m: os.nsm.m });
+        const pre = os.nsm.z.length === 12 && NS_NOW < os.nsm.z ? 1 : 0;   // 방송이 끝나기 전에 본 값인지
+        const row = { ch, d: os.d, s: os.s, e: os.e, pg: os.pg || '', r: os.nsm.r, m: os.nsm.m, at: nowIso(), pre };
+        if (pre && NS_NOW >= os.nsm.a) row.air = 1;               // 방송 중에 본 값
+        if (!pre && os.nsm.r === 'f' && os.nsm.off) row.u = 1;  // 끝난 뒤 처음 봤고 방송한정 없음+판매종료 있음 → 확인 불가
+        (NS_MAIN[os.d] = NS_MAIN[os.d] || []).push(row);
       }
     }
 
@@ -1221,13 +1241,14 @@ async function main() {
   for (const [d, fresh] of Object.entries(NS_MAIN)) {
     if (!fresh.length || !keep.has(d)) continue;
     fs.mkdirSync(nsDir, { recursive: true });
-    // 이번에 못 받은 방송(다른 날 편성표에 있는 00:00~02:00 등)은 이전 파일 값을 유지
-    const key = x => `${x.ch}|${x.s}`, got = new Set(fresh.map(key));
-    const prev = ((readJson(path.join(nsDir, `${d}.json`)) || {}).slots || []).filter(x => !got.has(key(x)));
-    const list = [...new Map([...prev, ...fresh].map(x => [key(x), x])).values()];
+    // 이전 파일과 합침: 이번에 못 받은 방송(다른 날 편성표의 00:00~02:00 등)은 그대로, 받은 방송은 nsMerge 규칙
+    const key = x => `${x.ch}|${x.s}`;
+    const byKey = new Map(((readJson(path.join(nsDir, `${d}.json`)) || {}).slots || []).map(x => [key(x), x]));
+    for (const x of fresh) byKey.set(key(x), nsMerge(byKey.get(key(x)), x));
+    const list = [...byKey.values()];
     writeJson(path.join(nsDir, `${d}.json`), {
       date: d, collectedAt: nowIso(), source: 'mapi.nsmall.com display/media/schedule (goods.brdctLimitGoodsYn)',
-      rule: "r='l': 방송한정(brdctLimitGoodsYn=Y) 상품 전부, r='f': 방송한정이 없어 전면 상품 1개",
+      rule: "r='l': 방송한정(brdctLimitGoodsYn=Y) 상품 전부, r='f': 방송한정이 없어 전면 상품 1개. pre=1: 방송이 끝나기 전에 본 값(끝난 뒤 값으로 덮어쓰지 않음). u=1: 끝난 뒤에야 처음 봤고 판매종료 상품이 있어 방송한정이 지워졌을 수 있음(확인 불가)",
       slots: list.sort((a, b) => (a.ch + a.s).localeCompare(b.ch + b.s)),
     });
   }
