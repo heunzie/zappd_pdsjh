@@ -22,7 +22,7 @@ jobs:
           git checkout origin/main -- data scripts
           mkdir -p /tmp/old-data && cp data/*.json /tmp/old-data/
           cp probe/collect-test/collect-new.mjs scripts/collect.mjs
-      - run: node scripts/collect.mjs
+      - run: node scripts/collect.mjs 2>&1 | tee probe/collect-test/collect.log | tail -40
         env: { TZ: Asia/Seoul, COLLECT_MODE: light }
       - if: always()
         run: node probe/collect-test/compare.mjs
@@ -31,6 +31,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git reset -q
-          git add probe/collect-test/report.json
+          tail -c 20000 probe/collect-test/collect.log > probe/collect-test/collect-tail.log || true
+          git add probe/collect-test/report.json probe/collect-test/collect-tail.log
           git commit -m "probe: 새 수집 코드 시험 결과" || exit 0
           git push origin HEAD:probe

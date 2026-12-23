@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const kst = k => new Date(Date.now() + 9 * 3600e3 + k * 864e5).toISOString().slice(0, 10);
 const files = [kst(0), kst(1)].flatMap(d => [`${d}.json`, `t-${d}.json`]);
 const R = { at: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16), files: {}, ns: [], log: null };
-try { const idx = JSON.parse(fs.readFileSync('data/index.json', 'utf8')); R.log = { official: idx.last?.officialLog, mode: idx.last?.mode, days: idx.last?.days }; } catch {}
+try { const idx = JSON.parse(fs.readFileSync('data/index.json', 'utf8')); R.log = { at: idx.last?.at, official: idx.last?.officialLog, hs: idx.last?.hsLog, mode: idx.last?.mode, days: idx.last?.days }; } catch {}
 for (const f of files) {
   let a, b; try { a = JSON.parse(fs.readFileSync('/tmp/old-data/' + f, 'utf8')).items; b = JSON.parse(fs.readFileSync('data/' + f, 'utf8')).items; } catch (e) { R.files[f] = 'err ' + e.message; continue; }
   const A = new Map(a.map(i => [i.ch + '|' + i.s, i]));
