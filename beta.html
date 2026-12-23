@@ -1722,7 +1722,7 @@ function nsOfficialItem(sl) {
     ifm: w.ifm || 0, cd: w.cd || '', u: urlFromCode(sl.ch, String(w.c), ''), lv: sl.r === 'l' ? 1 : 0, rc: 0,
     op: g.filter(x => x !== w).map(x => ({n: x.n, raw: x.n, b: x.b || '', p: x.p || x.sp || 0, sp: x.sp || x.p || 0, c: String(x.c), u: urlFromCode(sl.ch, String(x.c), ''), rb, src: 'o', lv: x.y ? 1 : 0, off: x.off ? 1 : 0})),
     opn: Math.max(0, g.length - 1),
-    _ns: {r: sl.r, u: sl.u ? 1 : 0, k: m.size}
+    _ns: {r: sl.r, u: sl.u ? 1 : 0, k: m.size, pd: sl.pd || null, pdAt: (sl.pi && sl.pi.at) || '', pdAir: sl.pi && sl.pi.air ? 1 : 0}
   };
 }
 const nsOfficialItems = (doc, ch, nx) => ((doc && doc.slots) || []).filter(sl => sl.ch === ch && sl.d === doc.date && (!nx || toMin(sl.s) < DAY_END - 1440))
@@ -2336,6 +2336,25 @@ function openDetail(idx, pool, asHtml) {
   if (it.sp && it.sp !== it.p) steps.push(['판매가', it.sp]);
   const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격 미공개</p>`;
 const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
+  // NS 방송 할인 내역 (상품 API, 방송 전에 받은 값)
+  let nsPromoHtml = '';
+  if (it._ns) {
+    const pd = it._ns.pd;
+    const at = it._ns.pdAt ? new Date(Date.parse(it._ns.pdAt) + 9 * 3600e3).toISOString() : '';
+    const atTxt = at ? `${+at.slice(5, 7)}/${+at.slice(8, 10)} ${at.slice(11, 16)} ${it._ns.pdAir ? '방송 중' : '방송 전'} 확인` : '';
+    const v = x => typeof x === 'number' ? won(x) : esc(x);
+    nsPromoHtml = `<div class="section-h"><h2>방송 할인 내역 <span class="quiet">${esc(atTxt)}</span></h2></div>` + (pd ? `<dl class="kv">
+      <dt>판매가</dt><dd class="mono">${won(pd.p)}</dd>
+      ${pd.dc && pd.dc !== pd.p ? `<dt>할인가</dt><dd class="mono">${won(pd.dc)} <span class="quiet">(−${won(pd.p - pd.dc)})</span></dd>` : ''}
+      ${(pd.cp || []).map(c => `<dt>자동/모바일 할인</dt><dd>${v(c.v)}${c.max ? ` <span class="quiet">최대 ${won(c.max)}</span>` : ''}</dd>`).join('')}
+      ${(pd.card || []).map(c => `<dt>카드 즉시할인</dt><dd>${esc(c.nm)} ${v(c.v)}${c.amt ? ` → −${won(c.amt)}` : ''} <span class="quiet">${[c.max ? '최대 ' + won(c.max) : '', c.min ? won(c.min) + ' 이상' : '', c.end ? '~' + esc(c.end) : ''].filter(Boolean).join(' · ')}</span></dd>`).join('')}
+      ${pd.lsp ? `<dt>일시불 할인</dt><dd class="mono">${won(pd.lsp)}</dd>` : ''}
+      ${pd.sb ? `<dt>추가할인</dt><dd class="mono">${won(pd.sb)}</dd>` : ''}
+      ${pd.ac ? `<dt>적립</dt><dd>${v(pd.ac)}</dd>` : ''}
+      ${pd.ifm ? `<dt>무이자</dt><dd>${pd.ifm}개월</dd>` : ''}
+      <dt>최종가</dt><dd class="mono"><b>${won(pd.fp)}</b> <span class="quiet">${pd.fc ? '할인가 − 카드 최대 할인' : '카드 할인 없음'}</span></dd>
+    </dl>` : '<p class="quiet">상품 API 할인 내역을 아직 받지 못한 방송입니다 (방송 시작 12시간 전부터 받음). 편성표 값만 표시합니다.</p>');
+  }
   const pKey = slotPinKey(it);
   const pinBtn = o => it._ns ? `${o.lv ? ' <span class="src">방송한정</span>' : ''}${o.off ? ' <span class="src">판매종료</span>' : ''}` : `${o.demoted ? ' <span class="src">기존 0번</span>' : ''}<button type="button" class="minibtn" style="padding:1px 6px;font-size:10.5px;margin-left:6px" data-pin-slot="${esc(pKey)}" data-pin-raw="${esc(o.raw || o.n)}">메인 지정</button>`;
   const rbTxt = rb => `${+rb.slice(5, 7)}/${+rb.slice(8, 10)} ${rb.slice(11, 16)}`;
@@ -2357,6 +2376,7 @@ const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
       ${it.pg ? `<dt>프로그램</dt><dd>${esc(it.pg)}</dd>` : ''}
     </dl>
     ${it.u ? `<a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>` : ''}
+    ${nsPromoHtml}
     ${opsHtml}
     <div class="section-h"><h2>같은 시간 다른 홈쇼핑</h2></div>
     <div class="same">${overlap.map(o => { const rv = rivalKw(o); return `<button class="rv ${rv ? 'rival' : ''}" data-idx="${o.idx}"><span class="who"><b>${chDot(o.ch)}${esc(CHMAP[o.ch].name)}</b><span class="mono">${esc(o.s)}–${esc(o.e)}</span></span><span><span class="nm">${nmh(o)}</span><br>${rtag(rv)} <span class="sub">${esc(comp(o.raw || o.n).chips.join(' '))}</span></span><span class="px">${o.p ? won(best(o)) : '—'}</span></button>`; }).join('') || '<p class="quiet">겹치는 방송이 없습니다.</p>'}</div>`;

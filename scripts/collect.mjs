@@ -854,20 +854,37 @@ async function fetchNsPromo(code) {
   });
   if (r.status === 403 || r.status === 429) throw Object.assign(new Error('HTTP ' + r.status), { stop: true });
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  const rd = ((await r.json()).data || {}).resultData || {};
-  const pr = rd.promotionInfo || {}, out = {};
-  if (num(pr.iefrInstmMnmnt) > 0) out.ifm = num(pr.iefrInstmMnmnt);
-  // 같은 할인율 카드는 카드사만 묶음: '농협·하나 5%' (시트 스크립트와 같은 방식)
-  const groups = new Map();
+  return nsPromoOf(((await r.json()).data || {}).resultData || {});
+}
+// 상품 API → 방송 할인 내역 pd (값은 NS가 준 그대로, 계산은 최종가 하나만)
+//   p 판매가, dc 할인가(자동/모바일 쿠폰 적용 후, NS detailInfo.dcPrice), cp 쿠폰 [{v, max}],
+//   card 카드 즉시할인 [{nm, v, max, min, amt(NS realCardVal), end}], lsp 일시불 할인액, sb 추가할인, ac 적립(원 또는 %),
+//   ifm 무이자 개월, fc 카드 최대 할인액(NS realCardVal 중 가장 큰 값), fp 최종가 = dc - fc (카드 없으면 dc)
+export function nsPromoOf(rd) {
+  const d = rd.detailInfo || {}, pr = rd.promotionInfo || {}, out = {};
+  const pd = { p: num(d.salePrice), dc: num(d.dcPrice) || num(d.salePrice) };
+  const cp = (pr.cpBnftList || []).map(c => ({ v: num(c.bnftVal) <= 100 ? num(c.bnftVal) + '%' : num(c.bnftVal), max: num(c.maxBnftLimit) || 0 })).filter(c => c.v);
+  if (cp.length) pd.cp = cp;
+  const card = new Map();   // 같은 할인율·한도·최소금액이면 카드사만 묶음
   for (const c of pr.cardBnftList || []) {
     const v = num(c.cardBnftVal); if (!v) continue;
-    const k = v <= 100 ? v + '%' : v.toLocaleString('ko-KR') + '원';
+    const x = { v: v <= 100 ? v + '%' : v, max: num(c.maxBnftLimit) || 0, min: num(c.amtStartVal) || 0, amt: num(c.realCardVal) || 0, end: String(c.offerApplyEndDttm || '') };
+    const k = JSON.stringify([x.v, x.max, x.min, x.amt, x.end]);
     const nm = String(c.cardBnft || c.cardCoCd || '').replace(/카드$/, '').trim();
-    if (!groups.has(k)) groups.set(k, []);
-    if (nm && !groups.get(k).includes(nm)) groups.get(k).push(nm);
+    if (!card.has(k)) card.set(k, { nm: [], ...x });
+    if (nm && !card.get(k).nm.includes(nm)) card.get(k).nm.push(nm);
   }
-  if (groups.size) out.cd = [...groups].map(([k, names]) => `${names.join('·')} ${k}`.trim()).join(', ');
-  const b = String((rd.detailInfo || {}).brandNm || '').trim(); if (b) out.b = b;
+  if (card.size) pd.card = [...card.values()].map(c => ({ ...c, nm: c.nm.join('·') }));
+  if (num(pr.lspAmt)) pd.lsp = num(pr.lspAmt);
+  if (num(pr.sbDcAmt)) pd.sb = num(pr.sbDcAmt);
+  if (num(pr.acamtAmt)) pd.ac = num(pr.acamtAmt); else if (num(pr.acamtRto)) pd.ac = num(pr.acamtRto) + '%';
+  if (num(pr.iefrInstmMnmnt) > 0) pd.ifm = num(pr.iefrInstmMnmnt);
+  pd.fc = Math.max(0, ...(pd.card || []).map(c => c.amt));
+  pd.fp = pd.dc - pd.fc;
+  out.pd = pd;
+  if (pd.ifm) out.ifm = pd.ifm;
+  if (pd.card) out.cd = pd.card.map(c => `${c.nm} ${c.v}`.trim()).join(', ');
+  const b = String(d.brandNm || '').trim(); if (b) out.b = b;
   return out;
 }
 async function addNsPromo(slots) {
@@ -888,7 +905,8 @@ async function addNsPromo(slots) {
     if (v.ifm) w.ifm = v.ifm; else delete w.ifm;
     if (v.cd) w.cd = v.cd;                                     // 없으면 편성표 라벨('5%') 그대로
     if (v.b && !w.b) w.b = v.b;
-    sl.pi = { c: String(w.c), at: nowIso() };
+    sl.pd = v.pd;                                              // 할인 내역 (방송 전 확인용, SCM 아카이브)
+    sl.pi = { c: String(w.c), at: nowIso(), ...(NS_NOW >= start ? { air: 1 } : {}) };
   }
 }
 
@@ -914,7 +932,7 @@ async function writeNsMainFiles(keep) {
       if (next !== prev && prev && prev.pi) {
         const pw = nsShownMain(prev), nw = nsShownMain(next);
         if (pw && nw && String(pw.c) === String(nw.c) && prev.pi.c === String(nw.c)) {
-          next.pi = prev.pi; for (const k of ['ifm', 'cd', 'b']) if (pw[k] != null) nw[k] = pw[k];
+          next.pi = prev.pi; if (prev.pd) next.pd = prev.pd; for (const k of ['ifm', 'cd', 'b']) if (pw[k] != null) nw[k] = pw[k];
         }
       }
       byKey.set(key(x), next);
