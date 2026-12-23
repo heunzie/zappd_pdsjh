@@ -634,10 +634,48 @@ function groupOfficialSlots(rows) {
   return [...map.values()];
 }
 
+// NS 방송 메인 (점수 없음): 전면·하위 상품 중 편성표 goods.brdctLimitGoodsYn = 'Y'(방송에서만 구매가능)인 상품 전부,
+// 없으면 전면 상품 1개. (편성표의 goods.brdctInfo.brdctLimitYn 은 비어 있음. 같은 값은 상품 API brdctInfo.brdctLimitYn)
+// 결과는 data/ns-main/<날짜>.json 새 파일에만 쓴다 — 기존 data/<날짜>.json 은 그대로.
+// 주의: 편성표는 지난 방송도 상품의 '지금' 상태로 보여준다. 방송 뒤 판매종료된 방송한정 상품은 Y가 N으로 바뀐다
+// (예: 12/23 07:20 골드파로효소 12박스). 그래서 방송이 끝나기 전에 본 판정을 남기고, 끝난 뒤 본 값으로 덮어쓰지 않는다.
+function nsMainOf(o) {
+  const seen = new Set(), goods = [];
+  for (const g of [o.goods || o, ...(o.relTotalOrgan || []).map(r => r && r.goods)]) {
+    const c = String((g && g.goodsCd) || '').trim();
+    if (!c || seen.has(c)) continue;
+    seen.add(c); goods.push(g);
+  }
+  const lim = goods.filter(g => g.brdctLimitGoodsYn === 'Y');
+  const pick = lim.length ? lim : goods.slice(0, 1);
+  const cardOf = g => {   // 편성표에는 카드사 없이 라벨 '카드5%'만 있다
+    const t = (((g.labelInfo || {}).labelList || []).find(l => l && l.labelCd === 'CARD') || {}).text || '';
+    return t.replace(/^카드\s*/, '').trim();
+  };
+  return {
+    r: lim.length ? 'l' : 'f',
+    a: String(o.startDtm || '').slice(0, 12),                    // 방송 시작 yyyyMMddHHmm
+    z: String(o.endDtm || '').slice(0, 12),                      // 방송 끝 yyyyMMddHHmm
+    off: goods.filter(g => g.saleStat && g.saleStat !== 'ON').length, // 지금 판매종료인 상품 수
+    m: pick.map(g => String(g.goodsCd)),                            // 메인 상품 코드 (방송한정 전부, 없으면 전면)
+    // 이 방송의 공식 상품 전부, 편성표 순서(전면 먼저). 이름·가격은 공식 값 그대로 (다듬지 않음)
+    g: goods.map(g => {
+      const p = num(g.salePrice), dc = num(g.dcPrice), x = { c: String(g.goodsCd), n: String(g.productNm || '').trim(), p, sp: dc && dc < p ? dc : p };
+      if (g.brandNm) x.b = String(g.brandNm).trim();
+      if (g.brdctLimitGoodsYn === 'Y') x.y = 1;                    // 방송한정
+      if (g.saleStat && g.saleStat !== 'ON') x.off = 1;            // 지금 판매종료
+      if (num(g.iefrInstmMnmnt) > 0) x.ifm = num(g.iefrInstmMnmnt); // 무이자 개월
+      const cd = cardOf(g); if (cd) x.cd = cd;                     // 카드할인 (예: '5%')
+      return x;
+    }),
+  };
+}
+
 const parseNsOfficial = (j) => {
   const rd = (j && j.data && j.data.resultData) || {};
   const list = rd.totalOrgan || rd.ctcomOrgan || rd.shopPlusOrgan || rd.organList || [];
   const rows = [];
+  const nsRows = [];   // NS 방송 메인 (data/ns-main) — 편성표 방송 하나에 한 줄
   for (const o of list) {
     const a = String(o.startDtm || ''), z = String(o.endDtm || '');
     if (a.length < 12 || z.length < 12) continue;
@@ -665,6 +703,7 @@ const parseNsOfficial = (j) => {
     };
 
     pushGoods(o.goods || o, true);
+    nsRows.push({ d, s, e, pg, nsm: nsMainOf(o) });
     // 슬롯 객체 내 모든 연관·하위 상품 배열(relTotalOrgan, subGoods, relGoodsList 등)을 동적 스캔
     for (const [k, val] of Object.entries(o)) {
       if (k === 'goods' || !Array.isArray(val)) continue;
@@ -675,7 +714,9 @@ const parseNsOfficial = (j) => {
       }
     }
   }
-  return groupOfficialSlots(rows);
+  const slots = groupOfficialSlots(rows);
+  slots.nsRows = nsRows;
+  return slots;
 };
 
 const OFFICIAL = {
@@ -688,6 +729,7 @@ const OFFICIAL = {
       try {
         const j = await (await req.get(`https://mapi.nsmall.com/md/api/v1/display/media/schedule/${pathKind}/${ymd(d)}?formDate=${ymd(d)}&cnnlCd=CTCOM`, { timeout: 20000 })).json();
         const parsed = parseNsOfficial(j);
+        parsed.nsPath = pathKind;
         if (parsed.length) return parsed;
       } catch {}
     }
@@ -755,16 +797,171 @@ const OFFICIAL = {
 const hmMin = hm => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
 const span = x => { const a = hmMin(x.s); let z = hmMin(x.e); if (z <= a) z += 1440; return [a, z]; };
 
+const NS_MAIN = {};   // 날짜 → NS 방송 메인 목록 (data/ns-main/<날짜>.json)
+const NS_NOW = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace(/\D/g, ''); // KST yyyyMMddHHmm
+// 같은 방송을 다시 봤을 때:
+//  - 끝난 뒤 본 값은 이전 기록이 있으면 버린다
+//  - 방송 중에 본 값이 '전면'이고 이전 기록이 '방송한정'이면 이전 기록 유지 (방송 중 판매종료로 Y가 지워진 경우)
+//  - 그 밖에 방송 전에 본 값은 새 값으로 바꾼다 (편성 변경 반영)
+const nsMerge = (prev, fresh) => {
+  if (!prev) return fresh;
+  if (!fresh.pre) return prev;
+  if (fresh.air && fresh.r === 'f' && prev.r === 'l') return prev;
+  return fresh;
+};
+
+const NS_FETCHED = new Set();   // 'ch|날짜' 이번 실행에서 NS 공식 편성표를 받은 것
+function recordNsMain(ch, d, rawSlots) {
+  if (!rawSlots || !rawSlots.nsRows) return;
+  if (ch === 'nsmallplus' && rawSlots.nsPath !== 'shopplus') return;   // Shop+ 편성표가 아닌 응답은 쓰지 않음
+  NS_FETCHED.add(`${ch}|${d}`);
+  // NS 편성표 하루는 02:00~다음날 02:00이라 다음날 00:00~02:00 방송도 여기서 같이 기록 (날짜별로 나눔)
+  for (const os of rawSlots.nsRows) {
+    if (!os.nsm.g.length || !/^\d{4}-\d\d-\d\d$/.test(os.d)) continue;
+    const pre = os.nsm.z.length === 12 && NS_NOW < os.nsm.z ? 1 : 0;   // 방송이 끝나기 전에 본 값인지
+    const row = { ch, d: os.d, s: os.s, e: os.e, pg: os.pg || '', r: os.nsm.r, m: os.nsm.m, g: os.nsm.g, at: nowIso(), pre };
+    if (pre && NS_NOW >= os.nsm.a) row.air = 1;               // 방송 중에 본 값
+    if (!pre && os.nsm.r === 'f' && os.nsm.off) row.u = 1;  // 끝난 뒤 처음 봤고 방송한정 없음+판매종료 있음 → 확인 불가
+    (NS_MAIN[os.d] = NS_MAIN[os.d] || []).push(row);
+  }
+}
+// syncWithOfficial 이 안 받은 날(모레 이후, hsmoa 실패한 날, ns-main 파일이 아직 없는 지난 날)의 NS 공식 편성표를 따로 받는다.
+// NS 보드는 hsmoa 없이 이 파일만으로 그린다. 순차 요청, 사이 1초.
+async function fillNsMain(req, dates) {
+  // 모레 이후는 12시간 안에 받은 파일이 있으면 건너뜀 (편성표 요청 줄이기)
+  const fresh12h = d => { const at = Date.parse((readJson(path.join(DATA, 'ns-main', `${d}.json`)) || {}).collectedAt || ''); return at && Date.now() - at < 12 * 3600e3; };
+  for (const d of dates) for (const ch of ['nsmall', 'nsmallplus']) {
+    if (NS_FETCHED.has(`${ch}|${d}`) || OFFICIAL_DOWN.has(ch)) continue;
+    if (d > kst(1) && fresh12h(d)) continue;
+    try { recordNsMain(ch, d, await OFFICIAL[ch](req, d)); }
+    catch (e) { OFFICIAL_LOG.push(`${d} ${ch} ns-main ${String(e.message).split('\n')[0].slice(0, 80)}`); }
+    await sleep(1000);
+  }
+}
+
+// 메인 상품 할인 정보 (무이자·카드사): 편성표에는 없어서 상품 API를 부른다. 호출을 줄이려고
+//  - 화면에 보이는 메인 상품 1개만 (방송한정이 여럿이어도 편성표 순서 첫 상품)
+//  - 방송마다 1번만: 시작 12시간 전부터 끝나기 전까지 아직 안 받은 방송만 (받은 값은 pi로 남기고 다시 안 부름)
+//  - 같은 상품이 하루 두 번 나와도 이번 실행에서 1번만, 순차 1초 간격, 403/429면 멈춤
+// 구성(description)은 ns-goods.mjs가 상품별로 한 번만 받아 두므로 여기서는 부르지 않는다.
+const NS_PROMO_LOG = { asked: 0, ok: 0, fail: 0, stopped: false };
+const nsShownMain = sl => { const m = new Set((sl.m || []).map(String)); return (sl.g || []).find(x => m.has(String(x.c))) || (sl.g || [])[0]; };
+const nsStamp = (d, hm) => d.replace(/-/g, '') + hm.replace(':', '');
+async function fetchNsPromo(code) {
+  const r = await fetch(`https://mapi.nsmall.com/md/api/v1/product/info/${code}?deviceChnId=INT`, {
+    headers: { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1', accept: 'application/json', referer: 'https://m.nsmall.com/' },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (r.status === 403 || r.status === 429) throw Object.assign(new Error('HTTP ' + r.status), { stop: true });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return nsPromoOf(((await r.json()).data || {}).resultData || {});
+}
+// 상품 API → 방송 할인 내역 pd (값은 NS가 준 그대로, 계산은 최종가 하나만)
+//   p 판매가, dc 할인가(자동/모바일 쿠폰 적용 후, NS detailInfo.dcPrice), cp 쿠폰 [{v, max}],
+//   card 카드 즉시할인 [{nm, v, max, min, amt(NS realCardVal), end}], lsp 일시불 할인액, sb 추가할인, ac 적립(원 또는 %),
+//   ifm 무이자 개월, fc 카드 최대 할인액(NS realCardVal 중 가장 큰 값), fp 최종가 = dc - fc (카드 없으면 dc)
+export function nsPromoOf(rd) {
+  const d = rd.detailInfo || {}, pr = rd.promotionInfo || {}, out = {};
+  const pd = { p: num(d.salePrice), dc: num(d.dcPrice) || num(d.salePrice) };
+  const cp = (pr.cpBnftList || []).map(c => ({ v: num(c.bnftVal) <= 100 ? num(c.bnftVal) + '%' : num(c.bnftVal), max: num(c.maxBnftLimit) || 0 })).filter(c => c.v);
+  if (cp.length) pd.cp = cp;
+  const card = new Map();   // 같은 할인율·한도·최소금액이면 카드사만 묶음
+  for (const c of pr.cardBnftList || []) {
+    const v = num(c.cardBnftVal); if (!v) continue;
+    const x = { v: v <= 100 ? v + '%' : v, max: num(c.maxBnftLimit) || 0, min: num(c.amtStartVal) || 0, amt: num(c.realCardVal) || 0, end: String(c.offerApplyEndDttm || '') };
+    const k = JSON.stringify([x.v, x.max, x.min, x.amt, x.end]);
+    const nm = String(c.cardBnft || c.cardCoCd || '').replace(/카드$/, '').trim();
+    if (!card.has(k)) card.set(k, { nm: [], ...x });
+    if (nm && !card.get(k).nm.includes(nm)) card.get(k).nm.push(nm);
+  }
+  if (card.size) pd.card = [...card.values()].map(c => ({ ...c, nm: c.nm.join('·') }));
+  if (num(pr.lspAmt)) pd.lsp = num(pr.lspAmt);
+  if (num(pr.sbDcAmt)) pd.sb = num(pr.sbDcAmt);
+  if (num(pr.acamtAmt)) pd.ac = num(pr.acamtAmt); else if (num(pr.acamtRto)) pd.ac = num(pr.acamtRto) + '%';
+  if (num(pr.iefrInstmMnmnt) > 0) pd.ifm = num(pr.iefrInstmMnmnt);
+  pd.fc = Math.max(0, ...(pd.card || []).map(c => c.amt));
+  pd.fp = pd.dc - pd.fc;
+  out.pd = pd;
+  if (pd.ifm) out.ifm = pd.ifm;
+  if (pd.card) out.cd = pd.card.map(c => `${c.nm} ${c.v}`.trim()).join(', ');
+  const b = String(d.brandNm || '').trim(); if (b) out.b = b;
+  return out;
+}
+async function addNsPromo(slots) {
+  const cache = new Map(), soon = new Date(Date.now() + 9 * 3600e3 + 12 * 3600e3).toISOString().slice(0, 16).replace(/\D/g, '');
+  for (const sl of slots) {
+    if (NS_PROMO_LOG.stopped) return;
+    const w = nsShownMain(sl); if (!w) continue;
+    const start = nsStamp(sl.d, sl.s), end = sl.e > sl.s ? nsStamp(sl.d, sl.e) : nsStamp(new Date(Date.parse(sl.d + 'T12:00:00Z') + 86400e3).toISOString().slice(0, 10), sl.e);
+    if (sl.pi && sl.pi.c === String(w.c)) continue;          // 이미 받음
+    if (!(NS_NOW < end && start <= soon)) continue;            // 시작 12시간 전 ~ 끝나기 전만
+    let v = cache.get(String(w.c));
+    if (!v) {
+      NS_PROMO_LOG.asked++;
+      try { v = await fetchNsPromo(w.c); cache.set(String(w.c), v); NS_PROMO_LOG.ok++; }
+      catch (e) { NS_PROMO_LOG.fail++; if (e.stop) NS_PROMO_LOG.stopped = true; await sleep(1000); continue; }
+      await sleep(1000);
+    }
+    if (v.ifm) w.ifm = v.ifm; else delete w.ifm;
+    if (v.cd) w.cd = v.cd;                                     // 없으면 편성표 라벨('5%') 그대로
+    if (v.b && !w.b) w.b = v.b;
+    sl.pd = v.pd;                                              // 할인 내역 (방송 전 확인용, SCM 아카이브)
+    sl.pi = { c: String(w.c), at: nowIso(), ...(NS_NOW >= start ? { air: 1 } : {}) };
+  }
+}
+
+// data/ns-main/<날짜>.json 쓰기 (이번 실행에서 받은 NS 공식 편성 + 이전 파일)
+async function writeNsMainFiles(keep) {
+  // NS 방송 메인 판정 (새 파일, 기존 data/<날짜>.json 은 건드리지 않음). 공식 편성을 못 받은 날은 이전 파일 유지.
+  const nsDir = path.join(DATA, 'ns-main');
+  for (const [d, fresh] of Object.entries(NS_MAIN)) {
+    if (!fresh.length || !keep.has(d)) continue;
+    fs.mkdirSync(nsDir, { recursive: true });
+    // 이전 파일과 합침: 이번에 못 받은 방송(다른 날 편성표의 00:00~02:00 등)은 그대로, 받은 방송은 nsMerge 규칙
+    const key = x => `${x.ch}|${x.s}`;
+    const byKey = new Map(((readJson(path.join(nsDir, `${d}.json`)) || {}).slots || []).map(x => [key(x), x]));
+    // 편성표를 새로 받았는데 거기서 빠진 방송은, 아직 시작 전이면 지움 (편성 취소·시간 변경)
+    const got = new Set(fresh.map(key)), prevDay = new Date(Date.parse(d + 'T12:00:00Z') - 86400e3).toISOString().slice(0, 10);
+    for (const [k, x] of byKey) {
+      const src = x.s < '02:00' ? prevDay : d, start = d.replace(/-/g, '') + x.s.replace(':', '');
+      if (!got.has(k) && NS_FETCHED.has(`${x.ch}|${src}`) && NS_NOW < start) byKey.delete(k);
+    }
+    for (const x of fresh) {
+      const prev = byKey.get(key(x)), next = nsMerge(prev, x);
+      // 새 편성 값으로 바뀌어도 같은 메인 상품이면 이미 받은 할인 정보를 옮김
+      if (next !== prev && prev && prev.pi) {
+        const pw = nsShownMain(prev), nw = nsShownMain(next);
+        if (pw && nw && String(pw.c) === String(nw.c) && prev.pi.c === String(nw.c)) {
+          next.pi = prev.pi; if (prev.pd) next.pd = prev.pd; for (const k of ['ifm', 'cd', 'b']) if (pw[k] != null) nw[k] = pw[k];
+        }
+      }
+      byKey.set(key(x), next);
+    }
+    const list = [...byKey.values()];
+    await addNsPromo(list);
+    writeJson(path.join(nsDir, `${d}.json`), {
+      date: d, collectedAt: nowIso(), source: 'mapi.nsmall.com display/media/schedule (goods.brdctLimitGoodsYn)',
+      rule: "NS 보드는 이 파일만으로 그린다(hsmoa·점수·이름 다듬기 없음). g: 방송의 공식 상품 전부(편성표 순서, y=방송한정, off=판매종료). m: 메인 코드 — r='l': 방송한정(brdctLimitGoodsYn=Y) 상품 전부, r='f': 방송한정이 없어 전면 상품 1개. pre=1: 방송이 끝나기 전에 본 값(끝난 뒤 값으로 덮어쓰지 않음). u=1: 끝난 뒤에야 처음 봤고 판매종료 상품이 있어 방송한정이 지워졌을 수 있음(확인 불가)",
+      slots: list.sort((a, b) => (a.ch + a.s).localeCompare(b.ch + b.s)),
+    });
+  }
+  if (fs.existsSync(nsDir)) for (const f of fs.readdirSync(nsDir)) {
+    const m = f.match(/^(\d{4}-\d{2}-\d{2})\.json$/);
+    if (m && !keep.has(m[1])) fs.unlinkSync(path.join(nsDir, f));
+  }
+}
+
 async function syncWithOfficial(req, d, items) {
   const added = [];
   for (const [ch, fetchOfficial] of Object.entries(OFFICIAL)) {
-    let slots = null;
+    let slots = null, rawSlots = null;
     for (let attempt = 1; attempt <= 3 && !slots && !OFFICIAL_DOWN.has(ch); attempt++) {
-      try { slots = (await fetchOfficial(req, d)).filter(x => x.d === d && /^\d\d:\d\d$/.test(x.s) && /^\d\d:\d\d$/.test(x.e)); }
+      try { rawSlots = await fetchOfficial(req, d); slots = rawSlots.filter(x => x.d === d && /^\d\d:\d\d$/.test(x.s) && /^\d\d:\d\d$/.test(x.e)); }
       catch (e) { OFFICIAL_LOG.push(`${d} ${ch} try${attempt} ${String(e.message).split('\n')[0].slice(0, 80)}`); await new Promise(r => setTimeout(r, 4000 * attempt)); }
     }
     const chItems = items.filter(i => i.ch === ch);
     const mine = chItems.map(i => ({ item: i, sp: span(i) }));
+    if (ch === 'nsmall' || ch === 'nsmallplus') recordNsMain(ch, d, rawSlots);
 
     if (!slots) {
       OFFICIAL_DOWN.add(ch);
@@ -1082,6 +1279,12 @@ async function main() {
   const hs = {};
   for (const d of days) hs[d] = await hsmoaDay(page, d);
   for (const d of days) if (near(d) && hs[d].filter(i => TV.includes(i.ch)).length >= minTvFor(d)) hs[d] = hs[d].concat(await syncWithOfficial(ctx.request, d, hs[d]));
+  // NS 공식 편성(data/ns-main): 수집하는 날 전부 + 파일이 아직 없는 지난 날(최근 것부터 한 번에 14일까지)
+  try {
+    const nsPast = [...new Set(fs.readdirSync(DATA).map(f => (f.match(/^(\d{4}-\d{2}-\d{2})\.json$/) || [])[1]).filter(Boolean))]
+      .filter(d => d < days[0] && !fs.existsSync(path.join(DATA, 'ns-main', `${d}.json`))).sort().reverse().slice(0, 14);
+    await fillNsMain(ctx.request, [...days, ...nsPast]);
+  } catch (e) { OFFICIAL_LOG.push('ns-main fill ' + String(e).slice(0, 120)); }
   await browser.close();
 
   const hbhHints = await hbhPromise;
@@ -1181,6 +1384,9 @@ async function main() {
     const m = f.match(/^(?:t-)?(\d{4}-\d{2}-\d{2})\.json$/);
     if (m && !keep.has(m[1])) fs.unlinkSync(path.join(DATA, f));
   }
+
+  try { await writeNsMainFiles(keep); } catch (e) { OFFICIAL_LOG.push('ns-main write ' + String(e).slice(0, 120)); }
+  summary.nsPromo = NS_PROMO_LOG;
 
   // 기존 저장된 과거 날짜 JSON들도 새 메인 판별 규칙으로 업그레이드 후 tidy-name 실행
   summary.backfill = upgradeExistingDataFiles(DATA, keep, writtenFiles, hbhHints);

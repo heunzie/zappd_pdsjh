@@ -282,7 +282,12 @@ if (isMain) {
     const cache = readJson(cacheFile) || {};
     const files = fs.readdirSync(DATA).filter(f => /^(t-)?\d{4}-\d\d(-\d\d)?\.json$/.test(f));
     const docs = files.map(f => [f, readJson(path.join(DATA, f))]).filter(([, d]) => d && Array.isArray(d.items));
-    const codes = docs.flatMap(([, d]) => d.items.filter(i => NS_CH.has(i.ch)).map(codeOf)).filter(Boolean);
+    // NS 공식 편성(data/ns-main)의 메인 상품 — 화면에 보이는 메인 1개(편성표 순서로 m의 첫 상품)
+    const nsDir = path.join(DATA, 'ns-main');
+    const nsDocs = fs.existsSync(nsDir) ? fs.readdirSync(nsDir).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).map(f => [f, readJson(path.join(nsDir, f))]).filter(([, d]) => d && Array.isArray(d.slots)) : [];
+    const shownMain = sl => { const m = new Set((sl.m || []).map(String)); return (sl.g || []).find(x => m.has(String(x.c))) || (sl.g || [])[0]; };
+    const nsCodes = nsDocs.flatMap(([, d]) => d.slots.map(shownMain)).filter(Boolean).map(x => String(x.c));
+    const codes = [...nsCodes, ...docs.flatMap(([, d]) => d.items.filter(i => NS_CH.has(i.ch)).map(codeOf))].filter(Boolean);   // 공식 편성 메인을 먼저
     if (cmd === 'attach') console.log('NS 구성 받기', await fillCache(cache, codes, +(process.env.NS_GOODS_LIMIT || 600)));
     let changed = 0;
     for (const [f, doc] of docs) {
@@ -296,6 +301,20 @@ if (isMain) {
       }
       if (dirty && cmd === 'attach') { fs.writeFileSync(path.join(DATA, f), JSON.stringify(doc)); changed++; }
     }
+    // data/ns-main 메인 상품에 NS 상품정보 원문만 붙임 (nc = {b 본상품구성, s 특별구성, g 사은품}; 정규화 q는 안 붙임)
+    let nsChanged = 0;
+    for (const [f, doc] of nsDocs) {
+      let dirty = false;
+      for (const sl of doc.slots) {
+        const w = shownMain(sl); if (!w) continue;
+        const g = cache[String(w.c)];
+        const nc = g && !g.none ? Object.fromEntries(Object.entries({ b: g.b || '', s: g.s && !isEmpty(g.s) ? g.s : '', g: g.g && g.g.length ? g.g : null }).filter(([, v]) => v && v.length)) : null;
+        const after = nc && Object.keys(nc).length ? nc : null;
+        if (JSON.stringify(w.nc || null) !== JSON.stringify(after)) { if (after) w.nc = after; else delete w.nc; dirty = true; }
+      }
+      if (dirty && cmd === 'attach') { fs.writeFileSync(path.join(nsDir, f), JSON.stringify(doc)); nsChanged++; }
+    }
+    if (cmd === 'attach') console.log(`NS 공식 편성 메인에 구성 붙인 파일 ${nsChanged}개`);
     if (cmd === 'attach') { fs.writeFileSync(cacheFile, JSON.stringify(cache)); console.log(`NS 구성 붙인 파일 ${changed}개, 저장된 상품 ${Object.keys(cache).length}개`); }
   } else if (cmd === 'backfill') {
     const [from, to, outDir = 'archive', dataDir = 'data'] = args;
