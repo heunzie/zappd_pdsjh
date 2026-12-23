@@ -378,6 +378,10 @@ tbody tr:hover td{background:var(--surface-2)}
 .ladder div:last-child{border-bottom:0;background:var(--accent-soft);font-weight:700}
 .ladder span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 10px;font-size:13px}
+.bname{display:none;margin:0;font-size:19px;font-weight:800;line-height:1.35} .zdin .bname{display:block}
+.oblist li.now{background:var(--surface-2);font-weight:700} .oblist li.now .quiet{font-weight:400}
+.oblist li > span:first-child{min-width:0;flex:1} .oblist li span.quiet{white-space:normal;font-family:inherit;text-align:left;overflow-wrap:anywhere}
+.obtag{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;margin-right:4px;border-radius:4px;background:var(--warn-soft);color:var(--warn)} .obtag.reg{background:var(--surface-2);color:var(--muted)}
 .kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:9px 14px;font-weight:700;text-decoration:none;border:0}
 .same{display:flex;flex-direction:column;gap:6px}
@@ -2321,17 +2325,25 @@ function openDetail(idx, pool, asHtml) {
   const steps = [['정상가', it.p]];
   if (it.sp && it.sp !== it.p) steps.push(['판매가', it.sp]);
   const ladder = it.p ? `<div class="ladder">${steps.map(([l, v]) => `<div><span>${esc(l)}</span><span>${won(v)}</span></div>`).join('')}</div>` : `<p class="quiet">가격 미공개</p>`;
-const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
+  // NS 공식 방송 정보(ob)가 있으면: 방송명을 제목으로, 이번 방송 상품을 그 아래에 (이름·가격·구성은 NS에 적힌 그대로)
+  const ob = it.ob && it.ob.pg && (it.ob.it || []).length ? it.ob : null;
+  const obCodes = new Set(ob ? ob.it.map(x => x.c).filter(Boolean) : []);
+  const allOwn = ownOps(it); const ops = ob ? allOwn.filter(o => !obCodes.has(o.c)) : allOwn;
+  const oc = ob ? ops.length : opCount(it); const others = otherOps(it);
+  const isNow = x => (x.c && x.c === it.mcode) || (!it.mcode && x.c === it.c);
+  const ncOf = c => { const h = c && [it, ...(it.op || [])].find(o => (o.c === c || o.mcode === c) && o.nc); return h ? h.nc : null; };
+  const obHtml = ob ? `<p class="bname">${esc(ob.pg)}</p><div class="section-h"><h2>방송 상품 <span class="quiet">${ob.it.length}</span></h2></div>
+    <ul class="oplist oblist">${[...ob.it].sort((a, b) => (isNow(b) ? 1 : 0) - (isNow(a) ? 1 : 0) || (b.l || 0) - (a.l || 0)).map(x => { const nc = ncOf(x.c); return `<li${isNow(x) ? ' class="now"' : ''}><span>${x.l ? '<span class="obtag">방송에서만</span>' : ''}${x.m ? '<span class="obtag reg">NS 등록 메인</span>' : ''}<br>${esc(x.n)}${nc && nc.b ? `<br><span class="quiet">구성 ${esc(String(nc.b).replace(/\s+/g, ' '))}</span>` : ''}${nc && nc.s ? `<br><span class="quiet">특별구성 ${esc(String(nc.s).replace(/\s+/g, ' '))}</span>` : ''}${nc && nc.g && nc.g.length ? `<br><span class="quiet">사은품 ${esc(nc.g.join(', '))}</span>` : ''}</span><span><b>${x.sp ? won(x.sp) : '—'}</b>${x.p && x.sp < x.p ? `<br><span class="was">${won(x.p)}</span>` : ''}</span></li>`; }).join('')}</ul>` : '';
   const pKey = slotPinKey(it);
   const pinBtn = o => `${o.demoted ? ' <span class="src">기존 0번</span>' : ''}<button type="button" class="minibtn" style="padding:1px 6px;font-size:10.5px;margin-left:6px" data-pin-slot="${esc(pKey)}" data-pin-raw="${esc(o.raw || o.n)}">메인 지정</button>`;
   const rbTxt = rb => `${+rb.slice(5, 7)}/${+rb.slice(8, 10)} ${rb.slice(11, 16)}`;
   const othersHtml = others.length ? `<details class="calm"><summary>함께 묶인 타 회차·동일 브랜드 상품 ${others.length}개</summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${nmh(o)}${pinBtn(o)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 기준</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
-  const opsHtml = (ops.length ? `<div class="section-h"><h2>함께 등록된 상품 <span class="quiet">${oc}</span></h2></div>
-    <ul class="oplist"><li><span><b>${nmh(it)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${nmh(o)}${pinBtn(o)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
+  const opsHtml = (ops.length ? `<div class="section-h"><h2>${ob ? '그 밖에 함께 등록된 상품' : '함께 등록된 상품'} <span class="quiet">${oc}</span></h2></div>
+    <ul class="oplist">${ob ? '' : `<li><span><b>${nmh(it)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>`}${ops.map(o => `<li><span>${nmh(o)}${pinBtn(o)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
   const overlap = pool.filter(o => o.ch !== it.ch && Math.min(o.em, it.em) - Math.max(o.sm, it.sm) > 0).sort((a, b) => ORD[a.ch] - ORD[b.ch]);
   const html = `
-    <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${nmh(it)}</h3>${rivalKw(it) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${chipsHtml(it)}${tidyMeta(it)}</div>
-    ${ladder}
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${ob ? esc(ob.pg) : nmh(it)}</h3>${rivalKw(it) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${ob ? '' : chipsHtml(it) + tidyMeta(it)}</div>
+    ${ob ? obHtml : ladder}
     <dl class="kv">
       ${offPct(it) ? `<dt>할인</dt><dd>${offPct(it)}%</dd>` : ''}
       ${unitTxt(it) ? `<dt>단가</dt><dd class="mono">${esc(unitTxt(it))}</dd>` : ''}
@@ -2340,7 +2352,7 @@ const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
       ${it.cd ? `<dt>카드할인</dt><dd>${esc(it.cd)}</dd>` : ''}
       ${it.b && !/^no brand/i.test(it.b) ? `<dt>브랜드</dt><dd>${esc(it.b)}</dd>` : ''}
       ${it.src === 'o' ? '<dt>출처</dt><dd>공식 편성표</dd>' : ''}
-      ${it.pg ? `<dt>프로그램</dt><dd>${esc(it.pg)}</dd>` : ''}
+      ${it.pg && !ob ? `<dt>프로그램</dt><dd>${esc(it.pg)}</dd>` : ''}
     </dl>
     ${it.u ? `<a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>` : ''}
     ${opsHtml}
