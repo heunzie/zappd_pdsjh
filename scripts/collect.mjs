@@ -634,10 +634,32 @@ function groupOfficialSlots(rows) {
   return [...map.values()];
 }
 
+// NS 방송 메인 (점수 없음): 전면·하위 상품 중 편성표 goods.brdctLimitGoodsYn = 'Y'(방송에서만 구매가능)인 상품 전부,
+// 없으면 전면 상품 1개. (편성표의 goods.brdctInfo.brdctLimitYn 은 비어 있음. 같은 값은 상품 API brdctInfo.brdctLimitYn)
+// 결과는 data/ns-main/<날짜>.json 새 파일에만 쓴다 — 기존 data/<날짜>.json 은 그대로.
+function nsMainOf(o) {
+  const seen = new Set(), goods = [];
+  for (const g of [o.goods || o, ...(o.relTotalOrgan || []).map(r => r && r.goods)]) {
+    const c = String((g && g.goodsCd) || '').trim();
+    if (!c || seen.has(c)) continue;
+    seen.add(c); goods.push(g);
+  }
+  const lim = goods.filter(g => g.brdctLimitGoodsYn === 'Y');
+  const pick = lim.length ? lim : goods.slice(0, 1);
+  return {
+    r: lim.length ? 'l' : 'f',
+    m: pick.map(g => {
+      const p = num(g.salePrice), dc = num(g.dcPrice);
+      return { c: String(g.goodsCd), n: String(g.productNm || '').trim(), b: String(g.brandNm || '').trim(), p, sp: dc && dc < p ? dc : p };
+    }),
+  };
+}
+
 const parseNsOfficial = (j) => {
   const rd = (j && j.data && j.data.resultData) || {};
   const list = rd.totalOrgan || rd.ctcomOrgan || rd.shopPlusOrgan || rd.organList || [];
   const rows = [];
+  const nsMainBySlot = new Map();
   for (const o of list) {
     const a = String(o.startDtm || ''), z = String(o.endDtm || '');
     if (a.length < 12 || z.length < 12) continue;
@@ -665,6 +687,7 @@ const parseNsOfficial = (j) => {
     };
 
     pushGoods(o.goods || o, true);
+    nsMainBySlot.set(`${d}|${s}`, nsMainOf(o));
     // 슬롯 객체 내 모든 연관·하위 상품 배열(relTotalOrgan, subGoods, relGoodsList 등)을 동적 스캔
     for (const [k, val] of Object.entries(o)) {
       if (k === 'goods' || !Array.isArray(val)) continue;
@@ -675,7 +698,9 @@ const parseNsOfficial = (j) => {
       }
     }
   }
-  return groupOfficialSlots(rows);
+  const slots = groupOfficialSlots(rows);
+  for (const sl of slots) { const nm = nsMainBySlot.get(`${sl.d}|${sl.s}`); if (nm) sl.nsm = nm; }
+  return slots;
 };
 
 const OFFICIAL = {
@@ -755,16 +780,25 @@ const OFFICIAL = {
 const hmMin = hm => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
 const span = x => { const a = hmMin(x.s); let z = hmMin(x.e); if (z <= a) z += 1440; return [a, z]; };
 
+const NS_MAIN = {};   // 날짜 → NS 방송 메인 목록 (data/ns-main/<날짜>.json)
+
 async function syncWithOfficial(req, d, items) {
   const added = [];
   for (const [ch, fetchOfficial] of Object.entries(OFFICIAL)) {
-    let slots = null;
+    let slots = null, rawSlots = null;
     for (let attempt = 1; attempt <= 3 && !slots && !OFFICIAL_DOWN.has(ch); attempt++) {
-      try { slots = (await fetchOfficial(req, d)).filter(x => x.d === d && /^\d\d:\d\d$/.test(x.s) && /^\d\d:\d\d$/.test(x.e)); }
+      try { rawSlots = await fetchOfficial(req, d); slots = rawSlots.filter(x => x.d === d && /^\d\d:\d\d$/.test(x.s) && /^\d\d:\d\d$/.test(x.e)); }
       catch (e) { OFFICIAL_LOG.push(`${d} ${ch} try${attempt} ${String(e.message).split('\n')[0].slice(0, 80)}`); await new Promise(r => setTimeout(r, 4000 * attempt)); }
     }
     const chItems = items.filter(i => i.ch === ch);
     const mine = chItems.map(i => ({ item: i, sp: span(i) }));
+    // NS 편성표 하루는 02:00~다음날 02:00이라 다음날 00:00~02:00 방송도 여기서 같이 기록 (날짜별로 나눔)
+    if (rawSlots && (ch === 'nsmall' || ch === 'nsmallplus')) {
+      for (const os of rawSlots) {
+        if (!os.nsm || !os.nsm.m.length || !/^\d{4}-\d\d-\d\d$/.test(os.d)) continue;
+        (NS_MAIN[os.d] = NS_MAIN[os.d] || []).push({ ch, d: os.d, s: os.s, e: os.e, pg: os.pg || '', r: os.nsm.r, m: os.nsm.m });
+      }
+    }
 
     if (!slots) {
       OFFICIAL_DOWN.add(ch);
@@ -1180,6 +1214,26 @@ async function main() {
   for (const f of files) {
     const m = f.match(/^(?:t-)?(\d{4}-\d{2}-\d{2})\.json$/);
     if (m && !keep.has(m[1])) fs.unlinkSync(path.join(DATA, f));
+  }
+
+  // NS 방송 메인 판정 (새 파일, 기존 data/<날짜>.json 은 건드리지 않음). 공식 편성을 못 받은 날은 이전 파일 유지.
+  const nsDir = path.join(DATA, 'ns-main');
+  for (const [d, fresh] of Object.entries(NS_MAIN)) {
+    if (!fresh.length || !keep.has(d)) continue;
+    fs.mkdirSync(nsDir, { recursive: true });
+    // 이번에 못 받은 방송(다른 날 편성표에 있는 00:00~02:00 등)은 이전 파일 값을 유지
+    const key = x => `${x.ch}|${x.s}`, got = new Set(fresh.map(key));
+    const prev = ((readJson(path.join(nsDir, `${d}.json`)) || {}).slots || []).filter(x => !got.has(key(x)));
+    const list = [...new Map([...prev, ...fresh].map(x => [key(x), x])).values()];
+    writeJson(path.join(nsDir, `${d}.json`), {
+      date: d, collectedAt: nowIso(), source: 'mapi.nsmall.com display/media/schedule (goods.brdctLimitGoodsYn)',
+      rule: "r='l': 방송한정(brdctLimitGoodsYn=Y) 상품 전부, r='f': 방송한정이 없어 전면 상품 1개",
+      slots: list.sort((a, b) => (a.ch + a.s).localeCompare(b.ch + b.s)),
+    });
+  }
+  if (fs.existsSync(nsDir)) for (const f of fs.readdirSync(nsDir)) {
+    const m = f.match(/^(\d{4}-\d{2}-\d{2})\.json$/);
+    if (m && !keep.has(m[1])) fs.unlinkSync(path.join(nsDir, f));
   }
 
   // 기존 저장된 과거 날짜 JSON들도 새 메인 판별 규칙으로 업그레이드 후 tidy-name 실행
