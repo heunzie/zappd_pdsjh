@@ -1,0 +1,7412 @@
+{
+ "site": "홈앤",
+ "at": "2026-12-23T01:58:54.232Z",
+ "dateButtons": [
+  {
+   "text": "로그인",
+   "onclick": "logPage('trackingarea=60000016^8000875^1064750', '');toplogin('/display/tvschedule')"
+  },
+  {
+   "text": "13 일",
+   "onclick": "clickDate(this, '20261213')"
+  },
+  {
+   "text": "14 월",
+   "onclick": "clickDate(this, '20261214')"
+  },
+  {
+   "text": "15 화",
+   "onclick": "clickDate(this, '20261215')"
+  },
+  {
+   "text": "16 수",
+   "onclick": "clickDate(this, '20261216')"
+  },
+  {
+   "text": "17 목",
+   "onclick": "clickDate(this, '20261217')"
+  },
+  {
+   "text": "18 금",
+   "onclick": "clickDate(this, '20261218')"
+  },
+  {
+   "text": "19 토",
+   "onclick": "clickDate(this, '20261219')"
+  },
+  {
+   "text": "20 일",
+   "onclick": "clickDate(this, '20261220')"
+  },
+  {
+   "text": "21 월",
+   "onclick": "clickDate(this, '20261221')"
+  },
+  {
+   "text": "22 화",
+   "onclick": "clickDate(this, '20261222')"
+  },
+  {
+   "text": "23 오늘",
+   "onclick": "clickDate(this, '20261223')"
+  },
+  {
+   "text": "24 목",
+   "onclick": "clickDate(this, '20261224')"
+  },
+  {
+   "text": "25 금",
+   "onclick": "clickDate(this, '20261225')"
+  },
+  {
+   "text": "26 토",
+   "onclick": "clickDate(this, '20261226')"
+  }
+ ],
+ "scheduleRequests": [
+  {
+   "method": "GET",
+   "path": "/display/tvschedule",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/common2014/202612170001/js/tvshopping/tvschedule.js",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000056/8005397",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000056/8005399",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000056/8005400",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000056/8005352",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000021/8003003",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000021/8003005",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000021/8003006",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000021/8003009",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000059/8005369",
+   "params": {},
+   "post": ""
+  },
+  {
+   "method": "GET",
+   "path": "/gen/areaCacheView/gca/60000056/8005398",
+   "params": {},
+   "post": ""
+  }
+ ],
+ "fragBytes": 208396,
+ "slots": [
+  {
+   "time": "01:00 ~ 02:00데이즈온파라다이스그레인",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "87128563",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[방송중할인][더블]데이즈온 파라다이스 그레인 버닝 (6+3)박스",
+     "cardText": "[방송중할인][더블]데이즈온 파라다이스 그레인 버닝 (6+3)박스 쇼핑특별가 223,200원 10% 방송 중 구매가능 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86574790",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[싱글]데이즈온 파라다이스 그레인 버닝 6주분(700mg x 28정 x 3박스)",
+     "cardText": "함께 방송하는 상품 [싱글]데이즈온 파라다이스 그레인 버닝 6주분(700mg x 28정 x 3박스) 판매가 179,000원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "81854928",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막)",
+     "cardText": "[제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막) 판매가 69,900원 방송 중 구매가능 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "51249035",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+     "cardText": "함께 방송하는 상품 [제주가마당] 제주 고등어살 특대사이즈 160g X 16팩 판매가 46,900원 5%적립 [제주가마당]제주 옥돔 180gX5미 판매가 69,900원 5%적립 [제주가마당] 제주 고등어살 특대사이즈 130g X 18팩 판매가 49,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "38743169",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+     "cardText": "함께 방송하는 상품 [제주가마당] 제주 고등어살 특대사이즈 160g X 16팩 판매가 46,900원 5%적립 [제주가마당]제주 옥돔 180gX5미 판매가 69,900원 5%적립 [제주가마당] 제주 고등어살 특대사이즈 130g X 18팩 판매가 49,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "81841794",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+     "cardText": "함께 방송하는 상품 [제주가마당] 제주 고등어살 특대사이즈 160g X 16팩 판매가 46,900원 5%적립 [제주가마당]제주 옥돔 180gX5미 판매가 69,900원 5%적립 [제주가마당] 제주 고등어살 특대사이즈 130g X 18팩 판매가 49,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "03:00 ~ 04:05PMD패치페이스기기",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "86267768",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[PMD] 부스팅 업 EMS 페이스 텐션 패치세트 (+콜라겐앰플)",
+     "cardText": "[PMD] 부스팅 업 EMS 페이스 텐션 패치세트 (+콜라겐앰플) 판매가 198,000원 방송 중 구매가능 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "04:05 ~ 04:50올레마켓고등어",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "86776063",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[올레마켓]제주 왕특대고등어 200g x 12팩",
+     "cardText": "[올레마켓]제주 왕특대고등어 200g x 12팩 판매가 39,900원 바로 구매하기 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "83334368",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종",
+     "cardText": "[미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종 판매가 69,900원 방송 중 구매가능 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "83334440",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+     "cardText": "함께 방송하는 상품 [미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종 판매가 89,900원 [무료배송] MADE IN U.S.A 무드매쳐 컬러체인지 립스틱 1개 판매가 15,900원 [무드매쳐] 미국 직수입 컬러체인지 트위스트 립스틱 1개 판매가 14,000원 5%적립",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "35896239",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+     "cardText": "함께 방송하는 상품 [미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종 판매가 89,900원 [무료배송] MADE IN U.S.A 무드매쳐 컬러체인지 립스틱 1개 판매가 15,900원 [무드매쳐] 미국 직수입 컬러체인지 트위스트 립스틱 1개 판매가 14,000원 5%적립",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "67432962",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+     "cardText": "함께 방송하는 상품 [미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종 판매가 89,900원 [무료배송] MADE IN U.S.A 무드매쳐 컬러체인지 립스틱 1개 판매가 15,900원 [무드매쳐] 미국 직수입 컬러체인지 트위스트 립스틱 1개 판매가 14,000원 5%적립",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "06:00 ~ 07:15뉴트리코어크림앰플",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "86741206",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더)",
+     "cardText": "[방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더) 판매가 298,000원 5%적립 방송 중 구매가능 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86745428",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개",
+     "cardText": "함께 방송하는 상품 [뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개 판매가 169,000원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "07:15 ~ 08:15르까프방한화",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "87036825",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온",
+     "cardText": "[방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온 판매가 49,800원 방송 중 구매가능 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87043463",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온",
+     "cardText": "함께 방송하는 상품 [방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온 판매가 49,800원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "08:15 ~ 09:25그레인온캡슐레이션파로효소",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "88326009",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소",
+     "cardText": "[단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소 판매가 225,000원 바로 구매하기 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "09:25 ~ 10:25허니블룸염모제",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "89187499",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분",
+     "cardText": "[모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분 판매가 109,000원 바로 구매하기 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "지금방송중뷰티피플철벽녀파운데이션",
+   "liAttrs": {
+    "class": "item active"
+   },
+   "prods": [
+    {
+     "code": "89099296",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개",
+     "cardText": "재생 [최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개 판매가 89,900원 5%적립 바로 구매하기 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86223310",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개",
+     "cardText": "함께 방송하는 상품 [10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개 판매가 138,000원 5%적립",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "11:35 ~ 12:40H.라벨하프코트FW",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "86776863",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[방송에서만][H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종)",
+     "cardText": "[방송에서만][H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종) 판매가 166,000원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86776852",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종)",
+     "cardText": "함께 방송하는 상품 [H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종) 판매가 166,000원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "12:40 ~ 13:30누앤극세사카페트",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "88569007",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[점보특대형/1+1]누앤 목화솜 퀼팅 카페트",
+     "cardText": "[점보특대형/1+1]누앤 목화솜 퀼팅 카페트 판매가 119,900원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "88835610",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
+     "cardText": "함께 방송하는 상품 [특대형/1+1]누앤 목화솜 퀼팅 카페트 판매가 99,900원 [대형/1+1]누앤 목화솜 퀼팅 카페트 판매가 89,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "88835584",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
+     "cardText": "함께 방송하는 상품 [특대형/1+1]누앤 목화솜 퀼팅 카페트 판매가 99,900원 [대형/1+1]누앤 목화솜 퀼팅 카페트 판매가 89,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "88387736",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "(더블세트) 생말로 프리미엄 디자인 호텔타올 20장",
+     "cardText": "(더블세트) 생말로 프리미엄 디자인 호텔타올 20장 판매가 109,900원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "88387743",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87211167",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87211505",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "88959409",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87211538",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87211567",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87211588",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87211600",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "88468018",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "88468066",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+     "cardText": "함께 방송하는 상품 (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 판매가 59,900원 [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) 판매가 33,300원 5%적립 [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 29,900원 5%적립 [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 판매가 39,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "14:20 ~ 15:10수려한기초세트",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "89187427",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
+     "cardText": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) 판매가 168,000원 5%적립 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "15:10 ~ 16:00부산참어묵어묵",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "87374256",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[부산참어묵] 프리미엄 참어묵 6종 8팩 세트",
+     "cardText": "[부산참어묵] 프리미엄 참어묵 6종 8팩 세트 판매가 35,900원 바로 구매하기 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "16:00 ~ 16:50김동호생선마을보리굴비",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "86107079",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[김동호생선마을] 영광 찐 보리굴비 230g x 5미",
+     "cardText": "[김동호생선마을] 영광 찐 보리굴비 230g x 5미 판매가 59,900원 바로 구매하기 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "78273162",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
+     "cardText": "함께 방송하는 상품 [영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미 판매가 54,900원 [김동호생선마을] 영광 찐 보리굴비 230g x 10미 판매가 114,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86108786",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
+     "cardText": "함께 방송하는 상품 [영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미 판매가 54,900원 [김동호생선마을] 영광 찐 보리굴비 230g x 10미 판매가 114,900원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "16:50 ~ 17:40요릿분말육수",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "83696796",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩",
+     "cardText": "[무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩 판매가 39,900원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "17:40 ~ 18:40이재훈한우구이세트",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "81568341",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g)",
+     "cardText": "[1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g) 판매가 70,900원 바로 구매하기 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "63644957",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "(방송중4만원대) 모나리자 홈앤코튼 화장지30롤(3겹)X4팩 120롤",
+     "cardText": "(방송중4만원대) 모나리자 홈앤코튼 화장지30롤(3겹)X4팩 120롤 판매가 54,900원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "65580685",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "22204071",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "22205886",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "22206401",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "30268456",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "35600063",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "40629607",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "45003440",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "45003630",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "45441672",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "59372280",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "22638061",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "64250014",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "64249078",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "26447663",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "45933253",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "48033992",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "64376154",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "54148190",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "54148191",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "64513796",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "70771964",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "70773325",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "35600397",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "64679224",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "64679368",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "70837084",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "43355051",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "45315814",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "30486877",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "43479751",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+     "cardText": "함께 방송하는 상품 [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 판매가 54,900원 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) 판매가 43,900원 5%적립 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) 판매가 24,900원 5%적립 모나리자 미용티슈 (300매X3박스X8팩, ",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "19:35 ~ 20:45수려한기초세트",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "89121036",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
+     "cardText": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) 판매가 168,000원 5%적립 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "20:45 ~ 21:45닥터슈퍼칸마그네슘",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "88838275",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스)",
+     "cardText": "[방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스) 판매가 358,000원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "86105720",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(블랙)",
+     "cardText": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(블랙) 판매가 2,390,000원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86105694",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+     "cardText": "함께 방송하는 상품 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) 판매가 2,590,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) 판매가 2,990,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) 판매가 3,190,000원 [진도] 26FW 풀스킨 휘메일",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86584830",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+     "cardText": "함께 방송하는 상품 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) 판매가 2,590,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) 판매가 2,990,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) 판매가 3,190,000원 [진도] 26FW 풀스킨 휘메일",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86584840",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+     "cardText": "함께 방송하는 상품 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) 판매가 2,590,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) 판매가 2,990,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) 판매가 3,190,000원 [진도] 26FW 풀스킨 휘메일",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87367855",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+     "cardText": "함께 방송하는 상품 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) 판매가 2,590,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) 판매가 2,990,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) 판매가 3,190,000원 [진도] 26FW 풀스킨 휘메일",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "87367856",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+     "cardText": "함께 방송하는 상품 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) 판매가 2,590,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) 판매가 2,990,000원 (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) 판매가 3,190,000원 [진도] 26FW 풀스킨 휘메일",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {
+        "style": "display: none;"
+       }
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "22:55 ~ 23:55아르데코파운데이션",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "88973962",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종",
+     "cardText": "[독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종 판매가 109,000원 5%적립 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "67642770",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
+     "cardText": "함께 방송하는 상품 [독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개 판매가 15,800원 5%적립 [독일직수입] 캐트리스 리퀴드 캐머플라지 하이 커버리지 컨실러 1개(3종 중 택1) 판매가 10,200원 5%적립",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    },
+    {
+     "code": "67642907",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
+     "cardText": "함께 방송하는 상품 [독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개 판매가 15,800원 5%적립 [독일직수입] 캐트리스 리퀴드 캐머플라지 하이 커버리지 컨실러 1개(3종 중 택1) 판매가 10,200원 5%적립",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "time": "23:55 ~ 01:00얼리언스립틴트",
+   "liAttrs": {
+    "class": "item"
+   },
+   "prods": [
+    {
+     "code": "85855896",
+     "arg2": "60000059^8005369^1304363",
+     "box": "prd-box",
+     "name": "[원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종)",
+     "cardText": "[원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종) 판매가 88,000원 사전주문 방송알림",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "href": "javascript:;",
+        "class": "img"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-thumb"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "goods-list goods-type01"
+       }
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "prd-box"
+       }
+      }
+     ]
+    },
+    {
+     "code": "86585011",
+     "arg2": "60000059^8005369^1304363",
+     "box": "sub-prd",
+     "name": "[원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개",
+     "cardText": "함께 방송하는 상품 [원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개 판매가 39,000원",
+     "chain": [
+      {
+       "tag": "a",
+       "attrs": {
+        "class": "goods-list goods-type01",
+        "href": "javascript:;"
+       }
+      },
+      {
+       "tag": "li",
+       "attrs": {}
+      },
+      {
+       "tag": "ul",
+       "attrs": {}
+      },
+      {
+       "tag": "div",
+       "attrs": {
+        "class": "sub-prd"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "goGoodsArg2": [
+  [
+   "60000059^8005369^1304363",
+   88
+  ]
+ ],
+ "products": [
+  {
+   "code": "87128563",
+   "time": "01:00 ~ 02:00데이즈온파라다이스그레인",
+   "idx": 0,
+   "slotN": 2,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[방송중할인][더블]데이즈온 파라다이스 그레인 버닝 (6+3)박스",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86574790",
+   "time": "01:00 ~ 02:00데이즈온파라다이스그레인",
+   "idx": 1,
+   "slotN": 2,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[싱글]데이즈온 파라다이스 그레인 버닝 6주분(700mg x 28정 x 3박스)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "81854928",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 0,
+   "slotN": 4,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "51249035",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 1,
+   "slotN": 4,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "38743169",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 2,
+   "slotN": 4,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "81841794",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 3,
+   "slotN": 4,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86267768",
+   "time": "03:00 ~ 04:05PMD패치페이스기기",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[PMD] 부스팅 업 EMS 페이스 텐션 패치세트 (+콜라겐앰플)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86776063",
+   "time": "04:05 ~ 04:50올레마켓고등어",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[올레마켓]제주 왕특대고등어 200g x 12팩",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "83334368",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 0,
+   "slotN": 4,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "83334440",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 1,
+   "slotN": 4,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "35896239",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 2,
+   "slotN": 4,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "67432962",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 3,
+   "slotN": 4,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86741206",
+   "time": "06:00 ~ 07:15뉴트리코어크림앰플",
+   "idx": 0,
+   "slotN": 2,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86745428",
+   "time": "06:00 ~ 07:15뉴트리코어크림앰플",
+   "idx": 1,
+   "slotN": 2,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87036825",
+   "time": "07:15 ~ 08:15르까프방한화",
+   "idx": 0,
+   "slotN": 2,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87043463",
+   "time": "07:15 ~ 08:15르까프방한화",
+   "idx": 1,
+   "slotN": 2,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88326009",
+   "time": "08:15 ~ 09:25그레인온캡슐레이션파로효소",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "89187499",
+   "time": "09:25 ~ 10:25허니블룸염모제",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "89099296",
+   "time": "지금방송중뷰티피플철벽녀파운데이션",
+   "idx": 0,
+   "slotN": 2,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86223310",
+   "time": "지금방송중뷰티피플철벽녀파운데이션",
+   "idx": 1,
+   "slotN": 2,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86776863",
+   "time": "11:35 ~ 12:40H.라벨하프코트FW",
+   "idx": 0,
+   "slotN": 2,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[방송에서만][H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86776852",
+   "time": "11:35 ~ 12:40H.라벨하프코트FW",
+   "idx": 1,
+   "slotN": 2,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88569007",
+   "time": "12:40 ~ 13:30누앤극세사카페트",
+   "idx": 0,
+   "slotN": 3,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[점보특대형/1+1]누앤 목화솜 퀼팅 카페트",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88835610",
+   "time": "12:40 ~ 13:30누앤극세사카페트",
+   "idx": 1,
+   "slotN": 3,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88835584",
+   "time": "12:40 ~ 13:30누앤극세사카페트",
+   "idx": 2,
+   "slotN": 3,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88387736",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 0,
+   "slotN": 11,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(더블세트) 생말로 프리미엄 디자인 호텔타올 20장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88387743",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 1,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87211167",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 2,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87211505",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 3,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88959409",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 4,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87211538",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 5,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87211567",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 6,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87211588",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 7,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87211600",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 8,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88468018",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 9,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88468066",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 10,
+   "slotN": 11,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "89187427",
+   "time": "14:20 ~ 15:10수려한기초세트",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87374256",
+   "time": "15:10 ~ 16:00부산참어묵어묵",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[부산참어묵] 프리미엄 참어묵 6종 8팩 세트",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86107079",
+   "time": "16:00 ~ 16:50김동호생선마을보리굴비",
+   "idx": 0,
+   "slotN": 3,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[김동호생선마을] 영광 찐 보리굴비 230g x 5미",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "78273162",
+   "time": "16:00 ~ 16:50김동호생선마을보리굴비",
+   "idx": 1,
+   "slotN": 3,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86108786",
+   "time": "16:00 ~ 16:50김동호생선마을보리굴비",
+   "idx": 2,
+   "slotN": 3,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "83696796",
+   "time": "16:50 ~ 17:40요릿분말육수",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "81568341",
+   "time": "17:40 ~ 18:40이재훈한우구이세트",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "63644957",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 0,
+   "slotN": 32,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(방송중4만원대) 모나리자 홈앤코튼 화장지30롤(3겹)X4팩 120롤",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "65580685",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 1,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "22204071",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 2,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "22205886",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 3,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "22206401",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 4,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "30268456",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 5,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "35600063",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 6,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "40629607",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 7,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "45003440",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 8,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "45003630",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 9,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "45441672",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 10,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "59372280",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 11,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "22638061",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 12,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "64250014",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 13,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "64249078",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 14,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "26447663",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 15,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "45933253",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 16,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "48033992",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 17,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "64376154",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 18,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "54148190",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 19,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "54148191",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 20,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "64513796",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 21,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "70771964",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 22,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "70773325",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 23,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "35600397",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 24,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "64679224",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 25,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "64679368",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 26,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "70837084",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 27,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "43355051",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 28,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "45315814",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 29,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "30486877",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 30,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "43479751",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 31,
+   "slotN": 32,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "89121036",
+   "time": "19:35 ~ 20:45수려한기초세트",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88838275",
+   "time": "20:45 ~ 21:45닥터슈퍼칸마그네슘",
+   "idx": 0,
+   "slotN": 1,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86105720",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 0,
+   "slotN": 6,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(블랙)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86105694",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 1,
+   "slotN": 6,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86584830",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 2,
+   "slotN": 6,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86584840",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 3,
+   "slotN": 6,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87367855",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 4,
+   "slotN": 6,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "87367856",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 5,
+   "slotN": 6,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "title": "",
+   "status": 200,
+   "markedList": true,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "88973962",
+   "time": "22:55 ~ 23:55아르데코파운데이션",
+   "idx": 0,
+   "slotN": 3,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "67642770",
+   "time": "22:55 ~ 23:55아르데코파운데이션",
+   "idx": 1,
+   "slotN": 3,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "67642907",
+   "time": "22:55 ~ 23:55아르데코파운데이션",
+   "idx": 2,
+   "slotN": 3,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "85855896",
+   "time": "23:55 ~ 01:00얼리언스립틴트",
+   "idx": 0,
+   "slotN": 2,
+   "box": "prd-box",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종)",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  },
+  {
+   "code": "86585011",
+   "time": "23:55 ~ 01:00얼리언스립틴트",
+   "idx": 1,
+   "slotN": 2,
+   "box": "sub-prd",
+   "arg2": "60000059^8005369^1304363",
+   "listName": "[원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개",
+   "title": "",
+   "status": 200,
+   "markedList": false,
+   "markedTitle": false,
+   "vars": {
+    "multiBroadYn": "(없음)",
+    "seqFrameNo": "(없음)",
+    "firstBdDate": "(없음)",
+    "btnLiveShow": "(없음)",
+    "onAirBroadBdEtimeSecond": "(없음)",
+    "cardPromoYn": "(없음)",
+    "cardImmediateYn": "(없음)",
+    "orderPrice": "(없음)",
+    "nowDateStr": "(없음)",
+    "sourcing_media": "(없음)",
+    "channel_code": "(없음)",
+    "lgroup_name": "(없음)",
+    "brand_name": "(없음)",
+    "entp_name": "(없음)"
+   },
+   "dcAmtAPM": "(없음)",
+   "msg": {
+    "방송중에만 주문가능": false,
+    "본 상품은 방송 종료 후 배송": false,
+    "[TV상품]": false,
+    "방송알림": false,
+    "쇼핑특별가": false,
+    "ARS": false,
+    "상담": false
+   }
+  }
+ ],
+ "varNames": [
+  [
+   "xmlns",
+   88
+  ],
+  [
+   "lang",
+   88
+  ],
+  [
+   "equiv",
+   88
+  ],
+  [
+   "content",
+   88
+  ],
+  [
+   "name",
+   88
+  ],
+  [
+   "rel",
+   88
+  ],
+  [
+   "href",
+   88
+  ],
+  [
+   "property",
+   88
+  ],
+  [
+   "type",
+   88
+  ],
+  [
+   "Dimension1",
+   88
+  ],
+  [
+   "Dimension3",
+   88
+  ],
+  [
+   "Dimension4",
+   88
+  ],
+  [
+   "Dimension6",
+   88
+  ],
+  [
+   "Dimension7",
+   88
+  ],
+  [
+   "Dimension8",
+   88
+  ],
+  [
+   "Dimension9",
+   88
+  ],
+  [
+   "Dimension16",
+   88
+  ],
+  [
+   "Dimension17",
+   88
+  ],
+  [
+   "Dimension18",
+   88
+  ],
+  [
+   "Dimension19",
+   88
+  ],
+  [
+   "Dimension22",
+   88
+  ],
+  [
+   "Dimension23",
+   88
+  ],
+  [
+   "Dimension24",
+   88
+  ],
+  [
+   "Dimension28",
+   88
+  ],
+  [
+   "membershipLevel",
+   88
+  ],
+  [
+   "trackingarea",
+   88
+  ],
+  [
+   "areaCode",
+   88
+  ],
+  [
+   "bannerCode",
+   88
+  ],
+  [
+   "categoryCode",
+   88
+  ],
+  [
+   "async",
+   88
+  ],
+  [
+   "event",
+   88
+  ],
+  [
+   "src",
+   88
+  ],
+  [
+   "height",
+   88
+  ],
+  [
+   "width",
+   88
+  ],
+  [
+   "style",
+   88
+  ],
+  [
+   "media",
+   88
+  ],
+  [
+   "tenantId",
+   88
+  ],
+  [
+   "domainName",
+   88
+  ],
+  [
+   "customId",
+   88
+  ],
+  [
+   "serverUrl",
+   88
+  ],
+  [
+   "detectOnLoad",
+   88
+  ],
+  [
+   "onload",
+   88
+  ],
+  [
+   "action_id",
+   88
+  ],
+  [
+   "goods_code",
+   88
+  ]
+ ],
+ "cross": {
+  "multiBroadYn": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "seqFrameNo": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "firstBdDate": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "btnLiveShow": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "onAirBroadBdEtimeSecond": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "cardPromoYn": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "cardImmediateYn": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "orderPrice": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "nowDateStr": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "sourcing_media": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "channel_code": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "lgroup_name": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "brand_name": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "entp_name": {
+   "전체": [
+    [
+     "(없음)",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "(없음)",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "(없음)",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "(없음)",
+     88
+    ]
+   ]
+  },
+  "dcAmtAPM>0": {
+   "전체": [
+    [
+     "N",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "N",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "N",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "N",
+     88
+    ]
+   ]
+  },
+  "글자:방송중에만 주문가능": {
+   "전체": [
+    [
+     "없음",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "없음",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "없음",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "없음",
+     88
+    ]
+   ]
+  },
+  "글자:본 상품은 방송 종료 후 배송": {
+   "전체": [
+    [
+     "없음",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "없음",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "없음",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "없음",
+     88
+    ]
+   ]
+  },
+  "글자:[TV상품]": {
+   "전체": [
+    [
+     "없음",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "없음",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "없음",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "없음",
+     88
+    ]
+   ]
+  },
+  "글자:방송알림": {
+   "전체": [
+    [
+     "없음",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "없음",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "없음",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "없음",
+     88
+    ]
+   ]
+  },
+  "글자:쇼핑특별가": {
+   "전체": [
+    [
+     "없음",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "없음",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "없음",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "없음",
+     88
+    ]
+   ]
+  },
+  "글자:ARS": {
+   "전체": [
+    [
+     "없음",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "없음",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "없음",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "없음",
+     88
+    ]
+   ]
+  },
+  "글자:상담": {
+   "전체": [
+    [
+     "없음",
+     88
+    ]
+   ],
+   "자리=prd-box": [
+    [
+     "없음",
+     24
+    ]
+   ],
+   "자리=sub-prd": [
+    [
+     "없음",
+     64
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "방송중에만주문가능 있음": [],
+   "방송중에만주문가능 없음": [
+    [
+     "없음",
+     88
+    ]
+   ]
+  }
+ },
+ "js": {
+  "files": [
+   {
+    "path": "/common2014/202612170001/js/jquery-1.7.2.min.js",
+    "status": 200,
+    "bytes": 94839
+   },
+   {
+    "path": "/common2014/202612170001/js/beta.fix.js",
+    "status": 200,
+    "bytes": 1284
+   },
+   {
+    "path": "/common2014/202612170001/js/calendar.js",
+    "status": 200,
+    "bytes": 6104
+   },
+   {
+    "path": "/common2014/202612170001/js/netfunnel.js",
+    "status": 200,
+    "bytes": 87517
+   }
+  ],
+  "hits": {}
+ },
+ "inlineHits": {
+  "btnLiveShow": [],
+  "multiBroadYn": [],
+  "onAirBroadBdEtimeSecond": [],
+  "seqFrameNo": [],
+  "firstBdDate": [],
+  "방송중에만": [],
+  "dcAmtAPM": [],
+  "cardPromoYn": [],
+  "goGoods": []
+ },
+ "goGoodsSource": "function goGoods(goodsCode, trackingarea) {\n    if (trackingarea == \"\") {\n        location.href = '/display/goods.do?goods_code='+goodsCode;\n    } else {\n        location.href = '/display/goods.do?goods_code='+goodsCode+'&trackingarea=' + trackingarea;\n    }\n}"
+}

@@ -1,0 +1,494 @@
+{
+ "site": "공영",
+ "at": "2026-12-23T02:00:54.660Z",
+ "scheduleEntrances": [
+  {
+   "text": "LIVE TV쇼핑",
+   "alt": "",
+   "href": "/tvshopping/tvShoppingMain.do",
+   "onclick": ""
+  },
+  {
+   "text": "편성표",
+   "alt": "",
+   "href": "/tvshopping/tvSchedule.do",
+   "onclick": ""
+  },
+  {
+   "text": "TV편성표",
+   "alt": "",
+   "href": "",
+   "onclick": "javascript: location.href='/tvshopping/tvSchedule.do';"
+  },
+  {
+   "text": "TV쇼핑 방송상품 바로 구매하기 편성표 구매하기 재생 ",
+   "alt": "하얀티슈화장지 천연펄프 30m 90롤 3팩세트",
+   "href": "",
+   "onclick": "goodsUnitTool.appMethods.fn_setOrdInflUrl( 'liveZone')"
+  },
+  {
+   "text": "편성표",
+   "alt": "",
+   "href": "/tvshopping/tvSchedule.do",
+   "onclick": ""
+  }
+ ],
+ "schedulePage": {
+  "path": "/tvshopping/tvShoppingMain.do",
+  "params": [],
+  "title": "공영홈쇼핑 | TV쇼핑"
+ },
+ "scheduleRequests": [
+  {
+   "type": "document",
+   "method": "GET",
+   "path": "/tvshopping/tvShoppingMain.do",
+   "params": [],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/common/getCurrentTime.do",
+   "params": [],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/nlog/log/event",
+   "params": [
+    "v",
+    "s",
+    "u",
+    "r",
+    "a",
+    "c"
+   ],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/search/rankingKwdList.do",
+   "params": [],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/common/cartCnt.do",
+   "params": [],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/main/ecQuickMenuBrcHtml.do",
+   "params": [
+    "onAirViewYn"
+   ],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=521&cnrContsLnkSeqNo=102359&showAreaSctCd=200&cnrNo=543&tplTpCd=300&conts1MaxDispCnt=0&conts2MaxDispCnt=0&dispCatNo=510000"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=501&cnrContsLnkSeqNo=102416&showAreaSctCd=200&cnrNo=523&tplTpCd=200&conts1MaxDispCnt=10&conts2MaxDispCnt=0&dispCatNo=510000"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=523&cnrContsLnkSeqNo=102361&showAreaSctCd=200&cnrNo=545&tplTpCd=300&conts1MaxDispCnt=0&conts2MaxDispCnt=0&dispCatNo=510000"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=525&cnrContsLnkSeqNo=149292&showAreaSctCd=100&cnrNo=547&tplTpCd=200&conts1MaxDispCnt=1&conts2MaxDispCnt=8&dispCatNo=510000"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=525&cnrContsLnkSeqNo=144529&showAreaSctCd=100&cnrNo=547&tplTpCd=200&conts1MaxDispCnt=1&conts2MaxDispCnt=8&dispCatNo=510000"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=525&cnrContsLnkSeqNo=102362&showAreaSctCd=100&cnrNo=547&tplTpCd=200&conts1MaxDispCnt=1&conts2MaxDispCnt=8&dispCatNo=510000"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=526&cnrContsLnkSeqNo=104279&showAreaSctCd=100&cnrNo=548&tplTpCd=300&conts1MaxDispCnt=0&conts2MaxDispCnt=0&dispCatNo=510000"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/common/getSiteList.do",
+   "params": [],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/template/tplNo_521/tvTodayScheduleList.do",
+   "params": [
+    "tplNo",
+    "cnrContsLnkSeqNo",
+    "dispCatNo"
+   ],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/template/tplNo_524/tvShopSaleTopList.do",
+   "params": [
+    "tplNo",
+    "cnrContsLnkSeqNo",
+    "dispCatNo"
+   ],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/goods/getGoodsUnitInfo.do",
+   "params": [],
+   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11956084\"},{\"idx\":1,\"prdId\":\"11956085\"},{\"idx\":2,\"prdId\":\"11956108\"},{\"idx\":3,\"prdId\":\"11956118\"},{\"idx\":4,\"prdId\":\"11958319\"},{\"idx\":5,\"prdId\":\"11935372\"}]}"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/goods/getGoodsUnitInfo.do",
+   "params": [],
+   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11824549\"},{\"idx\":1,\"prdId\":\"10466124\"},{\"idx\":2,\"prdId\":\"11592992\"},{\"idx\":3,\"prdId\":\"11856514\"},{\"idx\":4,\"prdId\":\"11943931\"}]}"
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/template/tplNo_526/tvNextPrdList.do",
+   "params": [
+    "tplNo",
+    "cnrContsLnkSeqNo",
+    "dispCatNo"
+   ],
+   "post": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/tvshopping/AjaxTvShopSaleTopListForEight.do",
+   "params": [],
+   "post": "goodsLclsId="
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/goods/getGoodsUnitInfo.do",
+   "params": [],
+   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11966281\",\"brcPgmSchdgId\":\"10114942\"},{\"idx\":1,\"prdId\":\"11952460\",\"brcPgmSchdgId\":\"10114943\"},{\"idx\":2,\"prdId\":\"11944036\",\"brcPgmSchdgId\":\"10114944\"},{\"idx\":3,\"prdId\":\"11963376\",\"brcPgmSchdgId\":\"101"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/goods/getGoodsUnitInfo.do",
+   "params": [],
+   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11932928\",\"brcPgmSchdgId\":null},{\"idx\":1,\"prdId\":\"11956849\",\"brcPgmSchdgId\":null},{\"idx\":2,\"prdId\":\"11926873\",\"brcPgmSchdgId\":null},{\"idx\":3,\"prdId\":\"11954907\",\"brcPgmSchdgId\":null}]}"
+  }
+ ],
+ "scheduleSource": {
+  "type": "xhr",
+  "method": "POST",
+  "path": "/main/ecQuickMenuBrcHtml.do",
+  "params": [
+   "onAirViewYn"
+  ],
+  "post": "",
+  "from": "편성표 화면이 부른 요청"
+ },
+ "scheduleBytes": 1097,
+ "scheduleHead": "<div class=\"photo-thumb\">\n    \n        <img data-origin=\"https://img.publichs.com/ECMCFO/share/product/60/24/95/18290209.jpg\" alt=\"하얀티슈화장지 천연펄프 30m 90롤 3팩세트\" >\n        <div class=\"cover\">\n            <i class=\"ico i-play-ring\" style=\"cursor: pointer;\" onclick=\"quickMenuMgr.goPlay(this);\">동영상</i>\n   ",
+ "rows": 0,
+ "scheduleFields": {},
+ "groupBy": [],
+ "unitInfoBodySeen": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11956084\"},{\"idx\":1,\"prdId\":\"11956085\"},{\"idx\":2,\"prdId\":\"11956108\"},{\"idx\":3,\"prdId\":\"11956118\"},{\"idx\":4,\"prdId\":\"11958319\"},{\"idx\":5,\"prdId\":\"11935372\"}]}",
+ "unitCount": 0,
+ "cross": {},
+ "flagDiff": [],
+ "brdCstSample": [],
+ "slotSamples": [],
+ "js": {
+  "files": [
+   {
+    "path": "/com/lib/jquery/jquery-3.6.1.min.js",
+    "status": 200,
+    "bytes": 89664
+   },
+   {
+    "path": "/com/lib/jquery/jquery-ui.min.js",
+    "status": 200,
+    "bytes": 255077
+   },
+   {
+    "path": "/com/lib/jquery/jquery.alphanum.js",
+    "status": 200,
+    "bytes": 23660
+   },
+   {
+    "path": "/com/lib/vue/vue.min.js",
+    "status": 200,
+    "bytes": 106786
+   },
+   {
+    "path": "/com/lib/util/clipboard.js",
+    "status": 200,
+    "bytes": 29275
+   },
+   {
+    "path": "/com/js/common/commonTool.js",
+    "status": 200,
+    "bytes": 131905
+   },
+   {
+    "path": "/com/js/common/dateTool.js",
+    "status": 200,
+    "bytes": 12089
+   },
+   {
+    "path": "/com/js/common/bizTool.js",
+    "status": 200,
+    "bytes": 60904
+   },
+   {
+    "path": "/com/js/search/common/searchCommon.js",
+    "status": 200,
+    "bytes": 4861
+   },
+   {
+    "path": "/com/js/search/fo/ecSearchLayerPopup.js",
+    "status": 200,
+    "bytes": 18915
+   },
+   {
+    "path": "/com/js/common/commonValidateTool.js",
+    "status": 200,
+    "bytes": 6282
+   },
+   {
+    "path": "/com/js/header/ecCategoryLayer.js",
+    "status": 200,
+    "bytes": 4167
+   },
+   {
+    "path": "/com/js/common/imageCdnMng.js",
+    "status": 200,
+    "bytes": 12146
+   },
+   {
+    "path": "/com/lib/moment/moment.js",
+    "status": 200,
+    "bytes": 53324
+   },
+   {
+    "path": "/com/js/common/gyTimer.js",
+    "status": 200,
+    "bytes": 3571
+   },
+   {
+    "path": "/com/js/member/memberTool.js",
+    "status": 200,
+    "bytes": 73176
+   },
+   {
+    "path": "/com/js/common/smsNumberCertifyTool.js",
+    "status": 200,
+    "bytes": 3370
+   },
+   {
+    "path": "/com/js/goods/goodsTool.js",
+    "status": 200,
+    "bytes": 56471
+   },
+   {
+    "path": "/com/js/goods/goodsUnitTool.js",
+    "status": 200,
+    "bytes": 35474
+   },
+   {
+    "path": "/com/js/event/couponTool.js",
+    "status": 200,
+    "bytes": 2527
+   },
+   {
+    "path": "/com/js/weblog/makePCookie.js",
+    "status": 200,
+    "bytes": 4478
+   },
+   {
+    "path": "/com/js/weblog/nlogger.js",
+    "status": 200,
+    "bytes": 37501
+   },
+   {
+    "path": "/com/js/common/groobeeTool.js",
+    "status": 200,
+    "bytes": 22171
+   },
+   {
+    "path": "/com/js/weblog/nlogger.js",
+    "status": 200,
+    "bytes": 37501
+   },
+   {
+    "path": "/com/lib/bootstrap/bootstrap.bundle.min.js",
+    "status": 200,
+    "bytes": 83379
+   },
+   {
+    "path": "/com/lib/swiper/swiper.min.js",
+    "status": 200,
+    "bytes": 128901
+   },
+   {
+    "path": "/com/lib/waypoint/jquery.waypoints.min.js",
+    "status": 200,
+    "bytes": 9027
+   },
+   {
+    "path": "/com/lib/waypoint/shortcuts/sticky.min.js",
+    "status": 200,
+    "bytes": 1242
+   },
+   {
+    "path": "/js/gy_main.js",
+    "status": 200,
+    "bytes": 38005
+   },
+   {
+    "path": "/js/UI.js",
+    "status": 200,
+    "bytes": 22266
+   },
+   {
+    "path": "/com/js/header/dispTemplateTool.js",
+    "status": 200,
+    "bytes": 15813
+   },
+   {
+    "path": "/com/js/header/headerTool.js",
+    "status": 200,
+    "bytes": 23456
+   },
+   {
+    "path": "/com/js/header/recentGoodsTool.js",
+    "status": 200,
+    "bytes": 5266
+   },
+   {
+    "path": "/com/js/header/popupTool.js",
+    "status": 200,
+    "bytes": 61343
+   }
+  ],
+  "hits": {
+   "brcExptOrdPssYn": [
+    {
+     "file": "/com/js/goods/goodsTool.js",
+     "code": "tusArea.find(\".dv-goodsStatusText\").text(\"상품준비중\"); goodsStatusArea.show(); goodsButtonArea.hide(); statusMsg = \"선택하신 상품은 상품준비중입니다.\"; } } else if( me.goodsInfo.brcSchedulledYn == 'Y' && me.goodsInfo.brcExptOrdPssYn == 'Y' && me.goodsInfo.prdSlStsCd =='120' ) { if( me.gpPrdId <= 0 ) { goodsStatusArea.find(\".dv-goodsStatusText\").text(\"상품준비중\"); goodsStatusArea.show(); goodsButtonArea.hide(); statusMsg = \"선택하신 상품은 상품준비중입니다.\"; } "
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "ePrd] 방송 시간 기준 상품 (함께하는 상품인 경우 대표상품 전달) * @return {boolean} 게릴라 상품 주문 제한 여부 (true: 제한, false: 제한 미적용) */ fn_isGuerrillaRestricted: function(prd, schedulePrd) { if (!prd || prd.brcExptOrdPssYn !== 'N') { return false; } try { const schedule = schedulePrd || prd; const brcBgnDtm = schedule.brcBgnDtm || schedule.searchBrcBgnDtm; const brcEnd"
+    }
+   ],
+   "includeBrdCstTgtPrd": [
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": " // 히스토리백 기능을 위해서는 해쉬링크가 붙는것을 방지함 2023.08.01 by gckim isAddHashLinkDisable: false, // 기본옵션 deafultOptions: { subType: 'basic' , sizeType: 'normal' , hasFooter: true , includeBrdCstTgtPrd: false // 함께하는 상품 리스트 포함여부 , isSlStsCd130: false // 상품상태코드(130:판매불가) 상품까지 반영 , isHasAlramBtn: false // 방송알람 아이콘 노출 여부 }, // Vue 인스턴스 사용 메소드 appMethods: { fn_addCommas: function(num) { "
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "o.prdIdList.splice(0, vueInfo.prdIdList.length); let options = vueInfo.app.options; let params = { isSearchYn: options.isSearchYn ? options.isSearchYn : false, includeBrdCstTgtPrd: options.includeBrdCstTgtPrd ? options.includeBrdCstTgtPrd : false, isSlStsCd130: (options.isSlStsCd130)? options.isSlStsCd130 : false, prdInfoList: prdIdList }; me.getGoodsUnit"
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": ".prdIdList.length); let options = vueInfo.app.options; let params = { isSearchYn: options.isSearchYn ? options.isSearchYn : false, includeBrdCstTgtPrd: options.includeBrdCstTgtPrd ? options.includeBrdCstTgtPrd : false, isSlStsCd130: (options.isSlStsCd130)? options.isSlStsCd130 : false, prdInfoList: prdIdList }; me.getGoodsUnitInfoAjax(appId, params); "
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": " let options = vueInfo.app.options; let params = { isSearchYn: options.isSearchYn ? options.isSearchYn : false, includeBrdCstTgtPrd: options.includeBrdCstTgtPrd ? options.includeBrdCstTgtPrd : false, isSlStsCd130: (options.isSlStsCd130)? options.isSlStsCd130 : false, prdInfoList: prdIdList }; me.getGoodsUnitInfoAjax(appId, params); // Vue 인스턴스 update "
+    }
+   ],
+   "isOnAir": [
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "sValue(vueInfo.prdIdList, \"key\", prd.prdId + \"_\" +idx) == false) { vueInfo.prdIdList.push({key: prd.prdId + \"_\" + idx ,idx:idx, prdId:prd.prdId, brcBgnDtm:prd.brcBgnDtm, tvPrdYn:prd.tvPrdYn, isOnAir:prd.isOnAir}); } }else { // 상품 유닛 정보 대상 상품ID리스트에 이미 존재하는지 체크 if (commonTool.containsValue(vueInfo.prdIdList, \"prdId\", prd.prdId) == false) { "
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "fo.prdIdList, \"key\", prd.prdId + \"_\" +idx) == false) { vueInfo.prdIdList.push({key: prd.prdId + \"_\" + idx ,idx:idx, prdId:prd.prdId, brcBgnDtm:prd.brcBgnDtm, tvPrdYn:prd.tvPrdYn, isOnAir:prd.isOnAir}); } }else { // 상품 유닛 정보 대상 상품ID리스트에 이미 존재하는지 체크 if (commonTool.containsValue(vueInfo.prdIdList, \"prdId\", prd.prdId) == false) { "
+    }
+   ],
+   "tvPrdYn": [
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "f (commonTool.containsValue(vueInfo.prdIdList, \"key\", prd.prdId + \"_\" +idx) == false) { vueInfo.prdIdList.push({key: prd.prdId + \"_\" + idx ,idx:idx, prdId:prd.prdId, brcBgnDtm:prd.brcBgnDtm, tvPrdYn:prd.tvPrdYn, isOnAir:prd.isOnAir}); } }else { // 상품 유닛 정보 대상 상품ID리스트에 이미 존재하는지 체크 if (commonTool.containsValue(vueInfo.prdIdList, \"prdId\", prd.prdId) == fal"
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "l.containsValue(vueInfo.prdIdList, \"key\", prd.prdId + \"_\" +idx) == false) { vueInfo.prdIdList.push({key: prd.prdId + \"_\" + idx ,idx:idx, prdId:prd.prdId, brcBgnDtm:prd.brcBgnDtm, tvPrdYn:prd.tvPrdYn, isOnAir:prd.isOnAir}); } }else { // 상품 유닛 정보 대상 상품ID리스트에 이미 존재하는지 체크 if (commonTool.containsValue(vueInfo.prdIdList, \"prdId\", prd.prdId) == false) { "
+    }
+   ],
+   "getGoodsUnitInfo": [
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "oodsUnitInfoDone = true; if( vueInfo.isForceUpdateInfo == false && cnt > maxGoodsCnt ) { return; } } }); me.getGoodsUnitInfo(appId); }); }, setTimerCount: function (appId, prdIdList){ let vueInfo = me.getVueInfo(appId); let format = \"yyyyMMddHHmmss\"; let currentDtm = null; for(let i=0 ; i<prdIdList.length ; "
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": " bizTool.setVideoPlayer($(\"#\" + stageId)); } }; $(\"#\"+appId+\" .dv-goodsUnitLive\").find(\".dv-showPrdBtn\").click(); // 함께하는 방송이 있다면 열기(초기진입시) } , // 상품 유닛 정보 가져와서 셋팅 getGoodsUnitInfo: function(appId) { let vueInfo = me.getVueInfo(appId); let prdList = vueInfo.app.prdList; if( vueInfo.prdIdList.length > 0 ) { let prdIdList = vueInfo.prdIdList.splice(0, vueInfo.prdIdList.length); "
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": ".includeBrdCstTgtPrd ? options.includeBrdCstTgtPrd : false, isSlStsCd130: (options.isSlStsCd130)? options.isSlStsCd130 : false, prdInfoList: prdIdList }; me.getGoodsUnitInfoAjax(appId, params); // Vue 인스턴스 update me.updateVue(appId).done(function(){ me.setTimerCount(appId, prdIdList); }); } }, // 타임딜 진행상황 displayTimedeal: function("
+    },
+    {
+     "file": "/com/js/goods/goodsUnitTool.js",
+     "code": "dCstTgtPrd : false, isSlStsCd130: (options.isSlStsCd130)? options.isSlStsCd130 : false, isRefresh: true, prdInfoList: [{prdId:prdId}] }; me.getGoodsUnitInfoAjax(appId, params); me.updateVue(appId); } }, // tv 생방 진행상황 displayTv: function(status, appId, idx, remainMs, element) { let unitObj= element; let vueInfo = me.getVueInfo(appId, false); "
+    }
+   ]
+  }
+ },
+ "inlineHits": {
+  "includeBrdCstTgtPrd": [],
+  "brdCstTgtPrdList": [],
+  "brcExptOrdPssYn": [],
+  "dlgPrdId": [],
+  "prdBrcType": [],
+  "prdBrcStatus": [],
+  "isOnAir": [],
+  "prdBrcSeq": [],
+  "tvPrdYn": [],
+  "selectScheduleSub": [],
+  "getGoodsUnitInfo": []
+ }
+}
