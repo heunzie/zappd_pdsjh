@@ -34,9 +34,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .day.list>li{padding:0}
 .day button{display:grid;grid-template-columns:40px 1fr;gap:8px;width:100%;text-align:left;padding:6px 10px}
 .day .h{color:var(--accent);font-weight:700;font-size:12.5px;line-height:1.6}
-.day .pg,.day .n,.day .pr{display:block}
+.day .pg,.day .item,.day .n,.day .pr{display:block}
+.day .item+.item{border-top:1px dashed var(--line);margin-top:5px;padding-top:5px}
 .day .pg{color:var(--muted);font-size:11.5px}
-.day .n{font-weight:700;line-height:1.4}
+.day .n{font-weight:600;line-height:1.4}
 .day .pr{font-size:12px}
 .day li.now{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--now)}
 .day li.now .h{color:var(--now)}
@@ -58,11 +59,9 @@ ul{list-style:none;margin:0;padding:0}
 .list>li{border-bottom:1px solid var(--line);padding:9px 12px}
 .list>li:last-child{border-bottom:0}
 .goods .name{font-weight:600}
-.goods li.main{background:var(--accent-soft)}
-.goods li.main .name{font-size:16px;font-weight:700;line-height:1.4}
+.goods .name a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .price{display:flex;gap:8px;align-items:baseline;justify-content:flex-end;margin-top:2px}
 .price b{font-size:15px;font-weight:700}
-.goods li.main .price b{font-size:22px;font-weight:800}
 .price s{color:var(--muted);font-size:12px}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--warn-soft);color:var(--warn)}
 .tag.reg{background:var(--surface-2);color:var(--muted)}
@@ -117,54 +116,50 @@ function slots(items) {
 }
 const isLive = i => { if (state.day !== 0) return false; const [a, z] = span(i), n = nowMin(); return n >= a && n < z; };
 
-function composition(it, code) {
-  const h = [it, ...(it.op || [])].find(o => o.c === code && o.nc);
-  if (!h) return '';
-  const rows = [['구성', h.nc.b], ['특별구성', h.nc.s], ['사은품', (h.nc.g || []).join(', ')]].filter(r => r[1]);
+// 상품 구성: NS 등록 상품에 붙은 값(nc), 없으면 같은 코드의 줄에 붙은 값
+function composition(it, x) {
+  const nc = x.nc || [it, ...(it.op || [])].find(o => o.c === x.c && o.nc)?.nc;
+  if (!nc) return '';
+  const rows = [['구성', nc.b], ['특별구성', nc.s], ['사은품', (nc.g || []).join(', ')]].filter(r => r[1]);
   return rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(String(v).replace(/\s+/g, ' '))}</dd>`).join('')}</dl>` : '';
 }
-function goods(it, x, main) {
-  return `<li class="${main ? 'main' : ''}">
-    ${x.l ? '<span class="tag">방송에서만</span> ' : ''}${x.m ? '<span class="tag reg">NS 등록 메인</span>' : ''}
-    <div class="name">${esc(x.n)}</div>
-    <div class="price"><b>${won(x.sp || x.p)}</b>${x.p && x.sp && x.sp < x.p ? `<s>${won(x.p)}</s>` : ''}</div>
-    ${composition(it, x.c)}</li>`;
-}
+// 대표 상품을 고르지 않는다: NS가 등록한 상품을 NS 순서 그대로 (2026-12-24 heunzie, v2)
+const nsInfo = it => it.ob && it.ob.pg && (it.ob.all || it.ob.it || []).length ? it.ob : null;
+const productsOf = it => { const ob = nsInfo(it); return ob ? (ob.all || ob.it) : [{n: it.n, c: it.c, p: it.p, sp: it.sp}]; };
+const tags = x => (x.m ? '<span class="tag reg">NS 편성 등록</span> ' : '') + (x.l ? '<span class="tag">방송에서만</span>' : '');
+const price = x => { const v = x.sp || x.p; return `<b>${won(v)}</b>${x.p && x.sp && x.sp < x.p ? `<s>${won(x.p)}</s>` : ''}`; };
 
-const lineupOf = it => it.ob && it.ob.pg && (it.ob.it || []).length ? it.ob : null;
-const headOf = it => (lineupOf(it)?.it || []).find(x => x.c && x.c === it.c) || {n: it.n, c: it.c, p: it.p, sp: it.sp};
+function goods(it, x) {
+  const url = /^\d{6,10}$/.test(x.c || '') && /^nsmall/.test(it.ch) ? `https://m.nsmall.com/goods/${x.c}` : '';
+  return `<li>${tags(x)}
+    <div class="name">${url ? `<a href="${url}" target="_blank" rel="noopener">${esc(x.n)}</a>` : esc(x.n)}</div>
+    <div class="price">${price(x)}</div>
+    ${composition(it, x)}</li>`;
+}
 
 function showDay(list) {
   $('#view').innerHTML = !list.length ? '<p class="when">이 날짜에는 수집된 방송이 없어요. 다른 날짜를 골라 주세요.</p>' : `
-    <ul class="day list">${list.map(i => { const h = headOf(i), ob = lineupOf(i), v = h.sp || h.p;
+    <ul class="day list">${list.map(i => { const ob = nsInfo(i);
       return `<li class="${isLive(i) ? 'now' : ''}"><button type="button" data-s="${esc(i.s)}"><span class="h">${esc(i.s)}</span><span>
-        ${ob ? `<span class="pg">${esc(ob.pg)}</span>` : ''}<span class="n">${esc(h.n)}</span><span class="pr">${v ? won(v) : ''}</span></span></button></li>`; }).join('')}</ul>
-    <p class="src">NS 편성표 정보가 있는 방송은 방송명이 위에 작게 붙어요. 줄을 누르면 구성과 다른 홈쇼핑을 볼 수 있어요.</p>`;
+        ${ob ? `<span class="pg">${esc(ob.pg)}</span>` : ''}${productsOf(i).map(x => `<span class="item">${tags(x)}<span class="n">${esc(x.n)}</span><span class="pr">${x.sp || x.p ? won(x.sp || x.p) : ''}</span></span>`).join('')}</span></button></li>`; }).join('')}</ul>
+    <p class="src">NS 편성표에 등록된 상품을 NS 순서대로 모두 보여줘요. 줄을 누르면 구성과 다른 홈쇼핑을 볼 수 있어요.</p>`;
 }
 
 function show(list, all) {
   const it = list.find(i => i.s === state.s);
   if (!it) { $('#view').innerHTML = '<p class="when">이 날짜에는 수집된 방송이 없어요. 다른 날짜를 골라 주세요.</p>'; return; }
-  const ob = lineupOf(it);
+  const ob = nsInfo(it), prods = productsOf(it);
   const [a, z] = span(it);
-  const lineup = ob ? ob.it : [];
-  const head = headOf(it);
-  const rest = lineup.filter(x => x !== head);
-  const shown = new Set([head, ...rest].map(x => x.c).filter(Boolean));
-  const extra = (it.op || []).filter(o => !shown.has(o.c));
   const rivals = all.filter(o => o.ch !== it.ch && !/^nsmall/.test(o.ch) && NAMES[o.ch] && Math.min(span(o)[1], z) > Math.max(span(o)[0], a))
     .sort((x, y) => Object.keys(NAMES).indexOf(x.ch) - Object.keys(NAMES).indexOf(y.ch) || span(x)[0] - span(y)[0]);
-  const url = /^https?:\/\//.test(it.u || '') ? it.u : '';
   $('#view').innerHTML = `
     <section class="slot"><p class="when">${esc(it.s)}–${esc(it.e)}${isLive(it) ? ` <b>방송 중 ${z - nowMin()}분 남음</b>` : ''}</p>
     <h2 class="${ob ? '' : 'product'}">${esc(ob ? ob.pg : it.n)}</h2></section>
-    <h3>방송 상품 <span>${rest.length + 1}</span></h3>
-    <ul class="goods list">${goods(it, head, true)}${rest.map(x => goods(it, x)).join('')}</ul>
-    ${url ? `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">상품 페이지 열기</a>` : ''}
+    <h3>방송 상품 <span>${prods.length}</span></h3>
+    <ul class="goods list">${prods.map(x => goods(it, x)).join('')}</ul>
     <h3>같은 시간 다른 홈쇼핑</h3>
     <ul class="rival list">${rivals.map(o => `<li><span class="ch" style="--c:var(--ch-${o.ch})">${esc(NAMES[o.ch])}<span class="t">${esc(o.s)}–${esc(o.e)}</span></span><span>${esc(o.n)}</span><span class="p">${o.sp || o.p ? won(o.sp || o.p) : ''}</span></li>`).join('') || '<li>겹치는 방송이 없어요</li>'}</ul>
-    ${extra.length ? `<details><summary>함께 등록된 다른 상품 ${extra.length}개</summary><ul class="list">${extra.map(o => `<li><span>${esc(o.n)}</span><span>${won(o.sp || o.p)}</span></li>`).join('')}</ul></details>` : ''}
-    <p class="src">${ob ? '방송명과 방송 상품은 NS 편성표 기준' : '상품은 홈쇼핑모아 기준 (NS 편성표 정보가 붙지 않은 방송)'}</p>`;
+    <p class="src">${ob ? '방송명과 상품은 NS 편성표 기준, NS 순서 그대로' : '상품은 홈쇼핑모아 기준 (NS 편성표 정보가 붙지 않은 방송)'}</p>`;
 }
 
 async function render() {

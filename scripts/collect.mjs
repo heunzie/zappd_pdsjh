@@ -715,7 +715,9 @@ const parseNsOfficial = (j) => {
       const bm = top.lim ? top : limSub || top;
       const it = uniq.filter(x => x.prg).slice(0, 12)
         .map(x => ({ n: x.n, ...(x.c ? { c: x.c } : {}), p: x.p, sp: x.sp, ...(x.b ? { b: x.b } : {}), ...(x.lim ? { l: 1 } : {}), ...(x.rp ? { m: 1 } : {}) }));
-      obBySlot.set(`${d}|${s}`, { pg, ...(bm.c ? { bm: bm.c } : {}), r: top.lim ? 'A' : limSub ? 'B' : 'C', it, nsub: subs.length });
+      // all = NS가 이 방송에 등록한 상품 전부, NS 순서 그대로 (고르거나 합치지 않음, v2 화면용). 구성(nc)은 ns-goods.mjs가 붙임
+      const all = [main, ...subs].map(x => ({ n: x.n, ...(x.c ? { c: x.c } : {}), p: x.p, sp: x.sp, ...(x.b ? { b: x.b } : {}), ...(x.lim ? { l: 1 } : {}), ...(x.rp ? { m: 1 } : {}) }));
+      obBySlot.set(`${d}|${s}`, { pg, ...(bm.c ? { bm: bm.c } : {}), r: top.lim ? 'A' : limSub ? 'B' : 'C', it, nsub: subs.length, all });
     }
   }
   const slots = groupOfficialSlots(rows);

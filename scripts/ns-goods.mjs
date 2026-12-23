@@ -282,7 +282,8 @@ if (isMain) {
     const cache = readJson(cacheFile) || {};
     const files = fs.readdirSync(DATA).filter(f => /^(t-)?\d{4}-\d\d(-\d\d)?\.json$/.test(f));
     const docs = files.map(f => [f, readJson(path.join(DATA, f))]).filter(([, d]) => d && Array.isArray(d.items));
-    const codes = docs.flatMap(([, d]) => d.items.filter(i => NS_CH.has(i.ch)).map(codeOf)).filter(Boolean);
+    const nsItems = docs.flatMap(([, d]) => d.items.filter(i => NS_CH.has(i.ch)));
+    const codes = [...nsItems.map(codeOf), ...nsItems.flatMap(i => i.ob?.all || []).map(x => x.c)].filter(Boolean);   // 뒤쪽 = NS 등록 상품 전부
     if (cmd === 'attach') console.log('NS 구성 받기', await fillCache(cache, codes, +(process.env.NS_GOODS_LIMIT || 600)));
     let changed = 0;
     for (const [f, doc] of docs) {
@@ -293,6 +294,11 @@ if (isMain) {
         if (cmd === 'check') { console.log(`${it.d} ${it.ch === 'nsmall' ? 'TV' : 'S+'} ${it.n.slice(0, 50)}\t${nc ? (nc.b || '').replace(/\s+/g, ' ').slice(0, 90) : '(구성 없음)'}\t${nc && nc.s ? nc.s.replace(/\s+/g, ' ').slice(0, 60) : ''}\t${nc && nc.q ? `${nc.q.n}${nc.q.u}${nc.q.ns ? ` (본${nc.q.nb}+특${nc.q.ns})` : ''}${nc.q.e ? ' ' + nc.q.e : ''}${nc.q.w ? ' ' + nc.q.w + 'g' : ''}${nc.q.v ? ' ' + nc.q.v + 'ml' : ''} ${nc.q.k}` : '-'}`); continue; }
         const before = JSON.stringify(it.nc || null), after = JSON.stringify(nc);
         if (before !== after) { if (nc) it.nc = nc; else delete it.nc; dirty = true; }
+        for (const x of it.ob?.all || []) {
+          const g = ncOf(cache[x.c], x.n);
+          const xc = g && g.b !== undefined ? { b: g.b, ...(g.s ? { s: g.s } : {}), ...(g.g ? { g: g.g } : {}) } : null;
+          if (JSON.stringify(x.nc || null) !== JSON.stringify(xc)) { if (xc) x.nc = xc; else delete x.nc; dirty = true; }
+        }
       }
       if (dirty && cmd === 'attach') { fs.writeFileSync(path.join(DATA, f), JSON.stringify(doc)); changed++; }
     }
