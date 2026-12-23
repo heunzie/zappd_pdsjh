@@ -156,6 +156,11 @@ h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 .lu-ns .t{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent-text);display:flex;gap:8px;align-items:center}
 .lu-ns .t .live{font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.08em;background:var(--now);color:#fff;border-radius:3px;padding:0 5px}
 .lu-ns .nm{font-size:15.5px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+/* NS 공식 편성: 제목은 방송명, 공식 상품명은 그 아래 작게 */
+.pn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;font-weight:400;line-height:1.4;color:inherit;opacity:.72;word-break:keep-all;overflow-wrap:anywhere}
+.blk .pn{font-size:11px;-webkit-line-clamp:1}
+.blk.short .pn,.blk.tiny .pn{display:none}
+h3 + .pn{font-size:14px;-webkit-line-clamp:unset}
 .lu-ns .px{font-family:var(--f-mono);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .lu-ns .px .off{font-size:13px}
 .lu-ns .sub{font-size:12px;color:var(--muted)}
@@ -1524,7 +1529,7 @@ const tidyMeta = it => {
     ? ` <button type="button" class="minibtn" style="padding:1px 7px;font-size:11px" data-pin-slot="${esc(slotPinKey(it))}" data-pin-raw="">자동판별 복귀</button>` : '';
   const tagsHtml = (badges.length || tg.length || (TIDY.on && it.tr) || pinReset)
     ? `<div class="ttags">${badges.join('')}${tg.map(x => `<span>${esc(x)}</span>`).join('')}${TIDY.on && it.tr ? `<span>${esc(it.tr)}</span>` : ''}${pinReset}</div>` : '';
-  const rawHtml = (TIDY.on && it.raw && it.raw !== it.n ? `<div class="rawn">메인 원문 · ${esc(it.raw)}</div>` : '') +
+  const rawHtml = (TIDY.on && !it._ns && it.raw && it.raw !== it.n ? `<div class="rawn">메인 원문 · ${esc(it.raw)}</div>` : '') +
     (it.mPromoted && it.mPrevRaw ? `<div class="rawn">교정 전 편성표 0번 · ${esc(it.mPrevRaw)}${it.mPrevCode ? ` (${esc(it.mPrevCode)})` : ''}</div>` : '');
   return tagsHtml + rawHtml;
 };
@@ -1711,6 +1716,7 @@ function updateMainToggleBadge() {
 // NS홈쇼핑·NS Shop+ 방송은 hsmoa 대신 NS 공식 편성표(data/ns-main)만으로 만든다.
 // 메인: 방송한정(brdctLimitGoodsYn=Y) 상품(여럿이면 편성표 순서로 첫 상품), 없으면 전면 상품. 이름·가격은 공식 값 그대로.
 const NS_CH = new Set(['nsmall', 'nsmallplus']);
+const pnLine = it => it && it.pn && it.pn !== it.n ? `<span class="pn">${esc(it.pn)}</span>` : '';
 function nsOfficialItem(sl) {
   const g = sl.g || [], m = new Set((sl.m || []).map(String));
   const w = g.find(x => m.has(String(x.c))) || g[0];
@@ -1718,11 +1724,11 @@ function nsOfficialItem(sl) {
   const rb = `${sl.d}T${sl.s}`;
   return {
     ch: sl.ch, d: sl.d, s: sl.s, e: sl.e, pg: sl.pg || '', src: 'o',
-    n: w.n, raw: w.n, b: w.b || '', c: String(w.c), p: w.p || w.sp || 0, sp: w.sp || w.p || 0, lp: 0,
+    n: String(sl.pg || '').trim() || w.n, raw: w.n, pn: w.n, b: w.b || '', c: String(w.c), p: w.p || w.sp || 0, sp: w.sp || w.p || 0, lp: 0,
     ifm: w.ifm || 0, cd: w.cd || '', u: urlFromCode(sl.ch, String(w.c), ''), lv: sl.r === 'l' ? 1 : 0, rc: 0,
     op: g.filter(x => x !== w).map(x => ({n: x.n, raw: x.n, b: x.b || '', p: x.p || x.sp || 0, sp: x.sp || x.p || 0, c: String(x.c), u: urlFromCode(sl.ch, String(x.c), ''), rb, src: 'o', lv: x.y ? 1 : 0, off: x.off ? 1 : 0})),
     opn: Math.max(0, g.length - 1),
-    _ns: {r: sl.r, u: sl.u ? 1 : 0, k: m.size, pd: sl.pd || null, pdAt: (sl.pi && sl.pi.at) || '', pdAir: sl.pi && sl.pi.air ? 1 : 0}
+    _ns: {r: sl.r, u: sl.u ? 1 : 0, k: m.size, nc: w.nc || null, pd: sl.pd || null, pdAt: (sl.pi && sl.pi.at) || '', pdAir: sl.pi && sl.pi.air ? 1 : 0}
   };
 }
 const nsOfficialItems = (doc, ch, nx) => ((doc && doc.slots) || []).filter(sl => sl.ch === ch && sl.d === doc.date && (!nx || toMin(sl.s) < DAY_END - 1440))
@@ -1790,7 +1796,7 @@ function renderLineup(items) {
       return `<div class="lu-ch"><div class="who"><span class="wn">${chDot(c.id)}${esc(c.name)}</span>${more}</div><div class="progs">${progs}</div></div>`;
     }).join('');
     return `<article class="lu-row ${isNow ? 'now' : ''} ${past ? 'past' : ''}" data-sm="${it.sm}" data-em="${it.em}" ${isNow ? 'id="luNow"' : ''}>
-      <button class="lu-ns" data-idx="${it.idx}"><span class="t">${it.nx ? '<span class="nx">익일</span>' : ''}${esc(it.s)}–${esc(it.e)}${isNow ? '<span class="live">지금</span>' : ''}</span><span class="nm">${nmh(it)}</span>${nsPrice}</button>
+      <button class="lu-ns" data-idx="${it.idx}"><span class="t">${it.nx ? '<span class="nx">익일</span>' : ''}${esc(it.s)}–${esc(it.e)}${isNow ? '<span class="live">지금</span>' : ''}</span><span class="nm">${nmh(it)}</span>${pnLine(it)}${nsPrice}</button>
       <div class="lu-rv">${rows}</div></article>`;
   }).join('');
   if (state.view === 'lineup') scrollLineup();
@@ -1837,7 +1843,7 @@ function renderTimeline(items) {
       const cls = ['blk', own ? 'own' : '', rv ? 'rival' : '', px < 96 ? 'short' : '', px < 50 ? 'tiny' : ''].join(' ');
       const price = it.p ? `<span class="pline"><span class="big">${won(best(it))}</span></span>` : `<span class="pline"><span class="more">가격 미표기</span></span>`;
       col += `<button class="${cls}" style="--c:var(--ch-${c.id});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" ${tip(c.name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}>
-        <span class="t">${esc(it.s)}–${esc(it.e)}${it.src === 'o' ? '<span class="src" title="홈쇼핑모아에 없어 홈쇼핑사 공식 편성표에서 가져온 방송">공식</span>' : ''}</span><span class="nm">${nmh(it)}</span>${px >= 70 ? rtag(rv) : ''}${price}</button>`;
+        <span class="t">${esc(it.s)}–${esc(it.e)}${it.src === 'o' ? '<span class="src" title="홈쇼핑모아에 없어 홈쇼핑사 공식 편성표에서 가져온 방송">공식</span>' : ''}</span><span class="nm">${nmh(it)}</span>${pnLine(it)}${px >= 70 ? rtag(rv) : ''}${price}</button>`;
     }
     html += col + '</div>';
   }
@@ -1908,7 +1914,7 @@ function renderEpg(items, keepScroll) {
       for (const it of pool.filter(i => i.ch === c.ch && i.em > DAY_START)) {
         const dur = Math.min(it.em, H) - Math.max(it.sm, DAY_START); const px = dur * 2;
         const rv = c.ns ? null : rivalKw(it);
-        hc += `<button class="blk ${c.ns ? 'own' : ''} ${rv ? 'rival' : ''} ${px < 96 ? 'short' : ''} ${px < 50 ? 'tiny' : ''}" style="--c:var(--ch-${c.ch});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" data-pool="${c.pool}" ${tip(CHMAP[c.ch].name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}><span class="t">${esc(it.s)}–${esc(it.e)}</span><span class="nm">${nmh(it)}</span>${px >= 70 ? rtag(rv) : ''}<span class="pline">${it.p ? `<span class="big">${won(best(it))}</span>` : '<span class="more">가격 미표기</span>'}</span>${c.ns ? '<span class="zmore" aria-hidden="true">세부 재핑 ›</span>' : ''}</button>`;
+        hc += `<button class="blk ${c.ns ? 'own' : ''} ${rv ? 'rival' : ''} ${px < 96 ? 'short' : ''} ${px < 50 ? 'tiny' : ''}" style="--c:var(--ch-${c.ch});top:calc(${Y(it.sm)} * var(--ppm) + 1px);height:calc(${dur} * var(--ppm) - 2px)" data-idx="${it.idx}" data-pool="${c.pool}" ${tip(CHMAP[c.ch].name, it.sm, it.em, it.n, it.p ? won(best(it)) : '')}><span class="t">${esc(it.s)}–${esc(it.e)}</span><span class="nm">${nmh(it)}</span>${pnLine(it)}${px >= 70 ? rtag(rv) : ''}<span class="pline">${it.p ? `<span class="big">${won(best(it))}</span>` : '<span class="more">가격 미표기</span>'}</span>${c.ns ? '<span class="zmore" aria-hidden="true">세부 재핑 ›</span>' : ''}</button>`;
       }
       // zapping moments: minutes when three or more TV channels change programme at once
       if (c.ns) for (const g of epgSwitches(DAY_START, H)) if (g.list.length >= 3)
@@ -2135,7 +2141,7 @@ function rollTo(el, str) {
 function nbHero(m) {
   const el = $('#nHero'), ns = state.nsList || [];
   if (!el.dataset.built) { el.dataset.built = '1'; el.innerHTML = `<div class="eb"><span class="led"></span><span class="lab"></span><span class="tm mono"></span><span class="hzap" data-zap>이 방송 재핑 보기 ›</span></div>
-    <div class="fig"><span class="figure"><span class="digits" id="nDig"></span><span class="unit"></span></span><span class="px"></span></div><div class="nm"></div><div class="nx"></div>`; }
+    <div class="fig"><span class="figure"><span class="digits" id="nDig"></span><span class="unit"></span></span><span class="px"></span></div><div class="nm"></div><div class="pn"></div><div class="nx"></div>`; }
   const cur = ns.find(i => i.sm <= m && m < i.em);
   const nxt = cur ? ns.find(i => i.sm >= cur.em) : ns.find(i => i.sm > m);
   const live = nbLive();
@@ -2149,6 +2155,7 @@ function nbHero(m) {
   const nm = el.querySelector('.nm'), key = cur ? cur.idx : (ns.length ? 'none' : 'empty');
   if (nb.heroKey !== key) { nb.heroKey = key; nm.textContent = cur ? cur.n : ns.length ? '이 시각에는 NS 방송이 없어요' : '이 날짜의 NS 편성이 아직 수집되지 않았어요';
     nm.classList.remove('swap'); void nm.offsetWidth; nm.classList.add('swap'); }
+  el.querySelector('.pn').textContent = cur && cur.pn && cur.pn !== cur.n ? cur.pn : '';
   el.querySelector('.nx').textContent = nxt ? `다음 ${nxt.s}  ${nxt.n}` : '';
   el.dataset.idx = cur ? cur.idx : '';
 }
@@ -2338,12 +2345,17 @@ function openDetail(idx, pool, asHtml) {
 const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
   // NS 방송 할인 내역 (상품 API, 방송 전에 받은 값)
   let nsPromoHtml = '';
+  if (it._ns && it._ns.nc) {
+    const nc = it._ns.nc, br = t => esc(String(t || '').trim()).replace(/\r?\n/g, '<br>');
+    nsPromoHtml += `<div class="section-h"><h2>상품 구성 <span class="quiet">NS 상품정보 원문</span></h2></div><dl class="kv">
+      ${nc.b ? `<dt>본상품구성</dt><dd>${br(nc.b)}</dd>` : ''}${nc.s ? `<dt>특별구성</dt><dd>${br(nc.s)}</dd>` : ''}${nc.g && nc.g.length ? `<dt>사은품</dt><dd>${nc.g.map(esc).join('<br>')}</dd>` : ''}</dl>`;
+  }
   if (it._ns) {
     const pd = it._ns.pd;
     const at = it._ns.pdAt ? new Date(Date.parse(it._ns.pdAt) + 9 * 3600e3).toISOString() : '';
     const atTxt = at ? `${+at.slice(5, 7)}/${+at.slice(8, 10)} ${at.slice(11, 16)} ${it._ns.pdAir ? '방송 중' : '방송 전'} 확인` : '';
     const v = x => typeof x === 'number' ? won(x) : esc(x);
-    nsPromoHtml = `<div class="section-h"><h2>방송 할인 내역 <span class="quiet">${esc(atTxt)}</span></h2></div>` + (pd ? `<dl class="kv">
+    nsPromoHtml += `<div class="section-h"><h2>방송 할인 내역 <span class="quiet">${esc(atTxt)}</span></h2></div>` + (pd ? `<dl class="kv">
       <dt>판매가</dt><dd class="mono">${won(pd.p)}</dd>
       ${pd.dc && pd.dc !== pd.p ? `<dt>할인가</dt><dd class="mono">${won(pd.dc)} <span class="quiet">(−${won(pd.p - pd.dc)})</span></dd>` : ''}
       ${(pd.cp || []).map(c => `<dt>자동/모바일 할인</dt><dd>${v(c.v)}${c.max ? ` <span class="quiet">최대 ${won(c.max)}</span>` : ''}</dd>`).join('')}
@@ -2360,10 +2372,10 @@ const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
   const rbTxt = rb => `${+rb.slice(5, 7)}/${+rb.slice(8, 10)} ${rb.slice(11, 16)}`;
   const othersHtml = others.length ? `<details class="calm"><summary>함께 묶인 타 회차·동일 브랜드 상품 ${others.length}개</summary><ul class="oplist" style="margin-top:8px">${others.map(o => `<li><span>${nmh(o)}${pinBtn(o)}<br><span class="quiet mono">${esc(rbTxt(o.rb))} 기준</span></span><span>${won(opPrice(o))}</span></li>`).join('')}</ul></details>` : '';
   const opsHtml = (ops.length ? `<div class="section-h"><h2>함께 등록된 상품 <span class="quiet">${oc}</span></h2></div>
-    <ul class="oplist"><li><span><b>${nmh(it)}</b></span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${nmh(o)}${pinBtn(o)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
+    <ul class="oplist"><li><span><b>${it._ns ? esc(it.pn || it.n) : nmh(it)}</b>${it._ns ? ' <span class="src">메인</span>' : ''}</span><span><b>${it.p ? won(best(it)) : '—'}</b></span></li>${ops.map(o => `<li><span>${nmh(o)}${pinBtn(o)}</span><span>${won(opPrice(o))}${o.p && opPrice(o) < o.p ? `<br><span class="was">${won(o.p)}</span>` : ''}</span></li>`).join('')}${oc > ops.length ? `<li><span class="quiet">외 ${oc - ops.length}개</span><span></span></li>` : ''}</ul>` : '') + othersHtml;
   const overlap = pool.filter(o => o.ch !== it.ch && Math.min(o.em, it.em) - Math.max(o.sm, it.sm) > 0).sort((a, b) => ORD[a.ch] - ORD[b.ch]);
   const html = `
-    <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${nmh(it)}</h3>${rivalKw(it) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${chipsHtml(it)}${tidyMeta(it)}</div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="chname">${chDot(it.ch)}${esc(ch.name)} · ${it.nx ? '익일 ' : ''}<span class="mono">${esc(it.s)}–${esc(it.e)}</span></span><h3 id="pTitle">${nmh(it)}</h3>${pnLine(it)}${rivalKw(it) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${chipsHtml(it)}${tidyMeta(it)}</div>
     ${ladder}
     <dl class="kv">
       ${offPct(it) ? `<dt>할인</dt><dd>${offPct(it)}%</dd>` : ''}
@@ -2373,7 +2385,7 @@ const ops = ownOps(it); const oc = opCount(it); const others = otherOps(it);
       ${it.cd ? `<dt>카드할인</dt><dd>${esc(it.cd)}</dd>` : ''}
       ${it.b && !/^no brand/i.test(it.b) ? `<dt>브랜드</dt><dd>${esc(it.b)}</dd>` : ''}
       ${it.src === 'o' ? '<dt>출처</dt><dd>공식 편성표</dd>' : ''}
-      ${it.pg ? `<dt>프로그램</dt><dd>${esc(it.pg)}</dd>` : ''}
+      ${it.pg && !it._ns ? `<dt>프로그램</dt><dd>${esc(it.pg)}</dd>` : ''}
     </dl>
     ${it.u ? `<a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>` : ''}
     ${nsPromoHtml}
@@ -2467,7 +2479,7 @@ function pvPager() {
 function hsCard(it) {
   const off = offPct(it);
   return `<section class="zprog hsc" role="dialog" aria-label="방송 상품"><div class="zp-h">${chDot(it.ch)}<b>${esc(CHMAP[it.ch].name)}</b> <span class="mono">${esc(it.s)}–${esc(it.e)}</span> <span class="quiet">${it.em - it.sm}분</span><button class="zp-x" id="zpClose" aria-label="닫기">✕</button></div>
-    <div class="zp-t">${nmh(it)}</div>${rtag(rivalKw(it)) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${tidyMeta(it)}
+    <div class="zp-t">${nmh(it)}</div>${pnLine(it)}${rtag(rivalKw(it)) ? `<div>${rtag(rivalKw(it))}</div>` : ''}${tidyMeta(it)}
     <div class="hsc-p">${it.p ? `<b class="mono">${won(best(it))}</b>${off ? ` <span class="off">-${off}%</span>` : ''}` : '<span class="quiet">가격 미표기</span>'}${it.ifm ? ` <span class="quiet">· 무이자 ${it.ifm}개월</span>` : ''}</div>
     ${it.u ? `<a class="zp-a" href="${esc(it.u)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>` : ''}</section>`;
 }
