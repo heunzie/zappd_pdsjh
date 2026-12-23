@@ -1,6 +1,6 @@
 {
  "site": "홈앤",
- "at": "2026-12-23T01:58:54.232Z",
+ "at": "2026-12-23T02:03:15.915Z",
  "dateButtons": [
   {
    "text": "로그인",
@@ -3152,7 +3152,7 @@
    "arg2": "60000059^8005369^1304363",
    "listName": "[방송중할인][더블]데이즈온 파라다이스 그레인 버닝 (6+3)박스",
    "title": "",
-   "status": 200,
+   "status": -1,
    "markedList": true,
    "markedTitle": false,
    "vars": {
@@ -3229,7 +3229,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막)",
-   "title": "",
+   "title": "[제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3249,15 +3249,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3268,7 +3268,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
-   "title": "",
+   "title": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3288,15 +3288,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3307,35 +3307,35 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
-   "title": "",
+   "title": "[제주가마당]제주 옥돔 180gX5미 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
    "vars": {
-    "multiBroadYn": "(없음)",
-    "seqFrameNo": "(없음)",
-    "firstBdDate": "(없음)",
-    "btnLiveShow": "(없음)",
-    "onAirBroadBdEtimeSecond": "(없음)",
-    "cardPromoYn": "(없음)",
-    "cardImmediateYn": "(없음)",
-    "orderPrice": "(없음)",
-    "nowDateStr": "(없음)",
-    "sourcing_media": "(없음)",
-    "channel_code": "(없음)",
-    "lgroup_name": "(없음)",
-    "brand_name": "(없음)",
-    "entp_name": "(없음)"
+    "multiBroadYn": "false",
+    "seqFrameNo": "",
+    "firstBdDate": "",
+    "btnLiveShow": "$btnLiveShow",
+    "onAirBroadBdEtimeSecond": "",
+    "cardPromoYn": "false",
+    "cardImmediateYn": "false",
+    "orderPrice": "69900.0",
+    "nowDateStr": "20261223",
+    "sourcing_media": "01",
+    "channel_code": "",
+    "lgroup_name": "식품/수산물/일반어류/옥돔",
+    "brand_name": "제주가마당",
+    "entp_name": "더앤제주에스에프(주)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3346,7 +3346,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
-   "title": "",
+   "title": "[제주가마당] 제주 고등어살 특대사이즈 130g X 18팩 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3366,15 +3366,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3463,7 +3463,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종",
-   "title": "",
+   "title": "[미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3483,15 +3483,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3502,7 +3502,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
-   "title": "",
+   "title": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3522,15 +3522,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3541,7 +3541,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
-   "title": "",
+   "title": "[무료배송] MADE IN U.S.A 무드매쳐 컬러체인지 립스틱 1개 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3561,15 +3561,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3619,10 +3619,10 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더)",
-   "title": "",
+   "title": "[방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
-   "markedTitle": false,
+   "markedTitle": true,
    "vars": {
     "multiBroadYn": "(없음)",
     "seqFrameNo": "(없음)",
@@ -3639,15 +3639,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3658,7 +3658,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개",
-   "title": "",
+   "title": "[뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3678,15 +3678,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3697,10 +3697,10 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온",
-   "title": "",
+   "title": "[방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
-   "markedTitle": false,
+   "markedTitle": true,
    "vars": {
     "multiBroadYn": "(없음)",
     "seqFrameNo": "(없음)",
@@ -3717,13 +3717,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -3736,10 +3736,10 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온",
-   "title": "",
+   "title": "[방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
-   "markedTitle": false,
+   "markedTitle": true,
    "vars": {
     "multiBroadYn": "(없음)",
     "seqFrameNo": "(없음)",
@@ -3756,13 +3756,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -3775,7 +3775,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소",
-   "title": "",
+   "title": "[단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3795,15 +3795,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3814,7 +3814,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분",
-   "title": "",
+   "title": "[모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3834,15 +3834,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3853,7 +3853,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개",
-   "title": "",
+   "title": "[최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3873,15 +3873,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -3892,7 +3892,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개",
-   "title": "",
+   "title": "[10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3912,12 +3912,12 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
     "상담": false
@@ -3970,7 +3970,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종)",
-   "title": "",
+   "title": "[H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -3990,13 +3990,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -4009,7 +4009,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[점보특대형/1+1]누앤 목화솜 퀼팅 카페트",
-   "title": "",
+   "title": "[점보특대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4029,13 +4029,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -4048,7 +4048,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
-   "title": "",
+   "title": "[특대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4068,13 +4068,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -4087,7 +4087,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
-   "title": "",
+   "title": "[대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4107,13 +4107,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -4126,7 +4126,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "(더블세트) 생말로 프리미엄 디자인 호텔타올 20장",
-   "title": "",
+   "title": "(더블세트) 생말로 프리미엄 디자인 호텔타올 20장 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4146,15 +4146,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4165,7 +4165,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
-   "title": "",
+   "title": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4185,15 +4185,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4204,7 +4204,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
-   "title": "",
+   "title": "[박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4282,7 +4282,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
-   "title": "",
+   "title": "[더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4302,15 +4302,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
+    "[TV상품]": true,
     "방송알림": false,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4321,7 +4321,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
-   "title": "",
+   "title": "키리아 코마사 호텔수건 체스 5장 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4341,15 +4341,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
+    "[TV상품]": true,
     "방송알림": false,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4360,7 +4360,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
-   "title": "",
+   "title": "키리아 코마사 호텔수건 체스 10장 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4380,15 +4380,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
+    "[TV상품]": true,
     "방송알림": false,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4438,7 +4438,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
-   "title": "",
+   "title": "키리아 고중량 솔리드 코마사타올 40수 200g 10장 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4458,15 +4458,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
+    "[TV상품]": true,
     "방송알림": false,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4516,7 +4516,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
-   "title": "",
+   "title": "아바 KF94 새부리형 컬러 마스크 200매 (대형/중형) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4536,15 +4536,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
+    "[TV상품]": true,
     "방송알림": false,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4555,7 +4555,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
-   "title": "",
+   "title": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4575,15 +4575,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4633,7 +4633,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[김동호생선마을] 영광 찐 보리굴비 230g x 5미",
-   "title": "",
+   "title": "[김동호생선마을] 영광 찐 보리굴비 230g x 5미 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4653,15 +4653,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4672,7 +4672,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
-   "title": "",
+   "title": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4692,15 +4692,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4711,7 +4711,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
-   "title": "",
+   "title": "[김동호생선마을] 영광 찐 보리굴비 230g x 10미 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4731,15 +4731,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4750,7 +4750,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩",
-   "title": "",
+   "title": "[무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4770,15 +4770,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4789,7 +4789,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g)",
-   "title": "",
+   "title": "[1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4809,15 +4809,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4906,7 +4906,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -4926,15 +4926,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -4984,7 +4984,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "모나리자 미용티슈 (300매X3박스X8팩, 총 24박스) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5140,7 +5140,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "모나리자 녹차가 좋은 미용티슈 (180+30매X3박스X8팩, 총 24박스) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5218,7 +5218,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "(텐텐특가) 모나리자 내추럴 순수 플러스 물티슈 캡형 100매 X 10+10팩 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5238,15 +5238,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5257,7 +5257,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[모나리자] 미용티슈 280매x3입x4팩 (총12입) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5277,15 +5277,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5296,7 +5296,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "모나리자 빨아쓰는 키친타올 50매 6롤 2팩 (총12롤) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5316,15 +5316,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5335,7 +5335,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[슈퍼특가] 모나리자 도톰한 데코 3겹 화장지 30mx30롤 2팩(총60롤) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5355,15 +5355,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5374,7 +5374,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[슈퍼특가] 모나리자 홈앤화이트 화장지 30롤x3팩 총 90롤 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5394,15 +5394,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5452,7 +5452,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[모나리자 2팩특가] 홈앤화이트 화장지 2팩 60롤 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5491,7 +5491,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "(행사)모나리자 홈&amp;화이트 화장지 4팩 120롤 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5511,15 +5511,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5530,7 +5530,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[슈퍼특가] 모나리자 뽑아쓰는 도툼한 3겹 키친티슈 100매 9개 100%천연펄프 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5550,15 +5550,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5569,7 +5569,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[원데이특가] 도톰한 천연펄프100%모나리자 럭시아 플러스 프리미엄 화장지 30롤x3팩(90롤) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5589,15 +5589,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5608,7 +5608,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "(미라클행사)모나리자 홈&amp;화이트 화장지30롤(3겹)x4팩 120롤 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5628,15 +5628,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5647,7 +5647,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[모나리자] Facial Tissue 미용티슈 180매x3입x4팩(천연펄프100%) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5667,15 +5667,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5686,7 +5686,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[리빙특가]모나리자] 프레스티지 3겹 40Mx30롤x2개 총60롤 프리미엄 화장지 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5706,15 +5706,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5725,7 +5725,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[리빙특가]모나리자 부자되는집 에어볼 키친타월 130매x4롤x6팩, 총 24롤 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5745,15 +5745,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5764,7 +5764,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[모나리자] 내추럴 프리미엄 고평량 물티슈 캡형 (70매x10팩) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5803,7 +5803,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[모나리자] 포켓 비데 물티슈 8매x6입x4팩 (총24개입) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5823,15 +5823,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5842,7 +5842,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[모나리자] 올인원 세제 일체형 일회용 수세미 25매 x 4팩 (총 100매) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5862,15 +5862,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
-    "방송중에만 주문가능": false,
+    "방송중에만 주문가능": true,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -5920,7 +5920,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "모나리자 홈앤화이트 화장지 4팩 120롤 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5959,7 +5959,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[도톰한 천연펄프100%] 모나리자 럭시아 플러스 프리미엄 화장지 30롤x3팩(90롤) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -5998,7 +5998,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "[모나리자] 새콤달콤 캐치 티니핑 도톰한 유아용 캡형 물티슈 (70매x10팩) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6037,7 +6037,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
-   "title": "",
+   "title": "모나리자 홈앤코튼 화장지 1팩 30롤 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6057,15 +6057,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -6076,7 +6076,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
-   "title": "",
+   "title": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6096,15 +6096,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -6115,10 +6115,10 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스)",
-   "title": "",
+   "title": "[방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
-   "markedTitle": false,
+   "markedTitle": true,
    "vars": {
     "multiBroadYn": "(없음)",
     "seqFrameNo": "(없음)",
@@ -6135,15 +6135,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -6193,10 +6193,10 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
-   "title": "",
+   "title": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
-   "markedTitle": false,
+   "markedTitle": true,
    "vars": {
     "multiBroadYn": "(없음)",
     "seqFrameNo": "(없음)",
@@ -6213,12 +6213,12 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
     "상담": false
@@ -6232,10 +6232,10 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
-   "title": "",
+   "title": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
-   "markedTitle": false,
+   "markedTitle": true,
    "vars": {
     "multiBroadYn": "(없음)",
     "seqFrameNo": "(없음)",
@@ -6252,13 +6252,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -6271,10 +6271,10 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
-   "title": "",
+   "title": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
-   "markedTitle": false,
+   "markedTitle": true,
    "vars": {
     "multiBroadYn": "(없음)",
     "seqFrameNo": "(없음)",
@@ -6291,12 +6291,12 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
     "상담": false
@@ -6310,7 +6310,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
-   "title": "",
+   "title": "[진도] 26FW 풀스킨 휘메일 밍크 하이넥 자켓(블랙) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
    "markedTitle": false,
@@ -6330,13 +6330,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -6349,7 +6349,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
-   "title": "",
+   "title": "[진도] 26FW 풀스킨 휘메일 밍크 하이넥 자켓(유색) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": true,
    "markedTitle": false,
@@ -6369,13 +6369,13 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
     "상담": false
    }
@@ -6388,7 +6388,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종",
-   "title": "",
+   "title": "[독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6408,15 +6408,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -6427,7 +6427,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
-   "title": "",
+   "title": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6447,15 +6447,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
+    "[TV상품]": true,
+    "방송알림": true,
     "쇼핑특별가": false,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -6466,7 +6466,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
-   "title": "",
+   "title": "[독일직수입] 캐트리스 리퀴드 캐머플라지 하이 커버리지 컨실러 1개(3종 중 택1) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6486,15 +6486,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
     "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -6505,7 +6505,7 @@
    "box": "prd-box",
    "arg2": "60000059^8005369^1304363",
    "listName": "[원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종)",
-   "title": "",
+   "title": "[원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종) - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6525,15 +6525,15 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   },
   {
@@ -6544,7 +6544,7 @@
    "box": "sub-prd",
    "arg2": "60000059^8005369^1304363",
    "listName": "[원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개",
-   "title": "",
+   "title": "[원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개 - HOME&amp;SHOPPING",
    "status": 200,
    "markedList": false,
    "markedTitle": false,
@@ -6564,194 +6564,910 @@
     "brand_name": "(없음)",
     "entp_name": "(없음)"
    },
-   "dcAmtAPM": "(없음)",
+   "dcAmtAPM": "0.0",
    "msg": {
     "방송중에만 주문가능": false,
-    "본 상품은 방송 종료 후 배송": false,
-    "[TV상품]": false,
-    "방송알림": false,
-    "쇼핑특별가": false,
+    "본 상품은 방송 종료 후 배송": true,
+    "[TV상품]": true,
+    "방송알림": true,
+    "쇼핑특별가": true,
     "ARS": false,
-    "상담": false
+    "상담": true
    }
   }
  ],
  "varNames": [
   [
    "xmlns",
-   88
+   87
   ],
   [
    "lang",
-   88
+   87
   ],
   [
    "equiv",
-   88
+   87
   ],
   [
    "content",
-   88
+   87
   ],
   [
    "name",
-   88
+   87
   ],
   [
    "rel",
-   88
+   87
   ],
   [
    "href",
-   88
-  ],
-  [
-   "property",
-   88
+   87
   ],
   [
    "type",
-   88
-  ],
-  [
-   "Dimension1",
-   88
-  ],
-  [
-   "Dimension3",
-   88
-  ],
-  [
-   "Dimension4",
-   88
-  ],
-  [
-   "Dimension6",
-   88
-  ],
-  [
-   "Dimension7",
-   88
-  ],
-  [
-   "Dimension8",
-   88
-  ],
-  [
-   "Dimension9",
-   88
-  ],
-  [
-   "Dimension16",
-   88
-  ],
-  [
-   "Dimension17",
-   88
-  ],
-  [
-   "Dimension18",
-   88
-  ],
-  [
-   "Dimension19",
-   88
-  ],
-  [
-   "Dimension22",
-   88
-  ],
-  [
-   "Dimension23",
-   88
-  ],
-  [
-   "Dimension24",
-   88
-  ],
-  [
-   "Dimension28",
-   88
-  ],
-  [
-   "membershipLevel",
-   88
-  ],
-  [
-   "trackingarea",
-   88
-  ],
-  [
-   "areaCode",
-   88
-  ],
-  [
-   "bannerCode",
-   88
-  ],
-  [
-   "categoryCode",
-   88
+   87
   ],
   [
    "async",
-   88
-  ],
-  [
-   "event",
-   88
+   87
   ],
   [
    "src",
-   88
+   87
+  ],
+  [
+   "Dimension1",
+   87
+  ],
+  [
+   "Dimension3",
+   87
+  ],
+  [
+   "Dimension4",
+   87
+  ],
+  [
+   "Dimension6",
+   87
+  ],
+  [
+   "Dimension7",
+   87
+  ],
+  [
+   "Dimension8",
+   87
+  ],
+  [
+   "Dimension9",
+   87
+  ],
+  [
+   "Dimension16",
+   87
+  ],
+  [
+   "Dimension17",
+   87
+  ],
+  [
+   "Dimension18",
+   87
+  ],
+  [
+   "Dimension19",
+   87
+  ],
+  [
+   "Dimension22",
+   87
+  ],
+  [
+   "Dimension23",
+   87
+  ],
+  [
+   "Dimension24",
+   87
+  ],
+  [
+   "Dimension28",
+   87
+  ],
+  [
+   "membershipLevel",
+   87
+  ],
+  [
+   "trackingarea",
+   87
+  ],
+  [
+   "areaCode",
+   87
+  ],
+  [
+   "bannerCode",
+   87
+  ],
+  [
+   "categoryCode",
+   87
+  ],
+  [
+   "event",
+   87
   ],
   [
    "height",
-   88
+   86
   ],
   [
    "width",
-   88
+   86
   ],
   [
    "style",
-   88
+   86
   ],
   [
    "media",
-   88
+   86
   ],
   [
    "tenantId",
-   88
+   68
   ],
   [
    "domainName",
-   88
+   68
   ],
   [
    "customId",
-   88
+   68
   ],
   [
    "serverUrl",
-   88
+   68
   ],
   [
    "detectOnLoad",
-   88
+   68
   ],
   [
-   "onload",
-   88
+   "property",
+   68
   ],
   [
-   "action_id",
-   88
+   "charset",
+   62
+  ],
+  [
+   "method",
+   61
+  ],
+  [
+   "class",
+   61
+  ],
+  [
+   "alt",
+   61
+  ],
+  [
+   "action",
+   61
+  ],
+  [
+   "value",
+   61
+  ],
+  [
+   "autocomplete",
+   61
+  ],
+  [
+   "onclick",
+   61
+  ],
+  [
+   "margin",
+   61
+  ],
+  [
+   "option",
+   61
   ],
   [
    "goods_code",
-   88
+   61
+  ],
+  [
+   "placeholder",
+   61
+  ],
+  [
+   "onkeypress",
+   61
+  ],
+  [
+   "frameborder",
+   61
+  ],
+  [
+   "scrolling",
+   61
+  ],
+  [
+   "nowPageUrl",
+   61
+  ],
+  [
+   "securePath",
+   61
+  ],
+  [
+   "userY",
+   61
+  ],
+  [
+   "gnbFlagType",
+   61
+  ],
+  [
+   "path",
+   61
+  ],
+  [
+   "pos",
+   61
+  ],
+  [
+   "subtitle",
+   61
+  ],
+  [
+   "title",
+   61
+  ],
+  [
+   "isImageTab",
+   61
+  ],
+  [
+   "imageTabUrl",
+   61
+  ],
+  [
+   "doubleSubmitFlag",
+   61
+  ],
+  [
+   "event_category",
+   61
+  ],
+  [
+   "event_action",
+   61
+  ],
+  [
+   "goodscode",
+   61
+  ],
+  [
+   "saveRecentGoods",
+   61
+  ],
+  [
+   "url",
+   61
+  ],
+  [
+   "dataType",
+   61
+  ],
+  [
+   "spaceBetween",
+   61
+  ],
+  [
+   "scrollTop",
+   61
+  ],
+  [
+   "index",
+   60
+  ],
+  [
+   "onerror",
+   60
+  ],
+  [
+   "bigimg",
+   60
+  ],
+  [
+   "unit",
+   59
+  ],
+  [
+   "role",
+   59
+  ],
+  [
+   "modifyDate",
+   59
+  ],
+  [
+   "summary",
+   59
+  ],
+  [
+   "scope",
+   59
+  ],
+  [
+   "crossorigin",
+   55
+  ],
+  [
+   "sel",
+   55
+  ],
+  [
+   "value1",
+   55
+  ],
+  [
+   "checked",
+   49
+  ],
+  [
+   "promono",
+   49
+  ],
+  [
+   "readonly",
+   48
+  ],
+  [
+   "onkeydown",
+   48
+  ],
+  [
+   "allowfullscreen",
+   48
+  ],
+  [
+   "pno",
+   46
+  ],
+  [
+   "flarelane",
+   46
+  ],
+  [
+   "category_code",
+   43
+  ],
+  [
+   "onkeyup",
+   35
+  ],
+  [
+   "kindFlag",
+   16
+  ],
+  [
+   "wrkr_no",
+   16
+  ],
+  [
+   "top",
+   16
+  ],
+  [
+   "left",
+   16
+  ],
+  [
+   "Fax",
+   16
+  ],
+  [
+   "target",
+   16
+  ],
+  [
+   "scriptUrl",
+   16
+  ],
+  [
+   "timeout",
+   16
+  ],
+  [
+   "pageInfo",
+   16
+  ],
+  [
+   "projectId",
+   16
+  ],
+  [
+   "gcode",
+   5
+  ],
+  [
+   "gsort",
+   5
+  ],
+  [
+   "herf",
+   5
+  ],
+  [
+   "atext",
+   4
+  ],
+  [
+   "defer",
+   3
+  ],
+  [
+   "error",
+   3
+  ],
+  [
+   "sindex",
+   3
+  ],
+  [
+   "titlename",
+   3
+  ],
+  [
+   "optionname",
+   3
+  ],
+  [
+   "onairremaintime",
+   2
+  ],
+  [
+   "bgoods",
+   2
+  ],
+  [
+   "com",
+   1
+  ],
+  [
+   "opcode",
+   1
+  ],
+  [
+   "nfid",
+   1
+  ],
+  [
+   "gRtype",
+   1
+  ],
+  [
+   "js_v_channel_session",
+   1
+  ],
+  [
+   "js_v_login_status",
+   1
+  ],
+  [
+   "js_v_hp",
+   1
+  ],
+  [
+   "js_v_memb_gb",
+   1
+  ],
+  [
+   "js_v_sex",
+   1
+  ],
+  [
+   "js_v_city_code",
+   1
+  ],
+  [
+   "js_v_mall_memb_gb",
+   1
+  ],
+  [
+   "js_v_static_script_path",
+   1
+  ],
+  [
+   "js_v_context_path",
+   1
+  ],
+  [
+   "js_v_static_Gimg_path",
+   1
+  ],
+  [
+   "js_v_static_Gimg_error",
+   1
+  ],
+  [
+   "js_v_qtcdn_server_url",
+   1
+  ],
+  [
+   "noticePopupUrl",
+   1
+  ],
+  [
+   "js_v_IdPw_login_state",
+   1
+  ],
+  [
+   "retargeting_id",
+   1
+  ],
+  [
+   "tag_label",
+   1
+  ],
+  [
+   "info",
+   1
+  ],
+  [
+   "sex",
+   1
+  ],
+  [
+   "area_cd",
+   1
+  ],
+  [
+   "grade_cd",
+   1
+  ],
+  [
+   "autoPlay",
+   1
+  ],
+  [
+   "provider",
+   1
+  ],
+  [
+   "page_cd",
+   1
+  ],
+  [
+   "displayclick",
+   1
+  ],
+  [
+   "stretching",
+   1
+  ],
+  [
+   "flashplayer",
+   1
+  ],
+  [
+   "controlbar",
+   1
+  ],
+  [
+   "preload",
+   1
+  ],
+  [
+   "controls",
+   1
+  ],
+  [
+   "inactivityTimeout",
+   1
+  ],
+  [
+   "autostart",
+   1
+  ],
+  [
+   "true",
+   1
+  ],
+  [
+   "file",
+   1
+  ],
+  [
+   "mp4",
+   1
+  ],
+  [
+   "autoplay",
+   1
+  ],
+  [
+   "goodsName",
+   1
+  ],
+  [
+   "goodsCode",
+   1
+  ],
+  [
+   "now_page_url",
+   1
+  ],
+  [
+   "pNo",
+   1
+  ],
+  [
+   "nowDateStr",
+   1
+  ],
+  [
+   "minDelyDay",
+   1
+  ],
+  [
+   "delyMinDay",
+   1
+  ],
+  [
+   "maxDelyDay",
+   1
+  ],
+  [
+   "delyMaxDay",
+   1
+  ],
+  [
+   "multiBroadYn",
+   1
+  ],
+  [
+   "seqFrameNo",
+   1
+  ],
+  [
+   "firstBdDate",
+   1
+  ],
+  [
+   "btnLiveShow",
+   1
+  ],
+  [
+   "onAirBroadBdEtimeSecond",
+   1
+  ],
+  [
+   "cardPromoYn",
+   1
+  ],
+  [
+   "cardImmediateYn",
+   1
+  ],
+  [
+   "orderPrice",
+   1
+  ],
+  [
+   "optionChooseType",
+   1
+  ],
+  [
+   "static_Gimg_path",
+   1
+  ],
+  [
+   "orderCanCnt",
+   1
+  ],
+  [
+   "usableSaveamtRate",
+   1
+  ],
+  [
+   "usableSaveamt",
+   1
+  ],
+  [
+   "usePbDeposit",
+   1
+  ],
+  [
+   "display",
+   1
+  ],
+  [
+   "opacity",
+   1
+  ],
+  [
+   "pageUserStatus",
+   1
+  ],
+  [
+   "select_yn",
+   1
+  ],
+  [
+   "promoGiftCount",
+   1
+  ],
+  [
+   "select_qty",
+   1
+  ],
+  [
+   "checkCnt",
+   1
+  ],
+  [
+   "checkValue",
+   1
+  ],
+  [
+   "orderQtySum",
+   1
+  ],
+  [
+   "goodsdt_code_arr",
+   1
+  ],
+  [
+   "order_qty_arr",
+   1
+  ],
+  [
+   "sel_num",
+   1
+  ],
+  [
+   "thisOrderQty",
+   1
+  ],
+  [
+   "orderableQty",
+   1
+  ],
+  [
+   "errorOrderQty",
+   1
+  ],
+  [
+   "giftTitle",
+   1
+  ],
+  [
+   "selectedGift",
+   1
+  ],
+  [
+   "total_price",
+   1
+  ],
+  [
+   "log",
+   1
+  ],
+  [
+   "traceCode",
+   1
+  ],
+  [
+   "from_page",
+   1
+  ],
+  [
+   "ga4Data",
+   1
+  ],
+  [
+   "relatedInfoTargetBtn",
+   1
+  ],
+  [
+   "position",
+   1
+  ],
+  [
+   "contTop",
+   1
+  ],
+  [
+   "timer",
+   1
+  ],
+  [
+   "goods_name",
+   1
+  ],
+  [
+   "sale_price",
+   1
+  ],
+  [
+   "entp_code",
+   1
+  ],
+  [
+   "entp_name",
+   1
+  ],
+  [
+   "lgroup",
+   1
+  ],
+  [
+   "lgroup_name",
+   1
+  ],
+  [
+   "brand_code",
+   1
+  ],
+  [
+   "brand_name",
+   1
+  ],
+  [
+   "sourcing_media",
+   1
+  ],
+  [
+   "area_code",
+   1
+  ],
+  [
+   "banner_code",
+   1
+  ],
+  [
+   "channel_code",
+   1
+  ],
+  [
+   "utm_source",
+   1
+  ],
+  [
+   "utm_medium",
+   1
+  ],
+  [
+   "utm_campaign",
+   1
+  ],
+  [
+   "val",
+   1
+  ],
+  [
+   "moveGap",
+   1
+  ],
+  [
+   "hns_isWithpangJSloadEnd",
+   1
+  ],
+  [
+   "STEP",
+   1
   ]
  ],
  "cross": {
@@ -6759,27 +7475,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "false",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "false",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "false",
+     1
     ]
    ]
   },
@@ -6787,27 +7525,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "",
+     1
     ]
    ]
   },
@@ -6815,27 +7575,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "",
+     1
     ]
    ]
   },
@@ -6843,27 +7625,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "$btnLiveShow",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "$btnLiveShow",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "$btnLiveShow",
+     1
     ]
    ]
   },
@@ -6871,27 +7675,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "",
+     1
     ]
    ]
   },
@@ -6899,27 +7725,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "false",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "false",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "false",
+     1
     ]
    ]
   },
@@ -6927,27 +7775,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "false",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "false",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "false",
+     1
     ]
    ]
   },
@@ -6955,27 +7825,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "69900.0",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "69900.0",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "69900.0",
+     1
     ]
    ]
   },
@@ -6983,27 +7875,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "20261223",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "20261223",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "20261223",
+     1
     ]
    ]
   },
@@ -7011,27 +7925,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "01",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "01",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "01",
+     1
     ]
    ]
   },
@@ -7039,27 +7975,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "",
+     1
     ]
    ]
   },
@@ -7067,27 +8025,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "식품/수산물/일반어류/옥돔",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "식품/수산물/일반어류/옥돔",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "식품/수산물/일반어류/옥돔",
+     1
     ]
    ]
   },
@@ -7095,27 +8075,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "제주가마당",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "제주가마당",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "제주가마당",
+     1
     ]
    ]
   },
@@ -7123,27 +8125,49 @@
    "전체": [
     [
      "(없음)",
-     88
+     86
+    ],
+    [
+     "더앤제주에스에프(주)",
+     1
     ]
    ],
    "자리=prd-box": [
     [
      "(없음)",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
     [
      "(없음)",
-     64
+     63
+    ],
+    [
+     "더앤제주에스에프(주)",
+     1
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "(없음)",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "(없음)",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "(없음)",
-     88
+     77
+    ],
+    [
+     "더앤제주에스에프(주)",
+     1
     ]
    ]
   },
@@ -7151,13 +8175,13 @@
    "전체": [
     [
      "N",
-     88
+     87
     ]
    ],
    "자리=prd-box": [
     [
      "N",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
@@ -7166,12 +8190,22 @@
      64
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "N",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "N",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "N",
-     88
+     78
     ]
    ]
   },
@@ -7179,27 +8213,53 @@
    "전체": [
     [
      "없음",
-     88
+     78
+    ],
+    [
+     "있음",
+     9
     ]
    ],
    "자리=prd-box": [
     [
      "없음",
-     24
+     18
+    ],
+    [
+     "있음",
+     5
     ]
    ],
    "자리=sub-prd": [
     [
      "없음",
-     64
+     60
+    ],
+    [
+     "있음",
+     4
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "없음",
+     4
+    ],
+    [
+     "있음",
+     3
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "있음",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "없음",
-     88
+     78
     ]
    ]
   },
@@ -7207,111 +8267,227 @@
    "전체": [
     [
      "없음",
-     88
+     74
+    ],
+    [
+     "있음",
+     13
     ]
    ],
    "자리=prd-box": [
     [
      "없음",
-     24
+     15
+    ],
+    [
+     "있음",
+     8
     ]
    ],
    "자리=sub-prd": [
     [
      "없음",
-     64
+     59
+    ],
+    [
+     "있음",
+     5
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "없음",
+     4
+    ],
+    [
+     "있음",
+     3
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "없음",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "없음",
-     88
+     65
+    ],
+    [
+     "있음",
+     13
     ]
    ]
   },
   "글자:[TV상품]": {
    "전체": [
     [
+     "있음",
+     60
+    ],
+    [
      "없음",
-     88
+     27
     ]
    ],
    "자리=prd-box": [
     [
+     "있음",
+     17
+    ],
+    [
      "없음",
-     24
+     6
     ]
    ],
    "자리=sub-prd": [
     [
-     "없음",
-     64
-    ]
-   ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
-   "방송중에만주문가능 없음": [
+     "있음",
+     43
+    ],
     [
      "없음",
-     88
+     21
+    ]
+   ],
+   "상품명 문구 있음": [
+    [
+     "있음",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "있음",
+     9
+    ]
+   ],
+   "방송중에만주문가능 없음": [
+    [
+     "있음",
+     51
+    ],
+    [
+     "없음",
+     27
     ]
    ]
   },
   "글자:방송알림": {
    "전체": [
     [
+     "있음",
+     55
+    ],
+    [
      "없음",
-     88
+     32
     ]
    ],
    "자리=prd-box": [
     [
+     "있음",
+     17
+    ],
+    [
      "없음",
-     24
+     6
     ]
    ],
    "자리=sub-prd": [
     [
-     "없음",
-     64
-    ]
-   ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
-   "방송중에만주문가능 없음": [
+     "있음",
+     38
+    ],
     [
      "없음",
-     88
+     26
+    ]
+   ],
+   "상품명 문구 있음": [
+    [
+     "있음",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "있음",
+     9
+    ]
+   ],
+   "방송중에만주문가능 없음": [
+    [
+     "있음",
+     46
+    ],
+    [
+     "없음",
+     32
     ]
    ]
   },
   "글자:쇼핑특별가": {
    "전체": [
     [
+     "있음",
+     47
+    ],
+    [
      "없음",
-     88
+     40
     ]
    ],
    "자리=prd-box": [
     [
+     "있음",
+     15
+    ],
+    [
      "없음",
-     24
+     8
     ]
    ],
    "자리=sub-prd": [
     [
      "없음",
-     64
+     32
+    ],
+    [
+     "있음",
+     32
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "있음",
+     4
+    ],
+    [
+     "없음",
+     3
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "있음",
+     8
+    ],
+    [
+     "없음",
+     1
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "없음",
-     88
+     39
+    ],
+    [
+     "있음",
+     39
     ]
    ]
   },
@@ -7319,13 +8495,13 @@
    "전체": [
     [
      "없음",
-     88
+     87
     ]
    ],
    "자리=prd-box": [
     [
      "없음",
-     24
+     23
     ]
    ],
    "자리=sub-prd": [
@@ -7334,40 +8510,84 @@
      64
     ]
    ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
+   "상품명 문구 있음": [
+    [
+     "없음",
+     7
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "없음",
+     9
+    ]
+   ],
    "방송중에만주문가능 없음": [
     [
      "없음",
-     88
+     78
     ]
    ]
   },
   "글자:상담": {
    "전체": [
     [
+     "있음",
+     48
+    ],
+    [
      "없음",
-     88
+     39
     ]
    ],
    "자리=prd-box": [
     [
+     "있음",
+     15
+    ],
+    [
      "없음",
-     24
+     8
     ]
    ],
    "자리=sub-prd": [
     [
-     "없음",
-     64
-    ]
-   ],
-   "상품명 문구 있음": [],
-   "방송중에만주문가능 있음": [],
-   "방송중에만주문가능 없음": [
+     "있음",
+     33
+    ],
     [
      "없음",
-     88
+     31
+    ]
+   ],
+   "상품명 문구 있음": [
+    [
+     "없음",
+     5
+    ],
+    [
+     "있음",
+     2
+    ]
+   ],
+   "방송중에만주문가능 있음": [
+    [
+     "있음",
+     7
+    ],
+    [
+     "없음",
+     2
+    ]
+   ],
+   "방송중에만주문가능 없음": [
+    [
+     "있음",
+     41
+    ],
+    [
+     "없음",
+     37
     ]
    ]
   }
@@ -7393,9 +8613,263 @@
     "path": "/common2014/202612170001/js/netfunnel.js",
     "status": 200,
     "bytes": 87517
+   },
+   {
+    "path": "/ts.wseq",
+    "status": 200,
+    "bytes": 556
+   },
+   {
+    "path": "/pagedesk/fxjs/b74de465-a464-4640-a4f7-5415af4a6571.js",
+    "status": 200,
+    "bytes": 166527
+   },
+   {
+    "path": "/common2014/202612170001/js/common/common.appSms.js",
+    "status": 200,
+    "bytes": 1997
+   },
+   {
+    "path": "/ts.wseq",
+    "status": 200,
+    "bytes": 556
+   },
+   {
+    "path": "/common2014/202612170001/js/mobon.js",
+    "status": 200,
+    "bytes": 414
+   },
+   {
+    "path": "/common2014/202612170001/js/makePCookie.js",
+    "status": 200,
+    "bytes": 3571
+   },
+   {
+    "path": "/common2014/202612170001/js/jquery.easing.1.3.js",
+    "status": 200,
+    "bytes": 8299
+   },
+   {
+    "path": "/common2014/202612170001/js/ui.jquery.default.js",
+    "status": 200,
+    "bytes": 93822
+   },
+   {
+    "path": "/common2014/202612170001/js/ui.jquery.common.js",
+    "status": 200,
+    "bytes": 28458
+   },
+   {
+    "path": "/common2014/202612170001/js/jquery.bxslider.min.js",
+    "status": 200,
+    "bytes": 20274
+   },
+   {
+    "path": "/common2014/202612170001/js/ui.jquery.search.js",
+    "status": 200,
+    "bytes": 23495
+   },
+   {
+    "path": "/common2014/202612170001/js/common.js",
+    "status": 200,
+    "bytes": 36340
+   },
+   {
+    "path": "/common2014/202612170001/js/marketingscript.js",
+    "status": 200,
+    "bytes": 16316
+   },
+   {
+    "path": "/common2014/202612170001/js/swiper.min.js",
+    "status": 200,
+    "bytes": 128756
+   },
+   {
+    "path": "/common2014/202612170001/js/moment-with-locales.min.js",
+    "status": 200,
+    "bytes": 375055
+   },
+   {
+    "path": "/common2014/202612170001/js/player.js",
+    "status": 200,
+    "bytes": 155549
+   },
+   {
+    "path": "/common2014/202612170001/js/video-js.js",
+    "status": 200,
+    "bytes": 582290
+   },
+   {
+    "path": "/common2014/202612170001/js/common/common.cart.js",
+    "status": 200,
+    "bytes": 5912
+   },
+   {
+    "path": "/common2014/202612170001/js/calendar2022.js",
+    "status": 200,
+    "bytes": 8583
+   },
+   {
+    "path": "/common2014/202612170001/js/jquery.timers.js",
+    "status": 200,
+    "bytes": 3204
+   },
+   {
+    "path": "/common2014/202612170001/js/display/goods.js",
+    "status": 200,
+    "bytes": 52789
+   },
+   {
+    "path": "/ts.wseq",
+    "status": 200,
+    "bytes": 556
+   },
+   {
+    "path": "/common2014/202612090925/js/jquery-1.7.2.min.js",
+    "status": 200,
+    "bytes": 94839
+   },
+   {
+    "path": "/common2014/202612090925/js/beta.fix.js",
+    "status": 200,
+    "bytes": 1284
+   },
+   {
+    "path": "/pagedesk/fxjs/a4890ed1-b4c1-4e0f-809c-eecf7da465f1.js",
+    "status": 200,
+    "bytes": 168328
+   },
+   {
+    "path": "/common2014/202612090925/js/makePCookie.js",
+    "status": 200,
+    "bytes": 3571
+   },
+   {
+    "path": "/common2014/202612090925/js/jquery.easing.1.3.js",
+    "status": 200,
+    "bytes": 8299
+   },
+   {
+    "path": "/common2014/202612090925/js/ui.jquery.default.js",
+    "status": 200,
+    "bytes": 93822
+   },
+   {
+    "path": "/common2014/202612090925/js/ui.jquery.common.js",
+    "status": 200,
+    "bytes": 28458
+   },
+   {
+    "path": "/common2014/202612090925/js/jquery.bxslider.min.js",
+    "status": 200,
+    "bytes": 20274
+   },
+   {
+    "path": "/common2014/202612090925/js/ui.jquery.search.js",
+    "status": 200,
+    "bytes": 23495
+   },
+   {
+    "path": "/common2014/202612090925/js/common.js",
+    "status": 200,
+    "bytes": 35736
+   },
+   {
+    "path": "/common2014/202612090925/js/marketingscript.js",
+    "status": 200,
+    "bytes": 16316
+   },
+   {
+    "path": "/common2014/202612090925/js/swiper.min.js",
+    "status": 200,
+    "bytes": 128756
+   },
+   {
+    "path": "/common2014/202612090925/js/moment-with-locales.min.js",
+    "status": 200,
+    "bytes": 375055
+   },
+   {
+    "path": "/common2014/202612090925/js/display/goodsDescribe.js",
+    "status": 200,
+    "bytes": 188
+   },
+   {
+    "path": "/ts.wseq",
+    "status": 200,
+    "bytes": 115
+   },
+   {
+    "path": "/ts.wseq",
+    "status": 200,
+    "bytes": 556
+   },
+   {
+    "path": "/ts.wseq",
+    "status": 200,
+    "bytes": 115
    }
   ],
-  "hits": {}
+  "hits": {
+   "btnLiveShow": [
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": " url:'/display/vodlist.do', type: 'post', cache:false, data: \"goods_code=\" + goods_code + \"&seq_frame_no=\" + seq_frame_no + \"&seq_no=\" + seq_no + \"&type=\" + \"list\", dataType : \"json\" }); } } if(hnsGoods.btnLiveShow == \"true\"){ $('.livePop .btnPopClose').click(function(){ videoJsEnd('onAirvodVjs'); // video JS 동영상 플레이어 종료 }); if (hnsGoods.onAirBroadBdEtimeSecond != \"\") { var bdEdate = $('#onAirRemain').attr('onAirRemainTime'); var curDate = new Date()"
+    }
+   ],
+   "multiBroadYn": [
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "a.genCacheView('60000005','8000290','[name=goodsFrm]'); } }catch(E){} genArea.genCacheView('60000005','8000291','.bottomBanner'); // **************************** // 동영상보기 // **************************** if(hnsGoods.multiBroadYn == \"true\"){ goodsPlayVOD(hns.firstBdDate, hns.mobileVideoFile); var seq_cnt = hnsGoods.seqFrameNo; $('.mediaPopNew .btnDate').click(function(e){ //재생횟수를 위한 파라미터값 (2014.09.16 반영) var goods_code = $(e.currentTarget).attr('goodsCode'); v"
+    }
+   ],
+   "onAirBroadBdEtimeSecond": [
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "o=\" + seq_no + \"&type=\" + \"list\", dataType : \"json\" }); } } if(hnsGoods.btnLiveShow == \"true\"){ $('.livePop .btnPopClose').click(function(){ videoJsEnd('onAirvodVjs'); // video JS 동영상 플레이어 종료 }); if (hnsGoods.onAirBroadBdEtimeSecond != \"\") { var bdEdate = $('#onAirRemain').attr('onAirRemainTime'); var curDate = new Date(); bdEdate = Date.parse(bdEdate); var onAirOrder_time = (bdEdate - curDate) / 1000; $(this).everyTime(1000, \"countTimer\", function() { "
+    }
+   ],
+   "seqFrameNo": [
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "005','8000291','.bottomBanner'); // **************************** // 동영상보기 // **************************** if(hnsGoods.multiBroadYn == \"true\"){ goodsPlayVOD(hns.firstBdDate, hns.mobileVideoFile); var seq_cnt = hnsGoods.seqFrameNo; $('.mediaPopNew .btnDate').click(function(e){ //재생횟수를 위한 파라미터값 (2014.09.16 반영) var goods_code = $(e.currentTarget).attr('goodsCode'); var seq_frame_no = $(e.currentTarget).attr('seqFrameNo'); var seq_no = $(e.currentTarget).attr('seqNo"
+    },
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "seq_cnt = hnsGoods.seqFrameNo; $('.mediaPopNew .btnDate').click(function(e){ //재생횟수를 위한 파라미터값 (2014.09.16 반영) var goods_code = $(e.currentTarget).attr('goodsCode'); var seq_frame_no = $(e.currentTarget).attr('seqFrameNo'); var seq_no = $(e.currentTarget).attr('seqNo'); //이미 선택되어있는 상품클릭시 횟수를 증가시키지 않음 if(seq_frame_no != seq_cnt){ $('[id^=btnDate]').removeClass('on'); $('#btnDate_'+ seq_frame_no).addClass('on'); seq_cnt = seq_frame_no; videoplaycnt("
+    }
+   ],
+   "firstBdDate": [
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "goodsFrm]'); } }catch(E){} genArea.genCacheView('60000005','8000291','.bottomBanner'); // **************************** // 동영상보기 // **************************** if(hnsGoods.multiBroadYn == \"true\"){ goodsPlayVOD(hns.firstBdDate, hns.mobileVideoFile); var seq_cnt = hnsGoods.seqFrameNo; $('.mediaPopNew .btnDate').click(function(e){ //재생횟수를 위한 파라미터값 (2014.09.16 반영) var goods_code = $(e.currentTarget).attr('goodsCode'); var seq_frame_no = $(e.currentTarget).attr('"
+    },
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "goodsPlayVOD($(e.currentTarget).attr('bdDate'), $(e.currentTarget).attr('mobileVideoFile')); }); $('.mediaPopNew .btnPopClose').click(function(){ videoJsEnd('vodVjs'); // video JS 동영상 플레이어 종료 goodsPlayVOD(hnsGoods.firstBdDate, hnsGoods.mobileVideoFile); // 동영상초기화 }); //지난 방송보기 팝업 다른 상품 선택시 재생횟수 증가 (2014.09.16 반영) function videoplaycnt(goods_code,seq_frame_no,seq_no){ $.ajax({ url:'/display/vodlist.do', type: 'post', cache:false, data: \"goods_code=\" + go"
+    }
+   ],
+   "dcAmtAPM": [
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": " function getUsableSaveAmt() { var totPayAmt = 0 , singlePaymentAmt = parseInt($('#singlePaymentDc').val()) , usableSaveAmt = 0 ; var f = document.calForm; totPayAmt = Number(f.sale_price.value) - (Number($('#dcAmtAPM').val()) + Number($('#couponDcAmt').val()) + Number($('#doubleCouponDcAmt').val())); if( $('#cBox0').is(\":checked\") == true ){ totPayAmt = totPayAmt - singlePaymentAmt; } usableSaveAmt = Math.ceil((totPayAmt * usableSaveamtRate) / 10) * 10; //올림처"
+    },
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "nction calSum(){ var f = document.calForm; var sumDcAmt = 0; var sumDcRate = 0; var totPayAmt = 0; var cardChargeDcAmt = 0; var cardChargeTotAmt = 0; var _cardImmediateDcAmt = 0; //할인합계금액 sumDcAmt = Number($('#dcAmtAPM').val()) + Number($('#couponDcAmt').val()) + Number($('#doubleCouponDcAmt').val()); if( $('#cBox3').attr('checked') ){ sumDcAmt = sumDcAmt + toNormalNum($('#cPrice3').val()); } if( $('#cBox4').attr('checked') ){ sumDcAmt = sumDcAmt + toNormalN"
+    },
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": "attr(\"entpRate\")) / 100) / 10) * 10; }else{ ownCost = $(this).attr(\"ownCost\"); } overMarginYn = $(this).attr(\"overMarginYn\"); dcRateYn = $(this).attr(\"dcRateYn\"); dcAmt = parseInt(ownCost) + Number($('#dcAmtAPM').val()) + Number($('#couponDcAmt').val()); if(dcRateYn == \"1\" || 20 >= (dcAmt / Number($('#sale_price').val()) * 100)){ $(this).show(); ddSize_pc++; }else{ $(this).hide(); } }); $('#c_cnt').html(\"(\"+ parseInt($('#couponListCnt').val("
+    }
+   ],
+   "cardPromoYn": [
+    {
+     "file": "/common2014/202612170001/js/display/goods.js",
+     "code": " }else{ form.promoNo.value = $(this).attr('pNo'); } form.submit(); } }else{ toplogin(); } }); // **************************** // 청구할인 튤팁 // **************************** if(hnsGoods.cardPromoYn == \"true\"){ $('[class^=tooltip2_]').each(function(){ var pNo = $(this).attr('pNo'); addTooltipHandler($('.tooltip2_'+pNo), $('#tooltip_pop2_'+pNo), 'tooltip', true); // 청구할인가 툴팁 }); } // **************************** // 카드즉시할인 튤팁 // "
+    }
+   ]
+  }
  },
  "inlineHits": {
   "btnLiveShow": [],

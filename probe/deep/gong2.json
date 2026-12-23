@@ -1,6 +1,6 @@
 {
  "site": "공영",
- "at": "2026-12-23T02:00:54.660Z",
+ "at": "2026-12-23T02:08:11.392Z",
  "scheduleEntrances": [
   {
    "text": "LIVE TV쇼핑",
@@ -33,16 +33,22 @@
    "onclick": ""
   }
  ],
+ "entranceUsed": {
+  "text": "편성표",
+  "alt": "",
+  "href": "/tvshopping/tvSchedule.do",
+  "onclick": ""
+ },
  "schedulePage": {
-  "path": "/tvshopping/tvShoppingMain.do",
+  "path": "/tvshopping/tvSchedule.do",
   "params": [],
-  "title": "공영홈쇼핑 | TV쇼핑"
+  "title": "공영홈쇼핑 | 편성표"
  },
  "scheduleRequests": [
   {
    "type": "document",
    "method": "GET",
-   "path": "/tvshopping/tvShoppingMain.do",
+   "path": "/tvshopping/tvSchedule.do",
    "params": [],
    "post": ""
   },
@@ -95,49 +101,14 @@
    "method": "POST",
    "path": "/module/display/AjaxCnrTemplate.do",
    "params": [],
-   "post": "tplNo=521&cnrContsLnkSeqNo=102359&showAreaSctCd=200&cnrNo=543&tplTpCd=300&conts1MaxDispCnt=0&conts2MaxDispCnt=0&dispCatNo=510000"
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/module/display/AjaxCnrTemplate.do",
-   "params": [],
    "post": "tplNo=501&cnrContsLnkSeqNo=102416&showAreaSctCd=200&cnrNo=523&tplTpCd=200&conts1MaxDispCnt=10&conts2MaxDispCnt=0&dispCatNo=510000"
   },
   {
    "type": "xhr",
    "method": "POST",
-   "path": "/module/display/AjaxCnrTemplate.do",
+   "path": "/tvshopping/selectScheduleSub.do",
    "params": [],
-   "post": "tplNo=523&cnrContsLnkSeqNo=102361&showAreaSctCd=200&cnrNo=545&tplTpCd=300&conts1MaxDispCnt=0&conts2MaxDispCnt=0&dispCatNo=510000"
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/module/display/AjaxCnrTemplate.do",
-   "params": [],
-   "post": "tplNo=525&cnrContsLnkSeqNo=149292&showAreaSctCd=100&cnrNo=547&tplTpCd=200&conts1MaxDispCnt=1&conts2MaxDispCnt=8&dispCatNo=510000"
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/module/display/AjaxCnrTemplate.do",
-   "params": [],
-   "post": "tplNo=525&cnrContsLnkSeqNo=144529&showAreaSctCd=100&cnrNo=547&tplTpCd=200&conts1MaxDispCnt=1&conts2MaxDispCnt=8&dispCatNo=510000"
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/module/display/AjaxCnrTemplate.do",
-   "params": [],
-   "post": "tplNo=525&cnrContsLnkSeqNo=102362&showAreaSctCd=100&cnrNo=547&tplTpCd=200&conts1MaxDispCnt=1&conts2MaxDispCnt=8&dispCatNo=510000"
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/module/display/AjaxCnrTemplate.do",
-   "params": [],
-   "post": "tplNo=526&cnrContsLnkSeqNo=104279&showAreaSctCd=100&cnrNo=548&tplTpCd=300&conts1MaxDispCnt=0&conts2MaxDispCnt=0&dispCatNo=510000"
+   "post": "brcStdDate=20261223"
   },
   {
    "type": "xhr",
@@ -145,97 +116,1263 @@
    "path": "/common/getSiteList.do",
    "params": [],
    "post": ""
-  },
-  {
-   "type": "xhr",
-   "method": "GET",
-   "path": "/template/tplNo_521/tvTodayScheduleList.do",
-   "params": [
-    "tplNo",
-    "cnrContsLnkSeqNo",
-    "dispCatNo"
-   ],
-   "post": ""
-  },
-  {
-   "type": "xhr",
-   "method": "GET",
-   "path": "/template/tplNo_524/tvShopSaleTopList.do",
-   "params": [
-    "tplNo",
-    "cnrContsLnkSeqNo",
-    "dispCatNo"
-   ],
-   "post": ""
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/goods/getGoodsUnitInfo.do",
-   "params": [],
-   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11956084\"},{\"idx\":1,\"prdId\":\"11956085\"},{\"idx\":2,\"prdId\":\"11956108\"},{\"idx\":3,\"prdId\":\"11956118\"},{\"idx\":4,\"prdId\":\"11958319\"},{\"idx\":5,\"prdId\":\"11935372\"}]}"
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/goods/getGoodsUnitInfo.do",
-   "params": [],
-   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11824549\"},{\"idx\":1,\"prdId\":\"10466124\"},{\"idx\":2,\"prdId\":\"11592992\"},{\"idx\":3,\"prdId\":\"11856514\"},{\"idx\":4,\"prdId\":\"11943931\"}]}"
-  },
-  {
-   "type": "xhr",
-   "method": "GET",
-   "path": "/template/tplNo_526/tvNextPrdList.do",
-   "params": [
-    "tplNo",
-    "cnrContsLnkSeqNo",
-    "dispCatNo"
-   ],
-   "post": ""
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/tvshopping/AjaxTvShopSaleTopListForEight.do",
-   "params": [],
-   "post": "goodsLclsId="
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/goods/getGoodsUnitInfo.do",
-   "params": [],
-   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11966281\",\"brcPgmSchdgId\":\"10114942\"},{\"idx\":1,\"prdId\":\"11952460\",\"brcPgmSchdgId\":\"10114943\"},{\"idx\":2,\"prdId\":\"11944036\",\"brcPgmSchdgId\":\"10114944\"},{\"idx\":3,\"prdId\":\"11963376\",\"brcPgmSchdgId\":\"101"
-  },
-  {
-   "type": "xhr",
-   "method": "POST",
-   "path": "/goods/getGoodsUnitInfo.do",
-   "params": [],
-   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11932928\",\"brcPgmSchdgId\":null},{\"idx\":1,\"prdId\":\"11956849\",\"brcPgmSchdgId\":null},{\"idx\":2,\"prdId\":\"11926873\",\"brcPgmSchdgId\":null},{\"idx\":3,\"prdId\":\"11954907\",\"brcPgmSchdgId\":null}]}"
   }
  ],
+ "prdListRequests": [],
  "scheduleSource": {
-  "type": "xhr",
+  "path": "/tvshopping/selectScheduleSub.do",
   "method": "POST",
-  "path": "/main/ecQuickMenuBrcHtml.do",
-  "params": [
-   "onAirViewYn"
-  ],
-  "post": "",
-  "from": "편성표 화면이 부른 요청"
+  "post": "brcStdDate=00000000",
+  "from": "collect.mjs 주소 (화면에서 못 찾음)"
  },
- "scheduleBytes": 1097,
- "scheduleHead": "<div class=\"photo-thumb\">\n    \n        <img data-origin=\"https://img.publichs.com/ECMCFO/share/product/60/24/95/18290209.jpg\" alt=\"하얀티슈화장지 천연펄프 30m 90롤 3팩세트\" >\n        <div class=\"cover\">\n            <i class=\"ico i-play-ring\" style=\"cursor: pointer;\" onclick=\"quickMenuMgr.goPlay(this);\">동영상</i>\n   ",
- "rows": 0,
- "scheduleFields": {},
- "groupBy": [],
- "unitInfoBodySeen": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":\"11956084\"},{\"idx\":1,\"prdId\":\"11956085\"},{\"idx\":2,\"prdId\":\"11956108\"},{\"idx\":3,\"prdId\":\"11956118\"},{\"idx\":4,\"prdId\":\"11958319\"},{\"idx\":5,\"prdId\":\"11935372\"}]}",
+ "scheduleBytes": 312473,
+ "scheduleHead": "<ModelMap><prdList><searchMbrNo></searchMbrNo><searchCondition></searchCondition><searchKeyword/><searchUseYn></searchUseYn><searchStartDate></searchStartDate><searchEndDate></searchEndDate><pageNumber></pageNumber><pageTotCnt></pageTotCnt><totalPage></totalPage><rows>5</rows><page>1</page><pageYn><",
+ "rows": 61,
+ "scheduleFields": {
+  "searchMbrNo": [
+   [
+    "",
+    61
+   ]
+  ],
+  "searchCondition": [
+   [
+    "",
+    61
+   ]
+  ],
+  "searchUseYn": [
+   [
+    "",
+    61
+   ]
+  ],
+  "searchStartDate": [
+   [
+    "",
+    61
+   ]
+  ],
+  "searchEndDate": [
+   [
+    "",
+    61
+   ]
+  ],
+  "pageNumber": [
+   [
+    "",
+    61
+   ]
+  ],
+  "pageTotCnt": [
+   [
+    "",
+    61
+   ]
+  ],
+  "totalPage": [
+   [
+    "",
+    61
+   ]
+  ],
+  "rows": [
+   [
+    "5",
+    61
+   ]
+  ],
+  "page": [
+   [
+    "1",
+    61
+   ]
+  ],
+  "pageYn": [
+   [
+    "",
+    61
+   ]
+  ],
+  "tgtChCd": [
+   [
+    "",
+    61
+   ]
+  ],
+  "brcPgmNm": [
+   [
+    "가공농산",
+    18
+   ],
+   [
+    "신선농산",
+    6
+   ],
+   [
+    "생생활로",
+    5
+   ],
+   [
+    "재방_주방용품",
+    4
+   ],
+   [
+    "주방용품",
+    4
+   ],
+   [
+    "신선축산",
+    3
+   ]
+  ],
+  "brcPgmId": [
+   [
+    "10000019",
+    18
+   ],
+   [
+    "10000078",
+    6
+   ],
+   [
+    "10002386",
+    5
+   ],
+   [
+    "10000084",
+    4
+   ],
+   [
+    "10000077",
+    4
+   ],
+   [
+    "10000079",
+    3
+   ]
+  ],
+  "brcPgmSchdgId": [
+   [
+    "10114954",
+    18
+   ],
+   [
+    "10114939",
+    4
+   ],
+   [
+    "10114948",
+    3
+   ],
+   [
+    "10114957",
+    3
+   ],
+   [
+    "10115070",
+    2
+   ],
+   [
+    "10115071",
+    2
+   ]
+  ],
+  "brcStdDate": [
+   [
+    "20261223",
+    61
+   ]
+  ],
+  "brcBgnDtm": [
+   [
+    "202612232040",
+    18
+   ],
+   [
+    "202612230600",
+    4
+   ],
+   [
+    "202612231450",
+    3
+   ],
+   [
+    "202612232355",
+    3
+   ],
+   [
+    "202612230300",
+    2
+   ],
+   [
+    "202612230330",
+    2
+   ]
+  ],
+  "brcEndDtm": [
+   [
+    "202612232140",
+    18
+   ],
+   [
+    "202612230715",
+    4
+   ],
+   [
+    "202612231540",
+    3
+   ],
+   [
+    "202612240100",
+    3
+   ],
+   [
+    "202612230330",
+    2
+   ],
+   [
+    "202612230350",
+    2
+   ]
+  ],
+  "currentDtm": [
+   [
+    "202612231059",
+    61
+   ]
+  ],
+  "prdBrcSeq": [
+   [
+    "1",
+    25
+   ],
+   [
+    "2",
+    15
+   ],
+   [
+    "3",
+    4
+   ],
+   [
+    "4",
+    2
+   ],
+   [
+    "50",
+    2
+   ],
+   [
+    "5",
+    1
+   ]
+  ],
+  "prdId": [
+   [
+    "11964810",
+    1
+   ],
+   [
+    "11964428",
+    1
+   ],
+   [
+    "11953946",
+    1
+   ],
+   [
+    "11953947",
+    1
+   ],
+   [
+    "11932011",
+    1
+   ],
+   [
+    "11932030",
+    1
+   ]
+  ],
+  "untId": [
+   [
+    "11964810100",
+    1
+   ],
+   [
+    "11964428100",
+    1
+   ],
+   [
+    "11953946109",
+    1
+   ],
+   [
+    "11953947109",
+    1
+   ],
+   [
+    "11932011100",
+    1
+   ],
+   [
+    "11932030100",
+    1
+   ]
+  ],
+  "prdNm": [
+   [
+    "오슬로 만능 스텐볼",
+    4
+   ],
+   [
+    "[햇산들] 26년 햇 부사(더알짜) 3kg 3박스 (개당중량 165g-4",
+    2
+   ],
+   [
+    "[26년 햇김] 진도 두번 구운 곱창김 10매x20봉 200매",
+    1
+   ],
+   [
+    "26년 농협 영암 대봉감 10kgX1박스",
+    1
+   ],
+   [
+    "클리어 에코젠 밀폐용기 데일리 10개",
+    1
+   ],
+   [
+    "클리어 에코젠 밀폐용기 대용량 6개",
+    1
+   ]
+  ],
+  "fileName": [
+   [
+    "/10/48/96/18339592_SIZE_.jpg",
+    1
+   ],
+   [
+    "/28/44/96/18336825_SIZE_.jpg",
+    1
+   ],
+   [
+    "/46/39/95/18274470_SIZE_.jpg",
+    1
+   ],
+   [
+    "/47/39/95/18274476_SIZE_.jpg",
+    1
+   ],
+   [
+    "/11/20/93/18030419_SIZE_.jpg",
+    1
+   ],
+   [
+    "/30/20/93/18030416_SIZE_.jpg",
+    1
+   ]
+  ],
+  "prdPrc": [
+   [
+    "59900",
+    11
+   ],
+   [
+    "39900",
+    8
+   ],
+   [
+    "49900",
+    6
+   ],
+   [
+    "69900",
+    4
+   ],
+   [
+    "39000",
+    3
+   ],
+   [
+    "29900",
+    2
+   ]
+  ],
+  "cnmerUprc": [
+   [
+    "59900",
+    11
+   ],
+   [
+    "39900",
+    8
+   ],
+   [
+    "49900",
+    6
+   ],
+   [
+    "69900",
+    4
+   ],
+   [
+    "39000",
+    3
+   ],
+   [
+    "29900",
+    2
+   ]
+  ],
+  "dlvcdFreeYn": [
+   [
+    "Y",
+    61
+   ]
+  ],
+  "dlCpnYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "dlCpn": [
+   [
+    "0",
+    58
+   ],
+   [
+    "(없음)",
+    2
+   ],
+   [
+    "10",
+    1
+   ]
+  ],
+  "intfInttYn": [
+   [
+    "Y",
+    44
+   ],
+   [
+    "N",
+    17
+   ]
+  ],
+  "intfInttMms": [
+   [
+    "3",
+    39
+   ],
+   [
+    "0",
+    17
+   ],
+   [
+    "7",
+    2
+   ],
+   [
+    "10",
+    2
+   ],
+   [
+    "6",
+    1
+   ]
+  ],
+  "prdClsId": [
+   [
+    "",
+    61
+   ]
+  ],
+  "prdClsNm": [
+   [
+    "",
+    61
+   ]
+  ],
+  "prdClsLv": [
+   [
+    "",
+    61
+   ]
+  ],
+  "prdLclsId": [
+   [
+    "10014",
+    38
+   ],
+   [
+    "10005",
+    8
+   ],
+   [
+    "10010",
+    4
+   ],
+   [
+    "10013",
+    3
+   ],
+   [
+    "10002",
+    3
+   ],
+   [
+    "10006",
+    2
+   ]
+  ],
+  "prdMclsId": [
+   [
+    "10072",
+    18
+   ],
+   [
+    "10069",
+    7
+   ],
+   [
+    "10073",
+    5
+   ],
+   [
+    "10036",
+    4
+   ],
+   [
+    "10071",
+    3
+   ],
+   [
+    "10057",
+    3
+   ]
+  ],
+  "prdSclsId": [
+   [
+    "10338",
+    18
+   ],
+   [
+    "10348",
+    4
+   ],
+   [
+    "10186",
+    4
+   ],
+   [
+    "10319",
+    3
+   ],
+   [
+    "10307",
+    3
+   ],
+   [
+    "10105",
+    3
+   ]
+  ],
+  "prdLclsNm": [
+   [
+    "식품",
+    38
+   ],
+   [
+    "주방용품",
+    8
+   ],
+   [
+    "의류",
+    4
+   ],
+   [
+    "이미용품",
+    3
+   ],
+   [
+    "침구침장",
+    3
+   ],
+   [
+    "생활용품",
+    2
+   ]
+  ],
+  "prdMclsNm": [
+   [
+    "",
+    61
+   ]
+  ],
+  "prdSclsNm": [
+   [
+    "",
+    61
+   ]
+  ],
+  "searchOrderGb": [
+   [
+    "",
+    61
+   ]
+  ],
+  "categoryNum": [
+   [
+    "",
+    61
+   ]
+  ],
+  "ebtNo": [
+   [
+    "",
+    61
+   ]
+  ],
+  "ecEbtInxImgUrl": [
+   [
+    "",
+    61
+   ]
+  ],
+  "ecLnkEbtUrlYn": [
+   [
+    "",
+    61
+   ]
+  ],
+  "ecLnkEbtUrl": [
+   [
+    "",
+    61
+   ]
+  ],
+  "mcEbtInxImgUrl": [
+   [
+    "",
+    61
+   ]
+  ],
+  "mcLnkEbtUrlYn": [
+   [
+    "",
+    61
+   ]
+  ],
+  "mcLnkEbtUrl": [
+   [
+    "",
+    61
+   ]
+  ],
+  "brcTypCd": [
+   [
+    "",
+    61
+   ]
+  ],
+  "goodsNo": [
+   [
+    "11964810",
+    1
+   ],
+   [
+    "11964428",
+    1
+   ],
+   [
+    "11953946",
+    1
+   ],
+   [
+    "11953947",
+    1
+   ],
+   [
+    "11932011",
+    1
+   ],
+   [
+    "11932030",
+    1
+   ]
+  ],
+  "itemNo": [
+   [
+    "11964810100",
+    1
+   ],
+   [
+    "11964428100",
+    1
+   ],
+   [
+    "11953946109",
+    1
+   ],
+   [
+    "11953947109",
+    1
+   ],
+   [
+    "11932011100",
+    1
+   ],
+   [
+    "11932030100",
+    1
+   ]
+  ],
+  "ordQty": [
+   [
+    "(없음)",
+    6
+   ],
+   [
+    "2",
+    3
+   ],
+   [
+    "1",
+    3
+   ],
+   [
+    "11",
+    2
+   ],
+   [
+    "6",
+    2
+   ],
+   [
+    "10184",
+    1
+   ]
+  ],
+  "prdSlStsCd": [
+   [
+    "110",
+    59
+   ],
+   [
+    "120",
+    1
+   ],
+   [
+    "130",
+    1
+   ]
+  ],
+  "searchBrcBgnDtm": [
+   [
+    "202612232040",
+    18
+   ],
+   [
+    "202612230600",
+    4
+   ],
+   [
+    "202612231450",
+    3
+   ],
+   [
+    "202612232355",
+    3
+   ],
+   [
+    "202612230300",
+    2
+   ],
+   [
+    "202612230330",
+    2
+   ]
+  ],
+  "searchBrcEndDtm": [
+   [
+    "202612232140",
+    18
+   ],
+   [
+    "202612230715",
+    4
+   ],
+   [
+    "202612231540",
+    3
+   ],
+   [
+    "202612240100",
+    3
+   ],
+   [
+    "202612230330",
+    2
+   ],
+   [
+    "202612230350",
+    2
+   ]
+  ],
+  "manprdPattnCd": [
+   [
+    "100",
+    37
+   ],
+   [
+    "200",
+    24
+   ]
+  ],
+  "dlvChrcCd": [
+   [
+    "200",
+    60
+   ],
+   [
+    "240",
+    1
+   ]
+  ],
+  "tvPrdYn": [
+   [
+    "Y",
+    50
+   ],
+   [
+    "N",
+    11
+   ]
+  ],
+  "stkSoldYn": [
+   [
+    "N",
+    60
+   ],
+   [
+    "Y",
+    1
+   ]
+  ],
+  "goodsSpCd": [
+   [
+    "100",
+    60
+   ],
+   [
+    "300",
+    1
+   ]
+  ],
+  "foodYn": [
+   [
+    "Y",
+    38
+   ],
+   [
+    "N",
+    23
+   ]
+  ],
+  "itemSalePrcGapYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "codYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "obzYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "prdReadyYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "trditMrktGoodsYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "videoRegYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "goodsSctCd": [
+   [
+    "100",
+    50
+   ],
+   [
+    "400",
+    11
+   ]
+  ],
+  "saleStatCd": [
+   [
+    "110",
+    59
+   ],
+   [
+    "120",
+    1
+   ],
+   [
+    "130",
+    1
+   ]
+  ],
+  "onairYn": [
+   [
+    "N",
+    59
+   ],
+   [
+    "Y",
+    2
+   ]
+  ],
+  "cnfYn": [
+   [
+    "Y",
+    61
+   ]
+  ],
+  "prdNonSchdgYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "imgUrl": [
+   [
+    "/10/48/96/18339592_200x200.jpg",
+    1
+   ],
+   [
+    "/28/44/96/18336825_200x200.jpg",
+    1
+   ],
+   [
+    "/46/39/95/18274470_200x200.jpg",
+    1
+   ],
+   [
+    "/47/39/95/18274476_200x200.jpg",
+    1
+   ],
+   [
+    "/11/20/93/18030419_200x200.jpg",
+    1
+   ],
+   [
+    "/30/20/93/18030416_200x200.jpg",
+    1
+   ]
+  ],
+  "brcGoodsCnt": [
+   [
+    "0",
+    61
+   ]
+  ],
+  "salePrc": [
+   [
+    "0",
+    61
+   ]
+  ],
+  "prDcRtamt": [
+   [
+    "0",
+    61
+   ]
+  ],
+  "minGoodsCnt": [
+   [
+    "0",
+    61
+   ]
+  ],
+  "schdgNum": [
+   [
+    "0",
+    61
+   ]
+  ],
+  "tgtPrdInfo": [
+   [
+    "<prsntPssYn/><prdId>11964810</prdId><goo",
+    1
+   ],
+   [
+    "<prsntPssYn/><prdId>11964428</prdId><goo",
+    1
+   ],
+   [
+    "<prsntPssYn/><prdId>11953946</prdId><goo",
+    1
+   ],
+   [
+    "<prsntPssYn/><prdId>11953947</prdId><goo",
+    1
+   ],
+   [
+    "<prsntPssYn/><prdId>11932011</prdId><goo",
+    1
+   ],
+   [
+    "<prsntPssYn/><prdId>11932030</prdId><goo",
+    1
+   ]
+  ],
+  "refreshYn": [
+   [
+    "N",
+    61
+   ]
+  ],
+  "rnum": [
+   [
+    "",
+    61
+   ]
+  ],
+  "extImgUrl": [
+   [
+    "(없음)",
+    56
+   ],
+   [
+    "/display/connerbanner/20240112155623/115",
+    1
+   ],
+   [
+    "/display/connerbanner/20221209150522/116",
+    1
+   ],
+   [
+    "/display/connerbanner/20261012111302/116",
+    1
+   ],
+   [
+    "/display/connerbanner/20261218144536/119",
+    1
+   ],
+   [
+    "/display/connerbanner/20261118100152/119",
+    1
+   ]
+  ]
+ },
+ "groupBy": [
+  {
+   "칸": "brcBgnDtm",
+   "묶음수": 25,
+   "묶음당상품수": [
+    [
+     2,
+     12
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     18,
+     1
+    ]
+   ]
+  },
+  {
+   "칸": "brcPgmSchdgId",
+   "묶음수": 25,
+   "묶음당상품수": [
+    [
+     2,
+     12
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     18,
+     1
+    ]
+   ]
+  },
+  {
+   "칸": "brcPgmId",
+   "묶음수": 18,
+   "묶음당상품수": [
+    [
+     2,
+     7
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     18,
+     1
+    ]
+   ]
+  }
+ ],
+ "unitInfoBodySeen": "(첫 화면 요청 기록에서 다시 찾음)",
  "unitCount": 0,
  "cross": {},
  "flagDiff": [],
  "brdCstSample": [],
- "slotSamples": [],
+ "slotSamples": [
+  {
+   "t": "202612230100",
+   "items": [
+    "1 · [26년 햇김] 진도 두번 구운 곱창김 10매x20봉 200매 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230200",
+   "items": [
+    "1 · 26년 농협 영암 대봉감 10kgX1박스 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230300",
+   "items": [
+    "1 · 클리어 에코젠 밀폐용기 데일리 10개 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · 클리어 에코젠 밀폐용기 대용량 6개 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230330",
+   "items": [
+    "1 · 트리플 콘드로이친 1200 MBP(12박스) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · 트리플 콘드로이친 1200 MBP(1박스) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230410",
+   "items": [
+    "1 · 킴스쿡 해피니스 IH편수냄비 2종(블랙) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · 킴스쿡 해피니스 IH편수냄비 2종(아이보리) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230500",
+   "items": [
+    "1 · 박은영셰프의 해물누룽지탕 700g×6팩+찹쌀누룽지 80g×6팩 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230600",
+   "items": [
+    "1 · 오슬로 만능 스텐볼 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · 오슬로 만능 스텐볼 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "3 · 오슬로 만능 스텐볼 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "4 · 오슬로 만능 스텐볼 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230715",
+   "items": [
+    "1 · 영월농협 메주 누름독 풀세트+씨간장100ml · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · 영월농협 메주세트+씨간장100ml(누름독 제외) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230815",
+   "items": [
+    "1 · [지정일배송가능] 26년 햇 농협안심특화 아까시꽃꿀 5병 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612230920",
+   "items": [
+    "1 · [GABBA] 26FW 가바 기모 데님팬츠 3종 (여성) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · [GABBA] 26FW 가바 기모 데님팬츠 3종 (남성) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612231020",
+   "items": [
+    "1 · 하얀티슈화장지 천연펄프 30m 90롤 3팩세트 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · [단품]하얀티슈화장지30m 1팩 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612231130",
+   "items": [
+    "1 · 법성포 맘아픈굴비 700g×4팩 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612231220",
+   "items": [
+    "1 · [홍시궁]홍시찹쌀떡+홍시크림떡(40개) · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  },
+  {
+   "t": "202612231310",
+   "items": [
+    "1 · 몬테밀라노 하프넥 기모 티블라우스 3종 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined",
+    "2 · 몬테밀라노 기모 세미와이드 팬츠 3종 · tvPrdYn=undefined brcExptOrdPssYn=undefined dlgPrdId=undefined prdBrcType=undefined isOnAir=undefined brdCst=undefined"
+   ]
+  }
+ ],
  "js": {
   "files": [
    {
@@ -479,16 +1616,25 @@
   }
  },
  "inlineHits": {
-  "includeBrdCstTgtPrd": [],
-  "brdCstTgtPrdList": [],
+  "includeBrdCstTgtPrd": [
+   "dx, prdId: prd.prdId}; prdIdList.push(obj); }) // 편성표 상품유닛 적용 goodsUnitTool.clearPrdList(applyId); goodsUnitTool.setOptions(applyId, {\"includeBrdCstTgtPrd\" : false, \"isSlStsCd130\" : true}); goodsUnitTool.setPrdList(applyId, scheduleListMap).done(function(){ goodsUnitTool.setTimerCount(applyId,prdIdList); // 영역 활성화 "
+  ],
+  "brdCstTgtPrdList": [
+   ",jsonData,schedulePrdListData[0]); jsonData.goodsUnitInfoDone = true; jsonData.obzFileUrl = me.imgServerUrl.replace(\"ECMCFO\", \"\") + jsonData.omzFileNm jsonData.brdCstTgtPrdList = prdCstTgtPrdList ; jsonData.searchPrd = isOnAir ? 'CURRENT' : (isPreOrder ? 'NEXT' : 'PREV'); // schedulePrdListData[0].brcPgmSchdgId = key.split(\"_\")[1]; // console.log(prdCstTgtPrd"
+  ],
   "brcExptOrdPssYn": [],
   "dlgPrdId": [],
   "prdBrcType": [],
   "prdBrcStatus": [],
-  "isOnAir": [],
+  "isOnAir": [
+   " let currentDtm = nowTime; let searchBrcBgnDtm = schedulePrdListData[0].brcBgnDtm; let searchBrcEndDtm = schedulePrdListData[0].brcEndDtm; let isOnAir = currentDtm >= searchBrcBgnDtm && currentDtm < searchBrcEndDtm; let isPreOrder = currentDtm < searchBrcBgnDtm ? true : false; let prdCstTgtPrdList = []; // 대표상품, 함께하는 상",
+   "e = true; jsonData.obzFileUrl = me.imgServerUrl.replace(\"ECMCFO\", \"\") + jsonData.omzFileNm jsonData.brdCstTgtPrdList = prdCstTgtPrdList ; jsonData.searchPrd = isOnAir ? 'CURRENT' : (isPreOrder ? 'NEXT' : 'PREV'); // schedulePrdListData[0].brcPgmSchdgId = key.split(\"_\")[1]; // console.log(prdCstTgtPrdList) scheduleListMap.push(jsonData); }); "
+  ],
   "prdBrcSeq": [],
   "tvPrdYn": [],
-  "selectScheduleSub": [],
+  "selectScheduleSub": [
+   "te = \"20261223\"; } me.searchDateScheduleProc(me.selectedStdDate); } /* ### 편성표 목록 ajax */ , scheduleListAjax : function() { $(\"#tsPrdEmpty\").hide(); var url = \"/tvshopping/selectScheduleSub.do\"; // dataJson 구성 let dataJson = {}; dataJson.brcStdDate = me.selectedStdDate; $.ajax({ url : url , type : \"POST\" , dataType : \"json\" "
+  ],
   "getGoodsUnitInfo": []
  }
 }
