@@ -574,11 +574,11 @@ const EPG_CH = [[9, 'KBS1', '지상파'], [7, 'KBS2', '지상파'], [11, 'MBC', 
   [1, 'ENA', '케이블'], [3, 'tvN', '케이블'], [23, '연합뉴스TV', '뉴스'], [24, 'YTN', '뉴스']];
 
 function capSize(doc, limit) {
-  let s = JSON.stringify(doc);
+  // 새로 추가한 칸(ob, lvv)은 크기 계산에서 뺌: 넣었다고 기존 '함께 등록된 상품'(op)이 잘려 나가지 않게
+  const size = () => Buffer.byteLength(JSON.stringify(doc, (k, v) => (k === 'ob' || k === 'lvv' ? undefined : v)));
   for (const cap of [6, 4, 2, 1, 0]) {
-    if (Buffer.byteLength(s) <= limit) break;
+    if (size() <= limit) break;
     for (const i of doc.items) i.op = (i.op || []).slice(0, cap);
-    s = JSON.stringify(doc);
   }
   return doc;
 }
@@ -1243,4 +1243,3 @@ async function main() {
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
-// rerun 1798029659
