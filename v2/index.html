@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>[시안] NS 방송</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#fff;--ink:#14201b;--muted:#64716b;--line:#e1e7e4;--soft:#f3f6f4;--ns:#0b6b43;--on:#d92d20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard Variable",Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:10px;padding-bottom:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ns);outline-offset:2px}
+.seg{display:flex;gap:14px}
+.seg button{padding:6px 0;color:var(--muted);font-weight:600}
+.seg button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.times{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.times::-webkit-scrollbar{display:none}
+.times button{flex:none;padding:5px 11px;border-radius:999px;font-weight:600;color:var(--muted)}
+.times button.live{color:var(--on)}
+.times button[aria-pressed="true"]{background:var(--ns);color:#fff}
+.when{margin:22px 0 2px;color:var(--muted);font-weight:600}
+.when b{color:var(--on)}
+h1{margin:0;font-size:34px;line-height:1.22;font-weight:800;letter-spacing:-.02em}
+h1.product{font-size:24px}
+h2{margin:34px 0 4px;font-size:14px;font-weight:700;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0}
+.goods li{padding:14px 0;border-bottom:1px solid var(--line)}
+.goods .name{font-weight:600}
+.price{display:flex;gap:8px;align-items:baseline;margin-top:2px}
+.price b{font-size:20px;font-weight:800}
+.price s{color:var(--muted);font-size:13px}
+.tag{font-size:12px;font-weight:700;color:var(--ns)}
+.tag.reg{color:var(--muted)}
+.goods li.main{border-bottom:0;background:var(--soft);margin:8px -18px 0;padding:18px;border-left:4px solid var(--ns)}
+.goods li.main .name{font-size:18px;font-weight:700;line-height:1.4}
+.goods li.main .price b{font-size:28px}
+dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+dt{color:var(--muted)} dd{margin:0}
+.rival li{display:grid;grid-template-columns:76px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rival .ch{font-weight:700;font-size:13px}
+.rival .t{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.rival .p{font-weight:700;white-space:nowrap}
+details{margin-top:30px}
+summary{color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
+details li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+details li span:last-child{white-space:nowrap}
+.link{display:inline-block;margin-top:24px;color:var(--ns);font-weight:700}
+.src{margin-top:24px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.times{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="row"><div class="seg" id="chs"></div><div class="seg" id="days"></div></div>
+  <div class="times" id="times"></div>
+</div></header>
+<main class="wrap" id="view" aria-live="polite">불러오는 중</main>
+<script>
+const NAMES = {nsmall:'NS홈쇼핑',gsshop:'GS샵',cjmall:'CJ온스타일',lotteimall:'롯데홈쇼핑',hmall:'현대홈쇼핑',hnsmall:'홈앤쇼핑',immall:'공영쇼핑',
+  nsmallplus:'NS Shop+',gsmyshop:'GS마이샵',cjmallplus:'CJ온스타일+',lotteonetv:'롯데OneTV',hmallplus:'현대+샵',bshop:'SK스토아',kshop:'KT알파',kshopplus:'KT알파+',ssgshop:'신세계',shopnt:'쇼핑엔티',wshop:'W쇼핑'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = v => v ? Number(v).toLocaleString('ko-KR') + '원' : '가격 미공개';
+const kst = k => new Date(Date.now() + 9 * 36e5 + k * 864e5).toISOString().slice(0, 10);
+const nowMin = () => { const d = new Date(Date.now() + 9 * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+const min = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+const span = i => { const a = min(i.s); let z = i.e ? min(i.e) : a + 60; if (z <= a) z += 1440; return [a, z]; };
+const state = {ch: 'nsmall', day: 0, s: null, cache: {}};
+
+async function load(day) {
+  const d = kst(day);
+  if (!state.cache[d]) {
+    const get = async f => { const r = await fetch(`../data/${f}.json?t=${Date.now()}`, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return (await r.json()).items; };
+    state.cache[d] = (await Promise.all([get(d), get('t-' + d)])).flat();
+  }
+  return state.cache[d];
+}
+// 같은 채널·같은 시각이 여러 줄이면 상품이 가장 많이 붙은 줄 하나로
+function slots(items) {
+  const m = new Map();
+  for (const i of items) { const k = i.ch + '|' + i.s, o = m.get(k); if (!o || (!o.ob && (i.ob || (i.op || []).length > (o.op || []).length))) m.set(k, i); }
+  return [...m.values()];
+}
+const isLive = i => { if (state.day !== 0) return false; const [a, z] = span(i), n = nowMin(); return n >= a && n < z; };
+
+function composition(it, code) {
+  const h = [it, ...(it.op || [])].find(o => o.c === code && o.nc);
+  if (!h) return '';
+  const rows = [['구성', h.nc.b], ['특별구성', h.nc.s], ['사은품', (h.nc.g || []).join(', ')]].filter(r => r[1]);
+  return rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(String(v).replace(/\s+/g, ' '))}</dd>`).join('')}</dl>` : '';
+}
+function goods(it, x, main) {
+  return `<li class="${main ? 'main' : ''}">
+    ${x.l ? '<span class="tag">방송에서만</span> ' : ''}${x.m ? '<span class="tag reg">NS 등록 메인</span>' : ''}
+    <div class="name">${esc(x.n)}</div>
+    <div class="price"><b>${won(x.sp || x.p)}</b>${x.p && x.sp && x.sp < x.p ? `<s>${won(x.p)}</s>` : ''}</div>
+    ${composition(it, x.c)}</li>`;
+}
+
+function show(list, all) {
+  const it = list.find(i => i.s === state.s);
+  if (!it) { $('#view').innerHTML = '<p class="when">이 날짜에는 수집된 방송이 없어요. 다른 날짜를 골라 주세요.</p>'; return; }
+  const ob = it.ob && it.ob.pg && (it.ob.it || []).length ? it.ob : null;
+  const [a, z] = span(it);
+  const main = {n: it.n, c: it.c, p: it.p, sp: it.sp};
+  const lineup = ob ? ob.it : [];
+  const head = lineup.find(x => x.c && x.c === it.c) || main;
+  const rest = lineup.filter(x => x !== head);
+  const shown = new Set([head, ...rest].map(x => x.c).filter(Boolean));
+  const extra = (it.op || []).filter(o => !shown.has(o.c));
+  const rivals = all.filter(o => o.ch !== it.ch && !/^nsmall/.test(o.ch) && NAMES[o.ch] && Math.min(span(o)[1], z) > Math.max(span(o)[0], a))
+    .sort((x, y) => Object.keys(NAMES).indexOf(x.ch) - Object.keys(NAMES).indexOf(y.ch) || span(x)[0] - span(y)[0]);
+  const url = /^https?:\/\//.test(it.u || '') ? it.u : '';
+  $('#view').innerHTML = `
+    <p class="when">${esc(it.s)}–${esc(it.e)}${isLive(it) ? ` <b>방송 중 ${z - nowMin()}분 남음</b>` : ''}</p>
+    <h1 class="${ob ? '' : 'product'}">${esc(ob ? ob.pg : it.n)}</h1>
+    <ul class="goods">${goods(it, head, true)}${rest.map(x => goods(it, x)).join('')}</ul>
+    ${url ? `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">상품 페이지 열기</a>` : ''}
+    <h2>같은 시간 다른 홈쇼핑</h2>
+    <ul class="rival">${rivals.map(o => `<li><span class="ch">${esc(NAMES[o.ch])}<span class="t">${esc(o.s)}–${esc(o.e)}</span></span><span>${esc(o.n)}</span><span class="p">${o.sp || o.p ? won(o.sp || o.p) : ''}</span></li>`).join('') || '<li>겹치는 방송이 없어요</li>'}</ul>
+    ${extra.length ? `<details><summary>함께 등록된 다른 상품 ${extra.length}개</summary><ul>${extra.map(o => `<li><span>${esc(o.n)}</span><span>${won(o.sp || o.p)}</span></li>`).join('')}</ul></details>` : ''}
+    <p class="src">${ob ? '방송명과 방송 상품은 NS 편성표 기준' : '상품은 홈쇼핑모아 기준 (NS 편성표 정보가 붙지 않은 방송)'}</p>`;
+}
+
+async function render() {
+  const btn = (on, attr, label) => `<button type="button" aria-pressed="${on}" ${attr}>${label}</button>`;
+  $('#chs').innerHTML = ['nsmall', 'nsmallplus'].map(c => btn(state.ch === c, `data-ch="${c}"`, NAMES[c])).join('');
+  $('#days').innerHTML = [[-1, '어제'], [0, '오늘'], [1, '내일']].map(([d, l]) => btn(state.day === d, `data-day="${d}"`, l)).join('');
+  let all;
+  try { all = slots(await load(state.day)); }
+  catch (e) { $('#times').innerHTML = ''; $('#view').innerHTML = '<p class="when">데이터를 불러오지 못했어요. 새로고침해 주세요.</p>'; return; }
+  const list = all.filter(i => i.ch === state.ch).sort((a, b) => a.s.localeCompare(b.s));
+  if (!list.some(i => i.s === state.s)) {
+    const n = nowMin();
+    const pick = state.day === 0 ? list.find(i => span(i)[1] > n) || list[list.length - 1] : list[0];
+    state.s = pick ? pick.s : null;
+  }
+  $('#times').innerHTML = list.map(i => btn(state.s === i.s, `data-s="${i.s}" class="${isLive(i) ? 'live' : ''}"`, i.s)).join('');
+  const on = $('#times [aria-pressed="true"]');
+  if (on) $('#times').scrollLeft = on.offsetLeft - $('#times').offsetLeft - ($('#times').clientWidth - on.offsetWidth) / 2;
+  show(list, all);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ch) { state.ch = b.dataset.ch; state.s = null; }
+  else if (b.dataset.day !== undefined) { state.day = +b.dataset.day; state.s = null; }
+  else if (b.dataset.s) { state.s = b.dataset.s; scrollTo(0, 0); }
+  render();
+});
+render();
+</script>
+</body>
+</html>
