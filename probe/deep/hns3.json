@@ -1,0 +1,3299 @@
+{
+ "site": "홈앤",
+ "at": "2026-12-23 11:11",
+ "products": [
+  {
+   "code": "87128563",
+   "time": "01:00 ~ 02:00데이즈온파라다이스그레인",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[방송중할인][더블]데이즈온 파라다이스 그레인 버닝 (6+3)박스",
+   "info": {
+    "title": "[방송중할인][더블]데이즈온 파라다이스 그레인 버닝 (6+3)박스 - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86574790",
+   "time": "01:00 ~ 02:00데이즈온파라다이스그레인",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[싱글]데이즈온 파라다이스 그레인 버닝 6주분(700mg x 28정 x 3박스)",
+   "info": {
+    "title": "[싱글]데이즈온 파라다이스 그레인 버닝 6주분(700mg x 28정 x 3박스) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "81854928",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막)",
+   "info": {
+    "title": "[제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막) - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "51249035",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+   "info": {
+    "title": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "38743169",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+   "info": {
+    "title": "[제주가마당]제주 옥돔 180gX5미 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "81841794",
+   "time": "02:00 ~ 03:00제주가마당갈치",
+   "idx": 3,
+   "box": "sub-prd",
+   "listName": "[제주가마당] 제주 고등어살 특대사이즈 160g X 16팩",
+   "info": {
+    "title": "[제주가마당] 제주 고등어살 특대사이즈 130g X 18팩 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86267768",
+   "time": "03:00 ~ 04:05PMD패치페이스기기",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[PMD] 부스팅 업 EMS 페이스 텐션 패치세트 (+콜라겐앰플)",
+   "info": {
+    "title": "[PMD] 부스팅 업 EMS 페이스 텐션 패치세트 (+콜라겐앰플) - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86776063",
+   "time": "04:05 ~ 04:50올레마켓고등어",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[올레마켓]제주 왕특대고등어 200g x 12팩",
+   "info": {
+    "title": "[올레마켓]제주 왕특대고등어 200g x 12팩 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "83334368",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종",
+   "info": {
+    "title": "[미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종 - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "83334440",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+   "info": {
+    "title": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종 - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "35896239",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+   "info": {
+    "title": "[무료배송] MADE IN U.S.A 무드매쳐 컬러체인지 립스틱 1개 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "67432962",
+   "time": "04:50 ~ 06:00무드매쳐립스틱",
+   "idx": 3,
+   "box": "sub-prd",
+   "listName": "[미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종",
+   "info": {
+    "title": "[무드매쳐] 미국 직수입 컬러체인지 트위스트 립스틱 1개 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86741206",
+   "time": "06:00 ~ 07:15뉴트리코어크림앰플",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더)",
+   "info": {
+    "title": "[방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더) - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86745428",
+   "time": "06:00 ~ 07:15뉴트리코어크림앰플",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개",
+   "info": {
+    "title": "[뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "87036825",
+   "time": "07:15 ~ 08:15르까프방한화",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온",
+   "info": {
+    "title": "[방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온 - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "87043463",
+   "time": "07:15 ~ 08:15르까프방한화",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온",
+   "info": {
+    "title": "[방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온 - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88326009",
+   "time": "08:15 ~ 09:25그레인온캡슐레이션파로효소",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소",
+   "info": {
+    "title": "[단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "89187499",
+   "time": "09:25 ~ 10:25허니블룸염모제",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분",
+   "info": {
+    "title": "[모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분 - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "89099296",
+   "time": "지금방송중뷰티피플철벽녀파운데이션",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개",
+   "info": {
+    "title": "[최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": "12/23/2026 11:35:00"
+   }
+  },
+  {
+   "code": "86223310",
+   "time": "지금방송중뷰티피플철벽녀파운데이션",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개",
+   "info": {
+    "title": "[10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": "12/23/2026 11:35:00"
+   }
+  },
+  {
+   "code": "86776863",
+   "time": "11:35 ~ 12:40H.라벨하프코트FW",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[방송에서만][H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종)",
+   "info": {
+    "title": "[방송에서만][H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86776852",
+   "time": "11:35 ~ 12:40H.라벨하프코트FW",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종)",
+   "info": {
+    "title": "[H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88569007",
+   "time": "12:40 ~ 13:30누앤극세사카페트",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[점보특대형/1+1]누앤 목화솜 퀼팅 카페트",
+   "info": {
+    "title": "[점보특대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88835610",
+   "time": "12:40 ~ 13:30누앤극세사카페트",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
+   "info": {
+    "title": "[특대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88835584",
+   "time": "12:40 ~ 13:30누앤극세사카페트",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "[특대형/1+1]누앤 목화솜 퀼팅 카페트",
+   "info": {
+    "title": "[대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88387736",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "(더블세트) 생말로 프리미엄 디자인 호텔타올 20장",
+   "info": {
+    "title": "(더블세트) 생말로 프리미엄 디자인 호텔타올 20장 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88387743",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "87211167",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "[박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "87211505",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 3,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "[싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88959409",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 4,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "[더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "87211538",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 5,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "키리아 코마사 호텔수건 체스 5장 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "87211567",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 6,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "키리아 코마사 호텔수건 체스 10장 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "87211588",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 7,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "키리아 고중량 솔리드 코마사타올 40수 200g 5장 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "87211600",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 8,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "키리아 고중량 솔리드 코마사타올 40수 200g 10장 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "88468018",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 9,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "아바 KF94 새부리형 컬러 마스크 100매 (대형/중형) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "88468066",
+   "time": "13:30 ~ 14:20생말로세면타올",
+   "idx": 10,
+   "box": "sub-prd",
+   "listName": "(싱글세트) 생말로 프리미엄 디자인 호텔타올 10장",
+   "info": {
+    "title": "아바 KF94 새부리형 컬러 마스크 200매 (대형/중형) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "89187427",
+   "time": "14:20 ~ 15:10수려한기초세트",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
+   "info": {
+    "title": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "87374256",
+   "time": "15:10 ~ 16:00부산참어묵어묵",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[부산참어묵] 프리미엄 참어묵 6종 8팩 세트",
+   "info": {
+    "title": "[부산참어묵] 프리미엄 참어묵 6종 8팩 세트 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86107079",
+   "time": "16:00 ~ 16:50김동호생선마을보리굴비",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[김동호생선마을] 영광 찐 보리굴비 230g x 5미",
+   "info": {
+    "title": "[김동호생선마을] 영광 찐 보리굴비 230g x 5미 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "78273162",
+   "time": "16:00 ~ 16:50김동호생선마을보리굴비",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
+   "info": {
+    "title": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86108786",
+   "time": "16:00 ~ 16:50김동호생선마을보리굴비",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "[영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미",
+   "info": {
+    "title": "[김동호생선마을] 영광 찐 보리굴비 230g x 10미 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "83696796",
+   "time": "16:50 ~ 17:40요릿분말육수",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩",
+   "info": {
+    "title": "[무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "81568341",
+   "time": "17:40 ~ 18:40이재훈한우구이세트",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g)",
+   "info": {
+    "title": "[1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "63644957",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "(방송중4만원대) 모나리자 홈앤코튼 화장지30롤(3겹)X4팩 120롤",
+   "info": {
+    "title": "(방송중4만원대) 모나리자 홈앤코튼 화장지30롤(3겹)X4팩 120롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "65580685",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "22204071",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "22205886",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 3,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "22206401",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 4,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 미용티슈 (300매X3박스X8팩, 총 24박스) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "30268456",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 5,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 뽑아쓰는 도툼한 3겹 키친티슈 100매 9개 100%천연펄프 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "35600063",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 6,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] 녹스 데코 3겹 30M 30롤 3개, 총 90롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "40629607",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 7,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "(#오늘한정특가) 모나리자 내추럴 순수 플러스 물티슈 캡형 100매 X 20팩 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "45003440",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 8,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 녹차가 좋은 미용티슈 (180+30매X3박스X8팩, 총 24박스) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "45003630",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 9,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 네이처블랑 에어볼 키친타올 150매 4롤x4개 총16롤 천연펄프 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "45441672",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 10,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "(텐텐특가) 모나리자 내추럴 순수 플러스 물티슈 캡형 100매 X 10+10팩 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "59372280",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 11,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] 미용티슈 280매x3입x4팩 (총12입) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "22638061",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 12,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 빨아쓰는 키친타올 50매 6롤 2팩 (총12롤) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "64250014",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 13,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[슈퍼특가] 모나리자 도톰한 데코 3겹 화장지 30mx30롤 2팩(총60롤) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "64249078",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 14,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[슈퍼특가] 모나리자 홈앤화이트 화장지 30롤x3팩 총 90롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "26447663",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 15,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 홈&화이트 화장지 4팩 120롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "45933253",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 16,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자 2팩특가] 홈앤화이트 화장지 2팩 60롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "48033992",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 17,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "(행사)모나리자 홈&화이트 화장지 4팩 120롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "64376154",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 18,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[슈퍼특가] 모나리자 뽑아쓰는 도툼한 3겹 키친티슈 100매 9개 100%천연펄프 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "54148190",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 19,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[원데이특가] 도톰한 천연펄프100%모나리자 럭시아 플러스 프리미엄 화장지 30롤x3팩(90롤) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "54148191",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 20,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "(미라클행사)모나리자 홈&화이트 화장지30롤(3겹)x4팩 120롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "64513796",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 21,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] Facial Tissue 미용티슈 180매x3입x4팩(천연펄프100%) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "70771964",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 22,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[리빙특가]모나리자] 프레스티지 3겹 40Mx30롤x2개 총60롤 프리미엄 화장지 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "70773325",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 23,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[리빙특가]모나리자 부자되는집 에어볼 키친타월 130매x4롤x6팩, 총 24롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "35600397",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 24,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] 내추럴 프리미엄 고평량 물티슈 캡형 (70매x10팩) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "64679224",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 25,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] 포켓 비데 물티슈 8매x6입x4팩 (총24개입) - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "64679368",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 26,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] 올인원 세제 일체형 일회용 수세미 25매 x 4팩 (총 100매) - HOME&SHOPPING",
+    "onlyOnAir": {
+     "chain": [
+      "button.btnDisabled",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont",
+      "div.prdWrap.blue_rbd"
+     ],
+     "visible": true,
+     "outer": "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+    },
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "70837084",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 27,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[리빙특가] 녹스 데코 3겹 30Mx30롤x3개, 총 90롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "43355051",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 28,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 홈앤화이트 화장지 4팩 120롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "45315814",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 29,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[도톰한 천연펄프100%] 모나리자 럭시아 플러스 프리미엄 화장지 30롤x3팩(90롤) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "30486877",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 30,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "[모나리자] 새콤달콤 캐치 티니핑 도톰한 유아용 캡형 물티슈 (70매x10팩) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": null,
+    "remain": null
+   }
+  },
+  {
+   "code": "43479751",
+   "time": "18:40 ~ 19:35모나리자화장지",
+   "idx": 31,
+   "box": "sub-prd",
+   "listName": "[모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤",
+   "info": {
+    "title": "모나리자 홈앤코튼 화장지 1팩 30롤 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "89121036",
+   "time": "19:35 ~ 20:45수려한기초세트",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통)",
+   "info": {
+    "title": "[앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88838275",
+   "time": "20:45 ~ 21:45닥터슈퍼칸마그네슘",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스)",
+   "info": {
+    "title": "[방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86105720",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(블랙)",
+   "info": {
+    "title": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(블랙) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86105694",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "info": {
+    "title": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86584830",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "info": {
+    "title": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86584840",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 3,
+   "box": "sub-prd",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "info": {
+    "title": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "87367855",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 4,
+   "box": "sub-prd",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "info": {
+    "title": "[진도] 26FW 풀스킨 휘메일 밍크 하이넥 자켓(블랙) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "87367856",
+   "time": "21:45 ~ 22:55진도엘페풀스킨모피",
+   "idx": 5,
+   "box": "sub-prd",
+   "listName": "(방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색)",
+   "info": {
+    "title": "[진도] 26FW 풀스킨 휘메일 밍크 하이넥 자켓(유색) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "88973962",
+   "time": "22:55 ~ 23:55아르데코파운데이션",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종",
+   "info": {
+    "title": "[독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "67642770",
+   "time": "22:55 ~ 23:55아르데코파운데이션",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
+   "info": {
+    "title": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "67642907",
+   "time": "22:55 ~ 23:55아르데코파운데이션",
+   "idx": 2,
+   "box": "sub-prd",
+   "listName": "[독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개",
+   "info": {
+    "title": "[독일직수입] 캐트리스 리퀴드 캐머플라지 하이 커버리지 컨실러 1개(3종 중 택1) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": null,
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "85855896",
+   "time": "23:55 ~ 01:00얼리언스립틴트",
+   "idx": 0,
+   "box": "prd-box",
+   "listName": "[원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종)",
+   "info": {
+    "title": "[원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종) - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  },
+  {
+   "code": "86585011",
+   "time": "23:55 ~ 01:00얼리언스립틴트",
+   "idx": 1,
+   "box": "sub-prd",
+   "listName": "[원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개",
+   "info": {
+    "title": "[원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개 - HOME&SHOPPING",
+    "onlyOnAir": null,
+    "afterShip": {
+     "chain": [
+      "p.txt",
+      "div.infoTxt",
+      "div#tab1Cont.contList.prdDetail",
+      "div.prdDetailCont",
+      "div.prdBottomCont"
+     ],
+     "visible": true,
+     "outer": "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+    },
+    "tvTag": {
+     "chain": [
+      "em.c1",
+      "strong",
+      "div.title",
+      "div.prdTitleWrap",
+      "div.prdInfoWrap"
+     ],
+     "visible": true,
+     "outer": "<em class=\"c1\">[TV상품]</em>"
+    },
+    "alarm": {
+     "chain": [
+      "span",
+      "a.btnAlam.btnLiveAlam",
+      "div.btnWrap",
+      "div.prdInfoWrap",
+      "div.prdTopCont"
+     ],
+     "visible": true,
+     "outer": "<span>방송알림</span>"
+    },
+    "remain": null
+   }
+  }
+ ],
+ "loaded": 88,
+ "structure": {
+  "onlyOnAir": [
+   [
+    "button.btnDisabled < div.btnWrap < div.prdInfoWrap < div.prdTopCont < div.prdWrap.blue_rbd (보임)",
+    11
+   ]
+  ],
+  "afterShip": [
+   [
+    "p.txt < div.infoTxt < div#tab1Cont.contList.prdDetail < div.prdDetailCont < div.prdBottomCont (보임)",
+    19
+   ]
+  ]
+ },
+ "outerSamples": {
+  "onlyOnAir": [
+   "<button type=\"button\" class=\"btnDisabled\">방송중에만 주문가능</button>"
+  ],
+  "afterShip": [
+   "<p class=\"txt\"> 본 상품은 방송 종료 후 배송되며, 방송 편성 변경 시 주문이 취소됩니다.</p>"
+  ]
+ },
+ "byProduct": [
+  "01:00 ~ 02:00 | 0 prd-box | 방송중에만:보임 종료후배송:보임 | [방송중할인][더블]데이즈온 파라다이스 그레인 버닝 (6+3)박스 - HOME&SHOPPING",
+  "01:00 ~ 02:00 | 1 sub-prd | 방송중에만:- 종료후배송:- | [싱글]데이즈온 파라다이스 그레인 버닝 6주분(700mg x 28정 x 3박스) - HOME&SHOPPING",
+  "02:00 ~ 03:00 | 0 prd-box | 방송중에만:보임 종료후배송:- | [제주가마당]제주은갈치 300g x 7팩(1팩당 4토막, 총2.1kg, 28토막) - HOME&SHOPPIN",
+  "02:00 ~ 03:00 | 1 sub-prd | 방송중에만:- 종료후배송:- | [제주가마당] 제주 고등어살 특대사이즈 160g X 16팩 - HOME&SHOPPING",
+  "02:00 ~ 03:00 | 2 sub-prd | 방송중에만:- 종료후배송:- | [제주가마당]제주 옥돔 180gX5미 - HOME&SHOPPING",
+  "02:00 ~ 03:00 | 3 sub-prd | 방송중에만:- 종료후배송:- | [제주가마당] 제주 고등어살 특대사이즈 130g X 18팩 - HOME&SHOPPING",
+  "03:00 ~ 04:05 | 0 prd-box | 방송중에만:보임 종료후배송:- | [PMD] 부스팅 업 EMS 페이스 텐션 패치세트 (+콜라겐앰플) - HOME&SHOPPING",
+  "04:05 ~ 04:50 | 0 prd-box | 방송중에만:- 종료후배송:- | [올레마켓]제주 왕특대고등어 200g x 12팩 - HOME&SHOPPING",
+  "04:50 ~ 06:00 | 0 prd-box | 방송중에만:보임 종료후배송:- | [미국직수입] 무드매쳐 반전 립스틱 기본패키지 6종 - HOME&SHOPPING",
+  "04:50 ~ 06:00 | 1 sub-prd | 방송중에만:보임 종료후배송:- | [미국직수입] 무드매쳐 반전 립스틱 매니아패키지 9종 - HOME&SHOPPING",
+  "04:50 ~ 06:00 | 2 sub-prd | 방송중에만:- 종료후배송:- | [무료배송] MADE IN U.S.A 무드매쳐 컬러체인지 립스틱 1개 - HOME&SHOPPING",
+  "04:50 ~ 06:00 | 3 sub-prd | 방송중에만:- 종료후배송:- | [무드매쳐] 미국 직수입 컬러체인지 트위스트 립스틱 1개 - HOME&SHOPPING",
+  "06:00 ~ 07:15 | 0 prd-box | 방송중에만:보임 종료후배송:- | [방송에서만]뉴트리코어 하이퍼셀 멜라토닌 크림앰플 30ml x 8개(+전고객 CC크림 2통 더) - HOME",
+  "06:00 ~ 07:15 | 1 sub-prd | 방송중에만:- 종료후배송:- | [뉴트리코어] 하이퍼셀 멜라토닌 크림앰플 30ml x 4개 - HOME&SHOPPING",
+  "07:15 ~ 08:15 | 0 prd-box | 방송중에만:보임 종료후배송:- | [방송에서만할인][르까프] 26FW 여성 이지스텝 패딩 슬립온 - HOME&SHOPPING",
+  "07:15 ~ 08:15 | 1 sub-prd | 방송중에만:보임 종료후배송:- | [방송에서만할인][르까프] 26FW 남성 이지스텝 패딩 슬립온 - HOME&SHOPPING",
+  "08:15 ~ 09:25 | 0 prd-box | 방송중에만:- 종료후배송:- | [단독][50%세일][그레인온]골드 파로효소 캡슐레이션 13박스+저압냄비+골드카무트효소 - HOME&SHOP",
+  "09:25 ~ 10:25 | 0 prd-box | 방송중에만:보임 종료후배송:- | [모발 타겟 염색/무료체험] 온리헤어 에코 컬러 염색제 9박스+염색키트+무료체험분 - HOME&SHOPPIN",
+  "지금방송중뷰티피플철벽녀파 | 0 prd-box | 방송중에만:- 종료후배송:- | [최신상/시즌17] NEW 뷰티피플 철벽녀 촉촉리프팅쿠션 본품 3개+리필3개+오브제립스틱1개 - HOME&S",
+  "지금방송중뷰티피플철벽녀파 | 1 sub-prd | 방송중에만:- 종료후배송:- | [10개용량]NEW 최신상 뷰티피플 철벽녀-에이징리커버리 촉촉리프팅쿠션 본품5개+리필5개 - HOME&SHO",
+  "11:35 ~ 12:40 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [방송에서만][H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종) - HOME",
+  "11:35 ~ 12:40 | 1 sub-prd | 방송중에만:- 종료후배송:- | [H.LABEL] 26FW 아일랜드산 컬링 양모 100 하프코트+머플러 (총 2종) - HOME&SHOPPI",
+  "12:40 ~ 13:30 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [점보특대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&SHOPPING",
+  "12:40 ~ 13:30 | 1 sub-prd | 방송중에만:- 종료후배송:보임 | [특대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&SHOPPING",
+  "12:40 ~ 13:30 | 2 sub-prd | 방송중에만:- 종료후배송:보임 | [대형/1+1]누앤 목화솜 퀼팅 카페트 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 0 prd-box | 방송중에만:- 종료후배송:보임 | (더블세트) 생말로 프리미엄 디자인 호텔타올 20장 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 1 sub-prd | 방송중에만:- 종료후배송:- | (싱글세트) 생말로 프리미엄 디자인 호텔타올 10장 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 2 sub-prd | 방송중에만:- 종료후배송:- | [박스포장]키리아 아바 코마사타올 10장(체스4+컬러솔리드4+화이트솔리드2) - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 3 sub-prd | 방송중에만:- 종료후배송:- | [싱글세트]스코트타탄 유럽 감성 코마사 수건 선물세트 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 4 sub-prd | 방송중에만:- 종료후배송:- | [더블세트]스코트타탄 유럽 감성 코마사 수건 선물세트 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 5 sub-prd | 방송중에만:- 종료후배송:- | 키리아 코마사 호텔수건 체스 5장 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 6 sub-prd | 방송중에만:- 종료후배송:- | 키리아 코마사 호텔수건 체스 10장 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 7 sub-prd | 방송중에만:- 종료후배송:- | 키리아 고중량 솔리드 코마사타올 40수 200g 5장 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 8 sub-prd | 방송중에만:- 종료후배송:- | 키리아 고중량 솔리드 코마사타올 40수 200g 10장 - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 9 sub-prd | 방송중에만:- 종료후배송:- | 아바 KF94 새부리형 컬러 마스크 100매 (대형/중형) - HOME&SHOPPING",
+  "13:30 ~ 14:20 | 10 sub-prd | 방송중에만:- 종료후배송:- | 아바 KF94 새부리형 컬러 마스크 200매 (대형/중형) - HOME&SHOPPING",
+  "14:20 ~ 15:10 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) - HOME&SHO",
+  "15:10 ~ 16:00 | 0 prd-box | 방송중에만:- 종료후배송:- | [부산참어묵] 프리미엄 참어묵 6종 8팩 세트 - HOME&SHOPPING",
+  "16:00 ~ 16:50 | 0 prd-box | 방송중에만:- 종료후배송:- | [김동호생선마을] 영광 찐 보리굴비 230g x 5미 - HOME&SHOPPING",
+  "16:00 ~ 16:50 | 1 sub-prd | 방송중에만:- 종료후배송:- | [영광터미널시장][김동호생선마을] 영광 찐 보리굴비 150g x 5미 - HOME&SHOPPING",
+  "16:00 ~ 16:50 | 2 sub-prd | 방송중에만:- 종료후배송:- | [김동호생선마을] 영광 찐 보리굴비 230g x 10미 - HOME&SHOPPING",
+  "16:50 ~ 17:40 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [무료체험3포] 일품육수 프리미엄 150포 + 겉절이 분말 1팩 - HOME&SHOPPING",
+  "17:40 ~ 18:40 | 0 prd-box | 방송중에만:- 종료후배송:- | [1++ 한우] 이재훈셰프 구이세트 8팩(팩당 150g) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 0 prd-box | 방송중에만:- 종료후배송:보임 | (방송중4만원대) 모나리자 홈앤코튼 화장지30롤(3겹)X4팩 120롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 1 sub-prd | 방송중에만:- 종료후배송:보임 | [모나리자] 홈앤코튼 화장지30롤(3겹)X3팩 90롤+미용티슈 200매x3입+키친타월150매x4롤 - HOM",
+  "18:40 ~ 19:35 | 2 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 미용티슈 (250매X3박스X8팩, 총 24박스) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 3 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 미용티슈 (250매X3박스X4팩, 총 12박스) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 4 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 미용티슈 (300매X3박스X8팩, 총 24박스) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 5 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 뽑아쓰는 도툼한 3겹 키친티슈 100매 9개 100%천연펄프 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 6 sub-prd | 방송중에만:- 종료후배송:- | [모나리자] 녹스 데코 3겹 30M 30롤 3개, 총 90롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 7 sub-prd | 방송중에만:- 종료후배송:- | (#오늘한정특가) 모나리자 내추럴 순수 플러스 물티슈 캡형 100매 X 20팩 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 8 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 녹차가 좋은 미용티슈 (180+30매X3박스X8팩, 총 24박스) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 9 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 네이처블랑 에어볼 키친타올 150매 4롤x4개 총16롤 천연펄프 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 10 sub-prd | 방송중에만:- 종료후배송:- | (텐텐특가) 모나리자 내추럴 순수 플러스 물티슈 캡형 100매 X 10+10팩 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 11 sub-prd | 방송중에만:- 종료후배송:- | [모나리자] 미용티슈 280매x3입x4팩 (총12입) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 12 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 빨아쓰는 키친타올 50매 6롤 2팩 (총12롤) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 13 sub-prd | 방송중에만:- 종료후배송:- | [슈퍼특가] 모나리자 도톰한 데코 3겹 화장지 30mx30롤 2팩(총60롤) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 14 sub-prd | 방송중에만:- 종료후배송:- | [슈퍼특가] 모나리자 홈앤화이트 화장지 30롤x3팩 총 90롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 15 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 홈&화이트 화장지 4팩 120롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 16 sub-prd | 방송중에만:- 종료후배송:- | [모나리자 2팩특가] 홈앤화이트 화장지 2팩 60롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 17 sub-prd | 방송중에만:- 종료후배송:- | (행사)모나리자 홈&화이트 화장지 4팩 120롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 18 sub-prd | 방송중에만:- 종료후배송:- | [슈퍼특가] 모나리자 뽑아쓰는 도툼한 3겹 키친티슈 100매 9개 100%천연펄프 - HOME&SHOPPIN",
+  "18:40 ~ 19:35 | 19 sub-prd | 방송중에만:- 종료후배송:- | [원데이특가] 도톰한 천연펄프100%모나리자 럭시아 플러스 프리미엄 화장지 30롤x3팩(90롤) - HOME",
+  "18:40 ~ 19:35 | 20 sub-prd | 방송중에만:- 종료후배송:- | (미라클행사)모나리자 홈&화이트 화장지30롤(3겹)x4팩 120롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 21 sub-prd | 방송중에만:- 종료후배송:- | [모나리자] Facial Tissue 미용티슈 180매x3입x4팩(천연펄프100%) - HOME&SHOPPI",
+  "18:40 ~ 19:35 | 22 sub-prd | 방송중에만:- 종료후배송:- | [리빙특가]모나리자] 프레스티지 3겹 40Mx30롤x2개 총60롤 프리미엄 화장지 - HOME&SHOPPIN",
+  "18:40 ~ 19:35 | 23 sub-prd | 방송중에만:- 종료후배송:- | [리빙특가]모나리자 부자되는집 에어볼 키친타월 130매x4롤x6팩, 총 24롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 24 sub-prd | 방송중에만:- 종료후배송:- | [모나리자] 내추럴 프리미엄 고평량 물티슈 캡형 (70매x10팩) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 25 sub-prd | 방송중에만:보임 종료후배송:- | [모나리자] 포켓 비데 물티슈 8매x6입x4팩 (총24개입) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 26 sub-prd | 방송중에만:보임 종료후배송:- | [모나리자] 올인원 세제 일체형 일회용 수세미 25매 x 4팩 (총 100매) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 27 sub-prd | 방송중에만:- 종료후배송:- | [리빙특가] 녹스 데코 3겹 30Mx30롤x3개, 총 90롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 28 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 홈앤화이트 화장지 4팩 120롤 - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 29 sub-prd | 방송중에만:- 종료후배송:- | [도톰한 천연펄프100%] 모나리자 럭시아 플러스 프리미엄 화장지 30롤x3팩(90롤) - HOME&SHOP",
+  "18:40 ~ 19:35 | 30 sub-prd | 방송중에만:- 종료후배송:- | [모나리자] 새콤달콤 캐치 티니핑 도톰한 유아용 캡형 물티슈 (70매x10팩) - HOME&SHOPPING",
+  "18:40 ~ 19:35 | 31 sub-prd | 방송중에만:- 종료후배송:- | 모나리자 홈앤코튼 화장지 1팩 30롤 - HOME&SHOPPING",
+  "19:35 ~ 20:45 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [앱 1만원 적립] 수려한 효 녹용 기초세트 (기초 12종+ 쇼핑백2+상품평시 크림1통) - HOME&SHO",
+  "20:45 ~ 21:45 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [방송에서만] 닥터슈퍼칸 젖산 마그네슘 max 11박스+11박스 (총 22박스) - HOME&SHOPPING",
+  "21:45 ~ 22:55 | 0 prd-box | 방송중에만:- 종료후배송:보임 | (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(블랙) - HOME&SHOPPING",
+  "21:45 ~ 22:55 | 1 sub-prd | 방송중에만:- 종료후배송:보임 | (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 하프 후드 자켓(유색) - HOME&SHOPPING",
+  "21:45 ~ 22:55 | 2 sub-prd | 방송중에만:- 종료후배송:보임 | (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(블랙) - HOME&SHOPPING",
+  "21:45 ~ 22:55 | 3 sub-prd | 방송중에만:- 종료후배송:보임 | (방송한정장기무이자)[진도] 26FW 풀스킨 휘메일 밍크 롱 코트(유색) - HOME&SHOPPING",
+  "21:45 ~ 22:55 | 4 sub-prd | 방송중에만:- 종료후배송:- | [진도] 26FW 풀스킨 휘메일 밍크 하이넥 자켓(블랙) - HOME&SHOPPING",
+  "21:45 ~ 22:55 | 5 sub-prd | 방송중에만:- 종료후배송:- | [진도] 26FW 풀스킨 휘메일 밍크 하이넥 자켓(유색) - HOME&SHOPPING",
+  "22:55 ~ 23:55 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [독일1등브랜드] 아르데코 퍼펙트 틴트 파운데이션 3개 + 쿠션케이스 1종 - HOME&SHOPPING",
+  "22:55 ~ 23:55 | 1 sub-prd | 방송중에만:- 종료후배송:- | [독일직수입] 캐트리스 HD 리퀴드 커버리지 파운데이션 1개 - HOME&SHOPPING",
+  "22:55 ~ 23:55 | 2 sub-prd | 방송중에만:- 종료후배송:- | [독일직수입] 캐트리스 리퀴드 캐머플라지 하이 커버리지 컨실러 1개(3종 중 택1) - HOME&SHOPPI",
+  "23:55 ~ 01:00 | 0 prd-box | 방송중에만:- 종료후배송:보임 | [원데이 립 타투] 얼리언스 티슈 오프 글로우 립 스테인 세트 (4종+랜덤1종+상품평시 1종) - HOME&",
+  "23:55 ~ 01:00 | 1 sub-prd | 방송중에만:- 종료후배송:보임 | [원데이 립 타투/1개] 얼리언스 티슈 오프 글로우 립 스테인 코랄레드 1개 - HOME&SHOPPING"
+ ]
+}

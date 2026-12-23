@@ -1,0 +1,4325 @@
+{
+ "site": "공영",
+ "at": "2026-12-23 11:11",
+ "jsFiles": [
+  "/com/lib/jquery/jquery-ui.min.js",
+  "/com/lib/jquery/jquery.alphanum.js",
+  "/com/lib/jquery/jquery-3.6.1.min.js",
+  "/com/lib/util/clipboard.js",
+  "/com/js/common/dateTool.js",
+  "/com/js/common/bizTool.js",
+  "/com/js/search/common/searchCommon.js",
+  "/com/lib/vue/vue.min.js",
+  "/com/js/common/commonTool.js",
+  "/com/js/search/fo/ecSearchLayerPopup.js",
+  "/com/js/common/commonValidateTool.js",
+  "/com/js/header/ecCategoryLayer.js",
+  "/com/js/common/imageCdnMng.js",
+  "/com/lib/moment/moment.js",
+  "/com/js/common/gyTimer.js",
+  "/com/js/member/memberTool.js",
+  "/com/js/common/smsNumberCertifyTool.js",
+  "/com/js/goods/goodsTool.js",
+  "/com/js/goods/goodsUnitTool.js",
+  "/com/js/event/couponTool.js",
+  "/com/js/weblog/nlogger.js",
+  "/com/js/common/groobeeTool.js",
+  "/com/lib/bootstrap/bootstrap.bundle.min.js",
+  "/com/lib/waypoint/jquery.waypoints.min.js",
+  "/com/lib/waypoint/shortcuts/sticky.min.js",
+  "/com/js/header/dispTemplateTool.js",
+  "/com/js/header/headerTool.js",
+  "/com/js/header/recentGoodsTool.js",
+  "/com/js/header/popupTool.js",
+  "/com/lib/swiper/swiper.min.js",
+  "/com/js/weblog/makePCookie.js",
+  "/js/UI.js",
+  "/js/gy_main.js"
+ ],
+ "code": {
+  "fn_isGuerrillaRestricted": [
+   " 상품 (함께하는 상품인 경우 대표상품 전달)\r\n * @return {boolean} 게릴라 상품 주문 제한 여부 (true: 제한, false: 제한 미적용)\r\n */\r\n fn_isGuerrillaRestricted: function(prd, schedulePrd) {\r\n\r\n if (!prd || prd.brcExptOrdPssYn !== 'N') {\r\n return false;\r\n }\r\n\r\n try {\r\n const schedule = schedulePrd || prd;\r\n const brcBgnDtm = schedule.brcBgnDtm || schedule.searchBrcBgnDtm;\r\n const brcEndDtm = schedule.brcEndDtm || schedule.searchBrcEndDtm;\r\n // 서버 시간 우선 사용 (미초기화 시 클라이언트 시간 사용)\r\n const currentDtm = dateTool.getServerDateTime() ;\r\n\r\n // 시간 정보 유효성 체크\r\n if (!brcBgnDtm || !brcEndDtm || !currentDtm) {\r\n return false;\r\n }\r\n\r\n const format = 'yyyyMMddHHmmss';\r\n const currentDate = dateTool.getDateFromFormat(currentDtm, format);\r\n const startDate = dateTool.getDateFromFormat(brcBgnDtm + '00', format);\r\n const endDate = dateTool.getDateFromFormat(brcEndDtm + '00', format);\r\n\r\n // 날짜 변환 실패 또는 유효하지 않은 방송 시간\r\n if (!currentDate || !startDate || !endDate || endDate <= startDate) {\r\n return false;\r\n }\r\n\r\n // 방송 종료 후 1시간\r\n const orderEndDate = new Date(endDate.getTime() + 3600000);\r\n\r\n // 방송 시작 전 또는 방송 종료 후 1시간 경과\r\n return currentDate < startDate || currentDate >= orderEndDate;\r\n\r\n } catch (e) {\r\n // 오류 발생 시 게릴라 상품 주문 제한 미적용\r\n return false;\r\n }\r\n }"
+  ],
+  "getGoodsUnitInfoAjax": [
+   ".isSlStsCd130)? options.isSlStsCd130 : false,\r\n prdInfoList: prdIdList\r\n };\r\n\r\n me.getGoodsUnitInfoAjax(appId, params);\r\n\r\n // Vue 인스턴스 update\r\n me.updateVue(appId).done(function(){\r\n me.setTimerCount(appId, prdIdList);\r\n }",
+   "alse,\r\n isRefresh: true,\r\n prdInfoList: [{prdId:prdId}]\r\n };\r\n\r\n me.getGoodsUnitInfoAjax(appId, params);\r\n me.updateVue(appId);\r\n }\r\n },\r\n\r\n // tv 생방 진행상황\r\n displayTv: function(status, appId, idx, remainMs, element) {\r\n let unitObj= element;\r\n let vueInfo = me.getVueInfo(appId, false);\r\n if( vueInfo == null ) return;\r\n\r\n let timeCountText = \"\";\r\n\r\n if( status == 'done' ) {\r\n timeCountText = \"00:00:00\";\r\n element.find(\".dv-videoPlayerCloseBtn\").click();\r\n $(\".\" + element.find(\"div.dv-videoPlayerStage\").attr(\"play\")).hide();\r\n element.find(\"div.dv-videoPlayerFinish\").show();\r\n\r\n let tplNo = $(\"#\" + appId).parents(\"div.dv-cnr-group-list\").attr(\"tplno\");\r\n let cnrContsLnkSeqNo = $(\"#\" + appId).parents(\"div.dv-cnr-group-list\").attr(\"cnrcontslnkseqno\");\r\n let cacheKey = tplNo + \"-\" + cnrContsLnkSeqNo + \"-\" + pu_wasServiceType;\r\n dispTemplateTool.cache.del(cacheKey);\r\n\r\n } else if( status == 'progress' ) {\r\n timeCountText = dateTool.convertMsToTime(remainMs);\r\n } else {\r\n timeCountText = '';\r\n }\r\n\r\n unitObj.find(\".dv-timeCount\").text(timeCountText);\r\n }",
+   " timeCountText = '';\r\n }\r\n\r\n unitObj.find(\".dv-timeCount\").text(timeCountText);\r\n },\r\n\r\n //\r\n getGoodsUnitInfoAjax: function(appId, params){\r\n let vueInfo = me.getVueInfo(appId);\r\n let prdList = vueInfo.app.prdList;\r\n\r\n let prdInfoList = params.prdInfoList;\r\n\r\n //console.log('------------------------');\r\n //console.log(params);\r\n let cachePrdList=[], loadPrdList=[];\r\n if(prdInfoList.length > 0){\r\n for(var i=0; i<prdInfoList.length; i++){\r\n var prdObj = me.cache.get(prdInfoList[i].prdId); // 유닛 정보 저장\r\n\r\n // 함께하는방송상품 포함되면 브라우저 캐시 사용안함\r\n if( !vueInfo.app.options.includeBrdCstTgtPrd && !me.isEmpty(prdObj) && !vueInfo.app.options.isSearchYn){\r\n cachePrdList.push(prdObj);\r\n }else{\r\n loadPrdList.push(prdInfoList[i]);\r\n }\r\n }\r\n }\r\n if(cachePrdList.length > 0){\r\n // 캐시에서 축출한 유니추가\r\n $.each(cachePrdList, function(idx, unitInfo){\r\n // 상품 유닛 정보 셋팅\r\n for( let i=0 ; i<prdList.length ; i++ ) {\r\n if( unitInfo.prdId == prdList[i].prdId ) {\r\n $.extend(prdList[i], unitInfo);\r\n }\r\n }\r\n });\r\n }\r\n if(loadPrdList.length == 0) {\r\n return ;\r\n }\r\n\r\n params.prdInfoList = loadPrdList ;\r\n // console.log(params)\r\n if(vueInfo.app.options.isSearchYn) {\r\n params.isSearchYn = true;\r\n }\r\n //console.log(loadPrdList);\r\n $.ajax({\r\n url : \"/goods/getGoodsUnitInfo.do\"\r\n , type : \"POST\"\r\n , contentType : \"application/json\"\r\n , dataType : \"json\"\r\n , data : JSON.stringify(params)\r\n , async: false\r\n , global: false\r\n , success : function(result) {\r\n //console.log(\"goodsUnitInfoList:\");\r\n //console.log(result.goodsUnitInfoList);\r\n if(vueInfo.app.options.isSearchYn){\r\n for (let i = 0; i < prdList.length; i++) {\r\n $.extend(prdList[i], result.goodsUnitInfoList[i]);\r\n }\r\n }else {\r\n $.each(result.goodsUnitInfoList, function (idx, unitInfo) {\r\n // 상품 유닛 정보 셋팅\r\n for (let i = 0; i < prdList.length; i++) {\r\n if (unitInfo.prdId == prdList[i].prdId) {\r\n // 공백 항목 제거\r\n let newInfo = {};\r\n $.each(unitInfo, function (key, val) {\r\n if (commonTool.isEmpty(val) == false) {\r\n newInfo[key] = val;\r\n }\r\n });\r\n\r\n // scheduleTime은 업무에서 조회한 데이터가 존재할경우 업무데이터를 우선 사용함.\r\n if (commonTool.isNotEmpty(prdList[i].scheduleTime)) {\r\n newInfo.scheduleTime = prdList[i].scheduleTime;\r\n }\r\n\r\n $.extend(prdList[i], newInfo);\r\n me.cache.set(newInfo.prdId, newInfo); // 유닛 정보 캐시\r\n }\r\n }\r\n });\r\n }\r\n }\r\n , fail : function(data,status,err){\r\n console.log(status);\r\n console.log(err);\r\n }\r\n });\r\n }"
+  ],
+  "scheduleListAjax": [
+   "dStdDate = \"20261223\";\n }\n\n me.searchDateScheduleProc(me.selectedStdDate);\n }\n \n /* ### 편성표 목록 ajax */\n , scheduleListAjax : function() {\n\n $(\"#tsPrdEmpty\").hide();\n \n var url = \"/tvshopping/selectScheduleSub.do\";\n \n // dataJson 구성\n let dataJson = {};\n dataJson.brcStdDate = me.selectedStdDate;\n \n $.ajax({\n url : url\n , type : \"POST\"\n , dataType : \"json\"\n , data : dataJson\n , success : function(result) {\n me.getScheduleData(result);\n }\n , fail : function(data,status,err){\n console.log(textStatus);\n console.log(err);\n }\n });\n\n me.saveCondition();\n }",
+   "ta-date='\"+date+\"']\").addClass(\"active\");\n \n me.selectedStdDate = String(date); // 선택한 기준 날짜 저장\n me.scheduleListAjax();\n }\n \n /* ### 특정날짜 요일 추출 함수 */\n , getDayOfWeek : function(dateStr) {\n let week = ['일', '월', '화', '수', '목', '금', '토'];\n if(dateStr.indexOf(\"-\") == -1) {\n dateStr = dateStr.substring(0,4) + \"-\" + dateStr.substring(4,6) + \"-\" + dateStr.substring(6,8);\n }\n let dayOfWeek = week[new Date(dateStr).getDay()];\n return dayOfWeek;\n }"
+  ],
+  "searchDateScheduleProc": [
+   "chedule\"));\n me.selectedStdDate = condition.selectedStdDate;\n } else {\n me.selectedStdDate = \"20261223\";\n }\n\n me.searchDateScheduleProc(me.selectedStdDate);\n }\n \n /* ### 편성표 목록 ajax */\n , scheduleListAjax : function() {\n\n $(\"#tsPrdEmpty\").hide();\n \n var url = \"/tvshopping/selectScheduleSub.do\";\n \n // dataJson 구성\n let dataJson = {};\n dataJson.brcStdDate = me.selectedStdDate;\n \n $.ajax({\n url : url\n , type : \"POST\"\n , dataType : \"json\"\n , data : dataJson\n , success : function(result) {\n me.getScheduleData(result);\n }\n , fail : function(data,status,err){\n console.log(textStatus);\n console.log(err);\n }\n });\n\n me.saveCondition();\n }",
+   "ReadyArea\").html(html);\n $(\"#devReadyArea\").show();\n }\n }\n \n /* ### 편성표 날짜 기준 검색 함수 */\n , searchDateScheduleProc : function(date) {\n \n $(\"#tsMainTabs li a\").removeClass(\"active\");\n $(\"#tsMainTabs li a[data-date='\"+date+\"']\").addClass(\"active\");\n \n me.selectedStdDate = String(date); // 선택한 기준 날짜 저장\n me.scheduleListAjax();\n }"
+  ],
+  "fn_setOrdInflUrl": [
+   "호출시 직접 지정\r\n let path = window.location.pathname;\r\n if(path.includes('category.do')) {\r\n goodsUnitTool.appMethods.fn_setOrdInflUrl('카테고리');\r\n } else if(path.includes('goodsSearch.do')) {\r\n goodsUnitTool.appMethods.fn_setOrdInflUrl('검색');\r\n }",
+   "ool.appMethods.fn_setOrdInflUrl('카테고리');\r\n } else if(path.includes('goodsSearch.do')) {\r\n goodsUnitTool.appMethods.fn_setOrdInflUrl('검색');\r\n } else if(path.includes('shorts.do')) {\r\n goodsUnitTool.appMethods.fn_setOrdInflUrl('숏폼');\r\n }",
+   "dsUnitTool.appMethods.fn_setOrdInflUrl('검색');\r\n } else if(path.includes('shorts.do')) {\r\n goodsUnitTool.appMethods.fn_setOrdInflUrl('숏폼');\r\n } else {\r\n goodsUnitTool.appMethods.fn_setOrdInflUrl();\r\n }"
+  ],
+  "brcSchedulledYn": [
+   "StatusArea.show();\r\n goodsButtonArea.hide();\r\n statusMsg = \"선택하신 상품은 상품준비중입니다.\";\r\n }\r\n } else if( me.goodsInfo.brcSchedulledYn == 'Y' && me.goodsInfo.brcExptOrdPssYn == 'Y' && me.goodsInfo.prdSlStsCd =='120' ) {\r\n if( me.gpPrdId <= 0 ) {\r\n goodsStatusArea.find(\".dv-goodsStatusText\").text(\"상품준비중\");\r\n goodsStatusArea.show();\r\n goodsButtonArea.hide();\r\n statusMsg = \"선택하신 상품은 상품준비중입니다.\";\r\n }\r\n }"
+  ],
+  "prdCstTgtPrdList": [
+   "hBrcEndDtm;\n let isPreOrder = currentDtm < searchBrcBgnDtm ? true : false;\n let prdCstTgtPrdList = [];\n \n // 대표상품, 함께하는 상품 구분처리\n $.each(schedulePrdListData, function(index, item){\n prdCstTgtPrdList.push(item);\n }",
+   " // 대표상품, 함께하는 상품 구분처리\n $.each(schedulePrdListData, function(index, item){\n prdCstTgtPrdList.push(item);\n });\n\n let jsonData = {}"
+  ],
+  "prdBrcSeq": [],
+  "dlgPrdId": [],
+  "prdBrcType": [],
+  "prdBrcStatus": [],
+  "brcExptOrdPssYn": [
+   ".hide();\r\n statusMsg = \"선택하신 상품은 상품준비중입니다.\";\r\n }\r\n } else if( me.goodsInfo.brcSchedulledYn == 'Y' && me.goodsInfo.brcExptOrdPssYn == 'Y' && me.goodsInfo.prdSlStsCd =='120' ) {\r\n if( me.gpPrdId <= 0 ) {\r\n goodsStatusArea.find(\".dv-goodsStatusText\").text(\"상품준비중\");\r\n goodsStatusArea.show();\r\n goodsButtonArea.hide();\r\n statusMsg = \"선택하신 상품은 상품준비중입니다.\";\r\n }\r\n }",
+   "se: 제한 미적용)\r\n */\r\n fn_isGuerrillaRestricted: function(prd, schedulePrd) {\r\n\r\n if (!prd || prd.brcExptOrdPssYn !== 'N') {\r\n return false;\r\n }"
+  ],
+  "gpPrdId": [
+   "mNo : 선택된 단품ID(장바구니/마이페이지 전용)\r\n // ordQty : 선택된 단품수량(장바구니 전용)\r\n me.setOptionContents = function( optionAreaClass, type, gpPrdId, prdId, directCartYn, directOrderYn, scheduleId, itemNo, ordQty) {\r\n\r\n me.type = type;\r\n me.selectedItemNo = itemNo;\r\n me.selectedOrdQty = ordQty;\r\n \r\n let prsntBtnYn = document.getElementById(\"prsntBtnYn\");\r\n \r\n if(prsntBtnYn){\r\n prsntBtnYn = document.getElementById(\"prsntBtnYn\").value;\r\n }else{\r\n prsntBtnYn = 'N';\r\n }\r\n \r\n var prsntRcvYn = $(\"#prsntRcvYn\").val();\r\n \r\n let params = {\r\n type: type,\r\n directCartYn: directCartYn,\r\n directOrderYn: directOrderYn,\r\n gpPrdId: gpPrdId,\r\n prdId: prdId,\r\n topClass: topClass,\r\n scheduleId: scheduleId,\r\n// prdId: \"99999999\",\r\n// prdId: \"10000044\",\r\n// prdId: \"22685313\",\r\n// prdId: \"11589974\", // 여행상품\r\n prsntBtnYn: prsntBtnYn, // [선물하기] 선물하기 버튼 여부\r\n prsntRcvYn: prsntRcvYn // [선물하기] 선물수신 페이지 여부\r\n };\r\n \r\n $.ajax({\r\n url : \"/goods/purchaseOption.do\"\r\n , dataType : \"html\"\r\n , data : params\r\n , async : false\r\n , success : function(data) {\r\n $(topClass+' '+optionAreaClass).empty().append(data);\r\n }\r\n , fail : function(data,status,err){\r\n console.log(status);\r\n console.log(err);\r\n }\r\n });\r\n }",
+   "prdSlStsCd =='130' || me.goodsInfo.delYn =='Y' || (me.goodsInfo.empGoodsYn == 'Y' && me.empDivYn != 'Y') ) {\r\n if( me.gpPrdId <= 0 ) {\r\n goodsStatusArea.find(\".dv-goodsStatusText\").text(\"판매종료\");\r\n goodsStatusArea.show();\r\n goodsButtonArea.hide();\r\n statusMsg = \"선택하신 상품은 판매종료입니다.\";\r\n }",
+   "tonArea.hide();\r\n statusMsg = \"선택하신 상품은 판매종료입니다.\";\r\n }\r\n } else if( me.goodsInfo.prdReadyYn == 'Y' ) {\r\n if( me.gpPrdId <= 0 ) {\r\n goodsStatusArea.find(\".dv-goodsStatusText\").text(\"상품준비중\");\r\n goodsStatusArea.show();\r\n goodsButtonArea.hide();\r\n statusMsg = \"선택하신 상품은 상품준비중입니다.\";\r\n }"
+  ]
+ },
+ "schedRequestSeen": [
+  {
+   "post": "brcStdDate=20261223",
+   "contentType": "application/x-www-form-urlencoded; charset=UTF-8",
+   "keys": [
+    "prdList"
+   ]
+  }
+ ],
+ "unitRequestSeen": [],
+ "schedJsonTop": [
+  "prdList"
+ ],
+ "rows": 61,
+ "unitFromScreen": 0,
+ "unitTotal": 0,
+ "crossUnit": {},
+ "crossSched": {
+  "registerMember": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "modifyMember": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "regDtime": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "ecYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "tgtChCd": {
+   "전체": [
+    [
+     "",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "",
+     61
+    ]
+   ]
+  },
+  "zzimPrdYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "mbrNo": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "cnt": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "prdBrcSeq": {
+   "전체": [
+    [
+     "1",
+     25
+    ],
+    [
+     "2",
+     15
+    ],
+    [
+     "3",
+     4
+    ],
+    [
+     "4",
+     2
+    ],
+    [
+     "50",
+     2
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "1",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "2",
+     15
+    ],
+    [
+     "3",
+     4
+    ],
+    [
+     "4",
+     2
+    ],
+    [
+     "5",
+     1
+    ],
+    [
+     "6",
+     1
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "50",
+     2
+    ],
+    [
+     "51",
+     1
+    ],
+    [
+     "52",
+     1
+    ],
+    [
+     "53",
+     1
+    ],
+    [
+     "54",
+     1
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "1",
+     25
+    ],
+    [
+     "2",
+     15
+    ],
+    [
+     "3",
+     4
+    ],
+    [
+     "4",
+     2
+    ],
+    [
+     "50",
+     2
+    ]
+   ]
+  },
+  "prdPattnCd": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "discountRate": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "dlvcdFreeYn": {
+   "전체": [
+    [
+     "Y",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "Y",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "Y",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "Y",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "Y",
+     61
+    ]
+   ]
+  },
+  "dlCpnYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "dlCpn": {
+   "전체": [
+    [
+     "0",
+     58
+    ],
+    [
+     "null",
+     2
+    ],
+    [
+     "10",
+     1
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "0",
+     8
+    ],
+    [
+     "null",
+     2
+    ],
+    [
+     "10",
+     1
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "0",
+     58
+    ],
+    [
+     "null",
+     2
+    ],
+    [
+     "10",
+     1
+    ]
+   ]
+  },
+  "intfInttYn": {
+   "전체": [
+    [
+     "Y",
+     44
+    ],
+    [
+     "N",
+     17
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "Y",
+     22
+    ],
+    [
+     "N",
+     3
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "Y",
+     22
+    ],
+    [
+     "N",
+     3
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "Y",
+     44
+    ],
+    [
+     "N",
+     17
+    ]
+   ]
+  },
+  "intfInttMms": {
+   "전체": [
+    [
+     "3",
+     39
+    ],
+    [
+     "0",
+     17
+    ],
+    [
+     "7",
+     2
+    ],
+    [
+     "10",
+     2
+    ],
+    [
+     "6",
+     1
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "3",
+     19
+    ],
+    [
+     "0",
+     3
+    ],
+    [
+     "6",
+     1
+    ],
+    [
+     "7",
+     1
+    ],
+    [
+     "10",
+     1
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "3",
+     20
+    ],
+    [
+     "0",
+     3
+    ],
+    [
+     "7",
+     1
+    ],
+    [
+     "10",
+     1
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "0",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "3",
+     39
+    ],
+    [
+     "0",
+     17
+    ],
+    [
+     "7",
+     2
+    ],
+    [
+     "10",
+     2
+    ],
+    [
+     "6",
+     1
+    ]
+   ]
+  },
+  "scheduleTime": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "prdClsLv": {
+   "전체": [
+    [
+     "",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "",
+     61
+    ]
+   ]
+  },
+  "categoryNum": {
+   "전체": [
+    [
+     "",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "",
+     61
+    ]
+   ]
+  },
+  "ebtNo": {
+   "전체": [
+    [
+     "",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "",
+     61
+    ]
+   ]
+  },
+  "brcTypCd": {
+   "전체": [
+    [
+     "",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "",
+     61
+    ]
+   ]
+  },
+  "dlvcfree": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "interest": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "prdSlStsCd": {
+   "전체": [
+    [
+     "110",
+     59
+    ],
+    [
+     "120",
+     1
+    ],
+    [
+     "130",
+     1
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "110",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "110",
+     23
+    ],
+    [
+     "120",
+     1
+    ],
+    [
+     "130",
+     1
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "110",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "110",
+     59
+    ],
+    [
+     "120",
+     1
+    ],
+    [
+     "130",
+     1
+    ]
+   ]
+  },
+  "dealPrdYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "ordYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "manprdPattnCd": {
+   "전체": [
+    [
+     "100",
+     37
+    ],
+    [
+     "200",
+     24
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "100",
+     16
+    ],
+    [
+     "200",
+     9
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "200",
+     14
+    ],
+    [
+     "100",
+     11
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "100",
+     10
+    ],
+    [
+     "200",
+     1
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "100",
+     37
+    ],
+    [
+     "200",
+     24
+    ]
+   ]
+  },
+  "dlvChrcCd": {
+   "전체": [
+    [
+     "200",
+     60
+    ],
+    [
+     "240",
+     1
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "200",
+     24
+    ],
+    [
+     "240",
+     1
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "200",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "200",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "200",
+     60
+    ],
+    [
+     "240",
+     1
+    ]
+   ]
+  },
+  "isEcYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "tvPrdYn": {
+   "전체": [
+    [
+     "Y",
+     50
+    ],
+    [
+     "N",
+     11
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "Y",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "Y",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "Y",
+     50
+    ],
+    [
+     "N",
+     11
+    ]
+   ]
+  },
+  "stkSoldYn": {
+   "전체": [
+    [
+     "N",
+     60
+    ],
+    [
+     "Y",
+     1
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     10
+    ],
+    [
+     "Y",
+     1
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     60
+    ],
+    [
+     "Y",
+     1
+    ]
+   ]
+  },
+  "goodsSpCd": {
+   "전체": [
+    [
+     "100",
+     60
+    ],
+    [
+     "300",
+     1
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "100",
+     24
+    ],
+    [
+     "300",
+     1
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "100",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "100",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "100",
+     60
+    ],
+    [
+     "300",
+     1
+    ]
+   ]
+  },
+  "foodYn": {
+   "전체": [
+    [
+     "Y",
+     38
+    ],
+    [
+     "N",
+     23
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "Y",
+     15
+    ],
+    [
+     "N",
+     10
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     13
+    ],
+    [
+     "Y",
+     12
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "Y",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "Y",
+     38
+    ],
+    [
+     "N",
+     23
+    ]
+   ]
+  },
+  "itemSalePrcGapYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "codYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "emrgDispSctCd": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "emrgDispMgmtNo": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "totPmtDsnAmt": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "mbrDsnYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "pnmDcRate": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "totPmtPnmAmt": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "cardDcRate": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "pmtDcRate": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "mbrPnmYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "obzYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "dcCardRt": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "prdReadyYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "trditMrktGoodsYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "chnlPrdYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "videoRegYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "cpnRtamt": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "mlcGoodsYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "goodsSctCd": {
+   "전체": [
+    [
+     "100",
+     50
+    ],
+    [
+     "400",
+     11
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "100",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "100",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "400",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "100",
+     50
+    ],
+    [
+     "400",
+     11
+    ]
+   ]
+  },
+  "saleStatCd": {
+   "전체": [
+    [
+     "110",
+     59
+    ],
+    [
+     "120",
+     1
+    ],
+    [
+     "130",
+     1
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "110",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "110",
+     23
+    ],
+    [
+     "120",
+     1
+    ],
+    [
+     "130",
+     1
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "110",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "110",
+     59
+    ],
+    [
+     "120",
+     1
+    ],
+    [
+     "130",
+     1
+    ]
+   ]
+  },
+  "dispCatNoArr": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "onairYn": {
+   "전체": [
+    [
+     "N",
+     59
+    ],
+    [
+     "Y",
+     2
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     24
+    ],
+    [
+     "Y",
+     1
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     24
+    ],
+    [
+     "Y",
+     1
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     59
+    ],
+    [
+     "Y",
+     2
+    ]
+   ]
+  },
+  "cnfYn": {
+   "전체": [
+    [
+     "Y",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "Y",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "Y",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "Y",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "Y",
+     61
+    ]
+   ]
+  },
+  "prdNonSchdgYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "mlcLiveOnlyYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcStep": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "dispCatNo": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "goodsLclsIdArr": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcInfoNo": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcStatCd": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcTit": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcSchdgDtime": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcSchdgDtimeFormat": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcSchdgMm": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcStrtDtime": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcEndDtime": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "oneAirYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcType": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcBgnDtmFmt": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcEndDtmFmt": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "brcGoodsCnt": {
+   "전체": [
+    [
+     "0",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "0",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "0",
+     61
+    ]
+   ]
+  },
+  "prRtamtTpCd": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "prDcRtamt": {
+   "전체": [
+    [
+     "0",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "0",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "0",
+     61
+    ]
+   ]
+  },
+  "minGoodsCnt": {
+   "전체": [
+    [
+     "0",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "0",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "0",
+     61
+    ]
+   ]
+  },
+  "schdgNum": {
+   "전체": [
+    [
+     "0",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "0",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "0",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "0",
+     61
+    ]
+   ]
+  },
+  "tgtPrdInfo": {
+   "전체": [
+    [
+     "{객체}",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "{객체}",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "{객체}",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "{객체}",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "{객체}",
+     61
+    ]
+   ]
+  },
+  "withPrdList": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "refreshYn": {
+   "전체": [
+    [
+     "N",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "N",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "N",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "N",
+     61
+    ]
+   ]
+  },
+  "epExclYn": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "icon": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  },
+  "ldispCatNo": {
+   "전체": [
+    [
+     "null",
+     61
+    ]
+   ],
+   "prdBrcSeq=1": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq 2~49": [
+    [
+     "null",
+     25
+    ]
+   ],
+   "prdBrcSeq≥50": [
+    [
+     "null",
+     11
+    ]
+   ],
+   "상품명 문구 있음": [],
+   "상품명 문구 없음": [
+    [
+     "null",
+     61
+    ]
+   ]
+  }
+ },
+ "slots": [
+  {
+   "t": "202612230100 재방_가공수산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "[26년 햇김] 진도 두번 구운 곱창김 10매x20봉 200매",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230200 재방_신선농산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "26년 농협 영암 대봉감 10kgX1박스",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230300 재방_주방용품",
+   "items": [
+    {
+     "seq": "1",
+     "name": "클리어 에코젠 밀폐용기 데일리 10개",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "클리어 에코젠 밀폐용기 대용량 6개",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230330 녹화_건강식품",
+   "items": [
+    {
+     "seq": "1",
+     "name": "트리플 콘드로이친 1200 MBP(12박스)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "트리플 콘드로이친 1200 MBP(1박스)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230410 재방_주방용품",
+   "items": [
+    {
+     "seq": "1",
+     "name": "킴스쿡 해피니스 IH편수냄비 2종(블랙)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "킴스쿡 해피니스 IH편수냄비 2종(아이보리)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230500 재방_가공수산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "박은영셰프의 해물누룽지탕 700g×6팩+찹쌀누룽지 80g×6팩",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230600 주방용품",
+   "items": [
+    {
+     "seq": "1",
+     "name": "오슬로 만능 스텐볼",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "오슬로 만능 스텐볼",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "3",
+     "name": "오슬로 만능 스텐볼",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "4",
+     "name": "오슬로 만능 스텐볼",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230715 신선농산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "영월농협 메주 누름독 풀세트+씨간장100ml",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "영월농협 메주세트+씨간장100ml(누름독 제외)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230815 신선축산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "[지정일배송가능] 26년 햇 농협안심특화 아까시꽃꿀 5병",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612230920 F_의류",
+   "items": [
+    {
+     "seq": "1",
+     "name": "[GABBA] 26FW 가바 기모 데님팬츠 3종 (여성)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "[GABBA] 26FW 가바 기모 데님팬츠 3종 (남성)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231020 생활용품",
+   "items": [
+    {
+     "seq": "1",
+     "name": "하얀티슈화장지 천연펄프 30m 90롤 3팩세트",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "Y",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "[단품]하얀티슈화장지30m 1팩",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "Y",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231130 생생활로",
+   "items": [
+    {
+     "seq": "1",
+     "name": "법성포 맘아픈굴비 700g×4팩",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231220 생생활로",
+   "items": [
+    {
+     "seq": "1",
+     "name": "[홍시궁]홍시찹쌀떡+홍시크림떡(40개)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231310 의류",
+   "items": [
+    {
+     "seq": "1",
+     "name": "몬테밀라노 하프넥 기모 티블라우스 3종",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "몬테밀라노 기모 세미와이드 팬츠 3종",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231400 신선농산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "이푸른 진도 찰흑미1kg 8봉(26년)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "이푸른 진도 찰흑미 1kg 8봉(26년)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231450 생생활로",
+   "items": [
+    {
+     "seq": "1",
+     "name": "화윤설기초세트 앰플 2+아이크림2+마스크팩5매",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "화윤설앰플1",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "3",
+     "name": "화윤설아이크림",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231540 F_신선수산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "햇 여자만 자숙 새꼬막100gX15팩",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "50",
+     "name": "[산지직송]햇 완도 금일도 돌미역 150g x 4봉(총 600g)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    }
+   ]
+  },
+  {
+   "t": "202612231635 바다어부",
+   "items": [
+    {
+     "seq": "1",
+     "name": "국내산버섯 순살코다리조림 250g × 8팩",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231735 인테리어",
+   "items": [
+    {
+     "seq": "1",
+     "name": "마더슬립 3단 접이식 매트리스 퀸+경추베개 2개(색상랜덤)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "마더슬립 3단 접이식 매트리스 슈퍼싱글+경추베개 1개 (색상랜덤)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231835 F_가공수산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "뱅어포 고추장 양념구이 100g 10봉 (총20장)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612231935 소개(기타)",
+   "items": [
+    {
+     "seq": "1",
+     "name": "[가자제주] 제주여행 3박 4일",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612232040 가공농산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "박미희 도미솔김치 왕비포기6.5+대파천수무2+곶감노랭이겉절이2+깻잎김치0.5+동치미2 총13kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "박미희명장 도미솔김치 왕비포기 11kg+동치미2kg (총13kg)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "3",
+     "name": "도미솔 박미희 김치 왕비김장포기11kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "4",
+     "name": "도미솔김치 왕비김장포기6+천수무2+파김치1+동치미2,총11kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "5",
+     "name": "도미솔 박미희 김치 왕비김장포기9kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "6",
+     "name": "도미솔김치 왕비김장포기6kg+천수무3kg+갓2kg+동치미3kg, 총14kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "7",
+     "name": "박미희명인 도미솔 김치 왕비김장포기11+동치미3, 총14kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "8",
+     "name": "도미솔김치 왕비김장포기14kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "50",
+     "name": "[eTV] 도미솔김치 2종세트 7kg (왕비포기5,총각2)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "51",
+     "name": "[eTV] 도미솔김치 맛있는 동치미 3kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "52",
+     "name": "[eTV] 도미솔김치 맛있는 동치미 5kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "53",
+     "name": "[eTV] 도미솔김치 깻잎김치 1kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "54",
+     "name": "[eTV] 도미솔김치 맛있는 쪽파갓김치 2kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "55",
+     "name": "[eTV] 도미솔김치 왕비포기김치5kg+깻잎김치1kg (2종 총 6kg)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "56",
+     "name": "도미솔김치 왕비포기김치 9kg+동치미2kg (총 11kg)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "57",
+     "name": "도미솔김치 왕비포기10kg+깻잎1kg (총2종,11kg)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "58",
+     "name": "[eTV] 도미솔 박미희 명장 맛있는 파김치 1.5kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    },
+    {
+     "seq": "59",
+     "name": "[eTV] 도미솔 박미희 명장 천수무김치 5kg",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "400",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "N"
+    }
+   ]
+  },
+  {
+   "t": "202612232140 신선축산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "강병원 한우투뿔 스테이크 130gx14팩",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "강병원 한우투뿔 스테이크 130gx7팩",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612232250 신선농산",
+   "items": [
+    {
+     "seq": "1",
+     "name": "[햇산들] 26년 햇 부사(더알짜) 3kg 3박스 (개당중량 165g-450g)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "[햇산들] 26년 햇 부사(더알짜) 3kg 3박스 (개당중량 165g-450g)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "100",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  },
+  {
+   "t": "202612232355 F_침구",
+   "items": [
+    {
+     "seq": "1",
+     "name": "[SK] 보몽드 극세사 침구풀세트 (뜨왈)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "2",
+     "name": "[Q] 보몽드 극세사 침구풀세트 (뜨왈)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    },
+    {
+     "seq": "3",
+     "name": "[SS] 보몽드 극세사 침구풀세트 (뜨왈)",
+     "tvPrdYn": "(없음)",
+     "brcExptOrdPssYn": "(없음)",
+     "dlgPrdId": "(없음)",
+     "prdBrcType": "(없음)",
+     "prdBrcStatus": "(없음)",
+     "isOnAir": "(없음)",
+     "brcBgnDtm": "(없음)",
+     "scheduleTime": "(없음)",
+     "goodsSctCd": "100",
+     "onairYn": "N",
+     "manprdPattnCd": "200",
+     "schedTvPrdYn": "Y"
+    }
+   ]
+  }
+ ]
+}
