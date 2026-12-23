@@ -30,6 +30,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .seg{display:flex;padding:3px;border-radius:12px;background:var(--track)}
 .seg button{padding:5px 10px;border-radius:9px;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg.wide button{flex:1}
+.day.list>li{padding:0}
+.day button{display:grid;grid-template-columns:40px 1fr;gap:8px;width:100%;text-align:left;padding:6px 10px}
+.day .h{color:var(--accent);font-weight:700;font-size:12.5px;line-height:1.6}
+.day .pg,.day .n,.day .pr{display:block}
+.day .pg{color:var(--muted);font-size:11.5px}
+.day .n{font-weight:700;line-height:1.4}
+.day .pr{font-size:12px}
+.day li.now{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--now)}
+.day li.now .h{color:var(--now)}
+.times[hidden]{display:none}
 .times{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .times::-webkit-scrollbar{display:none}
 .times button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:4px 10px;font-size:12.5px}
@@ -74,6 +85,7 @@ details li span:last-child{white-space:nowrap}
 <header><div class="wrap">
   <div class="brand"><img src="../assets/main-icon-128.png" alt="" width="26" height="26"><span class="onair">ON AIR</span><h1>NS 재핑 보드</h1><span class="clock" id="clock"></span></div>
   <div class="row"><div class="seg" id="chs"></div><div class="seg" id="days"></div></div>
+  <div class="seg wide" id="modes"></div>
   <div class="times" id="times"></div>
 </div></header>
 <main class="wrap" id="view" aria-live="polite">불러오는 중</main>
@@ -87,7 +99,7 @@ const kst = k => new Date(Date.now() + 9 * 36e5 + k * 864e5).toISOString().slice
 const nowMin = () => { const d = new Date(Date.now() + 9 * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
 const min = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
 const span = i => { const a = min(i.s); let z = i.e ? min(i.e) : a + 60; if (z <= a) z += 1440; return [a, z]; };
-const state = {ch: 'nsmall', day: 0, s: null, cache: {}};
+const state = {ch: 'nsmall', day: 0, s: null, one: false, cache: {}};
 
 async function load(day) {
   const d = kst(day);
@@ -119,14 +131,24 @@ function goods(it, x, main) {
     ${composition(it, x.c)}</li>`;
 }
 
+const lineupOf = it => it.ob && it.ob.pg && (it.ob.it || []).length ? it.ob : null;
+const headOf = it => (lineupOf(it)?.it || []).find(x => x.c && x.c === it.c) || {n: it.n, c: it.c, p: it.p, sp: it.sp};
+
+function showDay(list) {
+  $('#view').innerHTML = !list.length ? '<p class="when">이 날짜에는 수집된 방송이 없어요. 다른 날짜를 골라 주세요.</p>' : `
+    <ul class="day list">${list.map(i => { const h = headOf(i), ob = lineupOf(i), v = h.sp || h.p;
+      return `<li class="${isLive(i) ? 'now' : ''}"><button type="button" data-s="${esc(i.s)}"><span class="h">${esc(i.s)}</span><span>
+        ${ob ? `<span class="pg">${esc(ob.pg)}</span>` : ''}<span class="n">${esc(h.n)}</span><span class="pr">${v ? won(v) : ''}</span></span></button></li>`; }).join('')}</ul>
+    <p class="src">NS 편성표 정보가 있는 방송은 방송명이 위에 작게 붙어요. 줄을 누르면 구성과 다른 홈쇼핑을 볼 수 있어요.</p>`;
+}
+
 function show(list, all) {
   const it = list.find(i => i.s === state.s);
   if (!it) { $('#view').innerHTML = '<p class="when">이 날짜에는 수집된 방송이 없어요. 다른 날짜를 골라 주세요.</p>'; return; }
-  const ob = it.ob && it.ob.pg && (it.ob.it || []).length ? it.ob : null;
+  const ob = lineupOf(it);
   const [a, z] = span(it);
-  const main = {n: it.n, c: it.c, p: it.p, sp: it.sp};
   const lineup = ob ? ob.it : [];
-  const head = lineup.find(x => x.c && x.c === it.c) || main;
+  const head = headOf(it);
   const rest = lineup.filter(x => x !== head);
   const shown = new Set([head, ...rest].map(x => x.c).filter(Boolean));
   const extra = (it.op || []).filter(o => !shown.has(o.c));
@@ -159,18 +181,26 @@ async function render() {
     const pick = state.day === 0 ? list.find(i => span(i)[1] > n) || list[list.length - 1] : list[0];
     state.s = pick ? pick.s : null;
   }
+  $('#modes').innerHTML = btn(!state.one, 'data-one=""', '하루 전체') + btn(state.one, 'data-one="1"', '방송 하나씩');
+  $('#times').hidden = !state.one;
   $('#times').innerHTML = list.map(i => btn(state.s === i.s, `data-s="${i.s}" class="${isLive(i) ? 'live' : ''}"`, i.s)).join('');
   const on = $('#times [aria-pressed="true"]');
   if (on) $('#times').scrollLeft = on.offsetLeft - $('#times').offsetLeft - ($('#times').clientWidth - on.offsetWidth) / 2;
-  show(list, all);
+  if (state.one) show(list, all); else showDay(list);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ch) { state.ch = b.dataset.ch; state.s = null; }
   else if (b.dataset.day !== undefined) { state.day = +b.dataset.day; state.s = null; }
-  else if (b.dataset.s) { state.s = b.dataset.s; scrollTo(0, 0); }
+  else if (b.dataset.one !== undefined) { state.one = !!b.dataset.one; scrollTo(0, 0); }
+  else if (b.dataset.s) {
+    // 하루 목록에서 누르면 뒤로 가기로 목록에 돌아올 수 있게 기록
+    if (!state.one) { history.pushState({one: true}, ''); state.one = true; }
+    state.s = b.dataset.s; scrollTo(0, 0);
+  }
   render();
 });
+addEventListener('popstate', e => { state.one = !!(e.state && e.state.one); render(); });
 render();
 </script>
 </body>
