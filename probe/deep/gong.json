@@ -1,0 +1,1991 @@
+{
+ "site": "공영",
+ "scheduleLinks": [],
+ "scheduleReqs": [
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/common/getSiteList.do",
+   "params": [],
+   "post": "",
+   "status": 200,
+   "ct": "application/json",
+   "json": {
+    "siteList": {
+     "값종류": 1,
+     "상위": [
+      [
+       "[배열 12]",
+       1
+      ]
+     ]
+    },
+    "siteList[].bnrNm": {
+     "값종류": 12,
+     "상위": [
+      [
+       "중소벤처기업부",
+       1
+      ],
+      [
+       "과학기술정보통신부",
+       1
+      ],
+      [
+       "농림축산식품부",
+       1
+      ],
+      [
+       "해양수산부",
+       1
+      ],
+      [
+       "공정거래위원회",
+       1
+      ],
+      [
+       "중소벤처기업진흥공단",
+       1
+      ]
+     ]
+    },
+    "siteList[].bnrNo": {
+     "값종류": 12,
+     "상위": [
+      [
+       "2560",
+       1
+      ],
+      [
+       "2562",
+       1
+      ],
+      [
+       "2563",
+       1
+      ],
+      [
+       "2564",
+       1
+      ],
+      [
+       "2565",
+       1
+      ],
+      [
+       "2566",
+       1
+      ]
+     ]
+    },
+    "siteList[].bnrImgUrl": {
+     "값종류": 12,
+     "상위": [
+      [
+       "/banner/2022/7524120220302150915.jpg",
+       1
+      ],
+      [
+       "/banner/2022/2577320220302150830.jpg",
+       1
+      ],
+      [
+       "/banner/2022/459120220302150849.jpg",
+       1
+      ],
+      [
+       "/banner/2022/722320220302150813.jpg",
+       1
+      ],
+      [
+       "/banner/2021/7934120210209190945.jpg",
+       1
+      ],
+      [
+       "/banner/2022/7452220220302150254.jpg",
+       1
+      ]
+     ]
+    },
+    "siteList[].bnrLnkYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "Y",
+       12
+      ]
+     ]
+    },
+    "siteList[].lnkImgUrl": {
+     "값종류": 12,
+     "상위": [
+      [
+       "https://www.mss.go.kr",
+       1
+      ],
+      [
+       "https://www.msit.go.kr",
+       1
+      ],
+      [
+       "https://www.mafra.go.kr",
+       1
+      ],
+      [
+       "https://www.mof.go.kr",
+       1
+      ],
+      [
+       "https://www.ftc.go.kr/",
+       1
+      ],
+      [
+       "https://www.sbc.or.kr",
+       1
+      ]
+     ]
+    },
+    "siteList[].parnCdDtlId": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       12
+      ]
+     ]
+    },
+    "siteList[].bnrGrpCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "F01",
+       12
+      ]
+     ]
+    },
+    "siteList[].popupImgUrl": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       12
+      ]
+     ]
+    },
+    "siteList[].mClnkImgUrl": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       12
+      ]
+     ]
+    },
+    "siteList[].tgtChCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       12
+      ]
+     ]
+    },
+    "siteList[].brcInfoNo": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       12
+      ]
+     ]
+    },
+    "siteList[].brcDispTpSct": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       12
+      ]
+     ]
+    },
+    "siteList[].bnrShowTpSct": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       12
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/common/selectBoxCommList.do",
+   "params": [],
+   "post": "cd=…",
+   "status": 200,
+   "ct": "application/json",
+   "json": {
+    "rows": {
+     "값종류": 1,
+     "상위": [
+      [
+       "[배열 27]",
+       1
+      ]
+     ]
+    },
+    "rows[].cdDtlId": {
+     "값종류": 27,
+     "상위": [
+      [
+       "141474",
+       1
+      ],
+      [
+       "141475",
+       1
+      ],
+      [
+       "141476",
+       1
+      ],
+      [
+       "141477",
+       1
+      ],
+      [
+       "141478",
+       1
+      ],
+      [
+       "141479",
+       1
+      ]
+     ]
+    },
+    "rows[].useYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].cdId": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].cd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].cdVal": {
+     "값종류": 27,
+     "상위": [
+      [
+       "/aside/selectSleepAccount.do",
+       1
+      ],
+      [
+       "selectSocialNaverCallback",
+       1
+      ],
+      [
+       "/member/",
+       1
+      ],
+      [
+       "/order/cellPhoneAuthCertCallBack.do",
+       1
+      ],
+      [
+       "/social/",
+       1
+      ],
+      [
+       "accounts.kakao.com",
+       1
+      ]
+     ]
+    },
+    "rows[].cdValNm": {
+     "값종류": 27,
+     "상위": [
+      [
+       "휴면복원 안내 화면",
+       1
+      ],
+      [
+       "네이버 로그인 callback",
+       1
+      ],
+      [
+       "화원 관련 페이지",
+       1
+      ],
+      [
+       "휴대폰 인증 callback",
+       1
+      ],
+      [
+       "소셜 로그인",
+       1
+      ],
+      [
+       "카카오 로그인",
+       1
+      ]
+     ]
+    },
+    "rows[].parnCdDtlId": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].sortSeq": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].cdLv": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].cdLvEndTf": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].cdValEngNm": {
+     "값종류": 27,
+     "상위": [
+      [
+       "휴면복원 안내 화면",
+       1
+      ],
+      [
+       "네이버 로그인 callback",
+       1
+      ],
+      [
+       "화원 관련 페이지",
+       1
+      ],
+      [
+       "휴대폰 인증 callback",
+       1
+      ],
+      [
+       "소셜 로그인",
+       1
+      ],
+      [
+       "카카오 로그인",
+       1
+      ]
+     ]
+    },
+    "rows[].cdValDesc": {
+     "값종류": 2,
+     "상위": [
+      [
+       "includes",
+       25
+      ],
+      [
+       "equals",
+       2
+      ]
+     ]
+    },
+    "rows[].beginDate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    },
+    "rows[].endDate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       27
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/popup/getPopupInfo.do",
+   "params": [],
+   "post": "aplyScrn=…&popupNo=…",
+   "status": 200,
+   "ct": "application/json",
+   "json": {
+    "mainPopup": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=…&cnrContsLnkSeqNo=…&showAreaSctCd=…&cnrNo=…&tplTpCd=…&conts1MaxDispCnt=…&conts2MaxDispCnt=…&dispCatNo=…",
+   "status": 302,
+   "ct": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=…&cnrContsLnkSeqNo=…&showAreaSctCd=…&cnrNo=…&tplTpCd=…&conts1MaxDispCnt=…&conts2MaxDispCnt=…&dispCatNo=…",
+   "status": 302,
+   "ct": ""
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/category/selectCategoryAll.do",
+   "params": [],
+   "post": "",
+   "status": 200,
+   "ct": "application/json",
+   "json": {
+    "categoryList": {
+     "값종류": 1,
+     "상위": [
+      [
+       "[배열 301]",
+       1
+      ]
+     ]
+    },
+    "categoryList[].CATE_DEPTH_GUBUN_A123": {
+     "값종류": 1,
+     "상위": [
+      [
+       "A123",
+       200
+      ]
+     ]
+    },
+    "categoryList[].CATE_DEPTH_GUBUN_A004": {
+     "값종류": 1,
+     "상위": [
+      [
+       "A004",
+       200
+      ]
+     ]
+    },
+    "categoryList[].dispCatNo": {
+     "값종류": 200,
+     "상위": [
+      [
+       "-20000",
+       1
+      ],
+      [
+       "100040",
+       1
+      ],
+      [
+       "100041",
+       1
+      ],
+      [
+       "100037",
+       1
+      ],
+      [
+       "100038",
+       1
+      ],
+      [
+       "100042",
+       1
+      ]
+     ]
+    },
+    "categoryList[].dispCatNm": {
+     "값종류": 198,
+     "상위": [
+      [
+       "건강식품",
+       2
+      ],
+      [
+       "스포츠의류",
+       2
+      ],
+      [
+       "TV쇼핑",
+       1
+      ],
+      [
+       "식품",
+       1
+      ],
+      [
+       "생활/주방",
+       1
+      ],
+      [
+       "패션/언더웨어",
+       1
+      ]
+     ]
+    },
+    "categoryList[].uprDispCatNo": {
+     "값종류": 28,
+     "상위": [
+      [
+       "200049",
+       15
+      ],
+      [
+       "100130",
+       12
+      ],
+      [
+       "100131",
+       12
+      ],
+      [
+       "100135",
+       12
+      ],
+      [
+       "100137",
+       12
+      ],
+      [
+       "100128",
+       11
+      ]
+     ]
+    },
+    "categoryList[].catDepthNo": {
+     "값종류": 3,
+     "상위": [
+      [
+       "3",
+       171
+      ],
+      [
+       "2",
+       20
+      ],
+      [
+       "1",
+       9
+      ]
+     ]
+    },
+    "categoryList[].goodsCnt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       200
+      ]
+     ]
+    },
+    "categoryList[].isTvShoppingYn": {
+     "값종류": 2,
+     "상위": [
+      [
+       "N",
+       197
+      ],
+      [
+       "Y",
+       3
+      ]
+     ]
+    },
+    "categoryList[].catDepthGubun": {
+     "값종류": 1,
+     "상위": [
+      [
+       "A123",
+       200
+      ]
+     ]
+    },
+    "categoryList[].cate_DEPTH_GUBUN_A123": {
+     "값종류": 1,
+     "상위": [
+      [
+       "A123",
+       200
+      ]
+     ]
+    },
+    "categoryList[].cate_DEPTH_GUBUN_A004": {
+     "값종류": 1,
+     "상위": [
+      [
+       "A004",
+       200
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/search/rankingKwdList.do",
+   "params": [],
+   "post": "",
+   "status": 200,
+   "ct": "application/json",
+   "json": {}
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/common/cartCnt.do",
+   "params": [],
+   "post": "",
+   "status": 200,
+   "ct": "application/json",
+   "json": {
+    "rows": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       1
+      ]
+     ]
+    },
+    "result": {
+     "값종류": 1,
+     "상위": [
+      [
+       "true",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/main/ecQuickMenuBrcHtml.do",
+   "params": [
+    "onAirViewYn"
+   ],
+   "post": "",
+   "status": 200,
+   "ct": "text/html",
+   "bytes": 48,
+   "head": "<!-- ######################## 방송 비상전시 상품 노출 --> "
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/com/lib/vjs/video.js",
+   "params": [
+    "ver"
+   ],
+   "post": "",
+   "status": 200,
+   "ct": "text/javascript",
+   "bytes": 766251,
+   "head": "/** * @license * Video.js 6.13.0 <http://videojs.com/> * Copyright Brightcove, Inc. <https://www.brightcove.com/> * Available under Apache License Version 2.0 * <https://github.com/videojs/video.js/bl"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=…&cnrContsLnkSeqNo=…&showAreaSctCd=…&cnrNo=…&tplTpCd=…&conts1MaxDispCnt=…&conts2MaxDispCnt=…&dispCatNo=…",
+   "status": 200,
+   "ct": "text/html",
+   "bytes": 16012,
+   "head": "<script type=\"text/javascript\" src=\"/com/lib/vjs/video.js?ver=20261222_01\"></script> <script type=\"text/javascript\" src=\"/com/lib/vjs/videojs-contrib-hls.min.js?ver=20261222_01\"></script> <link rel=\"s"
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/com/lib/vjs/videojs-contrib-hls.min.js",
+   "params": [
+    "ver"
+   ],
+   "post": "",
+   "status": 200,
+   "ct": "text/javascript",
+   "bytes": 232413,
+   "head": "!function e(t,i,n){function r(s,o){if(!i[s]){if(!t[s]){var u=\"function\"==typeof require&&require;if(!o&&u)return u(s,!0);if(a)return a(s,!0);var d=new Error(\"Cannot find module '\"+s+\"'\");throw d.code="
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=…&cnrContsLnkSeqNo=…&showAreaSctCd=…&cnrNo=…&tplTpCd=…&conts1MaxDispCnt=…&conts2MaxDispCnt=…&dispCatNo=…",
+   "status": 200,
+   "ct": "text/html",
+   "bytes": 1532,
+   "head": "<div class=\"container-center\"> <!-- [TP-501] 롤링배너B_배너 --> <div class=\"tp-rolling-banner-b\"> <div class=\"swiper-banner-outer\" id=\"rollingBannerB_156974\"> <div class=\"swiper-container swiper-banner\"> <d"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/module/display/AjaxCnrTemplate.do",
+   "params": [],
+   "post": "tplNo=…&cnrContsLnkSeqNo=…&showAreaSctCd=…&cnrNo=…&tplTpCd=…&conts1MaxDispCnt=…&conts2MaxDispCnt=…&dispCatNo=…",
+   "status": 200,
+   "ct": "text/html",
+   "bytes": 8661,
+   "head": " <script type=\"text/javascript\"> (function(){ let me = window.tmpProdListMgr_600000143576 = { appId: 'prdArea_tmp_143576' // 앱ID(상품목록) ,parentSelecter: '.dv-cnr-group-list[dispcatno=\"600000\"][cnrconts"
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/nlog/log/event",
+   "params": [
+    "v",
+    "s",
+    "u",
+    "r",
+    "a",
+    "c"
+   ],
+   "post": "",
+   "status": 200,
+   "ct": "application/javascript",
+   "bytes": 0,
+   "head": ""
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/goods/getGoodsUnitInfo.do",
+   "params": [],
+   "post": "{\"isSearchYn\":false,\"includeBrdCstTgtPrd\":false,\"isSlStsCd130\":false,\"prdInfoList\":[{\"idx\":0,\"prdId\":10509922},{\"idx\":1,\"prdId\":11645703},{\"idx\":2,\"prdId\":11967921},{\"idx\":3,\"prdId\":11968141}]}",
+   "status": 200,
+   "ct": "application/json",
+   "json": {
+    "goodsUnitInfoList": {
+     "값종류": 1,
+     "상위": [
+      [
+       "[배열 4]",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prsntPssYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdId": {
+     "값종류": 4,
+     "상위": [
+      [
+       "10509922",
+       1
+      ],
+      [
+       "11645703",
+       1
+      ],
+      [
+       "11967921",
+       1
+      ],
+      [
+       "11968141",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].goodsSpCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "100",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdPrc": {
+     "값종류": 3,
+     "상위": [
+      [
+       "19900",
+       2
+      ],
+      [
+       "29900",
+       1
+      ],
+      [
+       "13900",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].goodsSctCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "200",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].tvPrdYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].dlvChrcCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "200",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].trditMrktGoodsYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdLclsId": {
+     "값종류": 1,
+     "상위": [
+      [
+       "10014",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdMclsId": {
+     "값종류": 2,
+     "상위": [
+      [
+       "10073",
+       3
+      ],
+      [
+       "10069",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdSclsId": {
+     "값종류": 4,
+     "상위": [
+      [
+       "10349",
+       1
+      ],
+      [
+       "10319",
+       1
+      ],
+      [
+       "10339",
+       1
+      ],
+      [
+       "10353",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].freeDlvYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "Y",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].codYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].intfInttYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].intfInttMms": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].saleStatCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "110",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].stkSoldYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgUrl": {
+     "값종류": 4,
+     "상위": [
+      [
+       "/22/99/50/14652359.jpg",
+       1
+      ],
+      [
+       "/03/57/64/18120027.jpg",
+       1
+      ],
+      [
+       "/21/79/96/18359144.jpg",
+       1
+      ],
+      [
+       "/41/81/96/18365252.jpg",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdNm": {
+     "값종류": 4,
+     "상위": [
+      [
+       "[목우촌] 허브갈릭 훈제오리 슬라이스 210g 10팩",
+       1
+      ],
+      [
+       "[바른식탁] 26년 부사 껍질째 바로 먹는 세척 사과 5kg 가정용",
+       1
+      ],
+      [
+       "[해동찬가] 백명란젓 양념명란젓 파지 400g x 2통",
+       1
+      ],
+      [
+       "용궁에서 온 우리담은 붕어빵(팥) 560g×3봉",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].itemSalePrcGapYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].extImgUrl": {
+     "값종류": 4,
+     "상위": [
+      [
+       "/display/connerbanner/20261218144536/10509922.jpg",
+       1
+      ],
+      [
+       "/display/connerbanner/20261218144536/11645703.jpg",
+       1
+      ],
+      [
+       "/display/connerbanner/20261218144536/11967921.jpg",
+       1
+      ],
+      [
+       "/display/connerbanner/20261218144536/11968141.jpg",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].videoRegYn": {
+     "값종류": 2,
+     "상위": [
+      [
+       "N",
+       3
+      ],
+      [
+       "null",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].assmtCnt": {
+     "값종류": 3,
+     "상위": [
+      [
+       "0",
+       2
+      ],
+      [
+       "813",
+       1
+      ],
+      [
+       "14414",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].avgStfdVal": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].avgValFive": {
+     "값종류": 3,
+     "상위": [
+      [
+       "0",
+       2
+      ],
+      [
+       "4.8",
+       1
+      ],
+      [
+       "4.5",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].ordQty": {
+     "값종류": 4,
+     "상위": [
+      [
+       "64",
+       1
+      ],
+      [
+       "1860",
+       1
+      ],
+      [
+       "3",
+       1
+      ],
+      [
+       "0",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].zzimPrdYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].untId": {
+     "값종류": 4,
+     "상위": [
+      [
+       "10509922101",
+       1
+      ],
+      [
+       "11645703101",
+       1
+      ],
+      [
+       "11967921126",
+       1
+      ],
+      [
+       "11968141100",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].suppId": {
+     "값종류": 4,
+     "상위": [
+      [
+       "100497",
+       1
+      ],
+      [
+       "107067",
+       1
+      ],
+      [
+       "100351",
+       1
+      ],
+      [
+       "116312",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].subSuppId": {
+     "값종류": 4,
+     "상위": [
+      [
+       "100505",
+       1
+      ],
+      [
+       "107074",
+       1
+      ],
+      [
+       "100360",
+       1
+      ],
+      [
+       "116327",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].brcExptOrdPssYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "Y",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdPattnCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "100",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].cnmerUprc": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].totPmtDsnAmt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].cpnRtamt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].cpnDsnRt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].pmtDcRate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].totPmtPnmAmt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].pnmDcRate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLabelUrl": {
+     "값종류": 1,
+     "상위": [
+      [
+       "/display/mcbanner/202611/8883420261130171750.png",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLabelNm": {
+     "값종류": 2,
+     "상위": [
+      [
+       "알뜰찬스",
+       3
+      ],
+      [
+       "원데이_20261023",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].scheduleTime": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdReadyYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].dcCardNm": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].dcCardRt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].currentDtm": {
+     "값종류": 1,
+     "상위": [
+      [
+       "20261223105508",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].brcBgnDtm": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].brcEndDtm": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].allianceLoginYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].cacheYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "Y",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].alramYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].dispCatNm": {
+     "값종류": 1,
+     "상위": [
+      [
+       "식품",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList": {
+     "값종류": 2,
+     "상위": [
+      [
+       "[배열 1]",
+       3
+      ],
+      [
+       "[배열 2]",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].searchMbrNo": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].searchCondition": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].searchKeyword": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].searchUseYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].searchStartDate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].searchEndDate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].pageNumber": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].pageTotCnt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].totalPage": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].rows": {
+     "값종류": 1,
+     "상위": [
+      [
+       "5",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].page": {
+     "값종류": 1,
+     "상위": [
+      [
+       "1",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].pageYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].registerMember": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].modifyMember": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].registerDate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].modifyDate": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].regDtime": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].rnumDesc": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].ecYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].tgtChCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].zzimPrdYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].lbId": {
+     "값종류": 2,
+     "상위": [
+      [
+       "6778",
+       4
+      ],
+      [
+       "6767",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].lbNm": {
+     "값종류": 2,
+     "상위": [
+      [
+       "특가일주_20261223",
+       4
+      ],
+      [
+       "특가일주_20261218",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].goodsNo": {
+     "값종류": 4,
+     "상위": [
+      [
+       "11645703",
+       2
+      ],
+      [
+       "10509922",
+       1
+      ],
+      [
+       "11967921",
+       1
+      ],
+      [
+       "11968141",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].dispCatNo": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].prId": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].lbImgUrl": {
+     "값종류": 1,
+     "상위": [
+      [
+       "/display/mcbanner/202611/8883420261130171750.png",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].dispTgt": {
+     "값종류": 1,
+     "상위": [
+      [
+       "GOD",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].dispTgtGoodsSct": {
+     "값종류": 1,
+     "상위": [
+      [
+       "GOD",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].dispSeq": {
+     "값종류": 2,
+     "상위": [
+      [
+       "5",
+       4
+      ],
+      [
+       "4",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].ecDispYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "Y",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].mcWebDispYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "Y",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].appDispYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "Y",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].dispYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].imgLbList[].rnum": {
+     "값종류": 1,
+     "상위": [
+      [
+       "",
+       5
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].brdCstTgtPrdList": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].apntDailyDlvPssYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].gpPrdYn": {
+     "값종류": 1,
+     "상위": [
+      [
+       "N",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].dlgPrdId": {
+     "값종류": 1,
+     "상위": [
+      [
+       "0",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].expoPattnCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].thmimgExpoTpCd": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdBrcType": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].prdBrcStatus": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].isOnAir": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].cachUseDtm": {
+     "값종류": 1,
+     "상위": [
+      [
+       "2026-12-23 10:55:08",
+       4
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].cachAddDtm": {
+     "값종류": 2,
+     "상위": [
+      [
+       "2026-12-23 10:02:08",
+       3
+      ],
+      [
+       "2026-12-23 08:09:32",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].cachUpdateDtm": {
+     "값종류": 2,
+     "상위": [
+      [
+       "2026-12-23 10:52:20",
+       3
+      ],
+      [
+       "2026-12-23 10:51:40",
+       1
+      ]
+     ]
+    },
+    "goodsUnitInfoList[].preOrderBubbleMsg": {
+     "값종류": 1,
+     "상위": [
+      [
+       "null",
+       4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/template/tplNo_701/selectBestRank.do",
+   "params": [
+    "tplNo",
+    "cnrContsLnkSeqNo",
+    "dispCatNo"
+   ],
+   "post": "",
+   "status": 200,
+   "ct": "text/html",
+   "bytes": 25281,
+   "head": "<div id=\"temp_data_143581\"> <ul id=\"dv-tmpl-temp-best-prdlist\" style=\"display:none;\"> <li prdId=\"11966442\" num=\"1\"></li> <li prdId=\"11950016\" num=\"2\"></li> <li prdId=\"11957757\" num=\"3\"></li> <li prdId"
+  },
+  {
+   "type": "xhr",
+   "method": "GET",
+   "path": "/template/tplNo_534/timeDeal.do",
+   "params": [
+    "tplNo",
+    "cnrContsLnkSeqNo",
+    "dispCatNo"
+   ],
+   "post": "",
+   "status": 200,
+   "ct": "text/html",
+   "bytes": 10417,
+   "head": "<!-- ################### #### 타임딜 상품 목록 노출 ########################--> <script type=\"text/javascript\"> (function(){ let me = window.tmpProdListMgr_600000143570 = { appId: 'prdArea_tmp_143570' // 앱ID(상"
+  },
+  {
+   "type": "xhr",
+   "method": "POST",
+   "path": "/common/getCurrentTime.do",
+   "params": [],
+   "post": "",
+   "status": 200,
+   "ct": "application/json",
+   "json": {
+    "currentTime": {
+     "값종류": 1,
+     "상위": [
+      [
+       "20261223105508",
+       1
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "schedulePage": {
+  "path": "/main.do",
+  "params": []
+ },
+ "xmlSource": null,
+ "xmlRows": 0,
+ "xmlFields": {},
+ "groupBy": [],
+ "nameLike": [],
+ "domProducts": [],
+ "products": [],
+ "contrastXml": {
+  "문구상품수": 0,
+  "나머지수": 0,
+  "칸": []
+ },
+ "contrastPage": {
+  "문구상품수": 0,
+  "나머지수": 0,
+  "칸": []
+ }
+}
