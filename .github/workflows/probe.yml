@@ -2,7 +2,7 @@ name: probe (상품 페이지 시험, probe 브랜치 전용)
 on:
   push:
     branches: [probe]
-    paths: ['probe/ns-slot.mjs']
+    paths: ['probe/field-audit.mjs']
 permissions:
   contents: write
 jobs:
@@ -18,13 +18,13 @@ jobs:
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
       - run: git fetch -q origin main && git checkout origin/main -- data
-      - run: node probe/ns-slot.mjs
+      - run: node probe/field-audit.mjs
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git reset -q
-          git add probe/nsslot
-          git commit -m "probe: 방송 대표상품 표시" || exit 0
+          git add probe/audit
+          git commit -m "probe: 칸 검증 결과" || exit 0
           git push origin HEAD:probe
