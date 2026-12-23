@@ -17,10 +17,14 @@ jobs:
           npm init -y >/dev/null
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - run: |
+      - env: { TZ: Asia/Seoul, COLLECT_MODE: light }
+        run: |
           git fetch -q origin main
           git checkout origin/main -- data scripts
+          cp -r data /tmp/base-data
+          node scripts/collect.mjs > /tmp/old.log 2>&1 || true   # 지금 메인 코드로 먼저 수집 (같은 시각 비교용)
           mkdir -p /tmp/old-data && cp data/*.json /tmp/old-data/
+          rm -rf data && cp -r /tmp/base-data data
           cp probe/collect-test/collect-new.mjs scripts/collect.mjs
       - run: node scripts/collect.mjs 2>&1 | tee probe/collect-test/collect.log | tail -40
         env: { TZ: Asia/Seoul, COLLECT_MODE: light }

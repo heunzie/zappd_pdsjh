@@ -634,7 +634,7 @@ function groupOfficialSlots(rows) {
     const slot = map.get(key);
     if (!slot.pg && r.pg) slot.pg = r.pg;
     if (!slot.prods.some(p => (r.c && p.c === r.c) || NORM_KEY(p.n) === NORM_KEY(r.n))) {
-      slot.prods.push({ n: r.n, b: r.b || '', p: r.p || 0, sp: r.sp || 0, c: r.c || '', lv: r.lv ? 1 : 0, rp: r.rp ? 1 : 0, rc: r.rc || 0 });
+      slot.prods.push({ n: r.n, b: r.b || '', p: r.p || 0, sp: r.sp || 0, c: r.c || '', lv: r.lv ? 1 : 0, rp: r.rp ? 1 : 0, rc: r.rc || 0, ...(r.lim ? { lim: 1 } : {}) });
     }
   }
   return [...map.values()];
@@ -673,21 +673,32 @@ const parseNsOfficial = (j) => {
     };
 
     const main = goodsRow(o.goods, true);
-    if (main) rows.push(main);
+    if (main) main.prg = true;
     const subs = [];
     for (const sub of (Array.isArray(o.relTotalOrgan) ? o.relTotalOrgan : [])) {
       const r = goodsRow(sub && sub.goods, false);
       if (!r) continue;
       r.prg = sub.brdctPrgrsYn === 'Y';
-      subs.push(r); rows.push(r);
+      subs.push(r);
     }
+    // 같은 이름이 코드 여러 개로 등록됨(일반용·방송전용·이번 방송 미판매) → 이번 방송에서 파는 것, 그중 방송전용을 남김
+    const rank = x => (x.prg ? 2 : 0) + (x.lim ? 1 : 0);
+    const byName = new Map();
+    for (const x of main ? [main, ...subs] : subs) {
+      const k = NORM_KEY(x.n), cur = byName.get(k);
+      if (!cur) byName.set(k, x);
+      else if (rank(x) > rank(cur)) byName.set(k, { ...x, rp: cur.rp || x.rp });
+    }
+    const uniq = [...byName.values()];
+    rows.push(...uniq);
     // 방송 정보: 메인 + 이번 방송에서 판매(brdctPrgrsYn=Y)하는 서브
     if (main) {
-      const limSub = subs.find(x => x.lim);
-      const bm = main.lim ? main : limSub || main;
-      const it = [main, ...subs.filter(x => x.prg)].filter((x, i, a) => a.findIndex(y => (y.c && y.c === x.c) || y.n === x.n) === i).slice(0, 12)
+      const top = uniq.find(x => x.rp);
+      const limSub = uniq.find(x => !x.rp && x.lim);
+      const bm = top.lim ? top : limSub || top;
+      const it = uniq.filter(x => x.prg).slice(0, 12)
         .map(x => ({ n: x.n, ...(x.c ? { c: x.c } : {}), p: x.p, sp: x.sp, ...(x.b ? { b: x.b } : {}), ...(x.lim ? { l: 1 } : {}), ...(x.rp ? { m: 1 } : {}) }));
-      obBySlot.set(`${d}|${s}`, { pg, ...(bm.c ? { bm: bm.c } : {}), r: main.lim ? 'A' : limSub ? 'B' : 'C', it, nsub: subs.length });
+      obBySlot.set(`${d}|${s}`, { pg, ...(bm.c ? { bm: bm.c } : {}), r: top.lim ? 'A' : limSub ? 'B' : 'C', it, nsub: subs.length });
     }
   }
   const slots = groupOfficialSlots(rows);
@@ -831,6 +842,10 @@ async function syncWithOfficial(req, d, items) {
         const opKey = NORM_KEY(op.n);
         const sameAsMain = (op.c && target.c && op.c === target.c) || (opKey && opKey === NORM_KEY(target.n));
         if (sameAsMain) {
+          if (op.lim && op.c && target.c !== op.c) { // 같은 이름의 방송전용 등록분이 따로 있음
+            target.c = op.c; target.u = mallUrlFor(ch, op.c) || target.u;
+            if (op.p) { target.p = op.p; target.sp = op.sp || op.p; target.cp = 0; target.cpw = ''; target.dr = target.sp < target.p ? Math.round((1 - target.sp / target.p) * 100) : 0; target.lp = 0; }
+          }
           if (op.c && !target.c) target.c = op.c;
           if (op.b && !target.b) target.b = op.b;
           if (op.lv) target.lv = 1;
@@ -839,6 +854,10 @@ async function syncWithOfficial(req, d, items) {
         }
         const existingOp = target.op.find(x => (op.c && x.c && op.c === x.c) || (opKey && NORM_KEY(x.n) === opKey));
         if (existingOp) {
+          if (op.lim && op.c && existingOp.c !== op.c) { // 같은 이름의 방송전용 등록분이 따로 있음
+            existingOp.c = op.c; delete existingOp.u;
+            if (op.p) { existingOp.p = op.p; existingOp.sp = op.sp || op.p; existingOp.cp = 0; }
+          }
           if (op.c && !existingOp.c) existingOp.c = op.c;
           if (op.b && !existingOp.b) existingOp.b = op.b;
           if (op.lv) existingOp.lv = 1;
@@ -1224,4 +1243,3 @@ async function main() {
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
-// rerun 1798029020
