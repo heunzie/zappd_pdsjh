@@ -205,7 +205,8 @@ export function pickBroadcastMain(item, hbhHints = null) {
       p: item.p || 0, sp: item.sp || 0, cp: item.cp || 0, cpw: item.cpw || '',
       mx: item.mx || 0, dr: item.dr || 0,
       u: item.u || '', c: extractCodeFromUrl(item.u, item.c),
-      lv: Boolean((item.lvv && item.lv) || LIVE_TEXT_RX.test(`${item.n || ''} ${item.cpw || ''}`)),
+      // lvv 가 있는 방송(2026-12-23 이후 수집)만 새 규칙. 예전 방송은 예전 계산 그대로 두어 지난 데이터가 바뀌지 않게 함
+      lv: Boolean((item.lvv ? item.lv : (item.lv || item.lo === true || item.lo === 1)) || LIVE_TEXT_RX.test(`${item.n || ''} ${item.cpw || ''}`)),
       lo: item.lo || 0, rp: Boolean(item.rp), rc: +(item.rc || 0),
       rb: slotStamp, src: item.src || '',
     },
@@ -215,7 +216,7 @@ export function pickBroadcastMain(item, hbhHints = null) {
       p: o.p || 0, sp: o.sp || 0, cp: o.cp || 0, cpw: o.cpw || '',
       mx: o.mx || 0, dr: o.dr || 0,
       u: o.u || '', c: extractCodeFromUrl(o.u, o.c),
-      lv: Boolean(o.lv || LIVE_TEXT_RX.test(`${o.n || ''} ${o.cpw || ''}`)),
+      lv: Boolean(o.lv || (!item.lvv && (o.lo === true || o.lo === 1)) || LIVE_TEXT_RX.test(`${o.n || ''} ${o.cpw || ''}`)),
       lo: o.lo || 0, rp: Boolean(o.rp), rc: +(o.rc || 0),
       rb: o.rb || '', src: o.src || '', demoted: Boolean(o.demoted),
     })),
@@ -509,7 +510,8 @@ const HSMOA_EXTRACT = (sites) => {
     const pi = s.price_info || {};
     const ifm = ((s.interest_free_info && s.interest_free_info.card_infos) || []).reduce((m, c) => Math.max(m, +c.period || 0), 0);
     const cd = (pi.card_discount_infos || []).map(c => c.card_name + ' ' + c.discount_rate + '%').join(', ');
-    const brand = s.brand && !String(s.brand).startsWith('[') && !NO_BRAND_RX.test(String(s.brand)) ? String(s.brand).trim() : '';
+    const noBrand = v => /^\s*\[?\s*No brand names found\.?\s*\]?\s*$/i.test(String(v || '')); // hsmoa 빈 브랜드 문구 (브라우저 안이라 여기서 정의)
+    const brand = s.brand && !String(s.brand).startsWith('[') && !noBrand(s.brand) ? String(s.brand).trim() : '';
     const brandKey = nk(brand || String(s.name || '').replace(/^(?:\s*(?:\[[^\]]*\]|\([^)]*\)))+\s*/, '').split(/\s+/)[0]);
     const slotDt = (s.start_datetime || '').slice(0, 16);
 
@@ -530,7 +532,7 @@ const HSMOA_EXTRACT = (sites) => {
       const xlv = liveOf(x);
       const xrc = rcOf(x);
       const xpr = promoTagOf(x);
-      const xb = x.brand && !String(x.brand).startsWith('[') && !NO_BRAND_RX.test(String(x.brand)) ? String(x.brand).trim() : '';
+      const xb = x.brand && !String(x.brand).startsWith('[') && !noBrand(x.brand) ? String(x.brand).trim() : '';
       const rb = (x.recent_broadcast_start_datetime || '').slice(0, 16);
       const sameBrand = brandKey && nk(`${xb} ${x.name || ''}`).includes(brandKey) ? 1 : 0;
       const prio = (xlv ? 10 : 0) + (xpr ? 7 : 0) + (rb === slotDt ? 5 : 0) + (sameBrand ? 4 : 0) + (xrc >= 30 ? 3 : 0);
@@ -1221,4 +1223,4 @@ async function main() {
   if (!ok) { console.error('No TV data saved this run'); process.exitCode = 1; }
 }
 
-main().catch(e => { console.error(e); process.exit(1); });// rerun 1798028376
+main().catch(e => { console.error(e); process.exit(1); });
