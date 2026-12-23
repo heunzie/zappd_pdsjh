@@ -18,7 +18,7 @@ jobs:
           npm install playwright@1.47.2 --no-audit --no-fund
           npx playwright install --with-deps chromium
       - run: git fetch -q origin main && git checkout origin/main -- data
-      - run: node probe/deep5-days.mjs
+      - run: SITE=gong node probe/deep5-days.mjs && SITE=hns HNS_FROM=-3 HNS_TO=-1 MINUTES=20 node probe/deep5-days.mjs && SITE=hns HNS_FROM=1 HNS_TO=3 MINUTES=18 node probe/deep5-days.mjs
         env: { TZ: Asia/Seoul }
       - if: always()
         run: |

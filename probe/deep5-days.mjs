@@ -9,6 +9,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const kstNow = () => new Date(Date.now() + 9 * 3600e3);
 const ymdK = k => new Date(Date.now() + 9 * 3600e3 + k * 864e5).toISOString().slice(0, 10).replace(/-/g, '');
 const SITE = process.env.SITE || 'all';
+const DEADLINE = Date.now() + (+(process.env.MINUTES || 30)) * 60e3; // 이 시간이 지나면 남은 상품은 건너뛰고 결과를 쓴다
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul', userAgent: UA });
 fs.mkdirSync('probe/deep', { recursive: true });
@@ -69,7 +70,8 @@ if (SITE === 'all' || SITE === 'hns') {
   await page.goto('https://www.hnsmall.com/display/tvschedule', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {}); await sleep(1500);
   const dates = await page.evaluate(() => [...document.querySelectorAll('[onclick*="clickDate("]')].map(e => (e.getAttribute('onclick').match(/clickDate\(this,\s*'(\d{8})'/) || [])[1]).filter(Boolean));
   const today = ymdK(0);
-  const want = dates.filter(d => d >= ymdK(-7) && d <= ymdK(3) && d !== today);
+  const FROM = +(process.env.HNS_FROM ?? -7), TO = +(process.env.HNS_TO ?? 3);
+  const want = dates.filter(d => d >= ymdK(FROM) && d <= ymdK(TO) && d !== today);
   R.datesOnScreen = dates; R.datesChecked = want;
   const parse = () => [...document.querySelectorAll('li.item')].filter(li => li.querySelector('.live-time')).map(li => {
     const seen = new Set(), prods = [];
@@ -87,11 +89,11 @@ if (SITE === 'all' || SITE === 'hns') {
   // 상품 페이지 (칸당 앞 8개) — 두 탭으로
   const jobs = [];
   for (const [d, slots] of Object.entries(sched)) for (const s of slots) s.prods.slice(0, 8).forEach((p, i) => jobs.push({ d, time: s.time, idx: i, slotN: s.prods.length, ...p }));
-  R.jobs = jobs.length;
+  R.jobs = jobs.length; const jobsTotal = jobs.length;
   const cache = new Map();
   const worker = async () => {
     const pg = await ctx.newPage();
-    while (jobs.length) {
+    while (jobs.length && Date.now() < DEADLINE) {
       const j = jobs.shift();
       if (!cache.has(j.code)) {
         let info = null;
@@ -113,6 +115,8 @@ if (SITE === 'all' || SITE === 'hns') {
     await pg.close();
   };
   await Promise.all([worker(), worker()]);
+  R.skippedByDeadline = jobs.length;
+  R.rows = R.rows || [];
   // 검사
   const P = R.rows.filter(r => r.info);
   const flag = r => r.info.only || r.info.after;
@@ -140,7 +144,7 @@ if (SITE === 'all' || SITE === 'hns') {
   R.list = P.map(r => `${r.d} ${r.time.slice(0, 13)} ${r.idx}/${r.slotN} ${r.box} ${r.info.only ? '[방송중에만]' : ''}${r.info.after ? '[종료후배송]' : ''} ${r.info.title.slice(0, 60)}`);
   delete R.rows;
   await page.close();
-  fs.writeFileSync('probe/deep/hns5.json', JSON.stringify(R, null, 1));
+  fs.writeFileSync(`probe/deep/hns5_${process.env.HNS_FROM ?? -7}_${process.env.HNS_TO ?? 3}.json`, JSON.stringify(R, null, 1));
   console.log('홈앤', JSON.stringify(R.summary));
 }
 await browser.close();
