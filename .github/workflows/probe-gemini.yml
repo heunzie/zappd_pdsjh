@@ -17,7 +17,7 @@ jobs:
       - run: node probe/gemini-test.mjs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          MODEL: gemini-2.5-flash-lite
+          CASES: gemini-2.5-flash:search,gemini-3.5-flash-lite:search,gemini-3.5-flash-lite:plain
       - if: always()
         run: |
           git config user.name "github-actions[bot]"

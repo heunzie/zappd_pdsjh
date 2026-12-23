@@ -22,14 +22,15 @@ try {
   if (!r.ok) out.modelsErr = `${r.status} ${j?.error?.status || ''} ${String(j?.error?.message || '').slice(0, 160)}`;
   out.models = (j.models || []).map(m => m.name.replace('models/', '')).filter(n => /flash/i.test(n));
 } catch (e) { out.modelsErr = String(e).slice(0, 120); }
-const want = process.env.MODEL || 'gemini-2.5-flash-lite';
-out.model = (out.models || []).includes(want) ? want : null;
-if (!out.model) { out.note = `${want} 가 이 키의 모델 목록에 없음`; save(); console.log(out.note); process.exit(0); }
+const CASES = (process.env.CASES || 'gemini-2.5-flash:search,gemini-3.5-flash-lite:search,gemini-3.5-flash-lite:plain').split(',').map(x => { const [model, mode] = x.split(':'); return { model, search: mode === 'search' }; });
+out.cases = CASES.map(c => ({ ...c, inList: (out.models || []).includes(c.model) }));
+out.model = CASES.map(c => c.model + (c.search ? '+검색' : '')).join(', ');
 
 // 2) 시험할 회차: 최근 것 중 다음에서 줄거리 찾은 10개 + 못 찾은 10개
 const ep = JSON.parse(fs.readFileSync('data/episodes.json', 'utf8'));
 const recent = Object.entries(ep).filter(([, v]) => (v.air || '') >= '2026-12-16' || (v.tried || '') >= '2026-12-22');
-const pick = [...recent.filter(([, v]) => v.line).slice(0, 10), ...recent.filter(([, v]) => !v.line).slice(0, 10)];
+const pick0 = [...recent.filter(([, v]) => v.line).slice(4, 5), ...recent.filter(([, v]) => !v.line).slice(0, 1)];
+const pick = CASES.flatMap(c => pick0.map(p => ({ c, p })));
 const PROMPT = (ch, title, n) => `한국 방송 채널 ${ch}의 프로그램 "${title}" ${n}회에 대해 구글 검색으로 확인한 내용만 사용해 답하세요.
 반드시 아래 JSON 한 개만 출력하세요(설명 문장 금지).
 {"회차확인": true/false (검색 결과에서 '${n}회' 또는 그 회차의 방영일을 직접 확인했으면 true),
@@ -39,12 +40,12 @@ const PROMPT = (ch, title, n) => `한국 방송 채널 ${ch}의 프로그램 "${
  "한줄": "그 회차 내용 한 문장(70자 이내) 또는 빈칸"}
 확인되지 않은 내용은 지어내지 말고 빈칸으로 두세요.`;
 out.errors = {};
-for (const [key, v] of pick) {
+for (const { c, p: [key, v] } of pick) {
   const [ch, rest] = key.split('|'); const m = rest.match(/^(.*\S)\s+(\d+)회$/); if (!m) continue;
-  const t = { key, daum: v.line || '', daumAir: v.air || '' };
+  const t = { key: `${key} [${c.model}${c.search ? '+검색' : ''}]`, model: c.model, search: c.search, daum: v.line || '', daumAir: v.air || '' };
   const t0 = Date.now();
   try {
-    const r = await fetch(`${API}/models/${out.model}:generateContent`, { method: 'POST', headers: H, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: PROMPT(ch, m[1], m[2]) }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0 } }) });
+    const r = await fetch(`${API}/models/${c.model}:generateContent`, { method: 'POST', headers: H, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: PROMPT(ch, m[1], m[2]) }] }], ...(c.search ? { tools: [{ google_search: {} }] } : {}), generationConfig: { temperature: 0 } }) });
     const j = await r.json();
     t.status = r.status; t.ms = Date.now() - t0;
     if (!r.ok) { t.err = `${r.status} ${j?.error?.status || ''} ${String(j?.error?.message || '').slice(0, 200)}`; out.errors[r.status] = (out.errors[r.status] || 0) + 1; }
@@ -60,7 +61,6 @@ for (const [key, v] of pick) {
     }
   } catch (e) { t.err = String(e).slice(0, 120); }
   out.tests.push(t); save();
-  if (t.status === 429) break; // 한도에 걸리면 멈춤 (메시지에 한도 정보가 남음)
   await sleep(7000); // 분당 요청 한도를 넘지 않게
 }
 save();
