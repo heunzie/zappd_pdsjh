@@ -76,8 +76,11 @@ const ctx = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul'
   const prods = R.slots.flatMap(s => s.prods.map((p, i) => ({ ...p, time: s.time, idx: i, slotN: s.prods.length })));
   const allVarNames = new Map(); let firstHtml = '';
   R.products = [];
+  const pp = await ctx.newPage(); const scriptSrcs = new Set();
+  pp.on('request', q => { if (q.resourceType() === 'script') scriptSrcs.add(q.url()); });
   for (const p of prods) {
-    const r = await get(`https://www.hnsmall.com/display/goods.do?goods_code=${p.code}`);
+    let r = { status: 0, text: '' };
+    try { const resp = await pp.goto(`https://www.hnsmall.com/display/goods.do?goods_code=${p.code}`, { waitUntil: 'domcontentloaded', timeout: 45000 }); await sleep(1200); r = { status: resp ? resp.status() : 0, text: await pp.content() }; } catch (e) { r = { status: -1, text: '' }; }
     if (!firstHtml && r.status === 200) firstHtml = r.text;
     const vars = scriptVars(r.text), hid = hiddenInputs(r.text), txt = textOf(r.text);
     for (const k of Object.keys(vars)) allVarNames.set(k, (allVarNames.get(k) || 0) + 1);
@@ -93,7 +96,8 @@ const ctx = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul'
   const cross = f => ({ 전체: dist(P, f), '자리=prd-box': dist(P.filter(p => p.box === 'prd-box'), f), '자리=sub-prd': dist(P.filter(p => p.box === 'sub-prd'), f), '상품명 문구 있음': dist(P.filter(p => p.markedTitle), f), '방송중에만주문가능 있음': dist(P.filter(p => p.msg['방송중에만 주문가능']), f), '방송중에만주문가능 없음': dist(P.filter(p => !p.msg['방송중에만 주문가능']), f) });
   R.cross = Object.fromEntries([...KEYS.map(k => [k, cross(p => p.vars[k])]), ['dcAmtAPM>0', cross(p => +p.dcAmtAPM > 0 ? 'Y' : 'N')], ...MSG.map(m => ['글자:' + m, cross(p => p.msg[m] ? '있음' : '없음')])]);
   // d) 자바스크립트: 상품 페이지가 불러오는 js 파일에서 관련 이름이 쓰인 코드
-  const srcs = [...firstHtml.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
+  await pp.close();
+  const srcs = [...scriptSrcs, ...[...firstHtml.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => m[1])];
   const inline = [...firstHtml.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).join('\n');
   const keys = ['btnLiveShow', 'multiBroadYn', 'onAirBroadBdEtimeSecond', 'seqFrameNo', 'firstBdDate', '방송중에만', 'dcAmtAPM', 'cardPromoYn', 'goGoods'];
   R.js = await jsHunt('https://www.hnsmall.com/', srcs, keys);
@@ -116,15 +120,19 @@ const ctx = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul'
   await sleep(2000);
   // 편성표로 가는 길: 첫 화면 요소 중 글자·이미지 설명·주소에 편성/schedule/tvshopping 이 든 것
   R.scheduleEntrances = await page.evaluate(() => [...document.querySelectorAll('a, button, [onclick]')].map(e => ({ text: (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30), alt: e.querySelector('img')?.alt || '', href: e.getAttribute('href') || '', onclick: (e.getAttribute('onclick') || '').slice(0, 120) })).filter(x => /편성|schedule|tvshopping|brcSchd|tvSchd/i.test(x.text + x.alt + x.href + x.onclick)).slice(0, 20));
-  const ent = R.scheduleEntrances.find(x => x.href && !/^#|^javascript/i.test(x.href));
+  const ent = R.scheduleEntrances.find(x => /^(TV)?편성표$/.test(x.text) && x.href && !/^#|^javascript/i.test(x.href));
+  R.entranceUsed = ent || null;
   reqs.length = 0;
+  const prdListReqs = [];
+  page.on('response', async r => { try { const u = new URL(r.url()); if (!u.hostname.endsWith('gongyoungshop.kr')) return; const t = await r.text(); if (t.includes('<prdList>')) prdListReqs.push({ method: r.request().method(), path: u.pathname, params: [...u.searchParams.keys()], post: (r.request().postData() || '').slice(0, 300), bytes: t.length }); } catch {} });
   if (ent) await page.goto(new URL(ent.href, 'https://www.gongyoungshop.kr/').href, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
   else if (R.scheduleEntrances[0]) { await page.evaluate(txt => { const e = [...document.querySelectorAll('a, button, [onclick]')].find(e => (e.textContent || '').includes(txt)); e && e.click(); }, R.scheduleEntrances[0].text).catch(() => {}); await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {}); }
   await sleep(2500);
   R.schedulePage = { path: new URL(page.url()).pathname, params: [...new URL(page.url()).searchParams.keys()], title: await page.title() };
   R.scheduleRequests = reqs.slice();
   // 편성 데이터 요청 (화면이 부른 것 중 prdList XML / JSON)
-  let schedReq = reqs.find(r => /Schedule|schd|brc/i.test(r.path) && r.method === 'POST');
+  R.prdListRequests = prdListReqs.slice();
+  let schedReq = prdListReqs[0];
   R.scheduleSource = schedReq ? { ...schedReq, from: '편성표 화면이 부른 요청' } : null;
   // 화면에서 못 찾으면: 수집 코드(collect.mjs)가 쓰고 있고 실제로 응답이 오는 주소 (12/23 수집 로그 slots 25)
   if (!schedReq) { schedReq = { path: '/tvshopping/selectScheduleSub.do', method: 'POST', post: 'brcStdDate=00000000' }; R.scheduleSource = { ...schedReq, from: 'collect.mjs 주소 (화면에서 못 찾음)' }; }
